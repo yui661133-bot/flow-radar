@@ -13,8 +13,14 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; flow-radar/1.0)'}
 BACKFILL = int(os.environ.get('CHIPS_BACKFILL', '18')); LOG = []
 
 def down(url, p):
-    r = urllib.request.Request(url, data=urllib.parse.urlencode(p).encode(), headers=UA)
-    with urllib.request.urlopen(r, timeout=60) as f: b = f.read()
+    for k in range(4):  # 期交所偶爾回 520／逾時：退避重試
+        try:
+            r = urllib.request.Request(url, data=urllib.parse.urlencode(p).encode(), headers=UA)
+            with urllib.request.urlopen(r, timeout=60) as f: b = f.read()
+            break
+        except Exception:
+            if k == 3: raise
+            time.sleep(8 * (k + 1))
     for enc in ('utf-8', 'cp950'):
         try: t = b.decode(enc); break
         except Exception: continue
@@ -32,7 +38,7 @@ def month(y, m):
     a = dt.date(y, m, 1); b = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
     if b > NOW.date(): b = NOW.date()
     p = {'queryStartDate': f'{a:%Y/%m/%d}', 'queryEndDate': f'{b:%Y/%m/%d}'}
-    D = {}
+    D = {}; miss = []
     day = lambda d: D.setdefault(d.replace('/', '-'), {})
     try:
         for r in down('https://www.taifex.com.tw/cht/3/futContractsDateDown', dict(p, commodityId='')):
@@ -43,9 +49,9 @@ def month(y, m):
                 k = {'外資及陸資': 'tx_f', '外資': 'tx_f', '投信': 'tx_t', '自營商': 'tx_d'}.get(who)
                 if k: day(d)[k] = [L, S, L - S]
             elif nm in ('小型臺指期貨', '微型臺指期貨'):
-                o = day(d).setdefault('mtx' if nm.startswith('小型') else 'tmf', {'L': 0, 'S': 0}); o['L'] += L; o['S'] += S
+                o = day(d).setdefault('mtx' if nm.startswith('小型') else 'tmf', {'L': 0, 'S': 0}); o['L'] += L; o['S'] += S; o['inst'] = 1
         time.sleep(3)
-    except Exception as e: LOG.append(f'{y}-{m} 三大法人期貨：{e}')
+    except Exception as e: LOG.append(f'{y}-{m} 三大法人期貨：{e}'); miss.append(f'三大法人期貨')
     for cid, key in (('MTX', 'mtx'), ('TMF', 'tmf')):
         try:
             oi = {}
@@ -56,7 +62,7 @@ def month(y, m):
             for d, v in oi.items():
                 o = day(d).setdefault(key, {'L': 0, 'S': 0}); o['OI'] = v
             time.sleep(3)
-        except Exception as e: LOG.append(f'{y}-{m} {cid} 行情：{e}')
+        except Exception as e: LOG.append(f'{y}-{m} {cid} 行情：{e}'); miss.append(f'{cid} 行情')
     try:
         for r in down('https://www.taifex.com.tw/cht/3/callsAndPutsDateDown', dict(p, commodityId='TXO')):
             if r.get('身份別') not in ('外資及陸資', '外資'): continue
@@ -64,26 +70,28 @@ def month(y, m):
             B, S, V = n(r.get('買方未平倉口數')), n(r.get('賣方未平倉口數')), n(r.get('未平倉契約金額買賣淨額(千元)'))
             day(r['日期']).setdefault('opt_f', {})[cp] = [B, S, (B or 0) - (S or 0), V]
         time.sleep(3)
-    except Exception as e: LOG.append(f'{y}-{m} 選擇權法人：{e}')
+    except Exception as e: LOG.append(f'{y}-{m} 選擇權法人：{e}'); miss.append(f'選擇權法人')
     try:
         for r in down('https://www.taifex.com.tw/cht/3/pcRatioDown', p):
             day(r['日期'])['pc'] = [n(r.get('買賣權成交量比率%')), n(r.get('買賣權未平倉量比率%'))]
         time.sleep(3)
-    except Exception as e: LOG.append(f'{y}-{m} P/C：{e}')
+    except Exception as e: LOG.append(f'{y}-{m} P/C：{e}'); miss.append(f'P/C')
     try:
         for r in down('https://www.taifex.com.tw/cht/3/largeTraderFutDown', p):
             if r.get('商品(契約)', '').strip() != 'TX' or r.get('到期月份(週別)', '').strip() not in ('999999', '999912') or r.get('交易人類別', '').strip() != '0': continue
             day(r['日期'])['big'] = [n(r['前五大交易人買方']), n(r['前五大交易人賣方']), n(r['前十大交易人買方']), n(r['前十大交易人賣方']), n(r['全市場未沖銷部位數'])]
         time.sleep(3)
-    except Exception as e: LOG.append(f'{y}-{m} 大額交易人：{e}')
+    except Exception as e: LOG.append(f'{y}-{m} 大額交易人：{e}'); miss.append(f'大額交易人')
     for d, v in D.items():
         for k in ('mtx', 'tmf'):
             o = v.get(k)
-            if o and o.get('OI'):
+            if o and o.get('OI') and o.get('inst'):
                 net = o['S'] - o['L']  # 非三大法人淨部位 = −(法人多 − 法人空)
                 v[k] = {'inst_net': o['L'] - o['S'], 'oi': o['OI'], 'retail_net': net, 'ratio': round(net / o['OI'] * 100, 2)}
-            elif o: v[k] = {'inst_net': o['L'] - o['S'], 'oi': None, 'retail_net': None, 'ratio': None}
-    return dict(sorted(D.items()))
+            elif o: v[k] = {'inst_net': o['L'] - o['S'] if o.get('inst') else None, 'oi': o.get('OI'), 'retail_net': None, 'ratio': None}
+    out = dict(sorted(D.items()))
+    if miss and out: out['_miss'] = miss
+    return out
 
 def main():
     os.makedirs('data/chips', exist_ok=True)
@@ -94,7 +102,10 @@ def main():
     done = 0
     for i, (y, m) in enumerate(months):
         f = f'data/chips/{y}-{m:02d}.json'
-        if i >= 2 and os.path.exists(f): continue
+        if i >= 2 and os.path.exists(f):
+            try: ok = '_miss' not in json.load(open(f, encoding='utf-8'))
+            except Exception: ok = False
+            if ok: continue
         if i >= 2:
             if done >= BACKFILL: continue
             done += 1
@@ -103,7 +114,7 @@ def main():
         elif i >= 2: LOG.append(f'{y}-{m:02d} 無資料')
     have = sorted(x[:7] for x in os.listdir('data/chips') if x[:4].isdigit())
     last = {}
-    for k in have[-3:]: last.update(json.load(open(f'data/chips/{k}.json', encoding='utf-8')))
+    for k in have[-3:]: last.update({a: b for a, b in json.load(open(f'data/chips/{k}.json', encoding='utf-8')).items() if a != '_miss'})
     keys = sorted(last)[-60:]
     json.dump({'generated_at': NOW.isoformat(timespec='seconds'), 'months': have, 'latest': {k: last[k] for k in keys}, 'log': LOG,
                'source': 'TAIFEX 期貨交易所 下載專區（三大法人、期貨每日行情、P/C 比、大額交易人未沖銷部位）'},
