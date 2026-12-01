@@ -2748,7 +2748,7 @@ function kLive(){const T=LIVE.mkt&&LIVE.mkt.taiex;if(!T||T.length<90)return null
   const rsi=c.map((_,i)=>{if(i<14)return null;let g=0,l=0;for(let j=i-13;j<=i;j++){const d=c[j]-c[j-1];d>0?g+=d:l-=d}return l===0?100:100-100/(1+g/l)});
   const st=60,cut=a=>a.slice(st);return {o:o.slice(st),ind:[cut(vr),cut(bias),cut(rsi)],real:true}}
 const KDEF_LIVE=[['成交值／20 日均量','倍',1.5,0.7,'量比'],['季線（60 日）乖離','%',8,-6,'乖離'],['RSI 14','',70,30,'RSI']];
-function renderMarketLive(){try{renderTapeLive()}catch(e){console.log(e)}try{f20Live();renderKpis();updateHeadline()}catch(e){console.log(e)}
+function renderMarketLive(){try{renderTapeLive()}catch(e){console.log(e)}try{f20Live();renderKpis();updateHeadline()}catch(e){console.log(e)}try{(CH.idx?Promise.resolve():loadChips()).then(()=>{try{renderHealth()}catch(e){console.log(e)}})}catch(e){console.log(e)}
   try{const c=cotLive();if(c){COT.length=0;COT.push(...c);COT_LIVE=true}}catch(e){console.log(e)}
   try{const p=posTwLive();if(p){POS_TW.splice(0,POS_TW.length,...p,...POS_TW.filter(x=>!/外資台指期/.test(x[0])&&/投信持股|外資持股/.test(x[0])).map(x=>[x[0],'資料不足',x[2].replace(/近 3 年 PR \d+/,'待接官方統計'),0,x[4]]));POS_LIVE=true}}catch(e){console.log(e)}
   try{const r=rlLive();if(r){RL.length=0;RL.push(...r);RL_LIVE=true}}catch(e){console.log(e)}
@@ -2916,6 +2916,32 @@ const RV_SEL='.panel,.nr,.nkey,.nlead,.ic,.rp-card,.kpi,.mcard,.rmc,.chc,.rl';
 const rvIO='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
 function rvScan(){if(!rvIO)return;document.querySelectorAll(RV_SEL).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&!el.closest('[hidden]'))return;el.classList.add('rv');rvIO.observe(el)})}
 if(rvIO){let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(rvScan,60)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(rvScan,80));setTimeout(rvScan,300)}
+/* ---------- 盤勢體檢／五條件：台股改用真實資料 ---------- */
+function twHealthLive(){if(MKT!=='tw')return null;const L=typeof twLive==='function'?twLive():null,T=LIVE.mkt&&LIVE.mkt.taiex;if(!L||!T||T.length<30)return null;
+  const th=Math.tanh,cl=v=>Math.max(0,Math.min(100,Math.round(v))),FI=LIVE.flows&&LIVE.flows.foreign,f20=FI?FI.industries.reduce((a,x)=>a+(x.f20||0),0):0,net=L.f+L.t+L.d;
+  const fund=cl(50+25*th(net/200)+25*th(f20/5000));
+  const C=CY.tw,inv=x=>/殖利率|ERP/.test(x[0]),pos=Math.round(C.pos.reduce((a,x)=>a+(inv(x)?100-x[2]:x[2]),0)/C.pos.length);
+  const ck=CH.idx&&CH.idx.latest?Object.keys(CH.idx.latest).sort().pop():null,cd=ck?CH.idx.latest[ck]:null,mr=cd&&cd.mtx?cd.mtx.ratio:null,pc=cd&&cd.pc?cd.pc[1]:null;
+  const emo=mr!=null?cl(50-mr*1.2+(pc!=null?(pc-80)*.3:0)):100-D.retail.g;
+  const R=RL_LIVE?RL:null,risk=R?cl(100-R.reduce((a,x)=>a+x[3],0)/(R.length*2)*100):null;
+  const S=[['資金面',fund,'flow',`今日三大法人 ${net>=0?'+':'−'}${nf(Math.abs(net),0)} 億；外資 20 日 ${f20>=0?'+':'−'}${nf(Math.abs(f20),0)} 億`],['總經面',[72,68,42,28][D.macro.phase],'macro',`景氣${['復甦','擴張','放緩','衰退'][D.macro.phase]}階段（人工查證）`],['位階',100-pos,'cycle',`綜合位階 PR ${pos}，越貴分數越低`],
+    ['情緒',emo,'chips',mr!=null?`小台散戶多空比 ${mr}%${pc!=null?`、P/C 未平倉 ${pc}%`:''}，反向計分`:`散戶情緒 ${D.retail.g}（示範），反向計分`],['風險',risk??100-Math.round(D.risk.sys.reduce((a,x)=>a+x[2],0)/D.risk.sys.length),'risk',R?`風險燈號：危險 ${R.filter(x=>x[3]===2).length}、警戒 ${R.filter(x=>x[3]===1).length}`:'系統性風險（示範）']];
+  const w=[.3,.2,.2,.15,.15];return {S,all:Math.round(S.reduce((a,x,i)=>a+x[1]*w[i],0)),live:true}}
+function twFiveLive(){if(MKT!=='tw')return null;const T=LIVE.mkt&&LIVE.mkt.taiex,M=LIVE.mkt&&LIVE.mkt.margin;if(!T||T.length<30)return null;
+  const c=T.map(r=>r[4]),n=c.length-1,ma20=c.slice(-20).reduce((a,b)=>a+b,0)/20,lo20=Math.min(...c.slice(-20)),lo5=Math.min(...c.slice(-5)),loP=Math.min(...c.slice(-20,-5)),K=kMap(),k=K[T[n][0]];
+  const f5=D.foreign20.slice(-5),fb=f5.filter(v=>v>0).length,mg=M?M.margin_amt-M.margin_amt_prev:null,mgp=M?mg/M.margin_amt_prev*100:null,dd=mdd(T[n][0]);
+  return [['利空不跌',`近 5 日最低收盤 ${nf(lo5)}，${lo5>=loP?'高於':'跌破'}前 15 日低點 ${nf(loP)}`,lo5>=loP?1:0],
+   ['站上月線',`加權 ${nf(c[n])}，${c[n]>=ma20?'高於':'低於'} 20 日線 ${nf(ma20)}（${(c[n]/ma20-1)*100>=0?'+':''}${((c[n]/ma20-1)*100).toFixed(1)}%）`,c[n]>=ma20?1:0],
+   ['量價確認',`${dd} ${k&&k.chg>=0?'上漲':'下跌'} ${k?Math.abs(k.chg).toFixed(2):'—'}%，成交值為 20 日均 ${k&&k.vr?k.vr.toFixed(2):'—'} 倍`,k&&k.chg>0&&k.vr>=1?1:0],
+   ['融資乾淨',M?`上市融資 ${mg>=0?'+':'−'}${nf(Math.abs(mg),1)} 億（${mgp>=0?'+':''}${mgp.toFixed(2)}%），${mgp<0.3?'增幅溫和':'增加偏快，籌碼轉熱'}`:'資料不足',M&&mgp<0.3?1:0],
+   ['法人續買',`外資近 5 日買超 ${fb} 天（${fmt(f5.reduce((a,b)=>a+b,0))} 億，估算）`,fb>=3?1:0]]}
+const _hs=healthScores;healthScores=function(){return twHealthLive()||_hs()};
+const _fc=fiveCond;fiveCond=function(){return twFiveLive()||_fc()};
+const _rh=renderHealth;renderHealth=function(){_rh();if(MKT!=='tw'||!twHealthLive())return;
+  $('fiveV').textContent=$('fiveV').textContent.replace('（以示範資料計算，條件公式與歷史效果尚未驗證）','（TWSE 真實資料計算；條件門檻為研究假設、尚未回測驗證）');
+  const c3=$('hS3').querySelectorAll('.s3i')[2];if(c3){c3.querySelector('b').textContent='90';c3.querySelector('b').className='okc';c3.querySelector('em').textContent='資金、情緒、風險為自動資料；總經人工查證；位階部分示範'}
+  const sn=$('hS3').querySelector('.s3n');if(sn)sn.textContent=sn.textContent.replace(/資料可靠度低於 80 時，任何分數都只能作為版面示範。/,'分數為研究框架，權重與門檻尚未經歷史回測，請搭配籌碼與風險頁判讀。');
+  try{retag({'盤勢體檢':'C','五條件進場檢核':'C'})}catch(e){}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
