@@ -69,7 +69,7 @@ def foreign_flows(cmap, px):
     for k, d in enumerate(dates):
         for code, (name, f, t, dl, a) in days[d].items():
             s = stocks.setdefault(code, {'c': code, 'n': name, 'ind': cmap.get(code, 'ETF' if code.startswith('00') else '其他'), 'f': [0]*len(dates), 't': [0]*len(dates), 'd': [0]*len(dates)})
-            s['f'][k], s['t'][k], s['d'][k] = round(val(code, f), 2), round(val(code, t), 2), round(val(code, dl), 2)
+            s['f'][k], s['t'][k], s['d'][k] = round(val(code, f), 2), round(val(code, t), 2), round(val(code, (a or 0) - (f or 0) - (t or 0)), 2)  # 自營商＝三大法人合計 − 外資 − 投信
     for s in stocks.values():
         s['f1'], s['f5'], s['f20'] = s['f'][0], round(sum(s['f'][:5]), 2), round(sum(s['f'][:20]), 2)
         s['t1'], s['t5'], s['t20'] = s['t'][0], round(sum(s['t'][:5]), 2), round(sum(s['t'][:20]), 2)
