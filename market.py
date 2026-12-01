@@ -24,7 +24,7 @@ def taiex():
     ohlc, vol = {}, {}
     for y, m in months_back(14):
         try:
-            j = jget(f'https://www.twse.com.tw/rwd/zh/indicesReport/MI_5MINS_HIST?date={y}{m:02d}01&response=json')
+            j = jget(f'https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date={y}{m:02d}01&response=json')
             for r in j.get('data', []): ohlc[roc(r[0])] = [num(r[1]), num(r[2]), num(r[3]), num(r[4])]
         except Exception as e: LOG.append(f'MI_5MINS_HIST {y}-{m} 失敗：{e}')
         time.sleep(3)
@@ -64,7 +64,7 @@ def mtx():
         rows = jget('https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate')
         out = {}
         for r in rows:
-            if r['ContractCode'] in ('小型臺指', '臺股期貨', '微型臺指'):
+            if any(k in r['ContractCode'] for k in ('小型臺指', '臺股期貨', '微型臺指')):
                 out.setdefault(r['ContractCode'], {})[r['Item']] = int(num(r['OpenInterest(Net)']))
                 out[r['ContractCode']]['date'] = r['Date']
         return out
