@@ -41,7 +41,11 @@ def gnews(q, topic):
         try: t = parsedate_to_datetime(it.findtext('pubDate')).astimezone(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec='minutes')
         except Exception: continue
         if any(b.lower() in (src + title).lower() for b in BLOCK): continue  # 排除社群與爆料來源
-        out.append({'t': title, 'url': it.findtext('link'), 'src': src, 'time': t, 'topic': topic, 'type': '新聞報導', 'k': classify(title)})
+        rel = []  # Google News 描述裡附的「其他媒體同題報導」
+        for h, tt, ss in re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>(?:&nbsp;|\s)*<font[^>]*>(.*?)</font>', html.unescape(it.findtext('description') or '')):
+            tt = html.unescape(re.sub('<[^>]+>', '', tt)).strip()
+            if tt and tt != title: rel.append({'t': tt, 'url': h, 'src': html.unescape(ss)})
+        out.append({'t': title, 'url': it.findtext('link'), 'src': src, 'time': t, 'topic': topic, 'type': '新聞報導', 'k': classify(title), 'rel': rel[:5]})
     return out[:15]
 
 def bis():
@@ -49,7 +53,7 @@ def bis():
            '&conditions[agencies][]=industry-and-security-bureau')
     j = json.loads(get(url)); out = []
     for d in j.get('results', []):
-        out.append({'t': d['title'], 'url': d['html_url'], 'src': 'Federal Register／BIS', 'time': d['publication_date'] + 'T09:00+08:00',
+        out.append({'t': d['title'], 'url': d['html_url'], 'src': 'Federal Register／BIS', 'time': d['publication_date'] + 'T09:00+08:00', 'sum': (d.get('abstract') or '')[:300],
                     'topic': '政策', 'type': '正式政策', 'k': '結構'})
     return out
 
@@ -74,7 +78,7 @@ def cnyes():
             t = html.unescape(d.get('title', ''))
             if re.match(r'^鉅亨速報\s*-\s*Factset', t, re.I): continue  # 個股目標價快訊，雜訊太多
             img = ((d.get('coverSrc') or {}).get('m') or (d.get('coverSrc') or {}).get('l') or {}).get('src')
-            out.append({'t': t, 'url': f"https://news.cnyes.com/news/id/{d['newsId']}", 'src': '鉅亨網', 'img': img,
+            out.append({'t': t, 'url': f"https://news.cnyes.com/news/id/{d['newsId']}", 'src': '鉅亨網', 'img': img, 'sum': html.unescape(re.sub('<[^>]+>', '', d.get('summary') or ''))[:220],
                         'time': dt.datetime.fromtimestamp(d['publishAt'], dt.timezone(dt.timedelta(hours=8))).isoformat(timespec='minutes'),
                         'topic': topic, 'type': '新聞報導', 'k': classify(t)})
     return out
