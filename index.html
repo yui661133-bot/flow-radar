@@ -854,6 +854,31 @@ body.live-tw #whaleSum,body.live-tw .demo-whale{display:none}
 @media(max-width:1000px){.fxg{grid-template-columns:minmax(0,1fr)}.fxk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #fxPanel .ph,#rmPanel .ph,#crPanel .ph{flex-wrap:wrap}.panel .ph h2{white-space:nowrap}
 @media(max-width:700px){#fxInv{margin-left:0}.fxseg{margin-left:0}.panel .ph h2{white-space:normal;font-size:19px!important}.fxi{grid-template-columns:5.5em minmax(0,1fr) 4.2em}}
+.tl-up{display:inline-block;font-size:11px;color:#1c153f;background:var(--gold);border-radius:99px;padding:0 7px;margin-left:6px;font-weight:700}
+.tl-all{margin-top:10px;width:100%}.tl-s{margin-top:10px}.tl-res{max-height:360px;overflow:auto;margin-top:8px}
+.tl2 li{grid-template-columns:96px 22px minmax(0,1fr)!important}.tl2::before{left:106px!important}
+.auto-b{font-size:12px;font-weight:700;color:#8fe3b8;background:rgba(127,227,176,.1);border:1px solid rgba(127,227,176,.45);border-radius:99px;padding:2px 9px;white-space:nowrap;animation:autob 2.4s ease-in-out infinite}
+@keyframes autob{50%{box-shadow:0 0 10px rgba(127,227,176,.35)}}
+.nwf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}.nwf .rkchips{margin:0}.nwf .rkc{min-height:28px;font-size:12.5px;padding:0 10px}.nwq{flex:1;min-width:180px}
+.nwl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.nw{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:9px 6px;border-bottom:1px solid rgba(200,178,253,.1);border-left:3px solid transparent;transition:background .2s}
+.nw.sys{border-left-color:#ff9ec7}.nw.str{border-left-color:#a993f0}.nw:hover{background:rgba(243,211,140,.05)}
+.nw-t{font:600 12px "Inter Tight",sans-serif;color:var(--gold);white-space:nowrap}
+.nw-a{color:#f6f2ff;text-decoration:none;font-size:15px;line-height:1.5;font-weight:600}.nw-a:hover{color:#f8e7bd;text-decoration:underline}
+.nw-m{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.nw-m .sg{font-size:11px;padding:1px 7px;border-radius:6px;border:1px solid var(--ln);color:var(--dim)}
+.nw-m .sg.sys{color:#ffc2d6;border-color:rgba(255,158,199,.5)}.nw-m .sg.str{color:#d6cbff;border-color:rgba(200,178,253,.5)}.nw-s{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.nw-more{margin-top:10px;width:100%}
+/* 真實 vs 示範 視覺區分 */
+.panel.is-demo,.mcard.is-demo{filter:saturate(.18) brightness(.9);opacity:.82;transition:filter .35s,opacity .35s}
+.panel.is-demo:hover,.mcard.is-demo:hover{filter:saturate(.55) brightness(.95);opacity:.95}
+.panel.is-demo::before{background:linear-gradient(120deg,rgba(180,175,200,.35),rgba(120,115,140,.15))!important}
+.panel.is-auto{box-shadow:var(--sheet),0 0 0 1px rgba(127,227,176,.28),0 0 24px rgba(127,227,176,.08)}
+.vst{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.vst.auto{background:#7fe3b0;box-shadow:0 0 6px #7fe3b0}.vst.manual{background:#f3d38c}.vst.mix{background:linear-gradient(90deg,#7fe3b0 50%,#8a85a8 50%)}.vst.demo{background:#6f6a8e}.vst.edu{background:#c8b2fd}
+.vtabs a[aria-current=page] .vst{box-shadow:0 0 0 1.5px #1c153f}
+.vlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim);padding:4px max(4vw,14px) 0}.vlegend span{display:inline-flex;align-items:center;gap:5px}.vlegend .vst{margin:0}
+@media(max-width:700px){.nw{grid-template-columns:minmax(0,1fr)}.nw-m{justify-content:flex-start}.tl2 li{grid-template-columns:78px 22px minmax(0,1fr)!important}.tl2::before{left:88px!important}}
+.is-demo-tape{position:relative;filter:saturate(.2);opacity:.75}.tape-l{position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 10px;font-size:11.5px;font-weight:700;color:#cfc8ea;background:linear-gradient(90deg,rgba(12,10,33,1) 75%,rgba(12,10,33,0))}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -863,14 +888,14 @@ body.live-tw #whaleSum,body.live-tw .demo-whale{display:none}
 <div class="boot" id="boot"><div>正在連結資金星圖…<div class="bar"><i></i></div></div></div>
 
 <header class="top">
-  <div class="logo"><svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d38c"/><stop offset=".5" stop-color="#ff9ec7"/><stop offset="1" stop-color="#8fd3ff"/></linearGradient></defs><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-opacity=".7"/><ellipse cx="16" cy="16" rx="6" ry="14" stroke="url(#lg)" stroke-opacity=".5"/><path d="M2 16h28" stroke="url(#lg)" stroke-opacity=".5"/><path d="M8 22 C12 10 20 8 26 9" stroke="#ff9ec7" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="9" r="2.4" fill="#fff"/></svg>資金流向雷達</div>
+  <div class="logo"><svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d38c"/><stop offset=".5" stop-color="#ff9ec7"/><stop offset="1" stop-color="#8fd3ff"/></linearGradient></defs><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-opacity=".7"/><ellipse cx="16" cy="16" rx="6" ry="14" stroke="url(#lg)" stroke-opacity=".5"/><path d="M2 16h28" stroke="url(#lg)" stroke-opacity=".5"/><path d="M8 22 C12 10 20 8 26 9" stroke="#ff9ec7" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="9" r="2.4" fill="#fff"/></svg>資金星盤</div>
   <button type="button" class="upd" id="updBtn" title="點開資料健檢查看各指標的資料期間"><span>資料更新</span><b>2026/12/01</b></button><button type="button" class="live sim" id="simBtn" aria-pressed="false" title="切換示範動態；預設關閉，避免誤認為即時行情"><i></i><span>示範資料・非即時</span></button><span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
   <div class="mkt" role="group" aria-label="市場"><button type="button" data-m="tw" aria-pressed="true">台股</button><button type="button" data-m="us" aria-pressed="false">美股</button></div>
   <span class="clock" id="clock"></span>
   <button class="btn icb" id="cmdBtn" type="button" aria-label="搜尋（Ctrl+K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button><button class="btn" id="healthBtn" type="button">資料健檢</button><button class="btn" id="pause" type="button" aria-pressed="false">暫停動畫</button>
 </header>
-<div class="tape" aria-label="行情跑馬燈"><div id="tape"></div></div>
-<nav class="vtabs" aria-label="分頁"><a href="#flow">資金流向</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">散戶</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#bt">回測</a><a href="#report">報告</a><a href="#academy">總經學院</a></nav>
+<div class="tape is-demo-tape" aria-label="示範行情跑馬燈（非即時報價）"><span class="tape-l">示範行情・非即時</span><div id="tape"></div></div>
+<div class="vlegend" aria-label="資料狀態圖例"><span><i class="vst auto"></i>自動更新</span><span><i class="vst manual"></i>人工查證</span><span><i class="vst mix"></i>部分自動</span><span><i class="vst demo"></i>示範（畫面偏灰）</span></div><nav class="vtabs" aria-label="分頁"><a href="#flow">資金流向</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">散戶</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#bt">回測</a><a href="#report">報告</a><a href="#academy">總經學院</a></nav>
 
 <main>
 <section data-view="flow" class="band reveal" id="globe-sec">
@@ -964,6 +989,7 @@ body.live-tw #whaleSum,body.live-tw .demo-whale{display:none}
       <ul class="timeline" id="timeline"></ul>
     </div>
   </div>
+  <div class="panel sheet is-auto" id="newsPanel" style="margin-top:16px"></div>
   <details>
     <summary>貼上自己的資料（JSON）</summary>
     <textarea id="json" spellcheck="false"></textarea>
@@ -1039,7 +1065,7 @@ body.live-tw #whaleSum,body.live-tw .demo-whale{display:none}
   <h1 class="vh">川普專區</h1><p class="sub">追蹤美國政策對<span class="mktName">台股</span>的影響：關稅、產業政策與不確定性指標。</p>
   <div class="kpis k3 stag" id="trKpi"></div>
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>關稅與協議追蹤</h2></div><p class="n">依公開報導整理，點來源可查看原文；政策變動快，請以最新官方公告為準</p><div class="scroll"><table id="trTariff"></table></div></div>
-   <div class="panel sheet"><div class="ph"><h2>政策時間軸</h2></div><p class="n">重要節點</p><ul class="timeline tl2" id="trTl"></ul></div></div>
+   <div class="panel sheet"><div class="ph"><h2>政策時間軸</h2></div><p class="n">本月與近 45 天的重要節點，其餘可查詢</p><ul class="timeline tl2" id="trTl"></ul><div id="tlQ"></div></div></div>
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>產業影響矩陣</h2></div><p class="n">政策方向對各產業的可能影響（分析框架，非預測）</p><ul class="impl" id="trImp"></ul></div>
    <div class="panel sheet"><div class="ph"><h2>發言關鍵字熱度</h2></div><p class="n">近 30 日社群貼文提及次數（示範數字，可用 Truth Social 公開貼文自行統計）</p><div id="trKw"></div>
     <div class="note" style="margin-top:14px"><p><b class="lbl">免費追蹤來源</b>白宮與美國商務部公告、Federal Register（行政命令）、USTR、policyuncertainty.com（EPU 指數）</p></div></div></div>
@@ -1903,7 +1929,7 @@ const TR={epu:[312,88,'▲ 24'],tpu:[186,81,'▲ 9'],
 function renderTrump(){const imp=TR.imp[MKT];
   $('trKpi').innerHTML=`<div class="kpi sheet"><small>經濟政策不確定性 EPU</small><b class="up">${TR.epu[0]}</b><em>${TR.epu[2]}　近 10 年 PR ${TR.epu[1]}</em></div><div class="kpi sheet"><small>貿易政策不確定性 TPU</small><b class="up">${TR.tpu[0]}</b><em>${TR.tpu[2]}　近 10 年 PR ${TR.tpu[1]}</em></div><div class="kpi sheet"><small>政策對${D.label}影響</small><b>${imp.filter(x=>x[1]>0).length} 受惠 ／ ${imp.filter(x=>x[1]<0).length} 受壓</b><em>依下方產業矩陣</em></div>`;
   $('trTariff').innerHTML=`<thead><tr><th>項目</th><th style="text-align:right">稅率／狀態</th><th class="hide-s">說明</th><th>來源</th></tr></thead><tbody>`+TR.tariffs.map(([k,v,n,s,u])=>`<tr><td><b>${esc(k)}</b><small class="srcn show-s">${esc(n)}</small></td><td class="num">${esc(v)}</td><td class="hide-s dimc">${esc(n)}</td><td><a class="src" href="${u}" target="_blank" rel="noopener">${esc(s)}</a></td></tr>`).join('')+'</tbody>';
-  $('trTl').innerHTML=TR.tl.map(([d,t],i)=>`<li class="${i===TR.tl.length-1?'next':'past'}"><time>${esc(d)}</time><span class="dot"></span><div>${esc(t)}</div></li>`).join('');
+  renderTl();
   $('trImp').innerHTML=imp.map(([k,d,n])=>`<li class="imp ${d>0?'p':d<0?'n':'z'}"><span class="ib">${d>0?'受惠':d<0?'受壓':'中性'}</span><div><b>${esc(k)}</b><small>${esc(n)}</small></div></li>`).join('');
   const mx=Math.max(...TR.kw.map(x=>x[1]));$('trKw').innerHTML=TR.kw.map(([k,v])=>`<div class="kw"><span>${esc(k)}</span><span class="meter"><i style="left:0;width:${v/mx*100}%;background:linear-gradient(90deg,#c8b2fd,#ff8fb1)"></i></span><b>${v}</b></div>`).join('')}
 
@@ -2188,7 +2214,7 @@ $('qIcons').addEventListener('click',e=>{const b=e.target.closest('.qic');if(!b)
 
 /* ---------- 資料狀態標記（A–H） ---------- */
 const DST={A:['A','官方數據','ok'],B:['B','第三方／新聞','b'],C:['C','計算衍生','c'],D:['D','研究判讀','d'],E:['E','代理指標','e'],F:['F','示範／模擬','f'],G:['G','過期','g'],H:['H','資料不足','h']};
-const SEC_ST={'各國總經對照':'A','政策利率階梯':'A','會議日程與市場預期':'A','關稅與協議追蹤':'B','政策時間軸':'B','景氣象限：成長 × 通膨':'D','週期定位：短・中・長':'D','鷹鴿光譜':'D','產業影響矩陣':'D','盤勢體檢':'F','五條件進場檢核':'F','族群資金天秤':'F','即時資金事件':'F','區域資金地圖':'F','跨資產資金':'F','族群籌碼位階':'F','今日趨勢':'F','市場位階溫度計':'F','季節性':'F','全球基金經理人調查':'F','期貨倉位 COT':'F','機構倉位':'F','分析師共識':'F','鯨魚雷達':'F','大戶持倉明細':'F','散戶情緒儀表':'F','指數 K 線 × 散戶指標':'F','當前風險指標燈號':'F','系統性風險雷達':'F','結構性風險':'F','發言關鍵字熱度':'F','條件回測':'F'};
+const SEC_ST={'今日事件時間軸':'F','最新風險訊號':'B','各國總經對照':'A','政策利率階梯':'A','會議日程與市場預期':'A','關稅與協議追蹤':'B','政策時間軸':'B','景氣象限：成長 × 通膨':'D','週期定位：短・中・長':'D','鷹鴿光譜':'D','產業影響矩陣':'D','盤勢體檢':'F','五條件進場檢核':'F','族群資金天秤':'F','即時資金事件':'F','區域資金地圖':'F','跨資產資金':'F','族群籌碼位階':'F','今日趨勢':'F','市場位階溫度計':'F','季節性':'F','全球基金經理人調查':'F','期貨倉位 COT':'F','機構倉位':'F','分析師共識':'F','鯨魚雷達':'F','大戶持倉明細':'F','散戶情緒儀表':'F','指數 K 線 × 散戶指標':'F','當前風險指標燈號':'F','系統性風險雷達':'F','結構性風險':'F','發言關鍵字熱度':'F','條件回測':'F'};
 function stChip(c){const [k,n,cl]=DST[c];return `<button type="button" class="dst ${cl}" data-st="${c}" title="資料狀態：${n}（點開資料健檢）"><b>${k}</b>${n}</button>`}
 function tagSections(){document.querySelectorAll('.panel .ph h2').forEach(h=>{if(h.parentElement.querySelector('.dst'))return;const t=h.textContent.replace(/^(台股|美股)/,'').trim(),c=SEC_ST[t];if(c)h.insertAdjacentHTML('afterend',stChip(c))})}
 tagSections();document.addEventListener('click',e=>{const d=e.target.closest('.dst');if(d){openHealth()}});
@@ -2353,6 +2379,42 @@ function renderCR(){const el=$('crPanel');if(!el)return;if(!LIVE.series){noLive(
    <h3 class="fx-h3" style="margin-top:18px">散戶還在把錢投入股市嗎？</h3>
    <div class="rmg">${rmCard(RMON[0],'rm:0')}${rmCard(RMON[1],'rm:1')}${serCard('WRMFNS')}${F?`<article class="rmc"><div class="rmc-h"><h3>法人 20 日動向</h3>${stChip('C')}</div><b class="rmc-v ${f20>=0?'up':'dn'}">外資 ${fmt(f20)} 億</b><div class="rmc-c ${t20>=0?'up':'dn'}">投信 ${fmt(t20)} 億</div><p class="rmc-r">外資撤、投信接時，國內資金（含散戶申購的基金）在承接賣壓。</p><div class="rmc-f"><span>${F.dates[0]}</span><span>TWSE T86（估算）</span></div></article>`:''}</div>`}
 loadLive();
+/* ---------- 政策時間軸：本月＋近 45 天，其餘放查詢 ---------- */
+const TL_EXTRA=[['2026/11/03','美國期中選舉投票'],['2026/11/16','美國 BIS 發布「遠端存取先進半導體」臨時最終規則，境外資料中心供算力給中國須申請許可'],['2026/11/19','台積電據報暫停部分中國客戶 16 奈米以下訂單（新聞報導）'],['2026/11/25','美國將星、馬、泰 7 家企業列入實體清單（新聞報導）'],['2026/11/26','Nvidia 要求伺服器夥伴停止出貨 AI 伺服器至東南亞四國（新聞報導）'],['2026/12','Fed 12 月利率決策（日期以聯準會公告為準）'],['2027/02','BIS 遠端存取規則 90 天寬限期約於 2 月中到期']];
+function tlDate(d){const p=d.split('/').map(Number);return new Date(p[0],(p[1]||1)-1,p[2]||1)}
+function renderTl(){const all=[...TR.tl.filter(x=>x[1]!=='美國期中選舉'),...TL_EXTRA].sort((a,b)=>tlDate(a[0])-tlDate(b[0])),now=new Date(),from=new Date(now.getFullYear(),now.getMonth()-1,now.getDate()-15),to=new Date(now.getFullYear(),now.getMonth()+1,0);
+  const cur=all.filter(x=>{const d=tlDate(x[0]);return d>=from&&d<=to}),fut=all.filter(x=>tlDate(x[0])>to).slice(0,1),show=[...cur,...fut];
+  const li=([d,t])=>{const dd=tlDate(d),st=dd>now?'next':'past';return `<li class="${st}"><time>${esc(d)}</time><span class="dot"></span><div>${esc(t)}${dd>now?'<span class="tl-up">即將</span>':''}</div></li>`};
+  $('trTl').innerHTML=show.map(li).join('')||'<li class="n">本月沒有重要節點</li>';
+  const box=$('tlQ');box.innerHTML=`<button type="button" class="btn tl-all" aria-expanded="false">查詢全部 ${all.length} 筆時間軸</button><div class="tl-s" hidden><input type="search" class="sigq" placeholder="搜尋關鍵字或年份，例如 關稅、2025、BIS"><ul class="timeline tl2 tl-res"></ul></div>`;
+  const s=box.querySelector('.tl-s'),inp=s.querySelector('input'),res=s.querySelector('.tl-res'),draw=()=>{const q=inp.value.trim().toLowerCase();res.innerHTML=all.filter(x=>!q||(x[0]+x[1]).toLowerCase().includes(q)).reverse().map(li).join('')||'<li class="n">沒有符合的節點</li>'};
+  box.querySelector('.tl-all').onclick=e=>{s.hidden=!s.hidden;e.target.setAttribute('aria-expanded',!s.hidden);if(!s.hidden){draw();inp.focus()}};inp.oninput=draw}
+/* ---------- 即時新聞（每 2 小時自動擷取） ---------- */
+let NWF='全部',NWQ='',NWN=25;
+const NW_TAGS=['全部','系統','結構','台股','產業','總經','政策','公司公告','正式政策'];
+function relT(iso){const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'}
+async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}renderNews()}
+function renderNews(){const el=$('newsPanel');if(!el)return;const N=LIVE.news;
+  if(!N){noLive(el,'即時新聞');el.classList.add('is-auto');return}
+  const L=N.items.filter(x=>(NWF==='全部'||x.k===NWF||x.topic===NWF||x.type===NWF)&&(!NWQ||(x.t+x.src).toLowerCase().includes(NWQ)));
+  el.innerHTML=`<div class="ph"><h2>即時新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><button type="button" class="qi" data-k="即時新聞怎麼來的" data-w="每 2 小時由 GitHub Actions 自動抓取：Google News 關鍵字（台股外資、台積電、AI 供應鏈、出口管制、聯準會、關稅等）、美國聯邦公報 BIS 正式規則、證交所重大訊息（追蹤 15 檔權值股）。" data-i="系統性／結構性是用關鍵字自動判斷，可能誤判；重要事件會再整理進「風險訊號篩選器」並人工確認。" data-s="Google News RSS、Federal Register API、TWSE OpenAPI t187ap04_L（皆免費）" aria-label="說明">?</button><span class="sig-asof">更新 ${esc(N.generated_at.slice(5,16).replace('T',' '))}</span></div>
+   <p class="n">一列一則，最新在上｜<b class="hyp">分類為關鍵字自動判斷・未經人工確認</b></p>
+   <div class="nwf"><div class="rkchips">${NW_TAGS.map(t=>`<button type="button" class="rkc" data-f="${t}" aria-pressed="${NWF===t}">${t==='系統'?'◆ 系統性':t==='結構'?'▲ 結構性':t}</button>`).join('')}</div><input type="search" class="sigq nwq" placeholder="搜尋標題或來源" value="${esc(NWQ)}"></div>
+   <ol class="nwl">${L.slice(0,NWN).map(x=>`<li class="nw ${x.k==='系統'?'sys':x.k==='結構'?'str':''}"><span class="nw-t" title="${esc(x.time)}">${relT(x.time)}</span><a class="nw-a" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a><span class="nw-m">${x.k!=='一般'?`<span class="sg kt ${x.k==='系統'?'sys':'str'}">${x.k==='系統'?'◆':'▲'} ${x.k}性</span>`:''}<span class="sg">${esc(x.type)}</span><span class="nw-s">${esc(x.src)}</span></span></li>`).join('')||'<li class="sig-empty">沒有符合條件的新聞</li>'}</ol>
+   ${L.length>NWN?`<button type="button" class="btn nw-more">再顯示 25 則（共 ${L.length}）</button>`:''}`;
+  el.classList.add('is-auto');
+  el.querySelectorAll('.nwf .rkc').forEach(b=>b.onclick=()=>{NWF=b.dataset.f;NWN=25;renderNews()});
+  const q=el.querySelector('.nwq');q.oninput=()=>{NWQ=q.value.trim().toLowerCase();clearTimeout(q._t);q._t=setTimeout(()=>{renderNews();const n=$('newsPanel').querySelector('.nwq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+  const m=el.querySelector('.nw-more');if(m)m.onclick=()=>{NWN+=25;renderNews()}}
+loadNews();setInterval(loadNews,10*60*1000);
+/* ---------- 真實／示範 視覺區分 ---------- */
+const VIEW_ST={flow:['mix','部分自動更新（新聞、風險訊號），部分示範'],cycle:['demo','示範為主（今日總結為人工判讀）'],macro:['manual','人工查證官方數據'],cb:['manual','人工查證官方數據'],inst:['demo','示範資料'],whale:['auto','外資布局每日自動更新（台股）'],retail:['mix','資金流向為官方數據；情緒儀表、K 線為示範'],risk:['auto','信用壓力每日自動更新；部分燈號示範'],trump:['manual','人工整理新聞與政策'],bt:['demo','示範序列'],report:['demo','示範'],academy:['edu','教學內容']};
+function markViews(){document.querySelectorAll('.vtabs a').forEach(a=>{const v=a.getAttribute('href').slice(1),st=VIEW_ST[v];if(!st||a.querySelector('.vst'))return;a.insertAdjacentHTML('beforeend',`<i class="vst ${st[0]}" title="${st[1]}"></i>`);a.title=st[1]});
+  document.querySelectorAll('.panel .ph .dst').forEach(c=>{const p=c.closest('.panel');if(!p||p.id&&/fxPanel|rmPanel|crPanel|newsPanel/.test(p.id))return;const st=c.dataset.st;p.classList.toggle('is-demo',st==='F'||st==='H');p.classList.toggle('is-real',st==='A')});
+  ['fxPanel','crPanel'].forEach(id=>{const p=$(id);if(p&&LIVE.ok){p.classList.add('is-auto');const ph=p.querySelector('.ph');if(ph&&!ph.querySelector('.auto-b'))ph.querySelector('h2').insertAdjacentHTML('afterend','<span class="auto-b">● 每日自動更新</span>')}});
+  const rm=$('rmPanel');if(rm&&MKT==='us'&&LIVE.ok){rm.classList.add('is-auto');const ph=rm.querySelector('.ph');if(ph&&!ph.querySelector('.auto-b'))ph.querySelector('h2').insertAdjacentHTML('afterend','<span class="auto-b">● 每日自動更新</span>')}
+  document.querySelectorAll('.mcard').forEach(m=>{const d=m.querySelector('.demo');m.classList.toggle('is-demo',!!d)})}
+markViews();const _rl=renderLive;renderLive=function(){_rl();setTimeout(markViews,0)};
 /* ---------- crystal cursor star trail ---------- */
 if(matchMedia('(pointer:fine)').matches&&!reduce){const tr={cv:document.getElementById('trail'),ps:[],run:false,h:0};setup(tr);addEventListener('resize',()=>setup(tr));
   let lx=0,ly=0;
