@@ -1210,7 +1210,7 @@ body{line-height:1.7}
 <div class="toast" id="toast" role="status"></div><div class="pop" id="pop" role="dialog" aria-label="指標說明" hidden></div>
 <div class="dlgw" id="dlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-label="資料健檢"><button type="button" class="dlg-x" aria-label="關閉">×</button><div id="dlgBody"></div></div></div>
 <div class="dlgw cmdw" id="cmd" hidden><div class="dlg cmdbox" role="dialog" aria-modal="true" aria-label="搜尋"><input id="cmdIn" type="search" placeholder="搜尋分頁、指標或指令…" autocomplete="off"><ul id="cmdL"></ul><p class="n">↑↓ 選擇・Enter 開啟・Esc 關閉</p></div></div>
-<footer>資料最新更新：2026/12/01（台北）・版本 v13｜標示 A 的為已查證官方數據，F 為示範資料；跑馬燈與示範動態為模擬，非即時行情。</footer>
+<footer>資料最新更新：2026/12/01（台北）・版本 v17｜標示 A 的為已查證官方數據，F 為示範資料；跑馬燈與示範動態為模擬，非即時行情。</footer>
 
 <script>
 {
@@ -2120,7 +2120,7 @@ function dataDict(){const rows=[];['tw','us'].forEach(m=>MK[m].macro.ind.forEach
   CMP.forEach(r=>[['政策利率',r[1]],['CPI',r[3]],['製造業 PMI',r[6]],['GDP',r[7]]].forEach(([k,v])=>rows.push({mk:r[0],k,v,prev:'',per:k==='CPI'?r[5]:'',src:r[9]||'',nx:'',st:/資料不足/.test(v)?'H':'A',note:''})));
   Object.entries(SEC_ST).forEach(([k,c])=>{if(c==='F'||c==='D')rows.push({mk:'模組',k,v:'',prev:'',per:'',src:'',nx:'',st:c,note:c==='F'?'版面示範，不可作為投資依據':'網站分析判讀，非官方數據'})});return rows}
 function openHealth(){const H=dataHealth(),tot=H.reduce((a,x)=>a+x[2],0),ok=H.reduce((a,x)=>a+x[1],0),DD=dataDict(),cnt={};DD.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);
-  $('dlgBody').innerHTML=`<h3>資料健檢</h3><p class="n">網站資料最新更新：2026/12/01（台北）｜版本 v13｜A 官方・B 第三方・C 衍生・D 研究判讀・E 代理・F 示範・G 過期・H 資料不足</p><div class="hl-sum"><b>${Math.round(ok/tot*100)}%</b><span>整體實際數據覆蓋率（${ok}/${tot} 項）｜${Object.keys(DST).filter(k=>cnt[k]).map(k=>`${k} ${cnt[k]}`).join('・')}</span></div>
+  $('dlgBody').innerHTML=`<h3>資料健檢</h3><p class="n">網站資料最新更新：2026/12/01（台北）｜版本 v17｜A 官方・B 第三方・C 衍生・D 研究判讀・E 代理・F 示範・G 過期・H 資料不足</p><div class="hl-sum"><b>${Math.round(ok/tot*100)}%</b><span>整體實際數據覆蓋率（${ok}/${tot} 項）｜${Object.keys(DST).filter(k=>cnt[k]).map(k=>`${k} ${cnt[k]}`).join('・')}</span></div>
    <div class="seg2 hltab" role="group"><button type="button" data-t="sum" aria-pressed="true">模組總覽</button><button type="button" data-t="dict" aria-pressed="false">資料字典</button></div>
    <div id="hlSum"><ul class="hlist">${H.map(([k,a,b,miss])=>{const p=a/b;return `<li><div class="hl-h"><b>${k}</b><span class="${p>=1?'okc':p>0?'midc':'noc'}">${p>=1?'完整':p>0?`${a}/${b} 實際`:'示範'}</span></div><span class="meter"><i style="left:0;width:${p*100}%;background:${p>=1?'#7fe3b0':p>0?'#f3d38c':'#8cb9ff'}"></i></span>${miss.length?`<small>待補：${miss.map(esc).join('、')}</small>`:''}</li>`}).join('')}</ul></div>
    <div id="hlDict" hidden><div class="ddbar"><input type="search" id="ddQ" placeholder="篩選指標、國家或狀態…"><button type="button" class="btn" id="ddCopy">複製 JSON</button><button type="button" class="btn" id="ddCsv">複製 CSV</button></div><div class="scroll ddw"><table class="ddt"><thead><tr><th>狀態</th><th>市場</th><th>指標</th><th>目前值</th><th>前值</th><th>資料期間</th><th>發布機構／來源</th><th>下次公布</th></tr></thead><tbody>${DD.map(r=>`<tr data-q="${esc((r.mk+r.k+r.src+DST[r.st][1]).toLowerCase())}"><td>${stChip(r.st)}</td><td>${esc(r.mk)}</td><td><b>${esc(r.k)}</b>${r.note?`<small class="srcn">${esc(r.note)}</small>`:''}</td><td class="num">${esc(r.v||'')}</td><td class="num">${esc(r.prev||'')}</td><td>${esc(r.per||'')}</td><td>${esc(r.src||'')}</td><td>${esc(r.nx||'')}</td></tr>`).join('')}</tbody></table></div></div>
@@ -2673,7 +2673,7 @@ function chClose(d){const T=LIVE.mkt&&LIVE.mkt.taiex;if(!T)return null;const r=T
 async function renderChips(){const el=$('chipsBody');if(!el)return;const I=CH.idx;
   if(!I||!I.months||!I.months.length){el.innerHTML=`<div class="insuf"><b>${I?'歷史資料回補中':'讀不到籌碼資料'}</b>${I?'第一次回補需要約半小時，完成後重新整理即可看到。':`這一區使用每天自動擷取的期交所資料，請改用 <a href="${GH_URL}" target="_blank" rel="noopener">GitHub 版資金星盤 ↗</a>。`}</div>`;return}
   const years=[...new Set(I.months.map(x=>x.slice(0,4)))].sort().reverse();if(!CH.y){CH.y=years[0];CH.m=I.months[I.months.length-1].slice(5)}
-  let rows;if(CH.mode==='recent'){const L=I.latest;rows=Object.keys(L).sort().slice(-7).map(k=>[k,L[k]])}else{const D=await chMonth(`${CH.y}-${CH.m}`);rows=Object.keys(D).sort().map(k=>[k,D[k]])}
+  let rows;if(CH.mode==='recent'){const L=I.latest;rows=Object.keys(L).sort().slice(-7).map(k=>[k,L[k]])}else{const D=await chMonth(`${CH.y}-${CH.m}`);rows=Object.keys(D).filter(k=>k[0]!=='_').sort().map(k=>[k,D[k]])}
   const all=Object.entries(I.latest).sort((a,b)=>a[0]<b[0]?-1:1),last=all[all.length-1],ld=last[1];
   const card=(t,v,sub,q)=>`<div class="chc"><small>${t}${q?`<button type="button" class="qi" data-k="${esc(t)}" data-w="${esc(q[0])}" data-i="${esc(q[1])}" data-s="TAIFEX 期交所下載專區（免費）" aria-label="說明">?</button>`:''}</small><b>${v}</b><em>${sub}</em></div>`;
   const b5=ld.big?ld.big[0]-ld.big[1]:null,b10=ld.big?ld.big[2]-ld.big[3]:null;
@@ -2692,7 +2692,7 @@ async function renderChips(){const el=$('chipsBody');if(!el)return;const I=CH.id
   chTrend()}
 async function chTrend(){const el=$('chTrend');if(!el||!CH.idx)return;const def=CH_IND.find(x=>x[0]===CH.ind);
   $('chInd').innerHTML=CH_IND.map(x=>`<button type="button" class="rkc" data-i="${x[0]}" aria-pressed="${x[0]===CH.ind}">${x[1]}</button>`).join('');
-  const ms=CH.idx.months.slice(-12);const parts=await Promise.all(ms.map(chMonth));const S=[];parts.forEach(D=>Object.keys(D).sort().forEach(k=>{const v=def[3](D[k]);if(v!=null&&!isNaN(v))S.push([k,v])}));
+  const ms=CH.idx.months.slice(-12);const parts=await Promise.all(ms.map(chMonth));const S=[];parts.forEach(D=>Object.keys(D).filter(k=>k[0]!=='_').sort().forEach(k=>{const v=def[3](D[k]);if(v!=null&&!isNaN(v))S.push([k,v])}));
   const W=el.clientWidth||700,H=220,pl=56,pr=16,pt=14,pb=24;if(S.length<2){el.innerHTML=`<text x="20" y="40" fill="#bdb6dd" font-size="13">資料不足（回補中）</text>`;return}
   const vs=S.map(x=>x[1]),r0=Math.min(...vs),r1=Math.max(...vs),pd=(r1-r0||1)*.08,mn=r0-pd,mx=r1+pd,X=i=>pl+i/(S.length-1)*(W-pl-pr),Y=v=>pt+(mx-v)/(mx-mn||1)*(H-pt-pb),z=Y(0);
   let g=mn<0&&mx>0?`<line x1="${pl}" x2="${W-pr}" y1="${z}" y2="${z}" stroke="rgba(246,242,255,.25)" stroke-dasharray="3 4"/>`:'';const zb=mn<0&&mx>0?z:H-pb;
