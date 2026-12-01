@@ -17,4 +17,4 @@ jobs:
         env: { CHIPS_BACKFILL: "${{ inputs.months }}" }
       - run: |
           git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data; git diff --cached --quiet || git commit -m "chips: backfill $(date -u +%F)"; git pull --rebase -q origin main && git push
+          git add data; git diff --cached --quiet || git commit -m "chips: backfill $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
