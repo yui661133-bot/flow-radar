@@ -102,14 +102,19 @@ def tdcc_holders():
 # ---------- 歐元區 ----------
 def eurostat_hicp():
     url = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr"
-           "?geo=EA&coicop=CP00&lastTimePeriod=2&format=JSON&lang=en")
+           f"?geo=EA&coicop=CP00&sinceTimePeriod={NOW.year-1}-{NOW.month:02d}&format=JSON&lang=en")
     try:
         j = json.loads(get(url))
         idx = j["dimension"]["time"]["category"]["index"]
-        per = sorted(idx, key=idx.get)
         val = {int(k): v for k, v in j["value"].items()}
-        return [rec("EA_HICP", "歐元區 HICP 年增率", val.get(idx[per[-1]]), per[-1], "Eurostat prc_hicp_manr", url, "%",
-                    val.get(idx[per[0]]))]
+        per = sorted(p for p in idx if idx[p] in val)  # 只取有數值的期間，依時間排序
+        if not per:
+            return [missing("EA_HICP", "歐元區 HICP", "Eurostat", url, "回傳無數值")]
+        last, prev = per[-1], (per[-2] if len(per) > 1 else None)
+        age = (NOW.year * 12 + NOW.month) - (int(last[:4]) * 12 + int(last[5:7]))
+        return [rec("EA_HICP", "歐元區 HICP 年增率", val[idx[last]], last, "Eurostat prc_hicp_manr", url, "%",
+                    val[idx[prev]] if prev else None, status="A" if age <= 3 else "G",
+                    note="" if age <= 3 else f"最新期間落後 {age} 個月，標為過期")]
     except Exception as e:
         return [missing("EA_HICP", "歐元區 HICP", "Eurostat", url, e)]
 
