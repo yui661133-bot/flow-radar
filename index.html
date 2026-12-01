@@ -1788,11 +1788,11 @@ function renderToday(){
   const buy=D.sectors.reduce((a,s)=>a+s.v.filter(v=>v>0).reduce((x,y)=>x+y,0),0),sell=D.sectors.reduce((a,s)=>a+s.v.filter(v=>v<0).reduce((x,y)=>x-y,0),0),p=buy/(buy+sell||1)*100;
   document.getElementById('tugBar').style.width=p.toFixed(2)+'%';document.getElementById('tugKnot').style.left=p.toFixed(2)+'%';
   document.getElementById('tugL').textContent=`多方 ${p.toFixed(1)}%　+${buy.toFixed(1)} ${U()}`;document.getElementById('tugR').textContent=`-${sell.toFixed(1)} ${U()}　${(100-p).toFixed(1)}% 空方`;
-  const top=[...D.sectors].sort((a,b)=>secTot(b)-secTot(a)),b2=top.slice(-2),m=tot(3),f=tot(0);
+  const top=[...D.sectors].sort((a,b)=>secTot(b)-secTot(a)),b2=top.slice(-2),LL=TW_APPLIED&&MKT==='tw'&&typeof twLive==='function'?twLive():null,m=LL&&LL.m!=null?LL.m:tot(3),f=LL?LL.f:tot(0);
   const T=[
    {tag:'主線',dir:1,title:`${top[0].name}、${top[1].name}持續吸金`,body:`兩族群合計淨流入 ${fmt(secTot(top[0])+secTot(top[1]))} ${U()}，占今日全部流入 ${((secTot(top[0])+secTot(top[1]))/buy*100).toFixed(1)}%，${D.sources[0]}為主要推手（${fmt(f)} ${U()}）。`,conf:Math.min(95,Math.round(55+Math.abs(f)/8))},
    {tag:'輪動',dir:-1,title:`${b2[0].name}、${b2[1].name}資金撤出`,body:`兩族群合計 ${fmt(secTot(b2[0])+secTot(b2[1]))} ${U()}，資金由防禦與景氣循環類股轉向成長權值。`,conf:68},
-   {tag:'風險',dir:0,title:m>0?'融資升溫，留意追高':'融資降溫，籌碼轉穩',body:`今日${D.sources[3]} ${fmt(m)} ${U()}；${m>15?'散戶槓桿明顯增加，若${D.sources[0]}轉賣易引發多殺多。':'槓桿水位尚屬溫和。'}`,conf:m>15?61:44}];
+   {tag:'風險',dir:0,title:m>0?'融資升溫，留意追高':'融資降溫，籌碼轉穩',body:`今日${D.sources[3]} ${fmt(m)} ${U()}；${m>15?`散戶槓桿明顯增加，若${D.sources[0]}轉賣易引發多殺多。`:'槓桿水位尚屬溫和。'}`,conf:m>15?61:44}];
   document.getElementById('trends').innerHTML=T.map(x=>`<article class="trend"><div class="tr-h"><span class="tr-tag ${x.dir>0?'t-up':x.dir<0?'t-dn':'t-n'}">${x.tag}</span><span class="tr-c">信心 ${x.conf}%</span></div><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p><div class="meter"><i style="left:0;width:${x.conf}%;background:${x.dir>0?UP:x.dir<0?DN:'#f3d38c'}"></i></div></article>`).join('')}
 function renderTimeline(){const now=new Date(),mins=now.getHours()*60+now.getMinutes();let nextDone=false;
   document.getElementById('timeline').innerHTML=D.events.map(([t,txt,tag,off])=>{const [h,m]=t.split(':').map(Number),em=h*60+m+(off?1440:0);let st='past',note='已發生';
@@ -2748,7 +2748,7 @@ function kLive(){const T=LIVE.mkt&&LIVE.mkt.taiex;if(!T||T.length<90)return null
   const rsi=c.map((_,i)=>{if(i<14)return null;let g=0,l=0;for(let j=i-13;j<=i;j++){const d=c[j]-c[j-1];d>0?g+=d:l-=d}return l===0?100:100-100/(1+g/l)});
   const st=60,cut=a=>a.slice(st);return {o:o.slice(st),ind:[cut(vr),cut(bias),cut(rsi)],real:true}}
 const KDEF_LIVE=[['成交值／20 日均量','倍',1.5,0.7,'量比'],['季線（60 日）乖離','%',8,-6,'乖離'],['RSI 14','',70,30,'RSI']];
-function renderMarketLive(){try{renderTapeLive()}catch(e){console.log(e)}try{f20Live();renderKpis();updateHeadline()}catch(e){console.log(e)}try{(CH.idx?Promise.resolve():loadChips()).then(()=>{try{renderHealth()}catch(e){console.log(e)}})}catch(e){console.log(e)}
+function renderMarketLive(){try{renderTapeLive()}catch(e){console.log(e)}try{f20Live();applyTwLive();renderKpis();updateHeadline()}catch(e){console.log(e)}try{(CH.idx?Promise.resolve():loadChips()).then(()=>{try{renderHealth()}catch(e){console.log(e)}})}catch(e){console.log(e)}
   try{const c=cotLive();if(c){COT.length=0;COT.push(...c);COT_LIVE=true}}catch(e){console.log(e)}
   try{const p=posTwLive();if(p){POS_TW.splice(0,POS_TW.length,...p,...POS_TW.filter(x=>!/外資台指期/.test(x[0])&&/投信持股|外資持股/.test(x[0])).map(x=>[x[0],'資料不足',x[2].replace(/近 3 年 PR \d+/,'待接官方統計'),0,x[4]]));POS_LIVE=true}}catch(e){console.log(e)}
   try{const r=rlLive();if(r){RL.length=0;RL.push(...r);RL_LIVE=true}}catch(e){console.log(e)}
@@ -2942,6 +2942,32 @@ const _rh=renderHealth;renderHealth=function(){_rh();if(MKT!=='tw'||!twHealthLiv
   const c3=$('hS3').querySelectorAll('.s3i')[2];if(c3){c3.querySelector('b').textContent='90';c3.querySelector('b').className='okc';c3.querySelector('em').textContent='資金、情緒、風險為自動資料；總經人工查證；位階部分示範'}
   const sn=$('hS3').querySelector('.s3n');if(sn)sn.textContent=sn.textContent.replace(/資料可靠度低於 80 時，任何分數都只能作為版面示範。/,'分數為研究框架，權重與門檻尚未經歷史回測，請搭配籌碼與風險頁判讀。');
   try{retag({'盤勢體檢':'C','五條件進場檢核':'C'})}catch(e){}}
+/* ---------- 資金流向頁：台股族群、時間軸、異動改用真實資料 ---------- */
+let TW_APPLIED=false;
+function applyTwLive(){const FI=LIVE.flows&&LIVE.flows.foreign;if(MKT!=='tw'||!FI||!FI.industries||FI.industries[0].t1===undefined)return false;
+  const inds=FI.industries.filter(g=>!/ETF|其他/.test(g.ind)).sort((a,b)=>(Math.abs(b.f1)+Math.abs(b.t1)+Math.abs(b.d1||0))-(Math.abs(a.f1)+Math.abs(a.t1)+Math.abs(a.d1||0))).slice(0,10);
+  MK.tw.sectors=inds.map(g=>({name:g.ind,v:[g.f1,g.t1,g.d1||0,0],live:1,d5:g.f5+g.t5,d20:g.f20+g.t20}));D=MK.tw;
+  hist=inds.map(g=>g.daily.map((v,i)=>+(v+((g.tdaily||[])[i]||0)).toFixed(1)).reverse());
+  const grp=n=>/半導體|電子|電腦|光電|通信|資訊/.test(n)?'電子':/金融|保險|銀行/.test(n)?'金融':/航運|觀光|生技|貿易|百貨|食品|油電|建材|營造/.test(n)?'內需／其他':'傳產',G={};
+  inds.forEach(g=>(G[grp(g.ind)]=G[grp(g.ind)]||[]).push(g.ind));RKX.tw={groups:G,extra:{}};
+  const today=new Date(),ymd=`${today.getFullYear()}/${String(today.getMonth()+1).padStart(2,'0')}/${String(today.getDate()).padStart(2,'0')}`;
+  MK.tw.events=[['08:45','台指期日盤開盤','排程',0],['09:00','台股開盤','排程',0],['13:30','台股收盤','排程',0],['13:45','台指期日盤收盤','排程',0],['15:00','期交所三大法人期貨／選擇權部位公布（約）','籌碼',0],['15:30','證交所三大法人買賣超公布（約）','籌碼',0],['21:30','融資融券餘額公布（約）','籌碼',0],
+    ...(typeof TL_EXTRA!=='undefined'?TL_EXTRA.filter(x=>x[0]===ymd).map(x=>['12:00',x[1],'政策',0]):[])].sort((a,b)=>a[0]<b[0]?-1:1);
+  const S=[...(FI.top_buy||[]),...(FI.top_sell||[])].filter(s=>Math.abs(s.f1)>=3).sort((a,b)=>Math.abs(b.f1)-Math.abs(a.f1)).slice(0,14),dd=mdd(FI.dates[0]);
+  logEl.innerHTML=S.map(s=>`<li style="--c:${s.f1>=0?UP:DN}"><span class="ic">${svgI('外資')}</span><span><time>${dd} 收盤</time>外資 ${s.f1>=0?'買超':'賣超'} ${esc(s.n)}（${esc(s.ind)}） <b class="${s.f1>=0?'up':'dn'}">${fmt(s.f1)} 億</b>${s.t1&&Math.abs(s.t1)>=1?`<small class="lgt">投信 ${fmt(s.t1)}</small>`:''}</span></li>`).join('');
+  TW_APPLIED=true;
+  try{layoutSankey()}catch(e){}try{renderRank()}catch(e){}try{renderToday()}catch(e){}try{renderTimeline()}catch(e){}
+  const setN=(h2,t)=>{const h=[...document.querySelectorAll('.panel .ph h2')].find(x=>x.textContent.replace(/^(台股|美股)/,'').trim()===h2);const n=h&&h.closest('.panel').querySelector('p.n');if(n)n.textContent=t};
+  setN('族群資金天秤',`TWSE T86 ${dd}：外資、投信、自營商依產業加總（股數×收盤價估算）｜融資無產業別資料，顯示 0`);
+  setN('即時資金事件',`${dd} 收盤後外資個股大額買賣超（TWSE T86，估算）｜非盤中即時`);
+  setN('族群籌碼位階','TWSE T86：今日、5 日、20 日為外資＋投信合計；連續天數與位階依近 20 日計算（非 1 年）');
+  setN('今日趨勢',`依 ${dd} 法人產業資金分布自動判讀`);
+  setN('今日事件時間軸','台北時間｜台股固定排程與當日政策事件（公布時間為約略值）');
+  setN('區域資金地圖','全球跨區域資金流向需付費資料（EPFR 等），目前沒有免費官方來源，此區為示範');
+  setN('跨資產資金','跨資產週流量需付費資料（EPFR、ICI 週報部分可用），目前為示範');
+  const th=document.querySelector('.rankt thead');if(th)th.innerHTML=th.innerHTML.replace('1 年位階','20 日強度');
+  retag({'族群資金天秤':'C','即時資金事件':'C','族群籌碼位階':'C','今日趨勢':'C','今日事件時間軸':'A','區域資金地圖':'H','跨資產資金':'H'});return true}
+const _rr2=rankRows;rankRows=function(){if(MKT==='tw'&&D.sectors[0]&&D.sectors[0].live)return D.sectors.map(s=>({n:s.name,t:secTot(s),d5:s.d5,d20:s.d20}));return _rr2()};
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
