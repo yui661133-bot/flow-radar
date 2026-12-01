@@ -1049,6 +1049,30 @@ select option{background:#1e1850;color:#f6f2ff}
 .rd-l{list-style:none;margin:0;padding:0}.rd-l li{padding:10px 0;border-top:1px solid rgba(200,178,253,.08)}.rd-l a{color:#efeaff;text-decoration:none;font-size:15px;line-height:1.6}.rd-l a:hover{color:#f8e7bd}.rd-l span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .rd-x{display:flex;flex-wrap:wrap;gap:8px}.rd-x a{font-size:13.5px;color:#e6dcff;text-decoration:none;background:rgba(255,255,255,.06);padding:8px 14px;border-radius:99px}.rd-x a:hover{background:rgba(255,255,255,.12)}
 .rd-note{font-size:12px;color:var(--dim);margin-top:26px;line-height:1.7}
+/* ===== 輕盈化（v19）：少色、少框、柔和 ===== */
+:root{--sheet:none}
+.panel.sheet{background:rgba(28,22,66,.42);backdrop-filter:blur(4px);box-shadow:none}
+.panel.sheet:hover{background:rgba(32,26,74,.48);box-shadow:none}
+.panel::after{display:none}
+.panel.is-auto{box-shadow:none}
+.panel h2::before{width:3px!important;background:rgba(243,211,140,.75)!important}
+.auto-b{background:none!important;border:0!important;color:#9fd9bc!important;font-size:12px!important;padding:0!important}
+.sig-asof{border:0!important;background:rgba(255,255,255,.05)!important}
+.nsec{color:#efeaff;font-size:16px}.nsec::after{background:linear-gradient(90deg,rgba(246,242,255,.15),transparent)}
+.nr-day{color:var(--dim)}
+.nmeta,.nmeta time{color:var(--dim)}.nk-sys,.nk-str{color:var(--dim)!important}
+.nk-sys::before,.nk-str::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle;background:#ff9ec7}.nk-str::before{background:#8cb9ff}
+.nl-t,.nk-t,.nr-t{color:#f4f1fb}
+.nlead{grid-template-columns:260px minmax(0,1fr)!important;gap:22px;align-items:start}
+.nl-img{aspect-ratio:4/3!important}.nl-t{font-size:clamp(20px,2vw,24px)!important}.nl-s{margin:10px 0 0;font-size:15px;line-height:1.85;color:#d9d4ea}
+.lgo{display:grid!important;place-items:center;background:rgba(255,255,255,.06)!important}
+.lgo img{width:34px!important;height:34px!important;object-fit:contain!important;border-radius:8px;filter:saturate(.85)}.lgo b{font:600 15px "Inter Tight",sans-serif;color:#cfc8ea}
+.nl-img.lgo img{width:56px!important;height:56px!important}.nm-ph.lgo img{width:26px!important;height:26px!important}
+.ic-why{background:rgba(255,255,255,.04)}.ic-why b{color:#e6dcff}.ic-c{color:#e6dcff!important}
+.rd-s{color:#efeaff}
+.chc,.rl,.rmc,.ds-s,.ic,.nkey{box-shadow:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.rv-in{opacity:1;transform:none}
+@media(max-width:640px){.nlead{grid-template-columns:minmax(0,1fr)!important}.nl-img{aspect-ratio:16/9!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -2647,10 +2671,10 @@ const NW_TAGS=['全部','系統','結構','台股','產業','總經','政策','�
 function relT(iso){const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'}
 async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}renderNews()}
 function renderNewsMini(){const el=$('newsMini'),N=LIVE.news;if(!el)return;if(!N){noLive(el,'最新新聞');return}
-  el.innerHTML=`<div class="ph"><h2>最新新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><a class="btn nm-all" href="#news">看全部新聞 →</a></div><ul class="nm">${N.items.slice(0,6).map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:`<span class="nm-ph">${new Date(x.time).toTimeString().slice(0,5)}</span>`}<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${relT(x.time)}・${esc(x.src)}${x.k!=='一般'?`・<b class="${x.k==='系統'?'sys':'str'}">${x.k}性</b>`:''}</span></div></li>`).join('')}</ul>`}
+  el.innerHTML=`<div class="ph"><h2>最新新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><a class="btn nm-all" href="#news">看全部新聞 →</a></div><ul class="nm">${N.items.slice(0,6).map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:thumbFallback(x,'nm-ph')}<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${relT(x.time)}・${esc(x.src)}${x.k!=='一般'?`・<b class="${x.k==='系統'?'sys':'str'}">${x.k}性</b>`:''}</span></div></li>`).join('')}</ul>`}
 function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;const N=LIVE.news;
   if(!N){noLive(el,'即時新聞');el.classList.add('is-auto');return}
-  const L=N.items.filter(x=>!/^鉅亨速報\s*-\s*Factset/i.test(x.t)).filter(x=>NWC==='全部'||(x.cat||'其他')===NWC).filter(x=>(NWF==='全部'||x.k===NWF||x.topic===NWF||x.type===NWF)&&(!NWQ||(x.t+x.src).toLowerCase().includes(NWQ)));
+  const L=N.items.filter(x=>!/^(鉅亨速報\s*-\s*Factset|盤中速報\s*-)/i.test(x.t)).filter(x=>NWC==='全部'||(x.cat||'其他')===NWC).filter(x=>(NWF==='全部'||x.k===NWF||x.topic===NWF||x.type===NWF)&&(!NWQ||(x.t+x.src).toLowerCase().includes(NWQ)));
   el.innerHTML=`<div class="ph"><h2>即時新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><button type="button" class="qi" data-k="即時新聞怎麼來的" data-w="每 2 小時由 GitHub Actions 自動抓取：Google News 關鍵字（台股外資、台積電、AI 供應鏈、出口管制、聯準會、關稅等）、美國聯邦公報 BIS 正式規則、證交所重大訊息（追蹤 15 檔權值股）。" data-i="系統性／結構性是用關鍵字自動判斷，可能誤判；重要事件會再整理進「風險訊號篩選器」並人工確認。" data-s="Google News RSS、Federal Register API、TWSE OpenAPI t187ap04_L（皆免費）" aria-label="說明">?</button><span class="sig-asof">更新 ${esc(N.generated_at.slice(5,16).replace('T',' '))}</span></div>
    <p class="n">頭條與重點依「系統性／結構性 > 有原文配圖 > 台股 > 越新」自動排序｜配圖取自原文｜<b class="hyp">分類為關鍵字自動判斷・未經人工確認</b></p>
    <div class="rkchips nwc"><span class="nwc-l">主題</span>${['全部',...INTEL_CATS,'其他'].map(c=>`<button type="button" class="rkc" data-c="${c}" aria-pressed="${NWC===c}">${c}<em>${c==='全部'?N.items.length:N.items.filter(x=>(x.cat||'其他')===c).length}</em></button>`).join('')}</div>
@@ -2660,9 +2684,9 @@ function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;con
      const meta=x=>`<div class="nmeta"><time title="${esc(x.time)}">${relT(x.time)}</time><span>${esc(x.src)}</span>${x.k!=='一般'?`<span class="nk-${x.k==='系統'?'sys':'str'}">${x.k}性</span>`:''}<span class="ncat">${x.cat&&x.cat!=='其他'?`<i class="cdot c${catIdx(x.cat)}"></i>`+esc(x.cat):esc(x.topic||x.type)}</span></div>`,
        img=(x,c)=>x.img?`<a class="${c}" href="${esc(x.url)}" target="_blank" rel="noopener" tabindex="-1"><img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></a>`:'',
        hm=x=>{const d=new Date(x.time);return `<span class="nr-time"><b>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b>${d.getMonth()+1}/${d.getDate()}</span>`};
-     let h='';if(lead)h+=`<h3 class="nsec">頭條</h3><article class="nlead">${img(lead,'nl-img')}<div class="nl-b"><a class="nl-t" href="${esc(lead.url)}" target="_blank" rel="noopener">${esc(lead.t)}</a>${meta(lead)}</div></article>`;
-     if(keys.length)h+=`<h3 class="nsec">重點</h3><div class="nkeys">${keys.map(x=>`<article class="nkey">${x.img?img(x,'nk-img'):`<div class="nk-img noimg">${hm(x)}</div>`}<a class="nk-t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${meta(x)}</article>`).join('')}</div>`;
-     let last='';h+=`<h3 class="nsec">其他新聞</h3><ol class="nrows">`+rest.slice(0,NWN).map(x=>{const dl=dayLabel(x.time),hd=dl!==last?`<li class="nr-day">${dl}</li>`:'';last=dl;return hd+`<li class="nr">${x.img?img(x,'nr-img'):`<span class="nr-img noimg">${hm(x)}</span>`}<div><a class="nr-t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${meta(x)}</div></li>`}).join('')+'</ol>';
+     let h='';if(lead)h+=`<h3 class="nsec">頭條</h3><article class="nlead">${lead.img?img(lead,'nl-img'):thumbFallback(lead,'nl-img')}<div class="nl-b"><a class="nl-t" href="${esc(lead.url)}" target="_blank" rel="noopener">${esc(lead.t)}</a>${meta(lead)}${lead.sum?`<p class="nl-s">${esc(lead.sum)}</p>`:''}</div></article>`;
+     if(keys.length)h+=`<h3 class="nsec">重點</h3><div class="nkeys">${keys.map(x=>`<article class="nkey">${x.img?img(x,'nk-img'):thumbFallback(x,'nk-img')}<a class="nk-t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${meta(x)}</article>`).join('')}</div>`;
+     let last='';h+=`<h3 class="nsec">其他新聞</h3><ol class="nrows">`+rest.slice(0,NWN).map(x=>{const dl=dayLabel(x.time),hd=dl!==last?`<li class="nr-day">${dl}</li>`:'';last=dl;return hd+`<li class="nr">${x.img?img(x,'nr-img'):thumbFallback(x,'nr-img')}<div><a class="nr-t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${meta(x)}</div></li>`}).join('')+'</ol>';
      return h+(rest.length>NWN?`<button type="button" class="btn nw-more">再顯示 25 則（還有 ${rest.length-NWN} 則）</button>`:'')})()}`;
   el.classList.add('is-auto');
   el.querySelectorAll('.nwf .rkc').forEach(b=>b.onclick=()=>{NWF=b.dataset.f;NWN=25;renderNews()});el.querySelectorAll('.nwc .rkc').forEach(b=>b.onclick=()=>{NWC=b.dataset.c;NWN=25;renderNews()});
@@ -2880,6 +2904,18 @@ function renderIntel(){const el=$('intelPanel');if(!el)return;const L=INTEL.filt
    <div class="rkchips">${['全部',...INTEL_CATS].map(c=>`<button type="button" class="rkc" data-c="${c}" aria-pressed="${INF===c}">${c}<em>${c==='全部'?INTEL.length:INTEL.filter(x=>x.c===c).length}</em></button>`).join('')}</div>
    <div class="icg">${L.map(x=>`<article class="ic ic-${INTEL_CATS.indexOf(x.c)}"><div class="ic-h"><span class="ic-c"><i class="cdot c${INTEL_CATS.indexOf(x.c)}"></i>${x.c}</span><time>${x.d}</time></div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${intelChart(x.chart)}${x.table?`<table class="ic-t"><thead><tr>${x.thead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${x.table.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`:''}<div class="ic-why"><b>對市場的意義</b>${esc(x.why)}</div><small class="ic-s">來源：${esc(x.src)}</small></article>`).join('')}</div>`;
   el.querySelectorAll('.rkc').forEach(b=>b.onclick=()=>{INF=b.dataset.c;renderIntel()})}
+/* ---------- 新聞縮圖替代：相關公司／機構 Logo，否則用媒體 Logo ---------- */
+const LOGO_K=[[/台積電|TSMC/i,'tsmc.com'],[/輝達|Nvidia|NVDA|黃仁勳|Jensen/i,'nvidia.com'],[/ASML|艾司摩爾/i,'asml.com'],[/博通|Broadcom|AVGO/i,'broadcom.com'],[/鴻海|Foxconn/i,'foxconn.com'],[/聯發科|MediaTek/i,'mediatek.com'],[/蘋果|Apple/i,'apple.com'],[/微軟|Microsoft/i,'microsoft.com'],[/Google|谷歌|Alphabet/i,'google.com'],[/亞馬遜|Amazon|AWS/i,'amazon.com'],[/Meta|臉書/,'meta.com'],[/甲骨文|Oracle/i,'oracle.com'],[/特斯拉|Tesla/i,'tesla.com'],[/三星|Samsung/i,'samsung.com'],[/英特爾|Intel/i,'intel.com'],[/超微|AMD/,'amd.com'],[/OpenAI/i,'openai.com'],[/CoreWeave/i,'coreweave.com'],[/聯準會|Fed\b|鮑爾/,'federalreserve.gov'],[/台灣央行|央行理監事|楊金龍/,'cbc.gov.tw'],[/BIS|商務部|出口管制|實體清單/,'commerce.gov'],[/白宮|川普|Trump/i,'whitehouse.gov'],[/證交所|TWSE/,'twse.com.tw']];
+const LOGO_S=[[/NPR/,'npr.org'],[/New York Times|紐約時報/,'nytimes.com'],[/Reuters|路透/,'reuters.com'],[/Bloomberg|彭博/,'bloomberg.com'],[/CNBC/,'cnbc.com'],[/Wall Street Journal|WSJ|華爾街日報/,'wsj.com'],[/Financial Times|金融時報/,'ft.com'],[/經濟日報/,'money.udn.com'],[/UDN|聯合/,'udn.com'],[/自由/,'ltn.com.tw'],[/鉅亨/,'cnyes.com'],[/Yahoo/i,'yahoo.com'],[/工商時報/,'ctee.com.tw'],[/中央社|CNA/,'cna.com.tw'],[/天下/,'cw.com.tw'],[/商業周刊|商周/,'businessweekly.com.tw'],[/數位時代/,'bnext.com.tw'],[/MoneyDJ/i,'moneydj.com'],[/財訊/,'wealth.com.tw'],[/Storm|風傳媒/i,'storm.mg'],[/ETtoday/i,'ettoday.net'],[/TVBS/,'tvbs.com.tw'],[/CMoney/i,'cmoney.tw'],[/工商時報|中時|中國時報/,'chinatimes.com'],[/東森/,'ebc.net.tw'],[/Federal Register/,'federalregister.gov'],[/公開資訊觀測站/,'twse.com.tw'],[/FXStreet/i,'fxstreet.com'],[/Semafor/i,'semafor.com'],[/Axios/i,'axios.com'],[/MarketWatch/i,'marketwatch.com'],[/Barron/i,'barrons.com'],[/Investing/i,'investing.com'],[/科技新報|TechNews/i,'technews.tw'],[/理財周刊/,'moneyweekly.com.tw'],[/經濟學人|Economist/i,'economist.com']];
+function logoOf(x){const k=LOGO_K.find(([r])=>r.test(x.t));if(k)return [k[1],'company'];const s=LOGO_S.find(([r])=>r.test(x.src||''));if(s)return [s[1],'media'];
+  try{const h=new URL(x.url).hostname;if(!/news\.google/.test(h))return [h,'media']}catch(e){}return null}
+function thumbFallback(x,cls){const L=logoOf(x),ini=esc((x.src||'?').replace(/^(The )/,'').slice(0,2));
+  return `<span class="${cls} lgo">${L?`<img src="https://www.google.com/s2/favicons?domain=${L[0]}&sz=128" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${ini}'}))">`:`<b>${ini}</b>`}</span>`}
+/* ---------- 捲動淡入浮上 ---------- */
+const RV_SEL='.panel,.nr,.nkey,.nlead,.ic,.rp-card,.kpi,.mcard,.rmc,.chc,.rl';
+const rvIO='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
+function rvScan(){if(!rvIO)return;document.querySelectorAll(RV_SEL).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&!el.closest('[hidden]'))return;el.classList.add('rv');rvIO.observe(el)})}
+if(rvIO){let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(rvScan,60)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(rvScan,80));setTimeout(rvScan,300)}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
