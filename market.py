@@ -87,10 +87,28 @@ def fred(sid, **kw):
     obs = jget('https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(p))['observations']
     return [[o['date'], float(o['value'])] for o in obs if o['value'] != '.']
 
-QUOTES = {'SP500': 'S&P 500', 'NASDAQCOM': '那斯達克', 'DJIA': '道瓊', 'NIKKEI225': '日經 225', 'DEXTAUS': '美元／台幣', 'DTWEXBGS': '美元指數（廣義）', 'DCOILWTICO': 'WTI 原油', 'VIXCLS': 'VIX', 'DGS10': '美債 10 年'}
+QUOTES = {'SP500': 'S&P 500', 'NASDAQCOM': '那斯達克', 'DJIA': '道瓊', 'NIKKEI225': '日經 225', 'DEXTAUS': '美元／台幣', 'DTWEXBGS': '美元指數（廣義）', 'DCOILWTICO': 'WTI 原油', 'VIXCLS': 'VIX', 'DGS10': '美債 10 年', 'DGS2': '美債 2 年'}
 LONG = {'NASDAQCOM': '那斯達克指數', 'SP500': 'S&P 500', 'CPIAUCSL': 'CPI 指數', 'CPILFESL': '核心 CPI 指數', 'UNRATE': '失業率', 'PAYEMS': '非農就業人數',
         'FEDFUNDS': '聯邦基金利率', 'T10Y2Y': '10Y−2Y 利差', 'T10Y3M': '10Y−3M 利差', 'BAMLH0A0HYM2': '高收益債利差', 'VIXCLS': 'VIX', 'INDPRO': '工業生產指數',
-        'UMCSENT': '密大消費者信心', 'DGS10': '10 年期殖利率', 'M2SL': 'M2 貨幣供給', 'ICSA': '初領失業金', 'A191RL1Q225SBEA': '實質 GDP 年化季增率', 'PCEPILFE': '核心 PCE 指數'}
+        'UMCSENT': '密大消費者信心', 'DGS10': '10 年期殖利率', 'M2SL': 'M2 貨幣供給', 'ICSA': '初領失業金', 'A191RL1Q225SBEA': '實質 GDP 年化季增率', 'PCEPILFE': '核心 PCE 指數',
+        'CFNAI': '芝加哥聯準會全國活動指數', 'CFNAIMA3': 'CFNAI 三個月平均', 'USREC': 'NBER 衰退期間', 'RSAFS': '零售銷售', 'DFEDTARU': '聯邦基金目標利率上限', 'JTSJOL': 'JOLTS 職缺', 'USALOLITONOSTSAM': 'OECD 美國領先指標'}
+
+CAL = [('Employment Situation', '非農就業・失業率', '21:30', 'PAYEMS'), ('Consumer Price Index', 'CPI 消費者物價', '21:30', 'CPIAUCSL'),
+       ('Gross Domestic Product', '實質 GDP', '21:30', 'A191RL1Q225SBEA'), ('Advance Monthly Sales for Retail', '零售銷售', '21:30', 'RSAFS'),
+       ('Job Openings and Labor Turnover', 'JOLTS 職缺', '23:00', 'JTSJOL'), ('Personal Income and Outlays', '個人所得與支出（PCE）', '21:30', 'PCEPILFE'),
+       ('Unemployment Insurance Weekly Claims', '初領失業金', '21:30', 'ICSA'), ('Producer Price Index', 'PPI 生產者物價', '21:30', None),
+       ('Industrial Production', '工業生產', '22:15', 'INDPRO'), ('Surveys of Consumers', '密大消費者信心', '23:00', 'UMCSENT'), ('Chicago Fed National Activity', 'CFNAI 全國活動指數', '21:30', 'CFNAI')]
+def calendar():
+    a = (NOW - dt.timedelta(days=4)).strftime('%Y-%m-%d'); b = (NOW + dt.timedelta(days=24)).strftime('%Y-%m-%d')
+    p = {'api_key': FRED_KEY, 'file_type': 'json', 'realtime_start': a, 'realtime_end': b, 'include_release_dates_with_no_data': 'true', 'sort_order': 'asc', 'limit': 1000}
+    rows = jget('https://api.stlouisfed.org/fred/releases/dates?' + urllib.parse.urlencode(p)).get('release_dates', [])
+    out, seen = [], set()
+    for r in rows:
+        for key, name, tm, sid in CAL:
+            if key.lower() in r.get('release_name', '').lower() and (r['date'], name) not in seen:
+                seen.add((r['date'], name)); d = dt.date.fromisoformat(r['date']) + dt.timedelta(days=1 if tm < '12:00' else 0)
+                out.append({'date': r['date'], 'tw': f'{d:%Y-%m-%d} {tm}', 'name': name, 'sid': sid})
+    return out
 
 def main():
     os.makedirs('data', exist_ok=True)
@@ -107,6 +125,8 @@ def main():
             except Exception as e: LOG.append(f'FRED 長期 {sid} 失敗：{e}')
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'taiex': taiex(), 'margin': margin(), 'daytrade': daytrade(), 'futures': mtx(),
            'cot': cot(), 'quotes': quotes, 'log': LOG}
+    try: out['calendar'] = calendar() if FRED_KEY else []
+    except Exception as e: LOG.append(f'FRED 行事曆失敗：{e}'); out['calendar'] = []
     json.dump(out, open('data/market.json', 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump({'generated_at': out['generated_at'], 'series': long}, open('data/longrun.json', 'w', encoding='utf-8'), ensure_ascii=False)
     # 每日存一份小型快照，累積融資、當沖、小台散戶的歷史
