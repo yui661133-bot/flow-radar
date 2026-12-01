@@ -959,7 +959,7 @@ body{line-height:1.7}
 .nm img{width:76px;height:52px;object-fit:cover;border-radius:10px;background:#1b1546}.nm .nwi{width:76px;height:52px}
 .nm a{color:#f1ecff;text-decoration:none;font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nm a:hover{color:#f8e7bd}
 .nm span{display:block;font-size:12px;color:var(--dim);margin-top:2px}.nm b.sys{color:#ffc2d6;font-weight:500}.nm b.str{color:#bfe3ff;font-weight:500}
-.chg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:800px){.chg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.chg{grid-template-columns:minmax(0,1fr)}}.chc b:has(.sl){font-size:20px}
+.chg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}@media(max-width:1100px){.chg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.chg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.chg{grid-template-columns:minmax(0,1fr)}}.chc b:has(.sl){font-size:20px}
 .chc{background:rgba(255,255,255,.035);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .chc small{color:var(--dim);font-size:13px;display:flex;align-items:center;gap:6px}.chc b{font:700 24px "Inter Tight",sans-serif}.chc em{font-style:normal;font-size:12.5px;color:var(--dim)}
 .chc .sl{color:var(--dim);margin:0 4px;font-weight:400}.na{color:var(--dim)}
@@ -990,6 +990,20 @@ body{line-height:1.7}
 .nm-ph{width:76px;height:52px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#2c2470,#1a1545);font:600 14px "Inter Tight",sans-serif;color:#e6dcff}
 @media(max-width:900px){.nkeys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.nlead{grid-template-columns:minmax(0,1fr);gap:12px}.nkeys{grid-template-columns:minmax(0,1fr);gap:14px}.nkey{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 12px;align-items:start}.nkey .nk-img{grid-row:span 2;margin:0;aspect-ratio:4/3}.nkey .nmeta{margin-top:2px}.nk-t{font-size:15px;-webkit-line-clamp:3}.nr{grid-template-columns:96px minmax(0,1fr);gap:12px}.nr-img{width:96px}}
+.chrate{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04)}
+.chrate b{font-size:14px}.chrate ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:#ddd6f3}
+.chr-b{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:700 20px "Noto Serif TC",serif}
+.chr-s{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:600}
+.good .chr-b,.chr-s.good{background:rgba(255,158,199,.2);color:#ffc2d6}.mid .chr-b,.chr-s.mid{background:rgba(255,255,255,.07);color:#cfc8ea}
+.warn .chr-b,.chr-s.warn{background:rgba(243,211,140,.2);color:#f8e1a8}.risk .chr-b,.chr-s.risk{background:rgba(140,185,255,.22);color:#c4dcff}
+.chrate.good{box-shadow:inset 3px 0 0 #ff9ec7}.chrate.warn{box-shadow:inset 3px 0 0 #f3d38c}.chrate.risk{box-shadow:inset 3px 0 0 #8cb9ff}
+.cht .chg-h th{font-size:12px;color:#f3d38c;text-align:center;padding-bottom:0;font-weight:600;letter-spacing:.05em}
+.cht th.gS,.cht td.gS,.cht th.gF,.cht td.gF{border-left:1px solid rgba(200,178,253,.12)}.cht .chg-h th[colspan]{border-left:1px solid rgba(200,178,253,.12)}
+.vc{font-size:12px;padding:1px 8px;border-radius:6px;background:rgba(255,255,255,.06)}.vc-爆量{background:rgba(243,211,140,.22);color:#f8e1a8}.vc-放量{color:#ffc2d6}.vc-量縮{color:#b8d4ff}
+.chk i{display:inline-block;width:10px;height:3px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:middle;opacity:.35}.chk[aria-pressed="true"] i{opacity:1}.chk[aria-pressed="true"]{border-color:var(--c);color:#fff}
+.chtw{position:relative;margin-top:10px}.chtr{width:100%;display:block}.chtip{position:absolute;min-width:230px;pointer-events:none}
+.chym{margin-top:4px}.cht tr>*:first-child{position:sticky;left:0;background:#211a4f;z-index:1}
+select option{background:#1e1850;color:#f6f2ff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1166,11 +1180,11 @@ body{line-height:1.7}
   <h1 class="vh">台指期籌碼歷史</h1><p class="sub">外資、大額交易人、小台微台的非法人部位與選擇權，每天收盤後自動累積；可依年月查回過去。</p>
   <div class="panel sheet is-auto"><div class="ph"><h2>今日籌碼快照</h2><span class="auto-b">● 每日自動更新</span><span class="sig-asof" id="chipsAsof"></span></div>
    <p class="n">TAIFEX 期交所官方下載檔（三大法人、期貨每日行情、P/C 比、大額交易人）｜缺值不補 0｜僅供參考，非投資建議</p><div class="chg" id="chipsSum"></div></div>
-  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>指標走勢</h2></div><p class="n" id="chTrendN"></p><div class="rkchips" id="chInd"></div><svg id="chTrend" class="chtr" viewBox="0 0 700 220" preserveAspectRatio="none"></svg></div>
+  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>指標走勢 × 加權 K 線</h2><div class="seg2" id="chRng" role="group" aria-label="期間" style="margin-left:auto"><button type="button" data-r="60">3 月</button><button type="button" data-r="120">6 月</button><button type="button" data-r="250">1 年</button></div></div><p class="n" id="chTrendN"></p><div class="rkchips" id="chInd"></div><div class="chtw"><svg id="chTrend" class="chtr"></svg><div class="tip chtip" id="chTip" hidden></div></div></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>市場籌碼歷史</h2></div><p class="n" id="chMode"></p>
-   <div class="chq"><select id="chY" aria-label="年份"></select><select id="chM" aria-label="月份"></select><button type="button" class="btn" id="chGo">查詢月份</button><button type="button" class="btn" id="chRecent">最近 7 日</button></div>
+   <div class="tlm chym"><div class="tlm-y" id="chYb" role="group" aria-label="年份"></div><div class="tlm-m" id="chMb" role="group" aria-label="月份"></div></div>
    <div id="chipsBody"></div><div class="tscroll"><table class="cht" id="chipsT"></table></div>
-   <p class="n" style="margin-top:10px">期交所的三大法人下載檔只提供近 3 年，所以 2023/12 以前的外資期貨、選擇權、小台／微台多空比顯示「—」；P/C 比與前五／十大交易人可查更早（逐日往回補到 2015 年）。微台 2024/7 才上市。<br>小台／微台多空比＝非三大法人（全市場未平倉扣除三大法人）淨部位 ÷ 全市場未平倉，為估算、非官方散戶數字。正值粉色、負值藍色。</p></div>
+   <p class="n" style="margin-top:10px"><b>籌碼評級（研究假設）</b>：外資期貨淨部位日變化、前十大淨部位、小台散戶多空比（反向）、P/C 未平倉比、外資 PUT 變化五項加減分；≥2 改善、−2 注意、≤−3 風險，其餘中性。滑過評級可看理由。非投資建議。<br>期交所的三大法人下載檔只提供近 3 年，所以 2023/12 以前的外資期貨、選擇權、小台／微台多空比顯示「—」；P/C 比與前五／十大交易人可查更早（逐日往回補到 2015 年）。微台 2024/7 才上市。<br>小台／微台多空比＝非三大法人（全市場未平倉扣除三大法人）淨部位 ÷ 全市場未平倉，為估算、非官方散戶數字。正值粉色、負值藍色。</p></div>
 </section>
 <section data-view="risk" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>系統性與結構性風險</h1><p class="sub">系統性風險會跨市場擴散（信用、流動性、利率），但不必然讓所有資產同時下跌；結構性風險則長期改變產業與經濟體質。</p>
@@ -2691,49 +2705,85 @@ function f20Live(){const FI=LIVE.flows&&LIVE.flows.foreign;if(!FI||!FI.industrie
   for(let k=n-1;k>=0;k--)a.push(+FI.industries.reduce((s,x)=>s+((x.daily||[])[k]||0),0).toFixed(1));
   MK.tw.foreign20=a;if(MKT==='tw'){D.foreign20=a;try{drawBars()}catch(e){}const p=$('bars').closest('.panel'),n2=p&&p.querySelector('p.n');if(n2)n2.textContent=`TWSE T86 每日買賣超（股數×收盤價估算，C 類）｜${mdd(FI.dates[n-1])}–${mdd(FI.dates[0])}｜滑過看每日明細`}}
 /* ---------- 籌碼歷史（TAIFEX 官方下載檔，每日自動累積） ---------- */
-const CH={idx:null,cache:{},y:null,m:null,mode:'recent',ind:'tx'};
-const CH_IND=[['tx','外資台指期淨未平倉','口',d=>d.tx_f&&d.tx_f[2]],['big5','前五大交易人淨部位','口',d=>d.big&&d.big[0]-d.big[1]],['big10','前十大交易人淨部位','口',d=>d.big&&d.big[2]-d.big[3]],
- ['mtx','小台非法人多空比','%',d=>d.mtx&&d.mtx.ratio],['tmf','微台非法人多空比','%',d=>d.tmf&&d.tmf.ratio],['call','外資 CALL 淨未平倉','口',d=>d.opt_f&&d.opt_f.c&&d.opt_f.c[2]],['put','外資 PUT 淨未平倉','口',d=>d.opt_f&&d.opt_f.p&&d.opt_f.p[2]],['pc','P/C 未平倉比','%',d=>d.pc&&d.pc[1]]];
+const CH={idx:null,cache:{},y:null,m:null,mode:'recent',sel:['tx','b10','mtx'],rng:120};
+const CH_IND=[['tx','外資台指期淨未平倉','口',d=>d.tx_f&&d.tx_f[2]],['call','外資 CALL 淨','口',d=>d.opt_f&&d.opt_f.c&&d.opt_f.c[2]],['put','外資 PUT 淨','口',d=>d.opt_f&&d.opt_f.p&&d.opt_f.p[2]],['pc','P/C 未平倉比','%',d=>d.pc&&d.pc[1]],
+ ['b5','前五大淨部位','口',d=>d.big&&d.big[0]-d.big[1]],['b10','前十大淨部位','口',d=>d.big&&d.big[2]-d.big[3]],['mtx','小台非法人多空比','%',d=>d.mtx&&d.mtx.ratio],['tmf','微台非法人多空比','%',d=>d.tmf&&d.tmf.ratio]];
+const CH_COL={tx:'#ff9ec7',call:'#f3d38c',put:'#8cb9ff',pc:'#c8b2fd',b5:'#ffc59e',b10:'#ffb38a',mtx:'#9fe7c4',tmf:'#7fd6e8'};
 async function loadChips(){try{const r=await fetch('data/chips/index.json',{cache:'no-cache'});CH.idx=r.ok?await r.json():null}catch(e){CH.idx=null}renderChips()}
 async function chMonth(k){if(CH.cache[k])return CH.cache[k];try{const r=await fetch(`data/chips/${k}.json`,{cache:'no-cache'});CH.cache[k]=r.ok?await r.json():{}}catch(e){CH.cache[k]={}}return CH.cache[k]}
+async function chMap(keys){const M={};(await Promise.all(keys.map(chMonth))).forEach(D=>Object.keys(D).forEach(k=>{if(k[0]!=='_')M[k]=D[k]}));if(CH.idx)Object.assign(M,CH.idx.latest);return M}
 const sgn=(v,d=0)=>v==null||isNaN(v)?'<span class="na">—</span>':`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':v<0?'−':''}${nf(Math.abs(v),d)}</span>`;
-function chClose(d){const T=LIVE.mkt&&LIVE.mkt.taiex;if(!T)return null;const r=T.find(x=>x[0]===d);return r?r[4]:null}
+function kMap(){const T=(LIVE.mkt&&LIVE.mkt.taiex)||[],M={};T.forEach((r,i)=>{const a=T.slice(Math.max(0,i-20),i),ma=a.length?a.reduce((s,x)=>s+(x[5]||0),0)/a.length:null,vr=ma&&r[5]?r[5]/ma:null;
+  M[r[0]]={o:r[1],h:r[2],l:r[3],c:r[4],v:r[5],chg:i?(r[4]/T[i-1][4]-1)*100:null,vr,vc:vr==null?'':vr>=1.5?'爆量':vr>=1.15?'放量':vr<=0.7?'量縮':'量平'}});return M}
+/* 籌碼評級（研究假設：五項訊號加總，非投資建議） */
+function chRate(d,p){const w=[];let s=0;const add=(v,t)=>{s+=v;w.push((v>0?'＋ ':'－ ')+t)};
+  if(d.tx_f&&p&&p.tx_f){const dl=d.tx_f[2]-p.tx_f[2];if(dl>=2000)add(1,`外資期貨淨空減少 ${nf(dl)} 口`);else if(dl<=-2000)add(-1,`外資期貨加空 ${nf(-dl)} 口`)}
+  if(d.big){const b=d.big[2]-d.big[3],pb=p&&p.big?p.big[2]-p.big[3]:null;if(b>0&&pb!=null&&b>pb)add(1,'前十大淨多且增加');else if(b<0)add(-1,'前十大轉為淨空')}
+  if(d.mtx&&d.mtx.ratio!=null){const r=d.mtx.ratio;if(r>=25)add(-1,`小台散戶偏多 ${r}%（反向警訊）`);else if(r<=-10)add(1,`小台散戶偏空 ${r}%（反向偏多）`)}
+  if(d.pc){const r=d.pc[1];if(r>=100)add(1,`P/C 未平倉 ${r}%（賣權支撐強）`);else if(r<60)add(-1,`P/C 未平倉 ${r}%（支撐偏弱）`)}
+  if(d.opt_f&&d.opt_f.p&&p&&p.opt_f&&p.opt_f.p){const dl=d.opt_f.p[2]-p.opt_f.p[2];if(dl>=3000)add(-1,`外資 PUT 淨增 ${nf(dl)} 口`)}
+  const lv=s>=2?['good','改善']:s<=-3?['risk','風險']:s<=-2?['warn','注意']:['mid','中性'];return {s,lv,w}}
+function chYM(){const I=CH.idx,years=[...new Set(I.months.map(x=>x.slice(0,4)))].sort().reverse();
+  $('chYb').innerHTML=years.map(y=>`<button type="button" data-y="${y}" aria-pressed="${CH.mode==='month'&&y===CH.y}">${y}</button>`).join('');
+  $('chMb').innerHTML=`<button type="button" data-r="1" aria-pressed="${CH.mode==='recent'}">最近 7 日</button>`+Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=>`<button type="button" data-m="${m}" aria-pressed="${CH.mode==='month'&&m===CH.m}" ${I.months.includes(CH.y+'-'+m)?'':'disabled'}>${+m} 月</button>`).join('')}
 async function renderChips(){const el=$('chipsBody');if(!el)return;const I=CH.idx;
   if(!I||!I.months||!I.months.length){el.innerHTML=`<div class="insuf"><b>${I?'歷史資料回補中':'讀不到籌碼資料'}</b>${I?'第一次回補需要約半小時，完成後重新整理即可看到。':`這一區使用每天自動擷取的期交所資料，請改用 <a href="${GH_URL}" target="_blank" rel="noopener">GitHub 版資金星盤 ↗</a>。`}</div>`;return}
-  const years=[...new Set(I.months.map(x=>x.slice(0,4)))].sort().reverse();if(!CH.y){CH.y=years[0];CH.m=I.months[I.months.length-1].slice(5)}
-  let rows;if(CH.mode==='recent'){const L=I.latest;rows=Object.keys(L).sort().slice(-7).map(k=>[k,L[k]])}else{const D=await chMonth(`${CH.y}-${CH.m}`);rows=Object.keys(D).filter(k=>k[0]!=='_').sort().map(k=>[k,D[k]])}
-  const all=Object.entries(I.latest).sort((a,b)=>a[0]<b[0]?-1:1),last=all[all.length-1],ld=last[1];
+  el.innerHTML='';if(!CH.y){CH.y=I.months[I.months.length-1].slice(0,4);CH.m=I.months[I.months.length-1].slice(5)}
+  const all=Object.entries(I.latest).sort((a,b)=>a[0]<b[0]?-1:1),last=all[all.length-1],ld=last[1],pv=all.length>1?all[all.length-2][1]:null,R=chRate(ld,pv);
   const card=(t,v,sub,q)=>`<div class="chc"><small>${t}${q?`<button type="button" class="qi" data-k="${esc(t)}" data-w="${esc(q[0])}" data-i="${esc(q[1])}" data-s="TAIFEX 期交所下載專區（免費）" aria-label="說明">?</button>`:''}</small><b>${v}</b><em>${sub}</em></div>`;
   const b5=ld.big?ld.big[0]-ld.big[1]:null,b10=ld.big?ld.big[2]-ld.big[3]:null;
-  $('chipsSum').innerHTML=card('外資台指期淨未平倉',sgn(ld.tx_f&&ld.tx_f[2]),ld.tx_f?`多 ${nf(ld.tx_f[0])}・空 ${nf(ld.tx_f[1])}`:'資料不足',['外資及陸資在臺股期貨（全部月份）的未平倉多單減空單。','長期大量淨空常用於避險現貨，不一定代表看空。'])
-   +card('前五大／前十大淨部位',`${sgn(b5)}<span class="sl">／</span>${sgn(b10)}`,ld.big?`全市場未平倉 ${nf(ld.big[4])} 口`:'資料不足',['期交所公布的臺股期貨全部月份，前五大與前十大交易人買方減賣方部位（全部交易人，含法人）。','大額交易人與外資方向一致時，訊號較強。'])
-   +card('小台非法人多空比',ld.mtx&&ld.mtx.ratio!=null?sgn(ld.mtx.ratio,2)+'%':'<span class="na">資料不足</span>',ld.mtx&&ld.mtx.retail_net!=null?`淨 ${sgn(ld.mtx.retail_net)} 口／未平倉 ${nf(ld.mtx.oi)}`:'',['（全市場未平倉 − 三大法人多單）−（全市場未平倉 − 三大法人空單），再除以全市場未平倉。','這是「非三大法人」估算值，含自然人與其他法人，不是官方散戶數字。常被當反向指標。'])
-   +card('微台非法人多空比',ld.tmf&&ld.tmf.ratio!=null?sgn(ld.tmf.ratio,2)+'%':'<span class="na">資料不足</span>',ld.tmf&&ld.tmf.retail_net!=null?`淨 ${sgn(ld.tmf.retail_net)} 口`:'',['算法同小台，用微型臺指期貨。','微台以小額交易人為主，情緒更敏感。'])
-   +card('外資選擇權 CALL／PUT 淨',`${sgn(ld.opt_f&&ld.opt_f.c&&ld.opt_f.c[2])}<span class="sl">／</span>${sgn(ld.opt_f&&ld.opt_f.p&&ld.opt_f.p[2])}`,'口（買方未平倉 − 賣方未平倉）',['外資在臺指選擇權買權、賣權的未平倉淨額。','買 PUT 或賣 CALL 常偏空，但也可能是避險或套利，需搭配期貨部位一起看。'])
-   +card('P/C 比',ld.pc?`${ld.pc[1]}%`:'<span class="na">資料不足</span>',ld.pc?`未平倉比；成交量比 ${ld.pc[0]}%`:'',['賣權 ÷ 買權，分成交量與未平倉兩種。','不要單獨當買賣訊號；極端值才有參考性。']);
+  $('chipsSum').innerHTML=`<div class="chrate ${R.lv[0]}"><span class="chr-b">${R.lv[1]}</span><div><b>今日籌碼評級（研究假設）</b><ul>${R.w.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>五項訊號都在中性區間</li>'}</ul></div></div>`
+   +card('外資台指期淨未平倉',sgn(ld.tx_f&&ld.tx_f[2]),ld.tx_f?`多 ${nf(ld.tx_f[0])}・空 ${nf(ld.tx_f[1])}`:'資料不足',['外資及陸資在臺股期貨（全部月份）的未平倉多單減空單。','長期大量淨空常用於避險現貨，看「變化」比看絕對值重要。'])
+   +card('外資選擇權 CALL／PUT 淨',`${sgn(ld.opt_f&&ld.opt_f.c&&ld.opt_f.c[2])}<span class="sl">／</span>${sgn(ld.opt_f&&ld.opt_f.p&&ld.opt_f.p[2])}`,'口（買方未平倉 − 賣方未平倉）',['外資在臺指選擇權買權、賣權的未平倉淨額。','買 PUT 或賣 CALL 常偏空，但也可能是避險或套利。'])
+   +card('P/C 比',ld.pc?`${ld.pc[1]}%`:'<span class="na">資料不足</span>',ld.pc?`未平倉比；成交量比 ${ld.pc[0]}%`:'',['賣權 ÷ 買權。','未平倉比高代表賣權（多為法人賣出）多，常被視為下檔支撐；單獨使用意義有限。'])
+   +card('前五大／前十大淨部位',`${sgn(b5)}<span class="sl">／</span>${sgn(b10)}`,ld.big?`全市場未平倉 ${nf(ld.big[4])} 口`:'資料不足',['臺股期貨全部月份，前五大與前十大交易人買方減賣方部位。','與外資方向一致時，訊號較強。'])
+   +card('小台／微台非法人多空比',`${ld.mtx&&ld.mtx.ratio!=null?sgn(ld.mtx.ratio,1)+'%':'—'}<span class="sl">／</span>${ld.tmf&&ld.tmf.ratio!=null?sgn(ld.tmf.ratio,1)+'%':'—'}`,'估算值，常當反向指標',['（全市場未平倉扣除三大法人）的淨部位 ÷ 全市場未平倉。','非官方散戶數字；散戶極度偏多常是警訊。']);
   $('chipsAsof').textContent=`最新 ${last[0].slice(5).replace('-','/')}・共 ${I.months.length} 個月歷史`;
-  $('chY').innerHTML=years.map(y=>`<option ${y===CH.y?'selected':''}>${y}</option>`).join('');
-  $('chM').innerHTML=Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=>`<option value="${m}" ${m===CH.m?'selected':''} ${I.months.includes(CH.y+'-'+m)?'':'disabled'}>${+m} 月</option>`).join('');
-  $('chMode').textContent=CH.mode==='recent'?'顯示：最近 7 個交易日':`顯示：${CH.y} 年 ${+CH.m} 月`;
-  $('chipsT').innerHTML=`<thead><tr><th>日期</th><th class="num">加權收盤</th><th class="num">外資期貨淨</th><th class="num">前5大淨</th><th class="num">前10大淨</th><th class="num">小台多空比</th><th class="num">微台多空比</th><th class="num">外資CALL淨</th><th class="num">外資PUT淨</th><th class="num">P/C量</th><th class="num">P/C倉</th></tr></thead><tbody>`+
-   (rows.length?rows.slice().reverse().map(([d,x])=>`<tr><td>${d.slice(5).replace('-','/')}</td><td class="num">${chClose(d)?nf(chClose(d),0):'<span class="na">—</span>'}</td><td class="num">${sgn(x.tx_f&&x.tx_f[2])}</td><td class="num">${sgn(x.big&&x.big[0]-x.big[1])}</td><td class="num">${sgn(x.big&&x.big[2]-x.big[3])}</td><td class="num">${x.mtx&&x.mtx.ratio!=null?sgn(x.mtx.ratio,2)+'%':'<span class="na">—</span>'}</td><td class="num">${x.tmf&&x.tmf.ratio!=null?sgn(x.tmf.ratio,2)+'%':'<span class="na">—</span>'}</td><td class="num">${sgn(x.opt_f&&x.opt_f.c&&x.opt_f.c[2])}</td><td class="num">${sgn(x.opt_f&&x.opt_f.p&&x.opt_f.p[2])}</td><td class="num">${x.pc?x.pc[0]:'—'}</td><td class="num">${x.pc?x.pc[1]:'—'}</td></tr>`).join(''):'<tr><td colspan="11" class="na">這個月份沒有資料</td></tr>')+'</tbody>';
+  chYM();$('chMode').textContent=CH.mode==='recent'?'顯示：最近 7 個交易日':`顯示：${CH.y} 年 ${+CH.m} 月`;
+  const key=`${CH.y}-${CH.m}`,pk=(()=>{const i=I.months.indexOf(key);return i>0?I.months[i-1]:null})(),M=await chMap(CH.mode==='recent'?I.months.slice(-2):[key,pk].filter(Boolean)),ks=Object.keys(M).sort(),K=kMap();
+  const rows=(CH.mode==='recent'?ks.slice(-7):ks.filter(k=>k.startsWith(key))).map(k=>[k,M[k],M[ks[ks.indexOf(k)-1]]]);
+  const pct=v=>v==null?'<span class="na">—</span>':sgn(v,1)+'%';
+  $('chipsT').innerHTML=`<thead><tr class="chg-h"><th></th><th colspan="3">加權指數</th><th colspan="3" class="gF">外資</th><th colspan="2">選擇權 P/C</th><th colspan="2">大額交易人</th><th colspan="2">非法人（散戶估算）</th><th></th></tr>
+   <tr><th>日期</th><th class="num">收盤</th><th class="num">漲跌</th><th>量能</th><th class="num gF">期貨淨</th><th class="num">CALL 淨</th><th class="num">PUT 淨</th><th class="num gS">成交量比</th><th class="num">未平倉比</th><th class="num gS">前 5 大淨</th><th class="num">前 10 大淨</th><th class="num gS">小台</th><th class="num">微台</th><th class="gS">籌碼評級</th></tr></thead><tbody>`+
+   (rows.length?rows.slice().reverse().map(([d,x,p])=>{const k=K[d]||{},r=chRate(x,p);return `<tr><td>${d.slice(5).replace('-','/')}</td><td class="num">${k.c?nf(k.c):'<span class="na">—</span>'}</td><td class="num">${k.chg!=null?sgn(k.chg,2)+'%':'<span class="na">—</span>'}</td><td>${k.vc?`<span class="vc vc-${k.vc}">${k.vc}</span>`:'<span class="na">—</span>'}</td>
+    <td class="num gF">${sgn(x.tx_f&&x.tx_f[2])}</td><td class="num">${sgn(x.opt_f&&x.opt_f.c&&x.opt_f.c[2])}</td><td class="num">${sgn(x.opt_f&&x.opt_f.p&&x.opt_f.p[2])}</td><td class="num gS">${x.pc?x.pc[0]:'—'}</td><td class="num">${x.pc?x.pc[1]:'—'}</td>
+    <td class="num gS">${sgn(x.big&&x.big[0]-x.big[1])}</td><td class="num">${sgn(x.big&&x.big[2]-x.big[3])}</td><td class="num gS">${pct(x.mtx&&x.mtx.ratio)}</td><td class="num">${pct(x.tmf&&x.tmf.ratio)}</td>
+    <td class="gS"><span class="chr-s ${r.lv[0]}" title="${esc(r.w.join('\n')||'五項訊號都在中性區間')}">${r.lv[1]}</span></td></tr>`}).join(''):'<tr><td colspan="14" class="na">這個月份沒有資料</td></tr>')+'</tbody>';
   chTrend()}
-async function chTrend(){const el=$('chTrend');if(!el||!CH.idx)return;const def=CH_IND.find(x=>x[0]===CH.ind);
-  $('chInd').innerHTML=CH_IND.map(x=>`<button type="button" class="rkc" data-i="${x[0]}" aria-pressed="${x[0]===CH.ind}">${x[1]}</button>`).join('');
-  const ms=CH.idx.months.slice(-12);const parts=await Promise.all(ms.map(chMonth));const S=[];parts.forEach(D=>Object.keys(D).filter(k=>k[0]!=='_').sort().forEach(k=>{const v=def[3](D[k]);if(v!=null&&!isNaN(v))S.push([k,v])}));
-  const W=el.clientWidth||700,H=220,pl=56,pr=16,pt=14,pb=24;if(S.length<2){el.innerHTML=`<text x="20" y="40" fill="#bdb6dd" font-size="13">資料不足（回補中）</text>`;return}
-  const vs=S.map(x=>x[1]),r0=Math.min(...vs),r1=Math.max(...vs),pd=(r1-r0||1)*.08,mn=r0-pd,mx=r1+pd,X=i=>pl+i/(S.length-1)*(W-pl-pr),Y=v=>pt+(mx-v)/(mx-mn||1)*(H-pt-pb),z=Y(0);
-  let g=mn<0&&mx>0?`<line x1="${pl}" x2="${W-pr}" y1="${z}" y2="${z}" stroke="rgba(246,242,255,.25)" stroke-dasharray="3 4"/>`:'';const zb=mn<0&&mx>0?z:H-pb;
-  [mx,mn].forEach(v=>{g+=`<text x="${pl-8}" y="${Y(v)}" fill="#bdb6dd" font-size="10.5" text-anchor="end" dominant-baseline="middle">${nf(v,def[2]==='%'?1:0)}</text>`});
-  const pts=S.map((x,i)=>`${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
-  g+=`<defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c8b2fd" stop-opacity=".3"/><stop offset="1" stop-color="#c8b2fd" stop-opacity="0"/></linearGradient></defs><polygon points="${X(0)},${zb} ${pts} ${X(S.length-1)},${zb}" fill="url(#chg)"/><polyline points="${pts}" fill="none" stroke="#f3d38c" stroke-width="1.8"/>`;
-  [0,Math.floor(S.length/2),S.length-1].forEach(i=>{g+=`<text x="${X(i)}" y="${H-6}" fill="#bdb6dd" font-size="10.5" text-anchor="${i?i===S.length-1?'end':'middle':'start'}">${S[i][0].slice(2).replace(/-/g,'/')}</text>`});
-  const l=S[S.length-1];g+=`<circle cx="${X(S.length-1)}" cy="${Y(l[1])}" r="4" fill="#fff4d8" stroke="#f3d38c" stroke-width="2"/>`;
-  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=g;$('chTrendN').textContent=`${def[1]}（${def[2]}）・近 ${ms.length} 個月・${S.length} 個交易日・最新 ${nf(l[1],def[2]==='%'?2:0)}`}
-document.addEventListener('click',e=>{const b=e.target.closest('#chInd .rkc');if(b){CH.ind=b.dataset.i;chTrend()}
-  if(e.target.closest('#chGo')){CH.mode='month';CH.y=$('chY').value;CH.m=$('chM').value;renderChips()}
-  if(e.target.closest('#chRecent')){CH.mode='recent';renderChips()}});
-document.addEventListener('change',e=>{if(e.target.id==='chY'){CH.y=e.target.value;const ok=CH.idx.months.filter(x=>x.startsWith(CH.y));CH.m=(ok[ok.length-1]||'').slice(5);renderChips()}});
+/* 指標走勢：K 線＋量能＋多指標同步比對 */
+async function chTrend(){const el=$('chTrend');if(!el||!CH.idx)return;
+  $('chInd').innerHTML=CH_IND.map(x=>`<button type="button" class="rkc chk" data-i="${x[0]}" aria-pressed="${CH.sel.includes(x[0])}" style="--c:${CH_COL[x[0]]}"><i></i>${x[1]}</button>`).join('');
+  $('chRng').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===CH.rng));
+  const M=await chMap(CH.idx.months.slice(-14)),K=kMap(),T=(LIVE.mkt&&LIVE.mkt.taiex)||[];
+  let dates=(T.length?T.map(r=>r[0]):Object.keys(M).sort()).slice(-CH.rng);const W=Math.max(320,el.parentElement.clientWidth),pl=10,pr=58,kh=T.length?220:0,vh=T.length?54:0,ph=78,gap=10,sel=CH_IND.filter(x=>CH.sel.includes(x[0]));
+  const H=14+kh+(vh?vh+gap:0)+sel.length*(ph+gap)+22,n=dates.length,bw=(W-pl-pr)/n,X=i=>pl+bw*(i+.5);let g='';
+  if(kh){const O=dates.map(d=>K[d]),lo=Math.min(...O.map(o=>o?o.l:1e9)),hi=Math.max(...O.map(o=>o?o.h:0)),Y=v=>14+(hi-v)/(hi-lo||1)*(kh-10);
+    for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3,y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(246,242,255,.05)"/><text x="${W-pr+6}" y="${y}" font-size="10.5" fill="#aba5cf" dominant-baseline="middle">${nf(v)}</text>`}
+    O.forEach((o,i)=>{if(!o)return;const up=o.c>=o.o,col=up?'#ff9ec7':'#8cb9ff',w=Math.max(1,bw*.62);g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(o.h)}" y2="${Y(o.l)}" stroke="${col}" stroke-width=".8"/><rect x="${X(i)-w/2}" y="${Y(Math.max(o.o,o.c))}" width="${w}" height="${Math.max(.8,Math.abs(Y(o.o)-Y(o.c)))}" fill="${col}"/>`;
+      const d=dates[i],r=M[d]?chRate(M[d],M[dates[i-1]]):null;if(r&&r.lv[0]==='good')g+=`<path d="M${X(i)-4},${Y(o.l)+11} h8 l-4,-6z" fill="#ffd3e4"/>`;else if(r&&(r.lv[0]==='risk'))g+=`<path d="M${X(i)-4},${Y(o.h)-11} h8 l-4,6z" fill="#9fc3ff"/>`});
+    g+=`<text x="${pl+4}" y="12" font-size="11.5" fill="#e6dcff" font-weight="600">加權指數日 K　<tspan fill="#ffd3e4">▲ 籌碼改善</tspan>　<tspan fill="#9fc3ff">▼ 籌碼風險</tspan></text>`;
+    const vy=14+kh+gap,vm=Math.max(...O.map(o=>o&&o.v||0));O.forEach((o,i)=>{if(!o||!o.v)return;const h=o.v/vm*(vh-12),c=o.vc==='爆量'?'#f3d38c':o.vc==='放量'?'rgba(255,158,199,.75)':o.vc==='量縮'?'rgba(140,185,255,.45)':'rgba(200,178,253,.45)';g+=`<rect x="${X(i)-Math.max(1,bw*.62)/2}" y="${vy+vh-h}" width="${Math.max(1,bw*.62)}" height="${h}" fill="${c}"/>`});
+    g+=`<text x="${pl+4}" y="${vy+9}" font-size="10.5" fill="#cfc8ea">成交值　<tspan fill="#f3d38c">■ 爆量≥1.5倍</tspan> <tspan fill="#ff9ec7">■ 放量</tspan> <tspan fill="#c8b2fd">■ 量平</tspan> <tspan fill="#8cb9ff">■ 量縮≤0.7倍</tspan>（對 20 日均量）</text>`}
+  let y0=14+kh+(vh?vh+gap:0);sel.forEach(def=>{const V=dates.map(d=>M[d]?def[3](M[d]):null),vs=V.filter(v=>v!=null&&!isNaN(v));const top=y0;y0+=ph+gap;
+    g+=`<rect x="${pl}" y="${top}" width="${W-pl-pr}" height="${ph}" rx="8" fill="rgba(8,6,26,.35)"/><text x="${pl+8}" y="${top+14}" font-size="11" fill="${CH_COL[def[0]]}" font-weight="600">${def[1]}（${def[2]}）</text>`;
+    if(vs.length<2){g+=`<text x="${pl+8}" y="${top+40}" font-size="11" fill="#aba5cf">此期間資料不足</text>`;return}
+    const mn=Math.min(...vs),mx=Math.max(...vs),Y=v=>top+20+(mx-v)/(mx-mn||1)*(ph-26);if(mn<0&&mx>0)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(246,242,255,.18)" stroke-dasharray="3 4"/>`;
+    let path='';V.forEach((v,i)=>{if(v==null||isNaN(v)){path+=' ';return}path+=(path&&!path.endsWith(' ')?' L':' M')+X(i).toFixed(1)+','+Y(v).toFixed(1)});
+    g+=`<path d="${path.replace(/ M/,'M').trim()}" fill="none" stroke="${CH_COL[def[0]]}" stroke-width="1.6"/><text x="${W-pr+6}" y="${top+22}" font-size="10" fill="#aba5cf">${nf(mx,def[2]==='%'?0:0)}</text><text x="${W-pr+6}" y="${top+ph-4}" font-size="10" fill="#aba5cf">${nf(mn,0)}</text>`});
+  [0,Math.floor(n/2),n-1].forEach(i=>{g+=`<text x="${X(i)}" y="${H-6}" font-size="10.5" fill="#aba5cf" text-anchor="${i?i===n-1?'end':'middle':'start'}">${dates[i].slice(2).replace(/-/g,'/')}</text>`});
+  g+=`<line id="chX" y1="10" y2="${H-20}" stroke="rgba(248,231,189,.5)" stroke-dasharray="3 3" opacity="0"/>`;
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.style.height=H+'px';el.innerHTML=g;CH.geo={X,bw,pl,n,dates,M,K,sel,W};
+  $('chTrendN').textContent=`可多選指標同步比對（同一條時間軸）｜近 ${n} 個交易日｜滑過看當天所有數值`}
+function chHover(e){const G2=CH.geo,el=$('chTrend'),tip=$('chTip');if(!G2)return;const r=el.getBoundingClientRect(),sx=G2.W/r.width,x=(e.clientX-r.left)*sx,i=Math.max(0,Math.min(G2.n-1,Math.floor((x-G2.pl)/G2.bw))),d=G2.dates[i],m=G2.M[d]||{},k=G2.K[d]||{},rt=G2.M[d]?chRate(m,G2.M[G2.dates[i-1]]):null;
+  const l=$('chX');l.setAttribute('x1',G2.X(i));l.setAttribute('x2',G2.X(i));l.setAttribute('opacity',1);
+  tip.innerHTML=`<div class="tt-h">${d.replace(/-/g,'/')}${rt?` <span class="chr-s ${rt.lv[0]}">${rt.lv[1]}</span>`:''}</div>${k.c?`<div class="tt-r"><span>加權收盤</span><b>${nf(k.c)}（${k.chg>=0?'+':''}${k.chg!=null?k.chg.toFixed(2):'—'}%）</b></div><div class="tt-r"><span>量能</span><b>${k.vc||'—'}${k.vr?`（${k.vr.toFixed(2)} 倍）`:''}</b></div>`:''}${G2.sel.map(def=>{const v=G2.M[d]?def[3](m):null;return `<div class="tt-r"><span style="color:${CH_COL[def[0]]}">${def[1]}</span><b>${v==null?'—':nf(v,def[2]==='%'?2:0)}${def[2]==='%'&&v!=null?'%':''}</b></div>`}).join('')}`;
+  tip.hidden=false;const px=e.clientX-r.left;tip.style.left=(px>r.width/2?px-250:px+14)+'px';tip.style.top='40px'}
+$('chTrend').addEventListener('pointermove',chHover);$('chTrend').addEventListener('pointerleave',()=>{$('chTip').hidden=true;const l=$('chX');if(l)l.setAttribute('opacity',0)});
+new ResizeObserver(()=>{if(CH.geo&&!$('chTrend').closest('[hidden]'))chTrend()}).observe($('chTrend').parentElement);
+document.addEventListener('click',e=>{const b=e.target.closest('#chInd .rkc');if(b){const k=b.dataset.i;CH.sel=CH.sel.includes(k)?CH.sel.filter(x=>x!==k):[...CH.sel,k];if(!CH.sel.length)CH.sel=[k];chTrend()}
+  const rg=e.target.closest('#chRng button');if(rg){CH.rng=+rg.dataset.r;chTrend()}
+  const yb=e.target.closest('#chYb button');if(yb){CH.y=yb.dataset.y;const ok=CH.idx.months.filter(x=>x.startsWith(CH.y));CH.m=(ok[ok.length-1]||'').slice(5);CH.mode='month';renderChips()}
+  const mb=e.target.closest('#chMb button');if(mb&&!mb.disabled){if(mb.dataset.r)CH.mode='recent';else{CH.m=mb.dataset.m;CH.mode='month'}renderChips()}});
 /* ---------- crystal cursor star trail ---------- */
 if(matchMedia('(pointer:fine)').matches&&!reduce){const tr={cv:document.getElementById('trail'),ps:[],run:false,h:0};setup(tr);addEventListener('resize',()=>setup(tr));
   let lx=0,ly=0;
