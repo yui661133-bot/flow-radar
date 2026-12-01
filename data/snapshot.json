@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T01:02:00+08:00",
+ "generated_at": "2026-12-02T01:18:28+08:00",
  "model_version": "flow-radar-0.13",
  "coverage": 0.875,
  "items": [
@@ -12,7 +12,7 @@
    "period": null,
    "source": "U.S. Treasury",
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "H",
    "note": "擷取失敗：HTTP Error 404: Not Found"
   },
@@ -25,7 +25,7 @@
    "period": "2026-10-01",
    "source": "FRED／FEDFUNDS",
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -38,7 +38,7 @@
    "period": "2026-10-01",
    "source": "FRED／CPIAUCSL",
    "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -51,7 +51,7 @@
    "period": "2026-11-30",
    "source": "FRED／BAMLH0A0HYM2",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -64,7 +64,7 @@
    "period": "2026-11-30",
    "source": "FRED／VIXCLS",
    "url": "https://fred.stlouisfed.org/series/VIXCLS",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -77,7 +77,7 @@
    "period": "2026-11-20",
    "source": "FRED／STLFSI4",
    "url": "https://fred.stlouisfed.org/series/STLFSI4",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -90,7 +90,7 @@
    "period": "2026-11-21",
    "source": "FRED／ICSA",
    "url": "https://fred.stlouisfed.org/series/ICSA",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -103,7 +103,7 @@
    "period": "20261201",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -116,7 +116,7 @@
    "period": "20261201",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -129,7 +129,7 @@
    "period": "20261201",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -142,7 +142,7 @@
    "period": "20261201",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -155,7 +155,7 @@
    "period": "20261201",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -168,7 +168,7 @@
    "period": "20261201",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": ""
   },
@@ -181,7 +181,7 @@
    "period": "20261201",
    "source": "TWSE 信用交易統計",
    "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&selectType=MS",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": "融資餘額增減 ≠ 現貨買超"
   },
@@ -194,7 +194,7 @@
    "period": "20261127",
    "source": "集保結算所開放資料",
    "url": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "A",
    "note": "需再依證券代號彙總千張大戶比例"
   },
@@ -207,7 +207,7 @@
    "period": "2025-12",
    "source": "Eurostat prc_hicp_manr",
    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?geo=EA&coicop=CP00&sinceTimePeriod=2025-12&format=JSON&lang=en",
-   "fetched_at": "2026-12-02T01:02:00+08:00",
+   "fetched_at": "2026-12-02T01:18:28+08:00",
    "status": "G",
    "note": "最新期間落後 12 個月，標為過期"
   }
