@@ -41,7 +41,10 @@ def month(y, m):
     D = {}; miss = []
     day = lambda d: D.setdefault(d.replace('/', '-'), {})
     try:
-        for r in down('https://www.taifex.com.tw/cht/3/futContractsDateDown', dict(p, commodityId='')):
+        R = down('https://www.taifex.com.tw/cht/3/futContractsDateDown', dict(p, commodityId=''))
+        if R and not any('外資' in (r.get('身份別') or r.get('身分別') or '') for r in R): LOG.append(f'{y}-{m} 三大法人欄位：{list(R[0].items())[:4]}')
+        if not R: LOG.append(f'{y}-{m} 三大法人：空檔')
+        for r in R:
             nm, who, d = r.get('商品名稱'), r.get('身份別') or r.get('身分別'), r.get('日期')
             L, S = n(r.get('多方未平倉口數')), n(r.get('空方未平倉口數'))
             if L is None: continue
