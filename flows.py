@@ -68,8 +68,8 @@ def foreign_flows(cmap, px):
     stocks = {}
     for k, d in enumerate(dates):
         for code, (name, f, t, dl, a) in days[d].items():
-            s = stocks.setdefault(code, {'c': code, 'n': name, 'ind': cmap.get(code, 'ETF' if code.startswith('00') else '其他'), 'f': [0]*len(dates), 't': [0]*len(dates)})
-            s['f'][k], s['t'][k] = round(val(code, f), 2), round(val(code, t), 2)
+            s = stocks.setdefault(code, {'c': code, 'n': name, 'ind': cmap.get(code, 'ETF' if code.startswith('00') else '其他'), 'f': [0]*len(dates), 't': [0]*len(dates), 'd': [0]*len(dates)})
+            s['f'][k], s['t'][k], s['d'][k] = round(val(code, f), 2), round(val(code, t), 2), round(val(code, dl), 2)
     for s in stocks.values():
         s['f1'], s['f5'], s['f20'] = s['f'][0], round(sum(s['f'][:5]), 2), round(sum(s['f'][:20]), 2)
         s['t1'], s['t5'], s['t20'] = s['t'][0], round(sum(s['t'][:5]), 2), round(sum(s['t'][:20]), 2)
@@ -81,12 +81,15 @@ def foreign_flows(cmap, px):
         s['streak'] = streak
     inds = {}
     for s in stocks.values():
-        g = inds.setdefault(s['ind'], {'ind': s['ind'], 'f1': 0, 'f5': 0, 'f20': 0, 't5': 0, 't20': 0, 'n': 0, 'daily': [0]*len(dates)})
-        for k in ('f1', 'f5', 'f20', 't5', 't20'): g[k] = round(g[k] + s[k], 2)
+        g = inds.setdefault(s['ind'], {'ind': s['ind'], 'f1': 0, 'f5': 0, 'f20': 0, 't1': 0, 't5': 0, 't20': 0, 'd1': 0, 'n': 0, 'daily': [0]*len(dates), 'tdaily': [0]*len(dates)})
+        s['d1'] = s['d'][0]
+        for k in ('f1', 'f5', 'f20', 't1', 't5', 't20', 'd1'): g[k] = round(g[k] + s[k], 2)
+        g['tdaily'] = [round(a + b, 2) for a, b in zip(g['tdaily'], s['t'])]
         g['daily'] = [round(a + b, 2) for a, b in zip(g['daily'], s['f'])]
         g['n'] += 1
     top = sorted(stocks.values(), key=lambda s: s['f20'])
     keep = top[:25] + top[-25:][::-1]
+    for s in stocks.values(): s.pop('d', None)
     for s in keep: s.pop('t', None)
     return {'dates': dates, 'industries': sorted(inds.values(), key=lambda g: -g['f20']), 'top_buy': top[-25:][::-1], 'top_sell': top[:25],
             'note': '金額＝買賣超股數 × 最新收盤價（估算，C 類）；ETF 另列', 'source': 'TWSE T86 三大法人買賣超日報、STOCK_DAY_ALL、t187ap03_L'}
