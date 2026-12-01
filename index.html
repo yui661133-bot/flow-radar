@@ -1018,6 +1018,19 @@ select option{background:#1e1850;color:#f6f2ff}
 .rp-card ul{margin:0;padding:0;list-style:none}.rp-card li{position:relative;padding:6px 0 6px 16px;font-size:15px;line-height:1.75;color:#e3ddf5}.rp-card li::before{content:"";position:absolute;left:2px;top:15px;width:5px;height:5px;border-radius:50%;background:#c8b2fd}
 .rp-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}.rp-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(246,242,255,.2);cursor:pointer}.rp-dots button.on{background:#f3d38c;width:22px;border-radius:5px}
 @media(max-width:700px){.rp-grid{grid-template-columns:minmax(0,1fr);min-height:0}}
+.nwc{margin-bottom:8px;align-items:center}.nwc-l,.rkchips .nwc-l{font-size:12.5px;color:var(--dim);margin-right:4px}.rkc em{font-style:normal;font-size:11px;color:var(--dim);margin-left:5px}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:12px;align-items:start}
+.ic{background:rgba(255,255,255,.04);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 3px 0 0 var(--ac2,#c8b2fd)}
+.ic-0{--ac2:#8cb9ff}.ic-1{--ac2:#ff9ec7}.ic-2{--ac2:#f3d38c}.ic-3{--ac2:#9fe7c4}.ic-4{--ac2:#c8b2fd}.ic-5{--ac2:#8f89b8}
+.ic-h{display:flex;justify-content:space-between;align-items:center;font-size:12px}.ic-c{color:var(--ac2);font-weight:700;letter-spacing:.05em}.ic-h time{color:var(--dim)}
+.ic h3{margin:0;font:700 17.5px/1.5 "Noto Serif TC",serif;color:#fff3dc}.ic p{margin:0;font-size:14.5px;line-height:1.8;color:#ddd6f2}
+.ic-ch{width:100%;height:auto;display:block}.ic-u{font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:4px}
+.ic-hb{display:flex;flex-direction:column;gap:6px}.ic-hb>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}.ic-hb span{color:#cfc8ea}
+.ic-hb i{display:block;height:9px;border-radius:5px;width:var(--w);min-width:2px}.ic-hb i.p{background:linear-gradient(90deg,#c77aa7,#ff9ec7)}.ic-hb i.n{background:linear-gradient(90deg,#7d8fd8,#8cb9ff)}.ic-hb i.g2{background:linear-gradient(90deg,#a28a52,#f3d38c);margin-top:3px}
+.ic-hb b{font:600 13px "Inter Tight",sans-serif}.ic-g b{color:#e6dcff;font-weight:500}.lg{display:inline-block;width:10px;height:6px;border-radius:3px}.lg.p{background:#ff9ec7}.lg.g2{background:#f3d38c}
+.ic-t{width:100%;border-collapse:collapse;font-size:12.5px}.ic-t th,.ic-t td{padding:6px 6px;text-align:left;border-top:1px solid rgba(200,178,253,.08);line-height:1.5}.ic-t thead th{color:#f3d38c;border-top:0}.ic-t tbody th{color:var(--dim);font-weight:500;white-space:nowrap}
+.ic-why{font-size:14px;line-height:1.75;color:#e9e3fa;background:rgba(243,211,140,.07);border-radius:10px;padding:10px 12px}.ic-why b{display:block;color:#f3d38c;font-size:12.5px;margin-bottom:2px}
+.ic-s{font-size:11.5px;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1189,6 +1202,7 @@ select option{background:#1e1850;color:#f6f2ff}
 <section data-view="news" class="band" hidden>
   <h1 class="vh">即時新聞</h1><p class="sub">每 2 小時自動整理一次財經、產業與政策新聞；配圖為各媒體文章的原始圖片，點開會前往原文。</p>
   <div class="panel sheet is-auto news-page" id="newsPanel"></div>
+  <div class="panel sheet" id="intelPanel" style="margin-top:16px"></div>
 </section>
 <section data-view="chips" class="band" hidden>
   <h1 class="vh">台指期籌碼歷史</h1><p class="sub">外資、大額交易人、小台微台的非法人部位與選擇權，每天收盤後自動累積；可依年月查回過去。</p>
@@ -2275,7 +2289,7 @@ function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='flow';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.vtabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   G.views=G.views||{};if(!G.views[v]){G.views[v]=1;saveG();renderGame()}
-  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='macro')renderMacro();if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig()}if(v==='academy')renderAcademy();if(v==='cycle')renderCycle();if(v==='trump')renderTrump();if(v==='cb')renderCB();if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
+  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro')renderMacro();if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig()}if(v==='academy')renderAcademy();if(v==='cycle')renderCycle();if(v==='trump')renderTrump();if(v==='cb')renderCB();if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
   document.querySelectorAll('[data-view="'+v+'"] .reveal').forEach(el=>el.classList.add('in'));scrollTo({top:0})}
 addEventListener('hashchange',route);
 function setMarket(m){setTimeout(()=>{if(typeof renderLive==='function')renderLive()},0);setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
@@ -2609,7 +2623,7 @@ function renderTl(){const all=[...TR.tl.filter(x=>x[1]!=='美國期中選舉'),.
   inp.oninput=()=>{clearTimeout(inp._t);inp._t=setTimeout(draw,200)};draw()}
 
 /* ---------- 即時新聞（每 2 小時自動擷取） ---------- */
-let NWF='全部',NWQ='',NWN=25;
+let NWF='全部',NWQ='',NWN=25,NWC='全部';
 const NW_TAGS=['全部','系統','結構','台股','產業','總經','政策','公司公告','正式政策'];
 function relT(iso){const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'}
 async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}renderNews()}
@@ -2617,13 +2631,14 @@ function renderNewsMini(){const el=$('newsMini'),N=LIVE.news;if(!el)return;if(!N
   el.innerHTML=`<div class="ph"><h2>最新新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><a class="btn nm-all" href="#news">看全部新聞 →</a></div><ul class="nm">${N.items.slice(0,6).map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:`<span class="nm-ph">${new Date(x.time).toTimeString().slice(0,5)}</span>`}<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${relT(x.time)}・${esc(x.src)}${x.k!=='一般'?`・<b class="${x.k==='系統'?'sys':'str'}">${x.k}性</b>`:''}</span></div></li>`).join('')}</ul>`}
 function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;const N=LIVE.news;
   if(!N){noLive(el,'即時新聞');el.classList.add('is-auto');return}
-  const L=N.items.filter(x=>!/^鉅亨速報\s*-\s*Factset/i.test(x.t)).filter(x=>(NWF==='全部'||x.k===NWF||x.topic===NWF||x.type===NWF)&&(!NWQ||(x.t+x.src).toLowerCase().includes(NWQ)));
+  const L=N.items.filter(x=>!/^鉅亨速報\s*-\s*Factset/i.test(x.t)).filter(x=>NWC==='全部'||(x.cat||'其他')===NWC).filter(x=>(NWF==='全部'||x.k===NWF||x.topic===NWF||x.type===NWF)&&(!NWQ||(x.t+x.src).toLowerCase().includes(NWQ)));
   el.innerHTML=`<div class="ph"><h2>即時新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><button type="button" class="qi" data-k="即時新聞怎麼來的" data-w="每 2 小時由 GitHub Actions 自動抓取：Google News 關鍵字（台股外資、台積電、AI 供應鏈、出口管制、聯準會、關稅等）、美國聯邦公報 BIS 正式規則、證交所重大訊息（追蹤 15 檔權值股）。" data-i="系統性／結構性是用關鍵字自動判斷，可能誤判；重要事件會再整理進「風險訊號篩選器」並人工確認。" data-s="Google News RSS、Federal Register API、TWSE OpenAPI t187ap04_L（皆免費）" aria-label="說明">?</button><span class="sig-asof">更新 ${esc(N.generated_at.slice(5,16).replace('T',' '))}</span></div>
    <p class="n">頭條與重點依「系統性／結構性 > 有原文配圖 > 台股 > 越新」自動排序｜配圖取自原文｜<b class="hyp">分類為關鍵字自動判斷・未經人工確認</b></p>
+   <div class="rkchips nwc"><span class="nwc-l">主題</span>${['全部',...INTEL_CATS,'其他'].map(c=>`<button type="button" class="rkc" data-c="${c}" aria-pressed="${NWC===c}">${c}<em>${c==='全部'?N.items.length:N.items.filter(x=>(x.cat||'其他')===c).length}</em></button>`).join('')}</div>
    <div class="nwf"><div class="rkchips">${NW_TAGS.map(t=>`<button type="button" class="rkc" data-f="${t}" aria-pressed="${NWF===t}">${t==='系統'?'◆ 系統性':t==='結構'?'▲ 結構性':t}</button>`).join('')}</div><input type="search" class="sigq nwq" placeholder="搜尋標題或來源" value="${esc(NWQ)}"></div>
    ${(()=>{const now=Date.now(),sc=x=>(x.k!=='一般'?3:0)+(x.img?2:0)+(x.topic==='台股'?1:0)-(now-Date.parse(x.time))/432e5,
      pool=L.filter(x=>now-Date.parse(x.time)<36*36e5).sort((a,b)=>sc(b)-sc(a)),lead=pool.find(x=>x.img)||pool[0],keys=pool.filter(x=>x!==lead).sort((a,b)=>(!!b.img-!!a.img)||sc(b)-sc(a)).slice(0,6),used=new Set([lead,...keys]),rest=L.filter(x=>!used.has(x));
-     const meta=x=>`<div class="nmeta"><time title="${esc(x.time)}">${relT(x.time)}</time><span>${esc(x.src)}</span>${x.k!=='一般'?`<span class="nk-${x.k==='系統'?'sys':'str'}">${x.k}性</span>`:''}<span>${esc(x.topic||x.type)}</span></div>`,
+     const meta=x=>`<div class="nmeta"><time title="${esc(x.time)}">${relT(x.time)}</time><span>${esc(x.src)}</span>${x.k!=='一般'?`<span class="nk-${x.k==='系統'?'sys':'str'}">${x.k}性</span>`:''}<span>${esc(x.cat&&x.cat!=='其他'?x.cat:(x.topic||x.type))}</span></div>`,
        img=(x,c)=>x.img?`<a class="${c}" href="${esc(x.url)}" target="_blank" rel="noopener" tabindex="-1"><img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></a>`:'',
        hm=x=>{const d=new Date(x.time);return `<span class="nr-time"><b>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b>${d.getMonth()+1}/${d.getDate()}</span>`};
      let h='';if(lead)h+=`<h3 class="nsec">頭條</h3><article class="nlead">${img(lead,'nl-img')}<div class="nl-b"><a class="nl-t" href="${esc(lead.url)}" target="_blank" rel="noopener">${esc(lead.t)}</a>${meta(lead)}</div></article>`;
@@ -2631,7 +2646,7 @@ function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;con
      let last='';h+=`<h3 class="nsec">其他新聞</h3><ol class="nrows">`+rest.slice(0,NWN).map(x=>{const dl=dayLabel(x.time),hd=dl!==last?`<li class="nr-day">${dl}</li>`:'';last=dl;return hd+`<li class="nr">${x.img?img(x,'nr-img'):`<span class="nr-img noimg">${hm(x)}</span>`}<div><a class="nr-t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${meta(x)}</div></li>`}).join('')+'</ol>';
      return h+(rest.length>NWN?`<button type="button" class="btn nw-more">再顯示 25 則（還有 ${rest.length-NWN} 則）</button>`:'')})()}`;
   el.classList.add('is-auto');
-  el.querySelectorAll('.nwf .rkc').forEach(b=>b.onclick=()=>{NWF=b.dataset.f;NWN=25;renderNews()});
+  el.querySelectorAll('.nwf .rkc').forEach(b=>b.onclick=()=>{NWF=b.dataset.f;NWN=25;renderNews()});el.querySelectorAll('.nwc .rkc').forEach(b=>b.onclick=()=>{NWC=b.dataset.c;NWN=25;renderNews()});
   const q=el.querySelector('.nwq');q.oninput=()=>{NWQ=q.value.trim().toLowerCase();clearTimeout(q._t);q._t=setTimeout(()=>{renderNews();const n=$('newsPanel').querySelector('.nwq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
   const m=el.querySelector('.nw-more');if(m)m.onclick=()=>{NWN+=25;renderNews()}}
 loadNews();setInterval(loadNews,10*60*1000);
@@ -2812,6 +2827,40 @@ document.addEventListener('click',e=>{const b=e.target.closest('#chInd .rkc');if
   const rg=e.target.closest('#chRng button');if(rg){CH.rng=+rg.dataset.r;chTrend()}
   const yb=e.target.closest('#chYb button');if(yb){CH.y=yb.dataset.y;const ok=CH.idx.months.filter(x=>x.startsWith(CH.y));CH.m=(ok[ok.length-1]||'').slice(5);CH.mode='month';renderChips()}
   const mb=e.target.closest('#chMb button');if(mb&&!mb.disabled){if(mb.dataset.r)CH.mode='recent';else{CH.m=mb.dataset.m;CH.mode='month'}renderChips()}});
+/* ---------- 圖表情報牆（使用者提供的圖表與報導，人工整理；數字取自原圖） ---------- */
+const INTEL_CATS=['晶片管制','AI 與半導體','美股結構','總經數據','供應鏈地緣','社會統計'];
+const INTEL=[
+ {c:'晶片管制',d:'2026/12',t:'中國晶圓廠囤積約 3 年份 ASML DUV 曝光機',x:'新出口規則上路前，中資晶圓廠自 2012 年累計進口浸潤式 DUV 約 340 台，其中 NXT:1980i 占大宗；1980i 的大量進口讓華為昇騰 AI 晶片得以量產。',
+  why:'囤貨代表未來 2–3 年中國對 ASML 的需求可能斷崖下滑；也意味管制對中國先進製程的短期壓制效果有限，美方可能再加碼管制。',chart:{type:'bar',u:'台（累計，約）',d:[['2019',35],['2020',55],['2021',70],['2022',90],['2023',150],['2024',240],['2025',330],['26Q1',340]]},src:'Center for Technology & Statecraft、GlobalData TS Lombard'},
+ {c:'美股結構',d:'2026/11/27',t:'11 月：等權 S&P 持平，輝達跌 26%',x:'10/30–11/27 期間，等權重 S&P 500（RSP）+0.03%，S&P 500 −3.73%，那斯達克 −5.14%，那斯達克 100 −5.84%，費城半導體 −14.05%，輝達 −26.46%。',
+  why:'跌勢集中在 AI 權值股、一般股票其實沒跌：屬「AI 擁擠交易」去槓桿，而不是全面風險資產拋售。台股半導體權重高，受傷程度會接近費半而非大盤。',chart:{type:'hbar',u:'%',d:[['等權 S&P',0.03],['S&P 500',-3.73],['那斯達克',-5.14],['那指 100',-5.84],['費半',-14.05],['輝達',-26.46]]},src:'Invesco、S&P DJI、Nasdaq（via The Market Corner）'},
+ {c:'美股結構',d:'2026/11',t:'艾克曼（Bill Ackman）看好年底前「多頭行情」',x:'Pershing Square 執行長艾克曼公開表示，預期美股到 2026 年底仍有一段多頭走勢。',
+  why:'知名多頭表態屬情緒面訊息；搭配美銀經理人調查「現金僅 3.6%」來看，市場樂觀但部位已重，宜觀察是否出現反向訊號。',src:'財經媒體報導'},
+ {c:'AI 與半導體',d:'2026/12',t:'台積電推出 AI 設計套件 ADK，疊加在傳統 PDK 之上',x:'傳統 PDK 規範「哪些電路做得出來」，對象是 IC 設計工程師；ADK 讓 AI 代理與大型語言模型用一句自然語言產生 APR 參考流程、7×24 小時迭代，開發從數週縮短。',
+  why:'台積電把製程優勢延伸到「設計工具」層，深度綁定客戶流程、拉高轉單成本，強化護城河；對 EDA 與 IC 設計服務鏈（如創意、世芯）是新變數。',table:[['核心定位','界定能不能做','協助決定怎麼做更好'],['主要對象','工程師、EDA','AI 代理、LLM'],['開發效率','人工調參數週','自然語言即時迭代'],['商業壁壘','代工標準配備','台積獨有、綁定客戶']],thead:['','傳統 PDK','台積電 ADK'],src:'工商時報（採訪整理）'},
+ {c:'AI 與半導體',d:'2026/12',t:'黃仁勳出席美國國會作證',x:'輝達執行長向眾議院外交委員會與中國特別委員會成員發表聲明，強調輝達是美國成功故事，並說明公司從遊戲顯卡走向 AI 運算的歷程。',
+  why:'國會聽證的重點通常是對中出口與晶片走私；任何新的立法方向（如晶片追蹤、出口許可）都會直接影響輝達與台灣 AI 伺服器供應鏈的出貨節奏。',src:'聽證會書面聲明'},
+ {c:'總經數據',d:'2026/12',t:'公股金控預測：台灣今年成長 12% 以上、央行可能升息半碼',x:'第四季央行動向：公股銀看升息半碼；一銀看維持不變但不排除；彰銀認為不排除 12 月或明年 3 月升息半碼。',
+  why:'實質利率偏低壓抑新台幣、輸入性通膨升溫，台灣央行可能結束「連 10 凍」。升息會壓縮高估值股與房市相關族群評價，有利新台幣與金融股利差。',chart:{type:'group',u:'%',s:['2026','2027'],d:[['主計總處',13.28,6.51],['公股銀',12.8,6.2],['第一金',12,6]]},src:'工商時報（採訪整理）'},
+ {c:'總經數據',d:'2026/10',t:'美國人花得比賺得快：實質消費 +3.9% vs 所得 +2.8%',x:'自 2024 年 12 月以來，經通膨調整後的個人消費支出累計成長 3.9%，可支配所得只成長 2.8%（至 2026 年 10 月；10 月所得含一次性 Medicare 保費退款）。',
+  why:'消費靠儲蓄與信用撐著，缺口擴大代表未來消費動能可能放緩；可搭配「散戶」頁的循環信用、信用卡數據一起看。',chart:{type:'hbar',u:'%（2024/12 以來，實質）',d:[['實質消費',3.9],['實質可支配所得',2.8]]},src:'BEA（via Steve Rattner）'},
+ {c:'供應鏈地緣',d:'2026/12/01',t:'睽違 6 年台灣、印度重啟直航',x:'長榮航空開通台北–德里航線；外交部長林佳龍表示有助打造「非紅供應鏈」。',
+  why:'台廠在印度布局（鴻海、和碩、緯創等）的人員與零組件往來成本下降，是「中國+1」供應鏈轉移的實體基礎建設訊號。',src:'外交部、媒體報導'},
+ {c:'社會統計',d:'115/1–9 月',t:'外籍嫌疑犯 8,705 人，越南籍占一半',x:'依國籍：越南 50.11%、印尼 12.88%、泰國 12.18%、馬來西亞 10.20%，亞洲合計 94.41%。',
+  why:'與移工結構高度相關；對投資面影響有限，可作為勞動力與社會政策的背景資訊。統計為警方移送數，不代表定罪。',chart:{type:'hbar',u:'%',d:[['越南',50.11],['印尼',12.88],['泰國',12.18],['馬來西亞',10.2],['其他（推算）',14.61]]},src:'內政部警政署刑事警察局'},
+ {c:'社會統計',d:'115/1–8 月',t:'警察機關查獲毒品：第二級占 74%',x:'第一級 7,877 件（7,604 人）、第二級 27,606 件（26,354 人）、第三級 1,524 件（1,737 人）、第四級及其他 109 件（131 人）。',
+  why:'對市場影響有限，屬社會治安背景資料。',chart:{type:'bar',u:'件',d:[['一級',7877],['二級',27606],['三級',1524],['四級',109]]},src:'內政部警政署刑事警察局'}];
+let INF='全部';
+function intelChart(ch){if(!ch)return'';const W=260,H=96;
+  if(ch.type==='bar'){const mx=Math.max(...ch.d.map(x=>x[1])),bw=W/ch.d.length;return `<svg class="ic-ch" viewBox="0 0 ${W} ${H+18}">${ch.d.map(([k,v],i)=>{const h=v/mx*(H-16);return `<rect x="${i*bw+bw*.18}" y="${H-h}" width="${bw*.64}" height="${h}" rx="3" fill="${i===ch.d.length-1?'#f3d38c':'#c8b2fd'}" opacity="${.5+.5*i/ch.d.length}"/><text x="${i*bw+bw/2}" y="${H-h-4}" font-size="9.5" fill="#e6dcff" text-anchor="middle">${nf(v)}</text><text x="${i*bw+bw/2}" y="${H+13}" font-size="9.5" fill="#aba5cf" text-anchor="middle">${k}</text>`}).join('')}</svg><small class="ic-u">${ch.u}</small>`}
+  if(ch.type==='hbar'){const mx=Math.max(...ch.d.map(x=>Math.abs(x[1])))||1,neg=ch.d.some(x=>x[1]<0);return `<div class="ic-hb">${ch.d.map(([k,v])=>`<div><span>${k}</span><i class="${v>=0?'p':'n'}" style="--w:${(Math.abs(v)/mx*100).toFixed(1)}%"></i><b class="${v>=0?'up':'dn'}">${v>0&&neg?'+':''}${v}${ch.u.startsWith('%')?'%':''}</b></div>`).join('')}</div><small class="ic-u">${ch.u}</small>`}
+  if(ch.type==='group'){const mx=Math.max(...ch.d.flatMap(x=>x.slice(1)));return `<div class="ic-hb ic-g">${ch.d.map(([k,a,b])=>`<div><span>${k}</span><div class="ic-gb"><i class="p" style="--w:${a/mx*100}%"></i><i class="g2" style="--w:${b/mx*100}%"></i></div><b>${a}% / ${b}%</b></div>`).join('')}</div><small class="ic-u"><i class="lg p"></i>${ch.s[0]}　<i class="lg g2"></i>${ch.s[1]}　經濟成長率預測</small>`}return''}
+function renderIntel(){const el=$('intelPanel');if(!el)return;const L=INTEL.filter(x=>INF==='全部'||x.c===INF);
+  el.innerHTML=`<div class="ph"><h2>圖表情報牆</h2>${stChip('B')}<span class="sig-asof">${INTEL.length} 則・人工整理</span></div>
+   <p class="n">零碎但重要的圖表與報導，依主題分類；數字取自原圖或原文，「對市場的意義」為研究判讀（D 類）。看到好圖可以直接傳給我加進來。</p>
+   <div class="rkchips">${['全部',...INTEL_CATS].map(c=>`<button type="button" class="rkc" data-c="${c}" aria-pressed="${INF===c}">${c}<em>${c==='全部'?INTEL.length:INTEL.filter(x=>x.c===c).length}</em></button>`).join('')}</div>
+   <div class="icg">${L.map(x=>`<article class="ic ic-${INTEL_CATS.indexOf(x.c)}"><div class="ic-h"><span class="ic-c">${x.c}</span><time>${x.d}</time></div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${intelChart(x.chart)}${x.table?`<table class="ic-t"><thead><tr>${x.thead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${x.table.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`:''}<div class="ic-why"><b>對市場的意義</b>${esc(x.why)}</div><small class="ic-s">來源：${esc(x.src)}</small></article>`).join('')}</div>`;
+  el.querySelectorAll('.rkc').forEach(b=>b.onclick=()=>{INF=b.dataset.c;renderIntel()})}
 /* ---------- crystal cursor star trail ---------- */
 if(matchMedia('(pointer:fine)').matches&&!reduce){const tr={cv:document.getElementById('trail'),ps:[],run:false,h:0};setup(tr);addEventListener('resize',()=>setup(tr));
   let lx=0,ly=0;
