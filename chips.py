@@ -46,7 +46,7 @@ def month(y, m):
             L, S = n(r.get('多方未平倉口數')), n(r.get('空方未平倉口數'))
             if L is None: continue
             if nm == '臺股期貨':
-                k = {'外資及陸資': 'tx_f', '外資': 'tx_f', '投信': 'tx_t', '自營商': 'tx_d'}.get(who)
+                k = 'tx_f' if '外資' in (who or '') else 'tx_t' if '投信' in (who or '') else 'tx_d' if '自營' in (who or '') else None
                 if k: day(d)[k] = [L, S, L - S]
             elif nm in ('小型臺指期貨', '微型臺指期貨'):
                 o = day(d).setdefault('mtx' if nm.startswith('小型') else 'tmf', {'L': 0, 'S': 0}); o['L'] += L; o['S'] += S; o['inst'] = 1
@@ -65,7 +65,7 @@ def month(y, m):
         except Exception as e: LOG.append(f'{y}-{m} {cid} 行情：{e}'); miss.append(f'{cid} 行情')
     try:
         for r in down('https://www.taifex.com.tw/cht/3/callsAndPutsDateDown', dict(p, commodityId='TXO')):
-            if r.get('身份別') not in ('外資及陸資', '外資'): continue
+            if '外資' not in (r.get('身份別') or ''): continue
             cp = 'c' if r.get('買賣權別', '').upper().startswith('C') else 'p'
             B, S, V = n(r.get('買方未平倉口數')), n(r.get('賣方未平倉口數')), n(r.get('未平倉契約金額買賣淨額(千元)'))
             day(r['日期']).setdefault('opt_f', {})[cp] = [B, S, (B or 0) - (S or 0), V]
