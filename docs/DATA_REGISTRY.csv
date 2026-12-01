@@ -1,0 +1,57 @@
+﻿indicator_id,name,frequency,source_name,source_url,first_obs,last_obs,count,stale,is_proxy,is_estimated,note
+NASDAQCOM,那斯達克指數,月,FRED,https://fred.stlouisfed.org/series/NASDAQCOM,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+SP500,S&P 500,月,FRED,https://fred.stlouisfed.org/series/SP500,2016-12-01,2026-11-01,120,否,否,否,修訂後資料（非即時版本）
+CPIAUCSL,CPI 指數,月,FRED,https://fred.stlouisfed.org/series/CPIAUCSL,2000-01-01,2026-10-01,321,否,否,否,修訂後資料（非即時版本）
+CPILFESL,核心 CPI 指數,月,FRED,https://fred.stlouisfed.org/series/CPILFESL,2000-01-01,2026-10-01,321,否,否,否,修訂後資料（非即時版本）
+UNRATE,失業率,月,FRED,https://fred.stlouisfed.org/series/UNRATE,2000-01-01,2026-10-01,321,否,否,否,修訂後資料（非即時版本）
+PAYEMS,非農就業人數,月,FRED,https://fred.stlouisfed.org/series/PAYEMS,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+FEDFUNDS,聯邦基金利率,月,FRED,https://fred.stlouisfed.org/series/FEDFUNDS,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+T10Y2Y,10Y−2Y 利差,月,FRED,https://fred.stlouisfed.org/series/T10Y2Y,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+T10Y3M,10Y−3M 利差,月,FRED,https://fred.stlouisfed.org/series/T10Y3M,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+BAMLH0A0HYM2,高收益債利差,月,FRED,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,2023-12-01,2026-11-01,36,否,否,否,修訂後資料（非即時版本）
+VIXCLS,VIX,月,FRED,https://fred.stlouisfed.org/series/VIXCLS,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+INDPRO,工業生產指數,月,FRED,https://fred.stlouisfed.org/series/INDPRO,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+UMCSENT,密大消費者信心,月,FRED,https://fred.stlouisfed.org/series/UMCSENT,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+DGS10,10 年期殖利率,月,FRED,https://fred.stlouisfed.org/series/DGS10,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+M2SL,M2 貨幣供給,月,FRED,https://fred.stlouisfed.org/series/M2SL,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+ICSA,初領失業金,月,FRED,https://fred.stlouisfed.org/series/ICSA,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+A191RL1Q225SBEA,實質 GDP 年化季增率,季,FRED,https://fred.stlouisfed.org/series/A191RL1Q225SBEA,2000-01-01,2026-07-01,107,否,否,否,修訂後資料（非即時版本）
+PCEPILFE,核心 PCE 指數,月,FRED,https://fred.stlouisfed.org/series/PCEPILFE,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+CFNAI,芝加哥聯準會全國活動指數,月,FRED,https://fred.stlouisfed.org/series/CFNAI,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+CFNAIMA3,CFNAI 三個月平均,月,FRED,https://fred.stlouisfed.org/series/CFNAIMA3,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+RSAFS,零售銷售,月,FRED,https://fred.stlouisfed.org/series/RSAFS,2000-01-01,2026-10-01,322,否,否,否,修訂後資料（非即時版本）
+DFEDTARU,聯邦基金目標利率上限,月,FRED,https://fred.stlouisfed.org/series/DFEDTARU,2009-01-01,2026-11-01,215,否,否,否,修訂後資料（非即時版本）
+JTSJOL,JOLTS 職缺,月,FRED,https://fred.stlouisfed.org/series/JTSJOL,2000-12-01,2026-10-01,311,否,否,否,修訂後資料（非即時版本）
+USALOLITONOSTSAM,OECD 美國領先指標,月,FRED,https://fred.stlouisfed.org/series/USALOLITONOSTSAM,2000-01-01,2024-01-01,289,否,否,否,修訂後資料（非即時版本）
+USEPUINDXD,經濟政策不確定性 EPU,月,FRED,https://fred.stlouisfed.org/series/USEPUINDXD,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+BAA10Y,Baa 公司債－10 年公債利差,月,FRED,https://fred.stlouisfed.org/series/BAA10Y,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+STLFSI4,聖路易金融壓力指數,月,FRED,https://fred.stlouisfed.org/series/STLFSI4,2000-01-01,2026-11-01,323,否,否,否,修訂後資料（非即時版本）
+WALCL,聯準會資產負債表,月,FRED,https://fred.stlouisfed.org/series/WALCL,2003-01-01,2026-11-01,287,否,否,否,修訂後資料（非即時版本）
+SAHMREALTIME,薩姆規則（即時）,月,FRED,https://fred.stlouisfed.org/series/SAHMREALTIME,2000-01-01,2026-10-01,321,否,否,否,修訂後資料（非即時版本）
+DGS10,美國 10 年期公債殖利率,日／週／月,FRED,https://fred.stlouisfed.org/series/DGS10,2026-09-08,2026-11-27,56,否,否,否,近 60 筆
+DGS2,美國 2 年期公債殖利率,日／週／月,FRED,https://fred.stlouisfed.org/series/DGS2,2026-09-08,2026-11-27,56,否,否,否,近 60 筆
+T10Y3M,10Y−3M 利差,日／週／月,FRED,https://fred.stlouisfed.org/series/T10Y3M,2026-09-08,2026-11-30,57,否,否,否,近 60 筆
+BAMLH0A0HYM2,高收益債利差,日／週／月,FRED,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,2026-09-08,2026-11-30,60,否,否,否,近 60 筆
+BAMLH0A3HYC,CCC 級債利差（最弱企業融資成本）,日／週／月,FRED,https://fred.stlouisfed.org/series/BAMLH0A3HYC,2026-09-08,2026-11-30,60,否,否,否,近 60 筆
+BAMLC0A4CBBB,BBB 投資級利差,日／週／月,FRED,https://fred.stlouisfed.org/series/BAMLC0A4CBBB,2026-09-08,2026-11-30,60,否,否,否,近 60 筆
+VIXCLS,VIX,日／週／月,FRED,https://fred.stlouisfed.org/series/VIXCLS,2026-09-08,2026-11-30,60,否,否,否,近 60 筆
+STLFSI4,聖路易金融壓力指數,日／週／月,FRED,https://fred.stlouisfed.org/series/STLFSI4,2025-10-03,2026-11-20,60,否,否,否,近 60 筆
+NFCI,芝加哥金融條件指數,日／週／月,FRED,https://fred.stlouisfed.org/series/NFCI,2025-10-03,2026-11-20,60,否,否,否,近 60 筆
+ICSA,初領失業金,日／週／月,FRED,https://fred.stlouisfed.org/series/ICSA,2025-10-04,2026-11-21,60,否,否,否,近 60 筆
+CCSA,續領失業金,日／週／月,FRED,https://fred.stlouisfed.org/series/CCSA,2025-09-27,2026-11-14,60,否,否,否,近 60 筆
+UNRATE,失業率,日／週／月,FRED,https://fred.stlouisfed.org/series/UNRATE,2021-11-01,2026-10-01,59,否,否,否,近 60 筆
+DRTSCILM,銀行收緊企業放款標準比例（大中型）,日／週／月,FRED,https://fred.stlouisfed.org/series/DRTSCILM,2012-01-01,2026-10-01,60,否,否,否,近 60 筆
+WRMFNS,散戶貨幣基金規模,日／週／月,FRED,https://fred.stlouisfed.org/series/WRMFNS,2025-09-15,2026-11-02,60,否,否,否,近 60 筆
+FEDFUNDS,聯邦基金有效利率,日／週／月,FRED,https://fred.stlouisfed.org/series/FEDFUNDS,2021-11-01,2026-10-01,60,否,否,否,近 60 筆
+TOTCI,銀行工商業放款餘額,日／週／月,FRED,https://fred.stlouisfed.org/series/TOTCI,2025-10-01,2026-11-18,60,否,否,否,近 60 筆
+REVOLSL,循環信用（信用卡）餘額,日／週／月,FRED,https://fred.stlouisfed.org/series/REVOLSL,2021-10-01,2026-09-01,60,否,否,否,近 60 筆
+TAIEX_OHLC,加權指數日 K＋成交值,日,TWSE MI_5MINS_HIST、FMTQIK,https://www.twse.com.tw,2025-11-03,2026-12-01,262,否,否,否,約 14 個月
+COT_13874A,S&P 500 E-mini 投機淨部位,週,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov,2023-11-07,2026-11-24,160,否,否,否,非商業淨部位
+COT_209742,Nasdaq 100 E-mini 投機淨部位,週,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov,2023-11-07,2026-11-24,160,否,否,否,非商業淨部位
+COT_043602,美債 10 年期 投機淨部位,週,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov,2023-11-07,2026-11-24,160,否,否,否,非商業淨部位
+COT_098662,美元指數 投機淨部位,週,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov,2023-11-07,2026-11-24,160,否,否,否,非商業淨部位
+COT_088691,黃金 投機淨部位,週,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov,2023-11-07,2026-11-24,160,否,否,否,非商業淨部位
+COT_067651,WTI 原油 投機淨部位,週,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov,2023-11-07,2026-11-24,160,否,否,否,非商業淨部位
+TAIFEX_CHIPS,台指期籌碼（外資、大額交易人、P/C、小台微台）,日,TAIFEX 下載專區,https://www.taifex.com.tw,2019-04,2026-12,93,否,否,是（小台微台多空比為估算）,三大法人欄位僅近 3 年
+TWSE_T86,三大法人個股／產業買賣超,日,TWSE T86,https://www.twse.com.tw,2026-11-04,2026-12-01,20,否,否,是（金額＝股數×收盤價）,近 20 日
+NEWS,新聞（Google News RSS、鉅亨、Federal Register、MOPS）,2 小時,多來源,,2026-12-01,2026-12-02,200,否,否,否,分類為關鍵字自動判斷
