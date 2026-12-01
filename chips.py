@@ -42,7 +42,7 @@ def month(y, m):
     day = lambda d: D.setdefault(d.replace('/', '-'), {})
     try:
         for r in down('https://www.taifex.com.tw/cht/3/futContractsDateDown', dict(p, commodityId='')):
-            nm, who, d = r.get('商品名稱'), r.get('身份別'), r.get('日期')
+            nm, who, d = r.get('商品名稱'), r.get('身份別') or r.get('身分別'), r.get('日期')
             L, S = n(r.get('多方未平倉口數')), n(r.get('空方未平倉口數'))
             if L is None: continue
             if nm == '臺股期貨':
@@ -65,7 +65,7 @@ def month(y, m):
         except Exception as e: LOG.append(f'{y}-{m} {cid} 行情：{e}'); miss.append(f'{cid} 行情')
     try:
         for r in down('https://www.taifex.com.tw/cht/3/callsAndPutsDateDown', dict(p, commodityId='TXO')):
-            if '外資' not in (r.get('身份別') or ''): continue
+            if '外資' not in (r.get('身份別') or r.get('身分別') or ''): continue
             cp = 'c' if r.get('買賣權別', '').upper().startswith('C') else 'p'
             B, S, V = n(r.get('買方未平倉口數')), n(r.get('賣方未平倉口數')), n(r.get('未平倉契約金額買賣淨額(千元)'))
             day(r['日期']).setdefault('opt_f', {})[cp] = [B, S, (B or 0) - (S or 0), V]
