@@ -84,7 +84,11 @@ def cot():
 
 def fred(sid, **kw):
     p = {'series_id': sid, 'api_key': FRED_KEY, 'file_type': 'json'}; p.update(kw)
-    obs = jget('https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(p))['observations']
+    for k in range(3):  # FRED 偶發 500：有限次重試
+        try: obs = jget('https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(p))['observations']; break
+        except Exception:
+            if k == 2: raise
+            time.sleep(4 * (k + 1))
     return [[o['date'], float(o['value'])] for o in obs if o['value'] != '.']
 
 QUOTES = {'SP500': 'S&P 500', 'NASDAQCOM': '那斯達克', 'DJIA': '道瓊', 'NIKKEI225': '日經 225', 'DEXTAUS': '美元／台幣', 'DTWEXBGS': '美元指數（廣義）', 'DCOILWTICO': 'WTI 原油', 'VIXCLS': 'VIX', 'DGS10': '美債 10 年', 'DGS2': '美債 2 年', 'USEPUINDXD': '美國經濟政策不確定性 EPU'}
@@ -115,14 +119,27 @@ def main():
     quotes, long = {}, {}
     if FRED_KEY:
         start = (NOW - dt.timedelta(days=21)).strftime('%Y-%m-%d')
+        try: OLDQ = json.load(open('data/market.json', encoding='utf-8')).get('quotes', {})
+        except Exception: OLDQ = {}
+        try: OLDL = json.load(open('data/longrun.json', encoding='utf-8')).get('series', {})
+        except Exception: OLDL = {}
         for sid, name in QUOTES.items():
             try:
+                if sid == 'USEPUINDXD':  # 日資料雜訊大：用 30 日平均
+                    o = fred(sid, observation_start=(NOW - dt.timedelta(days=75)).strftime('%Y-%m-%d'))
+                    a, b = [x[1] for x in o[-30:]], [x[1] for x in o[-60:-30]]
+                    if a and b: quotes[sid] = {'name': name + '（30 日平均）', 'date': o[-1][0], 'v': round(sum(a) / len(a), 1), 'prev': round(sum(b) / len(b), 1)}
+                    continue
                 o = fred(sid, observation_start=start)
                 if len(o) >= 2: quotes[sid] = {'name': name, 'date': o[-1][0], 'v': o[-1][1], 'prev': o[-2][1]}
-            except Exception as e: LOG.append(f'FRED 行情 {sid} 失敗：{e}')
+            except Exception as e:
+                LOG.append(f'FRED 行情 {sid} 失敗：{e}')
+                if sid in OLDQ: quotes[sid] = dict(OLDQ[sid], stale=True)  # 保留上次有效值並標示過期
         for sid, name in LONG.items():
-            try: long[sid] = {'name': name, 'obs': fred(sid, observation_start='2000-01-01', frequency='m' if sid not in ('A191RL1Q225SBEA',) else 'q', aggregation_method='eop')}
-            except Exception as e: LOG.append(f'FRED 長期 {sid} 失敗：{e}')
+            try: long[sid] = {'name': name, 'obs': fred(sid, observation_start='2000-01-01', frequency='m' if sid not in ('A191RL1Q225SBEA',) else 'q', aggregation_method='avg' if sid in ('USEPUINDXD',) else 'eop')}
+            except Exception as e:
+                LOG.append(f'FRED 長期 {sid} 失敗：{e}')
+                if sid in OLDL: long[sid] = dict(OLDL[sid], stale=True)
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'taiex': taiex(), 'margin': margin(), 'daytrade': daytrade(), 'futures': mtx(),
            'cot': cot(), 'quotes': quotes, 'log': LOG}
     try: out['calendar'] = calendar() if FRED_KEY else []
