@@ -87,11 +87,11 @@ def fred(sid, **kw):
     obs = jget('https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(p))['observations']
     return [[o['date'], float(o['value'])] for o in obs if o['value'] != '.']
 
-QUOTES = {'SP500': 'S&P 500', 'NASDAQCOM': '那斯達克', 'DJIA': '道瓊', 'NIKKEI225': '日經 225', 'DEXTAUS': '美元／台幣', 'DTWEXBGS': '美元指數（廣義）', 'DCOILWTICO': 'WTI 原油', 'VIXCLS': 'VIX', 'DGS10': '美債 10 年', 'DGS2': '美債 2 年'}
+QUOTES = {'SP500': 'S&P 500', 'NASDAQCOM': '那斯達克', 'DJIA': '道瓊', 'NIKKEI225': '日經 225', 'DEXTAUS': '美元／台幣', 'DTWEXBGS': '美元指數（廣義）', 'DCOILWTICO': 'WTI 原油', 'VIXCLS': 'VIX', 'DGS10': '美債 10 年', 'DGS2': '美債 2 年', 'USEPUINDXD': '美國經濟政策不確定性 EPU'}
 LONG = {'NASDAQCOM': '那斯達克指數', 'SP500': 'S&P 500', 'CPIAUCSL': 'CPI 指數', 'CPILFESL': '核心 CPI 指數', 'UNRATE': '失業率', 'PAYEMS': '非農就業人數',
         'FEDFUNDS': '聯邦基金利率', 'T10Y2Y': '10Y−2Y 利差', 'T10Y3M': '10Y−3M 利差', 'BAMLH0A0HYM2': '高收益債利差', 'VIXCLS': 'VIX', 'INDPRO': '工業生產指數',
         'UMCSENT': '密大消費者信心', 'DGS10': '10 年期殖利率', 'M2SL': 'M2 貨幣供給', 'ICSA': '初領失業金', 'A191RL1Q225SBEA': '實質 GDP 年化季增率', 'PCEPILFE': '核心 PCE 指數',
-        'CFNAI': '芝加哥聯準會全國活動指數', 'CFNAIMA3': 'CFNAI 三個月平均', 'USREC': 'NBER 衰退期間', 'RSAFS': '零售銷售', 'DFEDTARU': '聯邦基金目標利率上限', 'JTSJOL': 'JOLTS 職缺', 'USALOLITONOSTSAM': 'OECD 美國領先指標'}
+        'CFNAI': '芝加哥聯準會全國活動指數', 'CFNAIMA3': 'CFNAI 三個月平均', 'USREC': 'NBER 衰退期間', 'RSAFS': '零售銷售', 'DFEDTARU': '聯邦基金目標利率上限', 'JTSJOL': 'JOLTS 職缺', 'USALOLITONOSTSAM': 'OECD 美國領先指標', 'USEPUINDXD': '經濟政策不確定性 EPU'}
 
 CAL = [('Employment Situation', '非農就業・失業率', '21:30', 'PAYEMS'), ('Consumer Price Index', 'CPI 消費者物價', '21:30', 'CPIAUCSL'),
        ('Gross Domestic Product', '實質 GDP', '21:30', 'A191RL1Q225SBEA'), ('Advance Monthly Sales for Retail', '零售銷售', '21:30', 'RSAFS'),
