@@ -9,7 +9,7 @@ concurrency: { group: data-commit, cancel-in-progress: false }
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +23,8 @@ jobs:
       - run: python market.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - run: python chips.py
+        env: { CHIPS_BACKFILL: "4" }
       - name: commit snapshot (history is append-only)
         run: |
           git config user.name "flow-radar-bot"
