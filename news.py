@@ -6,13 +6,26 @@ import json, os, re, html, datetime as dt, urllib.parse, xml.etree.ElementTree a
 from email.utils import parsedate_to_datetime
 from fetch import get, NOW
 
-QUERIES = [('台股 外資', '台股'), ('台積電', '台股'), ('AI 伺服器 供應鏈', '產業'), ('晶片 出口管制', '政策'),
+QUERIES = [('ASML DUV 中國', '產業'), ('ASML China DUV stockpile', '政策'), ('equal weight S&P 500 Nvidia', '總經'), ('Ackman market', '總經'),
+           ('台積電 ADK AI 設計', '產業'), ('公股銀行 經濟成長率 預測', '總經'), ('personal income spending BEA', '總經'), ('非紅供應鏈', '政策'),
+           ('黃仁勳 國會', '政策'), ('刑事警察局 統計', '社會'), ('台股 外資', '台股'), ('台積電', '台股'), ('AI 伺服器 供應鏈', '產業'), ('晶片 出口管制', '政策'),
            ('聯準會 利率', '總經'), ('台灣 央行', '總經'), ('川普 關稅', '政策'), ('輝達', '產業'),
            ('hyperscaler capex AI data center', '產業'), ('export controls chips China', '政策'), ('high yield credit spreads', '總經')]
 SYS = ['利率', '升息', '降息', '聯準會', 'Fed', '違約', '信用', '公司債', '流動性', '銀行', '殖利率', '融資', '斷頭', '追繳', 'VIX', 'credit', 'default', 'yield', 'spread', 'liquidity']
 STR = ['出口管制', '實體清單', '關稅', '供應鏈', '晶片', '資本支出', '產能', '中國', '算力', '先進製程', 'export', 'tariff', 'capex', 'Entity List', 'supply chain']
 BLOCK = ['Facebook', 'YouTube', 'PTT', 'Dcard', '爆料', 'Threads', 'Instagram', 'TikTok', 'shattered']
 WATCH = {'2330', '2317', '2454', '2382', '3231', '6669', '2308', '2303', '3711', '2412', '2881', '2882', '2603', '2408', '3661'}
+
+CATS = [('晶片管制', ['ASML', 'DUV', 'EUV', '出口管制', 'export control', 'BIS', '實體清單', 'Entity List', '華為', 'Huawei', '昇騰', 'Ascend', '遠端存取']),
+        ('AI 與半導體', ['輝達', 'Nvidia', 'NVDA', '台積電', 'TSMC', 'ADK', '黃仁勳', 'Jensen', '先進製程', 'HBM', '算力', 'AI 伺服器', '半導體', 'semiconductor', 'chip']),
+        ('美股結構', ['等權', 'equal weight', 'equal-weight', 'RSP', 'Ackman', '艾克曼', '費半', 'SOX', '標普', 'S&P', '那斯達克', 'Nasdaq', '美股', 'Wall Street', '華爾街']),
+        ('總經數據', ['CPI', 'PCE', '所得', 'income', 'spending', '消費', 'GDP', '經濟成長', '主計', '央行', '升息', '降息', '利率', 'PMI', '非農', '聯準會', 'Fed', '通膨', 'inflation', '殖利率', 'yield']),
+        ('供應鏈地緣', ['印度', '直航', '非紅', '供應鏈', '關稅', 'tariff', '東南亞', '越南', '新加坡', '墨西哥', 'supply chain', '川普']),
+        ('社會統計', ['刑事警察局', '嫌疑犯', '毒品', '治安', '詐騙', '警政署'])]
+def category(t):
+    for name, keys in CATS:
+        if any(k.lower() in t.lower() for k in keys): return name
+    return '其他'
 
 def classify(t):
     s = sum(k.lower() in t.lower() for k in SYS); r = sum(k.lower() in t.lower() for k in STR)
@@ -87,6 +100,7 @@ def main():
     for f, name in ((bis, 'BIS'), (twse_material, '重大訊息')):
         try: items += f()
         except Exception as e: log.append(f'{name} 失敗：{e}')
+    for it in items: it['cat'] = category(it['t'])
     seen, uniq = set(), []
     for it in sorted(items, key=lambda x: x['time'], reverse=True):
         key = re.sub(r'\W', '', it['t'])[:40]
