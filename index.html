@@ -603,8 +603,9 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
 .thermo{margin:8px 0 6px;padding-top:calc(34px + var(--lv)*26px)}
 .th-pins{position:relative;height:0}
 .th-pin{position:absolute;bottom:4px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;color:var(--ink);font:inherit;animation:pin 1s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+.th-pin::before{content:"";position:absolute;bottom:-13px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#e9dcae;box-shadow:0 0 6px rgba(243,211,140,.8);z-index:2}
 .th-pin b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px "Inter Tight",sans-serif;background:#221a4f;border:1.4px solid #e9dcae;margin-bottom:calc(var(--l)*26px);transition:.2s;position:relative;z-index:1}
-.th-pin::after{content:"";position:absolute;bottom:0;left:50%;width:1px;height:calc(var(--l)*26px + 2px);background:linear-gradient(rgba(233,220,174,.7),rgba(233,220,174,.15))}
+.th-pin::after{content:"";position:absolute;bottom:-10px;left:50%;width:1.5px;margin-left:-.75px;height:calc(var(--l)*26px + 12px);background:linear-gradient(rgba(233,220,174,.7),rgba(233,220,174,.15))}
 .th-tt{position:absolute;bottom:calc(var(--l)*26px + 30px);left:50%;transform:translate(-50%,4px);white-space:nowrap;background:rgba(24,19,58,.96);border:1px solid rgba(243,211,140,.4);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--dim);opacity:0;pointer-events:none;transition:.18s;z-index:5}
 .th-tt strong{display:block;color:#f8e7bd;font-size:13px}
 .th-pin.on b,.th-pin:hover b{background:#f3d38c;color:#1c153f;box-shadow:0 0 12px rgba(243,211,140,.8);transform:scale(1.15)}
@@ -772,6 +773,41 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
 .smi .sg.sys{color:#ffc2d6;border-color:rgba(255,158,199,.5);background:rgba(255,143,177,.1)}.smi .sg.str{color:#d6cbff;border-color:rgba(200,178,253,.5);background:rgba(200,178,253,.1)}
 .smi b{font-size:14px;line-height:1.4;min-width:0}.smi em{grid-column:2/-1;font-style:normal;font-size:11.5px;color:var(--dim)}
 @media(max-width:600px){.smi{grid-template-columns:minmax(0,1fr)}.smi-d,.smi em{grid-column:1;grid-row:auto}.smi .sg{justify-self:start}}
+.lagnote{font-size:13.5px;color:var(--dim);background:rgba(8,6,26,.45);border:1px solid var(--ln);border-left:3px solid var(--gold);border-radius:10px;padding:8px 12px;margin:-4px 0 14px;line-height:1.6}.lagnote b{color:#f8e7bd;margin-right:6px}
+.dsum-top{margin:6px 0 14px}
+.ds-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ds-h>div{display:flex;flex-direction:column;gap:2px}.ds-h b{font:700 18px "Noto Serif TC",serif}.ds-h span{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px}.ds-play{margin-left:auto}
+.m-svg{width:44px;height:44px;flex:none;overflow:visible}.m-svg.sm{width:40px;height:40px;animation:mfloat 3.2s ease-in-out infinite}
+.ds-v{font-size:16.5px;line-height:1.7;font-weight:600;margin:10px 0 12px;color:#fbf7ff}.ds-tone{display:inline-block;font-size:12px;font-weight:700;color:#1c153f;background:var(--gold);border-radius:99px;padding:1px 10px;margin-right:8px;vertical-align:2px}
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ds-s{background:rgba(8,6,26,.42);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;transition:background .2s,border-color .2s}.ds-s:hover{background:rgba(40,32,90,.5);border-color:rgba(243,211,140,.3)}
+.ds-s h4{margin:0 0 4px;font-size:14.5px;line-height:1.4}.ds-s h4 i{display:block;font-style:normal;font-size:11px;color:var(--gold);letter-spacing:.06em;margin-bottom:2px}
+.ds-s.dx1 h4 i{color:#ffb6cc}.ds-s.dx2 h4 i{color:#a9c8ff}.ds-s p{font-size:13.5px;color:var(--dim);margin:0 0 6px;line-height:1.6}
+.ds-s ul{margin:0;padding:0;list-style:none}.ds-s li{font-size:13.5px;line-height:1.55;padding:3px 0 3px 14px;position:relative}.ds-s li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;transform:rotate(45deg);background:var(--gold)}
+.ds-s.dx1 li::before{background:#ffb6cc}.ds-s.dx2 li::before{background:#a9c8ff}
+.mascot-fab{position:fixed;right:18px;bottom:18px;z-index:40;border:0;background:none;padding:0;display:flex;align-items:center;gap:6px;cursor:pointer}
+.mascot-fab .m-svg{width:64px;height:64px;filter:drop-shadow(0 6px 14px rgba(120,90,220,.55));animation:mfloat 3.2s ease-in-out infinite}
+.m-bub{font-size:12.5px;font-weight:600;color:#1c153f;background:linear-gradient(90deg,#fff0c8,#ffd3e2);border-radius:99px 99px 4px 99px;padding:5px 11px;box-shadow:0 4px 12px rgba(0,0,0,.3);opacity:0;transform:translateX(8px);transition:.25s}
+.mascot-fab:hover .m-bub,.mascot-fab:focus-visible .m-bub{opacity:1;transform:none}
+@keyframes mfloat{50%{transform:translateY(-5px) rotate(-3deg)}}
+.m-spark{animation:mspk 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.m-spark.s2{animation-delay:-1s}@keyframes mspk{50%{opacity:.2;transform:scale(.5)}}
+.m-eyes{animation:mblink 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes mblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mascot-stage{position:fixed;inset:0;z-index:60;background:rgba(8,6,24,.66);backdrop-filter:blur(6px);display:grid;place-items:end center;padding:16px}
+.mascot-stage[hidden]{display:none}
+.ms-card{width:min(640px,100%);background:linear-gradient(160deg,rgba(54,44,116,.97),rgba(24,19,60,.98));border:1px solid rgba(243,211,140,.4);border-radius:22px;padding:16px 18px 12px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:msin .45s cubic-bezier(.3,1.3,.5,1)}
+@keyframes msin{from{transform:translateY(30px);opacity:0}}
+.ms-x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--dim);font-size:24px;cursor:pointer;width:36px;height:36px;border-radius:50%}.ms-x:hover{color:#f8e7bd;background:rgba(243,211,140,.1)}
+.ms-top{display:flex;align-items:center;gap:12px}.m-svg.big{width:86px;height:86px;animation:mfloat 3.2s ease-in-out infinite}
+.m-svg.talk{animation:mtalk .45s ease-in-out 3,mfloat 3.2s ease-in-out 1.4s infinite}@keyframes mtalk{50%{transform:scale(1.08,.94)}}
+.ms-head b{display:block;font:700 18px "Noto Serif TC",serif}.ms-head span{font-size:12.5px;color:var(--dim)}
+.ms-bubble{position:relative;margin-top:10px;background:rgba(10,8,32,.6);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;min-height:190px}
+.ms-bubble::before{content:"";position:absolute;left:34px;top:-8px;width:14px;height:14px;background:rgba(14,11,38,1);border-left:1px solid var(--ln);border-top:1px solid var(--ln);transform:rotate(45deg)}
+.ms-tag{font-size:12px;color:var(--gold);font-weight:700}.ms-bubble h3{margin:4px 0 6px;font:700 19px/1.4 "Noto Serif TC",serif}
+.ms-bubble p{font-size:15px;line-height:1.75;margin:0 0 6px;min-height:1.75em}
+.ms-bubble ul{margin:0;padding:0;list-style:none}.ms-bubble li{font-size:14.5px;line-height:1.6;padding:4px 0 4px 16px;position:relative;animation:lfade .4s both}.ms-bubble li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:11px;top:6px}
+@keyframes lfade{from{opacity:0;transform:translateX(-6px)}}
+.ms-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.ms-dots{display:flex;gap:6px}.ms-dots i{width:8px;height:8px;border-radius:50%;background:rgba(246,242,255,.2)}.ms-dots i.on{background:var(--gold);box-shadow:0 0 8px rgba(243,211,140,.8)}
+.ms-foot{font-size:11.5px;color:var(--dim);text-align:center;margin:8px 0 0}
+@media(max-width:600px){.mascot-fab{right:10px;bottom:10px}.mascot-fab .m-svg{width:54px;height:54px}.ms-bubble{min-height:240px}.ds-play{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -892,12 +928,14 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
   <h1 class="vh"><span class="mktName">台股</span>週期與位階</h1><p class="sub">分析師先問兩件事：現在在週期的哪裡？價格在歷史的哪個位置？</p>
   <div class="panel sheet"><div class="ph"><h2>週期定位：短・中・長</h2></div><p class="n">金線＝已走過的路徑，菱形＝目前位置｜依時間尺度分三層，每層給出綜合判讀</p><div id="hzWrap"></div></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>市場位階溫度計</h2></div><p class="n">溫度計：越右代表越貴、越過熱｜表格：指標本身在近 10 年的百分位</p><div id="posSum"></div><div class="scroll"><table id="posT" class="post"></table></div></div>
+  <div class="panel sheet dsum-p" style="margin-top:16px"><div class="dsum" data-sum></div></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>季節性</h2></div><p class="n">近 10 年各月份指數平均報酬，框線為本月</p><div class="season stag" id="season"></div></div>
 </section>
 <section data-view="macro" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>總經儀表</h1><p class="sub">景氣在哪個階段、利率與通膨往哪走，決定資金願不願意冒險。</p>
+  <div class="lagnote"><b>為什麼有些數據還是 10 月？</b>月資料都有公布時差：11 月 PMI 已於 12/1 公布並更新；11 月 CPI、出口要到 12 月上旬，景氣對策信號約 12 月下旬才出爐。每張卡片的「資料期間」就是該數字所屬月份。</div>
   <div class="panel sheet"><div class="ph"><h2>景氣象限：成長 × 通膨</h2></div><p class="n">美林投資時鐘：橫軸成長動能、縱軸通膨動能，四個象限對應不同的資產表現</p>
-   <div class="clockwrap"><svg id="bizClock" class="isosvg" viewBox="0 0 460 340" role="img" aria-label="景氣象限圖"></svg><div id="clockNote" class="note"></div></div></div>
+   <div class="dsum dsum-top" data-sum></div><div class="clockwrap"><svg id="bizClock" class="isosvg" viewBox="0 0 460 340" role="img" aria-label="景氣象限圖"></svg><div id="clockNote" class="note"></div></div></div>
   <div class="mgrid stag" id="macroGrid"></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>各國總經對照</h2></div><p class="n">事後實質利率＝政策利率 − 最新 CPI 年增（非以通膨預期計算的事前實質利率；為負不必然代表寬鬆）｜資料不足＝未查得最新官方數據｜查證至 2026/12/1</p><div class="scroll"><table id="cmp"></table></div></div>
 </section>
@@ -981,6 +1019,17 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
    <div class="panel sheet game acmain"><canvas id="academyFx" class="fxc" aria-hidden="true"></canvas><div class="lesson" id="lesson"></div></div></div>
 </section>
 </main>
+<button type="button" class="mascot-fab" id="mascotFab" aria-label="打開星盤小助手今日總結"><span class="m-bub">今日總結</span><svg viewBox="0 0 80 80" class="m-svg" aria-hidden="true"><use href="#mascotSym"/></svg></button>
+<div class="mascot-stage" id="mascotStage" hidden role="dialog" aria-label="星盤小助手今日總結"><div class="ms-card"><button type="button" class="ms-x" aria-label="關閉">×</button>
+ <div class="ms-top"><svg viewBox="0 0 80 80" class="m-svg big" id="msChar" aria-hidden="true"><use href="#mascotSym"/></svg><div class="ms-head"><b>星盤小助手・今日總結</b><span id="msDate"></span></div></div>
+ <div class="ms-bubble"><div class="ms-tag" id="msTag"></div><h3 id="msTitle"></h3><p id="msText"></p><ul id="msPts"></ul></div>
+ <div class="ms-nav"><button type="button" class="btn" id="msPrev">← 上一則</button><div class="ms-dots" id="msDots"></div><button type="button" class="btn" id="msNext">下一則 →</button></div>
+ <p class="ms-foot">研究判讀（D 類）・依當日已公布資料整理，非投資建議</p></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mHolo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cfe0ff"/><stop offset=".45" stop-color="#e5d6ff"/><stop offset=".75" stop-color="#ffd3e2"/><stop offset="1" stop-color="#fff0c8"/></linearGradient><radialGradient id="mGlow"><stop stop-color="#fff4d8" stop-opacity=".8"/><stop offset="1" stop-color="#c8b2fd" stop-opacity="0"/></radialGradient>
+ <symbol id="mascotSym" viewBox="0 0 80 80"><circle cx="40" cy="42" r="34" fill="url(#mGlow)"/><path class="m-body" d="M40 6 Q45 34 72 42 Q45 50 40 76 Q35 50 8 42 Q35 34 40 6Z" fill="url(#mHolo)" stroke="#fff" stroke-width="1.4"/><path d="M40 14 Q42 34 58 40" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ <g class="m-eyes"><ellipse cx="33.5" cy="43" rx="2.6" ry="3.4" fill="#2a1f55"/><ellipse cx="46.5" cy="43" rx="2.6" ry="3.4" fill="#2a1f55"/><circle cx="34.4" cy="41.8" r=".9" fill="#fff"/><circle cx="47.4" cy="41.8" r=".9" fill="#fff"/></g>
+ <ellipse cx="29" cy="49" rx="3" ry="1.6" fill="#ff9ec7" opacity=".7"/><ellipse cx="51" cy="49" rx="3" ry="1.6" fill="#ff9ec7" opacity=".7"/><path d="M37.5 49.5 Q40 52 42.5 49.5" stroke="#2a1f55" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ <path d="M64 14 l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#fff4d8" class="m-spark"/><path d="M14 22 l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#ffd3e2" class="m-spark s2"/></symbol></defs></svg>
 <div class="toast" id="toast" role="status"></div><div class="pop" id="pop" role="dialog" aria-label="指標說明" hidden></div>
 <div class="dlgw" id="dlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-label="資料健檢"><button type="button" class="dlg-x" aria-label="關閉">×</button><div id="dlgBody"></div></div></div>
 <div class="dlgw cmdw" id="cmd" hidden><div class="dlg cmdbox" role="dialog" aria-modal="true" aria-label="搜尋"><input id="cmdIn" type="search" placeholder="搜尋分頁、指標或指令…" autocomplete="off"><ul id="cmdL"></ul><p class="n">↑↓ 選擇・Enter 開啟・Esc 關閉</p></div></div>
@@ -1048,8 +1097,8 @@ const MK={
    ind:[
     {k:'景氣對策信號',v:'41 分',prev:'40 分',tr:[33,35,37,38,40,41],st:'紅燈・連 10 紅',c:1,pr:97,z:2.1,nx:'每月下旬',src:'國發會',asof:'2026/9',real:1,what:'國發會用 9 項指標打分（9–45 分）。38 分以上為紅燈，代表景氣熱絡。',imp:'紅燈期間企業獲利佳、外資偏愛電子股；但長期紅燈也代表景氣過熱、後續基期偏高。'},
     {k:'出口年增率',v:'+58.9%',prev:'+60.9%',tr:[31,38,45,52,60.9,58.9],st:'連 36 紅',c:1,pr:99,z:2.8,nx:'每月 7–9 日',src:'財政部',asof:'2026/10',real:1,what:'海關出口金額比去年同月的成長幅度，是台灣景氣最直接的溫度計。',imp:'出口年增創高，電子供應鏈營收與外資買盤通常同步；高基期效應出現後，年增率會開始回落。'},
-    {k:'製造業 PMI',v:'62.5',prev:'63.4',tr:[55.1,57.8,59.6,62.5,63.4,62.5],st:'擴張趨緩',c:1,pr:95,z:1.9,nx:'每月 1 日',src:'中華經濟研究院',asof:'2026/10',real:1,what:'採購經理人指數，50 以上代表擴張、以下代表收縮。',imp:'仍在高檔擴張，但新訂單連 2 月放緩，代表動能可能見頂。'},
-    {k:'非製造業 NMI',v:'55.4',prev:'56.9',tr:[52.1,53.6,55.2,56.4,56.9,55.4],st:'擴張',c:1,pr:80,z:1.0,nx:'每月 1 日',src:'中華經濟研究院',asof:'2026/10',real:1,what:'服務業版的 PMI，反映內需、零售、餐飲與金融等服務業景氣。',imp:'服務業持續擴張代表內需穩健，消費、零售、觀光類股較有支撐。'},
+    {k:'製造業 PMI',v:'58.6',prev:'62.5',tr:[57.8,59.6,62.5,63.4,62.5,58.6],st:'擴張趨緩',c:1,pr:90,z:1.5,nx:'2027/1/4 前後',src:'中華經濟研究院',asof:'2026/11（12/1 公布）',real:1,what:'採購經理人指數，50 以上代表擴張、以下代表收縮。',imp:'連 14 個月擴張但為 4 月以來最慢；新增訂單 56.6（−6.6）、電子業新訂單降至 50.0 持平、未來六個月展望 55.2 創今年新低，動能明顯降溫。'},
+    {k:'非製造業 NMI',v:'55.3',prev:'55.4',tr:[53.6,55.2,56.4,56.9,55.4,55.3],st:'擴張',c:1,pr:78,z:.9,nx:'2027/1/4 前後',src:'中華經濟研究院',asof:'2026/11（12/1 公布）',real:1,what:'服務業版的 PMI，反映內需、零售、餐飲與金融等服務業景氣。',imp:'服務業持續擴張代表內需穩健，消費、零售、觀光類股較有支撐。'},
     {k:'CPI 年增率',v:'2.33%',prev:'2.74%',tr:[1.6,1.8,2.1,2.4,2.74,2.33],st:'偏高',c:1,pr:72,z:.8,nx:'每月 5 日前後',src:'主計總處',asof:'2026/10',real:1,what:'消費者物價指數，衡量通膨；2% 是台灣常用的通膨警戒線。',imp:'連 6 個月高於 2%，主因油價與外食；央行升息壓力上升，但目前仍選擇觀察。'},
     {k:'核心 CPI',v:'2.23%',prev:'—',tr:[1.8,1.9,2.0,2.1,2.2,2.23],st:'偏高',c:1,pr:70,z:.7,nx:'每月 5 日前後',src:'主計總處',asof:'2026/10',real:1,what:'扣除蔬果與能源後的物價，反映較長期、較黏著的通膨。',imp:'核心通膨也高於 2%，代表物價上漲不只是油價暫時推升。'},
     {k:'央行重貼現率',v:'2.000%',prev:'2.000%',tr:[2,2,2,2,2,2],st:'連 10 凍',c:0,pr:62,z:.3,nx:'12 月理監事會',src:'中央銀行',asof:'2026/9/17',real:1,what:'央行借錢給銀行的利率，也就是台灣的基準利率。',imp:'台灣未跟進美國升息，台美利差擴大；若央行轉向升息，高本益比成長股壓力最大。'},
@@ -1080,7 +1129,7 @@ const MK={
     {k:'ISM 製造業 PMI',v:'55.5',prev:'54.5',tr:[50.6,52.0,53.1,53.8,54.5,55.5],st:'擴張',c:1,pr:86,z:1.3,nx:'12/1',src:'ISM',asof:'2026/10',real:1,what:'50 以上擴張、以下收縮，是美國製造業的溫度計。',imp:'連 10 個月擴張，工業、原物料與半導體設備類股受惠。'},
     {k:'ISM 服務業 PMI',v:'54.5',prev:'54.9',tr:[51.4,48.8,51.5,54.9,54.9,54.5],st:'擴張',c:1,pr:74,z:.7,nx:'12/3',src:'ISM',asof:'2026/10',real:1,what:'服務業採購經理人指數，服務業占美國經濟七成以上。',imp:'服務業穩健擴張，消費與就業有支撐；價格分項是通膨的重要線索。'},
     {k:'聯邦基金利率',v:'3.75–4.00%',prev:'3.50–3.75%',tr:[3.63,3.63,3.63,3.63,3.63,3.88],st:'升息',c:1,pr:64,z:.4,nx:'12/8–9 FOMC',src:'聯準會',asof:'2026/9/16',real:1,what:'聯準會設定的銀行間隔夜利率，是全球資金成本的錨。',imp:'升息推高資金成本，高本益比成長股與新興市場承壓，美元偏強。'},
-    {k:'10Y − 2Y 利差',v:'+0.26%',prev:'+0.35%（11/6）',tr:[.35,.28,.27,.26],st:'正斜率・收窄',c:0,pr:45,z:-.1,nx:'每日（美國財政部）',src:'US Treasury 每日殖利率；FRED T10Y2Y',asof:'2026/11/19（10Y 5.085%、2Y 4.826%）',real:1,what:'長天期減短天期殖利率。為負稱「倒掛」，歷史上常領先衰退 6–18 個月。',imp:'倒掛後轉正常出現在景氣轉折期，需搭配就業與 PMI 一起判讀。'}]},
+    {k:'10Y − 2Y 利差',v:'+0.19%',prev:'+0.26%（11/19）',tr:[.35,.28,.27,.26,.19],st:'正斜率・收窄',c:0,pr:40,z:-.3,nx:'每日（美國財政部，自動擷取）',src:'US Treasury 每日殖利率（GitHub Actions 擷取）',asof:'2026/11/30（10Y 4.93%、2Y 4.74%）',real:1,what:'長天期減短天期殖利率。為負稱「倒掛」，歷史上常領先衰退 6–18 個月。',imp:'倒掛後轉正常出現在景氣轉折期，需搭配就業與 PMI 一起判讀。'}]},
   whale:{axis:'機構持股比',sum:[['S&P 500 機構持股比','80.3%','▲ 0.4 pp'],['暗池成交占比','47.6%','近 20 日均 45.9%'],['大額選擇權異動','38 筆','看多 26／看空 12']],
    list:[{n:'NVIDIA',c:'NVDA',b:66.2,d:.84,net:41.2},{n:'Microsoft',c:'MSFT',b:73.9,d:.22,net:12.6},{n:'Apple',c:'AAPL',b:62.1,d:-.35,net:-8.4},{n:'Amazon',c:'AMZN',b:64.8,d:.41,net:9.7},{n:'Meta',c:'META',b:79.5,d:.18,net:5.1},{n:'Broadcom',c:'AVGO',b:77.4,d:.66,net:10.8},{n:'Tesla',c:'TSLA',b:47.3,d:-.72,net:-11.5},{n:'Exxon',c:'XOM',b:63.6,d:-.48,net:-6.9}]},
   retail:{g:64,hist:[['1 週前',61],['1 個月前',55],['3 個月前',43]],items:[['AAII 看多比例','41.2%','▲ 3.5 pp','美國散戶投資人協會每週調查，長期平均約 37.5%。',63,'AAII 官網'],['CNN 恐懼貪婪指數','67','貪婪','由 7 項市場指標合成的情緒分數，0 極度恐懼、100 極度貪婪。',72,'CNN Business'],['散戶週淨買入','+38.4 億美元','連 6 週買超','散戶透過券商的淨買入金額，反映散戶追價意願。',85,'券商公開報告'],['槓桿 ETF 資金流入','+12.6 億美元','▲ 41%','2–3 倍槓桿 ETF 流入，代表散戶槓桿與投機熱度。',92,'ETF 發行商資金流'],['Put/Call 比','0.82','▼ 0.06','賣權 ÷ 買權成交量。偏低代表樂觀，極低常是過熱訊號。',18,'CBOE'],['小單買權成交占比','46%','▲ 3 pp','10 口以下的小額買權交易占比，是散戶投機的指標。',88,'OCC／CBOE'],['FINRA 融資餘額','8,826 億美元','▲ 1.9%','券商借給投資人買股的總額，創高代表槓桿偏高。',97,'FINRA'],['0DTE 選擇權占比','58%','▲ 2 pp','當天到期選擇權占比，越高代表短線賭博式交易越多。',94,'CBOE']]},
@@ -1984,7 +2033,7 @@ function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='flow';
   if(v==='macro')renderMacro();if(v==='whale')renderWhale();if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig()}if(v==='academy')renderAcademy();if(v==='cycle')renderCycle();if(v==='trump')renderTrump();if(v==='cb')renderCB();if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report')renderReport();
   document.querySelectorAll('[data-view="'+v+'"] .reveal').forEach(el=>el.classList.add('in'));scrollTo({top:0})}
 addEventListener('hashchange',route);
-function setMarket(m){MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
+function setMarket(m){setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
   document.querySelectorAll('.mkt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   document.querySelectorAll('.unitT').forEach(e=>e.textContent=D.flowUnit);$('m20').textContent=D.main20;$('gHome').textContent='定位'+D.home;
   document.querySelectorAll('.mktName').forEach(e=>e.textContent=D.label);
@@ -2134,6 +2183,42 @@ $('sfQ').addEventListener('input',e=>{SF.q=e.target.value.trim().toLowerCase();r
 function renderSigMini(){const el=$('sigMini');if(!el)return;el.innerHTML=[...SIGS].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6).map(x=>{const [kn,kc]=SK[x.k];return `<li><a class="smi ${kc}" href="#risk" data-t="${esc(x.t)}"><span class="smi-d">${x.d.slice(5).replace('-','/')}</span><span class="sg kt ${kc}">${kc==='sys'?'◆':'▲'} ${kn}</span><b>${esc(x.t)}</b><em>${esc(x.c)}・${esc(x.ty)}</em></a></li>`}).join('')}
 renderSigMini();
 $('sigMini').addEventListener('click',e=>{const a=e.target.closest('.smi');if(!a)return;SF.q=a.dataset.t.slice(0,8).toLowerCase();setTimeout(()=>{const q=$('sfQ');if(q){q.value=SF.q;renderSig();const li=document.querySelector('#sigList .sig');if(li){li.classList.add('open');li.scrollIntoView({block:'center',behavior:'smooth'})}}},350)});
+/* ---------- 今日總結（分析師判讀）＋ 星盤小助手 ---------- */
+const DSUM={date:'2026/12/01',mk:{
+ tw:{verdict:'景氣擴張後期・動能降溫；資金由內資撐盤，壓力集中在股市、尚未傳導到信用市場',tone:'中性偏謹慎',
+  sections:[
+   {tag:'結論',t:'擴張還在，但「踩油門」的階段過了',x:'台灣製造業仍在擴張區，但領先指標同步轉弱；股市位階偏高、內資接手外資。總體環境判為「擴張後期」：不是衰退訊號，而是報酬與風險比開始變差。',p:['製造業 PMI 58.6（前值 62.5），連 14 月擴張但為 4 月以來最慢','新增訂單 56.6（−6.6），電子業新訂單降到 50.0 持平','未來六個月展望 55.2，創今年新低']},
+   {tag:'支持證據',t:'為什麼還不是轉空',x:'需求沒有消失，只是成長變慢；信用與金融壓力指標仍平穩，股市回檔目前屬於評價修正。',p:['PMI、NMI 仍明顯高於 50（58.6／55.3）','美國高收益債利差 3.68%（11/27），未見信用壓力','聖路易金融壓力指數 −0.07（11/20），低於 0 代表壓力低於歷史平均','12/1 三大法人合計買超 257 億元，投信 +238 億撐盤']},
+   {tag:'反對證據',t:'需要擔心的地方',x:'領先指標比同時指標先轉弱，加上 AI 供應鏈出現結構性變數，位階又偏高，容錯空間變小。',p:['電子業新訂單持平、客戶存貨連 3 個月偏高（50.2）','原物料價格指數 75、交期 65，成本壓力未退','外資 12/1 僅買超 17 億元，主力買盤是投信','美國遠端存取新規、雲端大廠支出不再上修（見風險訊號）','VIX 23.81（11/27）高於長期均值，股市波動仍大']},
+   {tag:'何時會判斷錯',t:'這個判讀的失效條件',x:'以下情況出現時，應重新評估「擴張後期」的判斷。',p:['偏多失效：12 月 PMI 新訂單跌破 52、外銷訂單轉負','偏空失效：新訂單回升到 60 以上、外資連續回補','信用傳導：高收益債利差升破 4.5%、金融壓力指數轉正']},
+   {tag:'接下來觀察',t:'這週到月中的關鍵',x:'月資料有公布時差，12 月上旬會補上 11 月的通膨與出口。',p:['12 月上旬：台灣 11 月 CPI、出口與外銷訂單','美國 11 月 ISM 製造業（美東 12/1 公布）','12 月中：Fed 與台灣央行利率決策','Oracle 12 月中財報：AI 算力需求是否降溫']}]},
+ us:{verdict:'利率高原期・殖利率曲線正斜率收窄；信用平穩，風險集中在 AI 資本支出與估值',tone:'中性',
+  sections:[
+   {tag:'結論',t:'高利率還沒有壓垮經濟，但估值的緩衝變薄',x:'就業與信用仍穩，壓力主要反映在股市波動與 AI 投資預期。',p:['10 年期 4.93%、2 年期 4.74%，10Y−2Y +0.19%（11/30）','初領失業金 18.9 萬人（11/21），就業仍緊','VIX 23.81（11/27）']},
+   {tag:'支持證據',t:'信用與金融條件仍平穩',x:'系統性風險指標沒有同步惡化。',p:['高收益債利差 3.68%（11/27）','聖路易金融壓力指數 −0.07（11/20）']},
+   {tag:'反對證據',t:'結構性壓力在累積',x:'AI 投資鏈出現融資與需求兩端的雜音。',p:['分析師不再上修雲端大廠資本支出','CoreWeave 轉向預付款與合約抵押借款','OpenAI 募資約達目標一半']},
+   {tag:'何時會判斷錯',t:'失效條件',x:'',p:['高收益債利差升破 4.5% 或金融壓力指數轉正','初領失業金連續 4 週高於 25 萬人','10Y−2Y 再度轉負']},
+   {tag:'接下來觀察',t:'關鍵日程',x:'',p:['11 月 ISM 製造業、非農就業','12 月 FOMC 利率決策','Oracle 財報']}]}}};
+function renderDSum(){const M=DSUM.mk[MKT]||DSUM.mk.tw;document.querySelectorAll('[data-sum]').forEach(el=>{
+  el.innerHTML=`<div class="ds-h"><svg viewBox="0 0 80 80" class="m-svg sm"><use href="#mascotSym"/></svg><div><b>今日總結｜分析師判讀</b><span>${DSUM.date}・${MKT==='tw'?'台股':'美股'}・${stChip('D')}</span></div><button type="button" class="btn ds-play">▶ 播放小助手解說</button></div>
+   <p class="ds-v"><span class="ds-tone">${esc(M.tone)}</span>${esc(M.verdict)}</p>
+   <div class="ds-grid">${M.sections.map((x,i)=>`<section class="ds-s dx${i}"><h4><i>${esc(x.tag)}</i>${esc(x.t)}</h4>${x.x?`<p>${esc(x.x)}</p>`:''}<ul>${x.p.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></section>`).join('')}</div>`})}
+renderDSum();
+document.addEventListener('click',e=>{if(e.target.closest('.ds-play'))openMascot()});
+let msI=0,msTimer=null;
+function msShow(i){const M=DSUM.mk[MKT]||DSUM.mk.tw,S=M.sections;msI=(i+S.length)%S.length;const x=S[msI];
+  $('msDate').textContent=`${DSUM.date}・${MKT==='tw'?'台股':'美股'}・${M.tone}`;$('msTag').textContent=`${msI+1}/${S.length}　${x.tag}`;$('msTitle').textContent=x.t;
+  $('msDots').innerHTML=S.map((_,k)=>`<i class="${k===msI?'on':''}"></i>`).join('');
+  const ch=$('msChar');ch.classList.remove('talk');void ch.getBoundingClientRect();ch.classList.add('talk');
+  const txt=$('msText'),ul=$('msPts');ul.innerHTML='';clearInterval(msTimer);let n=0;const full=x.x||'';txt.textContent='';
+  const done=()=>{ul.innerHTML=x.p.map((z,k)=>`<li style="animation-delay:${k*.12}s">${esc(z)}</li>`).join('')};
+  if(reduce||!full){txt.textContent=full;done();return}
+  msTimer=setInterval(()=>{n+=2;txt.textContent=full.slice(0,n);if(n>=full.length){clearInterval(msTimer);done()}},28)}
+function openMascot(){$('mascotStage').hidden=false;msShow(0);$('msNext').focus()}
+function closeMascot(){$('mascotStage').hidden=true;clearInterval(msTimer)}
+$('mascotFab').addEventListener('click',openMascot);$('msNext').addEventListener('click',()=>msShow(msI+1));$('msPrev').addEventListener('click',()=>msShow(msI-1));
+$('mascotStage').addEventListener('click',e=>{if(e.target.id==='mascotStage'||e.target.closest('.ms-x'))closeMascot()});
+addEventListener('keydown',e=>{if($('mascotStage').hidden)return;if(e.key==='Escape')closeMascot();if(e.key==='ArrowRight')msShow(msI+1);if(e.key==='ArrowLeft')msShow(msI-1)});
 /* ---------- crystal cursor star trail ---------- */
 if(matchMedia('(pointer:fine)').matches&&!reduce){const tr={cv:document.getElementById('trail'),ps:[],run:false,h:0};setup(tr);addEventListener('resize',()=>setup(tr));
   let lx=0,ly=0;
