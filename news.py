@@ -52,8 +52,34 @@ def twse_material():
         out.append({'t': title, 'url': 'https://mops.twse.com.tw/mops/web/t05sr01_1', 'src': '公開資訊觀測站', 'time': iso, 'topic': '台股', 'type': '公司公告', 'k': classify(title)})
     return out
 
+CNYES = [('tw_stock', '台股'), ('wd_stock', '總經'), ('tw_macro', '總經')]
+def cnyes():
+    out = []
+    for cat, topic in CNYES:
+        j = json.loads(get(f'https://api.cnyes.com/media/api/v1/newslist/category/{cat}?limit=30'))
+        for d in (j.get('items') or {}).get('data', []):
+            t = html.unescape(d.get('title', ''))
+            img = ((d.get('coverSrc') or {}).get('m') or (d.get('coverSrc') or {}).get('l') or {}).get('src')
+            out.append({'t': t, 'url': f"https://news.cnyes.com/news/id/{d['newsId']}", 'src': '鉅亨網', 'img': img,
+                        'time': dt.datetime.fromtimestamp(d['publishAt'], dt.timezone(dt.timedelta(hours=8))).isoformat(timespec='minutes'),
+                        'topic': topic, 'type': '新聞報導', 'k': classify(t)})
+    return out
+
+OG = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*content=["\']([^"\']+)', re.I)
+OG2 = re.compile(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)', re.I)
+def og_image(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; flow-radar/1.0)'})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        if 'news.google.com' in r.geturl(): return None
+        h = r.read(250000).decode('utf-8', 'ignore')
+    m = OG.search(h) or OG2.search(h)
+    return html.unescape(m.group(1)) if m and m.group(1).startswith('http') else None
+
 def main():
     items, log = [], []
+    try: items += cnyes()
+    except Exception as e: log.append(f'鉅亨網失敗：{e}')
     for q, topic in QUERIES:
         try: items += gnews(q, topic)
         except Exception as e: log.append(f'Google News「{q}」失敗：{e}')
@@ -65,6 +91,18 @@ def main():
         key = re.sub(r'\W', '', it['t'])[:40]
         if key in seen: continue
         seen.add(key); uniq.append(it)
+    # 新聞原始配圖：沿用上次結果，再為最新、尚無配圖的直連新聞抓 og:image（Google News 轉址連結無法取得，維持無圖）
+    old = {}
+    try: old = {x['url']: x.get('img') for x in json.load(open('data/news.json', encoding='utf-8'))['items']}
+    except Exception: pass
+    tries = 0
+    for it in uniq[:200]:
+        if it.get('img'): continue
+        if it['url'] in old and old[it['url']] is not None: it['img'] = old[it['url']]; continue
+        if 'news.google.com' in it['url'] or 'mops.twse' in it['url'] or tries >= 40: continue
+        tries += 1
+        try: it['img'] = og_image(it['url'])
+        except Exception: it['img'] = None
     os.makedirs('data/news_archive', exist_ok=True)
     json.dump({'generated_at': NOW.isoformat(timespec='minutes'), 'items': uniq[:200], 'log': log,
                'note': '分類為關鍵字自動判斷，未經人工確認'}, open('data/news.json', 'w', encoding='utf-8'), ensure_ascii=False)
