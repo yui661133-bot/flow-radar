@@ -1031,6 +1031,24 @@ select option{background:#1e1850;color:#f6f2ff}
 .ic-t{width:100%;border-collapse:collapse;font-size:12.5px}.ic-t th,.ic-t td{padding:6px 6px;text-align:left;border-top:1px solid rgba(200,178,253,.08);line-height:1.5}.ic-t thead th{color:#f3d38c;border-top:0}.ic-t tbody th{color:var(--dim);font-weight:500;white-space:nowrap}
 .ic-why{font-size:14px;line-height:1.75;color:#e9e3fa;background:rgba(243,211,140,.07);border-radius:10px;padding:10px 12px}.ic-why b{display:block;color:#f3d38c;font-size:12.5px;margin-bottom:2px}
 .ic-s{font-size:11.5px;color:var(--dim)}
+.ic{box-shadow:none!important}.ic-c{display:inline-flex;align-items:center;gap:7px;color:#e6dcff!important}
+.chrate.good,.chrate.warn,.chrate.risk{box-shadow:none}
+.cdot{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none;background:#c8b2fd}.cdot.c0{background:#8cb9ff}.cdot.c1{background:#ff9ec7}.cdot.c2{background:#f3d38c}.cdot.c3{background:#9fe7c4}.cdot.c4{background:#c8b2fd}.cdot.c5{background:#8f89b8}
+.ncat{display:inline-flex;align-items:center;gap:6px}
+.reader{position:fixed;inset:0;z-index:70;background:rgba(8,6,24,.7);backdrop-filter:blur(6px);display:flex;justify-content:flex-end}.reader[hidden]{display:none}
+.rd-card{position:relative;width:min(680px,100%);height:100%;background:linear-gradient(170deg,#2b2368,#171236);box-shadow:-20px 0 60px rgba(0,0,0,.5);animation:rdin .3s ease both}
+@keyframes rdin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.rd-x0{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f6f2ff;font-size:24px;cursor:pointer;z-index:2}
+.rd-body{height:100%;overflow-y:auto;padding:26px clamp(18px,4vw,40px) 40px}
+.rd-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:#e6dcff;padding-right:50px}.rd-h time{color:var(--dim)}
+.rd-t{font:700 clamp(22px,3vw,28px)/1.5 "Noto Serif TC",serif;color:#fff6e2;margin:12px 0 16px}
+.rd-img{width:100%;border-radius:14px;display:block;aspect-ratio:16/9;object-fit:cover;background:#1b1546}.rd-cr{display:block;font-size:11.5px;color:var(--dim);margin:6px 0 0}
+.rd-sum{font-size:16.5px;line-height:1.95;color:#ebe6fa;margin:16px 0 18px}
+.rd-act{display:flex;flex-wrap:wrap;gap:10px}.rd-act .btn{display:inline-flex;align-items:center;text-decoration:none}.rd-go{background:rgba(243,211,140,.2)!important;color:#fff2d0}
+.rd-s{font:700 16px "Noto Serif TC",serif;color:#f3d38c;margin:26px 0 8px}
+.rd-l{list-style:none;margin:0;padding:0}.rd-l li{padding:10px 0;border-top:1px solid rgba(200,178,253,.08)}.rd-l a{color:#efeaff;text-decoration:none;font-size:15px;line-height:1.6}.rd-l a:hover{color:#f8e7bd}.rd-l span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.rd-x{display:flex;flex-wrap:wrap;gap:8px}.rd-x a{font-size:13.5px;color:#e6dcff;text-decoration:none;background:rgba(255,255,255,.06);padding:8px 14px;border-radius:99px}.rd-x a:hover{background:rgba(255,255,255,.12)}
+.rd-note{font-size:12px;color:var(--dim);margin-top:26px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1262,6 +1280,7 @@ select option{background:#1e1850;color:#f6f2ff}
 </section>
 </main>
 <button type="button" class="mascot-fab" id="mascotFab" aria-label="打開星盤小助手今日總結"><span class="m-bub">今日總結</span><svg viewBox="0 0 80 80" class="m-svg" aria-hidden="true"><use href="#mascotSym"/></svg></button>
+<div class="reader" id="reader" hidden role="dialog" aria-label="新聞閱讀"><div class="rd-card"><button type="button" class="rd-x0" aria-label="關閉">×</button><div id="rdBody" class="rd-body"></div></div></div>
 <div class="mascot-stage" id="mascotStage" hidden role="dialog" aria-label="星盤小助手今日總結"><div class="ms-card"><button type="button" class="ms-x" aria-label="關閉">×</button>
  <div class="ms-top"><svg viewBox="0 0 80 80" class="m-svg big" id="msChar" aria-hidden="true"><use href="#mascotSym"/></svg><div class="ms-head"><b>星盤小助手・今日總結</b><span id="msDate"></span></div></div>
  <div class="ms-book"><div class="ms-art" id="msArt"></div><div class="ms-bubble"><div class="ms-tag" id="msTag"></div><h3 id="msTitle"></h3><p id="msText"></p><ul id="msPts"></ul></div></div>
@@ -2638,7 +2657,7 @@ function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;con
    <div class="nwf"><div class="rkchips">${NW_TAGS.map(t=>`<button type="button" class="rkc" data-f="${t}" aria-pressed="${NWF===t}">${t==='系統'?'◆ 系統性':t==='結構'?'▲ 結構性':t}</button>`).join('')}</div><input type="search" class="sigq nwq" placeholder="搜尋標題或來源" value="${esc(NWQ)}"></div>
    ${(()=>{const now=Date.now(),sc=x=>(x.k!=='一般'?3:0)+(x.img?2:0)+(x.topic==='台股'?1:0)-(now-Date.parse(x.time))/432e5,
      pool=L.filter(x=>now-Date.parse(x.time)<36*36e5).sort((a,b)=>sc(b)-sc(a)),lead=pool.find(x=>x.img)||pool[0],keys=pool.filter(x=>x!==lead).sort((a,b)=>(!!b.img-!!a.img)||sc(b)-sc(a)).slice(0,6),used=new Set([lead,...keys]),rest=L.filter(x=>!used.has(x));
-     const meta=x=>`<div class="nmeta"><time title="${esc(x.time)}">${relT(x.time)}</time><span>${esc(x.src)}</span>${x.k!=='一般'?`<span class="nk-${x.k==='系統'?'sys':'str'}">${x.k}性</span>`:''}<span>${esc(x.cat&&x.cat!=='其他'?x.cat:(x.topic||x.type))}</span></div>`,
+     const meta=x=>`<div class="nmeta"><time title="${esc(x.time)}">${relT(x.time)}</time><span>${esc(x.src)}</span>${x.k!=='一般'?`<span class="nk-${x.k==='系統'?'sys':'str'}">${x.k}性</span>`:''}<span class="ncat">${x.cat&&x.cat!=='其他'?`<i class="cdot c${catIdx(x.cat)}"></i>`+esc(x.cat):esc(x.topic||x.type)}</span></div>`,
        img=(x,c)=>x.img?`<a class="${c}" href="${esc(x.url)}" target="_blank" rel="noopener" tabindex="-1"><img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></a>`:'',
        hm=x=>{const d=new Date(x.time);return `<span class="nr-time"><b>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b>${d.getMonth()+1}/${d.getDate()}</span>`};
      let h='';if(lead)h+=`<h3 class="nsec">頭條</h3><article class="nlead">${img(lead,'nl-img')}<div class="nl-b"><a class="nl-t" href="${esc(lead.url)}" target="_blank" rel="noopener">${esc(lead.t)}</a>${meta(lead)}</div></article>`;
@@ -2859,8 +2878,28 @@ function renderIntel(){const el=$('intelPanel');if(!el)return;const L=INTEL.filt
   el.innerHTML=`<div class="ph"><h2>圖表情報牆</h2>${stChip('B')}<span class="sig-asof">${INTEL.length} 則・人工整理</span></div>
    <p class="n">零碎但重要的圖表與報導，依主題分類；數字取自原圖或原文，「對市場的意義」為研究判讀（D 類）。看到好圖可以直接傳給我加進來。</p>
    <div class="rkchips">${['全部',...INTEL_CATS].map(c=>`<button type="button" class="rkc" data-c="${c}" aria-pressed="${INF===c}">${c}<em>${c==='全部'?INTEL.length:INTEL.filter(x=>x.c===c).length}</em></button>`).join('')}</div>
-   <div class="icg">${L.map(x=>`<article class="ic ic-${INTEL_CATS.indexOf(x.c)}"><div class="ic-h"><span class="ic-c">${x.c}</span><time>${x.d}</time></div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${intelChart(x.chart)}${x.table?`<table class="ic-t"><thead><tr>${x.thead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${x.table.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`:''}<div class="ic-why"><b>對市場的意義</b>${esc(x.why)}</div><small class="ic-s">來源：${esc(x.src)}</small></article>`).join('')}</div>`;
+   <div class="icg">${L.map(x=>`<article class="ic ic-${INTEL_CATS.indexOf(x.c)}"><div class="ic-h"><span class="ic-c"><i class="cdot c${INTEL_CATS.indexOf(x.c)}"></i>${x.c}</span><time>${x.d}</time></div><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>${intelChart(x.chart)}${x.table?`<table class="ic-t"><thead><tr>${x.thead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${x.table.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`:''}<div class="ic-why"><b>對市場的意義</b>${esc(x.why)}</div><small class="ic-s">來源：${esc(x.src)}</small></article>`).join('')}</div>`;
   el.querySelectorAll('.rkc').forEach(b=>b.onclick=()=>{INF=b.dataset.c;renderIntel()})}
+/* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
+const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
+const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
+const grams=t=>{const s=String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' '),g=new Set();s.split(' ').forEach(w=>{if(/^[a-z0-9]+$/.test(w)){if(w.length>2)g.add(w)}else for(let i=0;i<w.length-1;i++)g.add(w.slice(i,i+2))});return g};
+function openReader(x){const N=LIVE.news,G=grams(x.t),STOP=new Set(['台股','美國','中國','台灣','新聞','今日','市場','公司']);
+  const rel=N.items.filter(y=>y!==x).map(y=>{let c=0;grams(y.t).forEach(g=>{if(G.has(g)&&!STOP.has(g))c++});return [c,y]}).filter(a=>a[0]>=3).sort((a,b)=>b[0]-a[0]).slice(0,5).map(a=>a[1]);
+  const q=x.t.replace(/[｜|].*$/,'').slice(0,40),isZh=/[一-鿿]/.test(x.t),tr=`https://translate.google.com/translate?sl=auto&tl=zh-TW&u=${encodeURIComponent(x.url)}`,cv=CAT_VIEW[x.cat];
+  $('rdBody').innerHTML=`<div class="rd-h"><span class="cdot c${catIdx(x.cat)}"></span>${esc(x.cat||x.topic||'')}<time>${relT(x.time)}・${esc(x.src)}</time>${x.k!=='一般'?`<span class="nk-${x.k==='系統'?'sys':'str'}">${x.k}性風險</span>`:''}</div>
+   <h2 class="rd-t">${esc(x.t)}</h2>${x.img?`<img class="rd-img" src="${esc(x.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><small class="rd-cr">圖：${esc(x.src)}</small>`:''}
+   <div class="rd-sum">${x.sum?esc(x.sum):'這個來源沒有提供摘要。完整內容請點「閱讀原文」，外文報導可用「中文翻譯閱讀」。'}</div>
+   <div class="rd-act"><a class="btn rd-go" href="${esc(x.url)}" target="_blank" rel="noopener">閱讀原文 ↗</a>${isZh?'':`<a class="btn" href="${tr}" target="_blank" rel="noopener">中文翻譯閱讀 ↗</a>`}${cv?`<a class="btn" href="${cv[0]}" data-close>看相關指標：${cv[1]}</a>`:''}</div>
+   ${x.rel&&x.rel.length?`<h3 class="rd-s">其他媒體怎麼報</h3><ul class="rd-l">${x.rel.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.t)}</a><span>${esc(r.src)}</span></li>`).join('')}</ul>`:''}
+   ${rel.length?`<h3 class="rd-s">站內相關報導</h3><ul class="rd-l">${rel.map(r=>`<li><a href="${esc(r.url)}" data-rd="${N.items.indexOf(r)}">${esc(r.t)}</a><span>${relT(r.time)}・${esc(r.src)}</span></li>`).join('')}</ul>`:''}
+   <h3 class="rd-s">延伸閱讀・其他角度</h3><div class="rd-x"><a href="https://news.google.com/search?q=${encodeURIComponent(q)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant" target="_blank" rel="noopener">中文媒體同題報導 ↗</a><a href="https://news.google.com/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en" target="_blank" rel="noopener">英文媒體觀點 ↗</a><a href="https://www.google.com/search?q=${encodeURIComponent(q+' 分析')}" target="_blank" rel="noopener">分析與評論 ↗</a></div>
+   <p class="rd-note">為尊重著作權，網站只放標題、摘要與原圖，全文請至原媒體閱讀；翻譯由 Google 翻譯即時提供。分類為關鍵字自動判斷。</p>`;
+  $('reader').hidden=false;$('rdBody').scrollTop=0;$('reader').querySelector('.rd-x0').focus()}
+document.addEventListener('click',e=>{const a=e.target.closest('#newsPanel a.nl-t,#newsPanel a.nk-t,#newsPanel a.nr-t,#newsPanel a.nl-img,#newsPanel a.nk-img,#newsPanel a.nr-img,#newsMini .nm a,#rdBody a[data-rd]');
+  if(a&&LIVE.news&&!e.metaKey&&!e.ctrlKey){const x=a.dataset.rd!=null?LIVE.news.items[+a.dataset.rd]:LIVE.news.items.find(y=>y.url===a.getAttribute('href'));if(x){e.preventDefault();openReader(x);return}}
+  if(e.target.id==='reader'||e.target.closest('.rd-x0')||e.target.closest('#rdBody [data-close]'))$('reader').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reader').hidden)$('reader').hidden=true});
 /* ---------- crystal cursor star trail ---------- */
 if(matchMedia('(pointer:fine)').matches&&!reduce){const tr={cv:document.getElementById('trail'),ps:[],run:false,h:0};setup(tr);addEventListener('resize',()=>setup(tr));
   let lx=0,ly=0;
