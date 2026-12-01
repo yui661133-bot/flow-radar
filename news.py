@@ -11,6 +11,7 @@ QUERIES = [('台股 外資', '台股'), ('台積電', '台股'), ('AI 伺服器 
            ('hyperscaler capex AI data center', '產業'), ('export controls chips China', '政策'), ('high yield credit spreads', '總經')]
 SYS = ['利率', '升息', '降息', '聯準會', 'Fed', '違約', '信用', '公司債', '流動性', '銀行', '殖利率', '融資', '斷頭', '追繳', 'VIX', 'credit', 'default', 'yield', 'spread', 'liquidity']
 STR = ['出口管制', '實體清單', '關稅', '供應鏈', '晶片', '資本支出', '產能', '中國', '算力', '先進製程', 'export', 'tariff', 'capex', 'Entity List', 'supply chain']
+BLOCK = ['Facebook', 'YouTube', 'PTT', 'Dcard', '爆料', 'Threads', 'Instagram', 'TikTok', 'shattered']
 WATCH = {'2330', '2317', '2454', '2382', '3231', '6669', '2308', '2303', '3711', '2412', '2881', '2882', '2603', '2408', '3661'}
 
 def classify(t):
@@ -26,6 +27,7 @@ def gnews(q, topic):
         title = re.sub(r'\s+-\s+' + re.escape(src) + r'$', '', title) if src else title
         try: t = parsedate_to_datetime(it.findtext('pubDate')).astimezone(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec='minutes')
         except Exception: continue
+        if any(b.lower() in (src + title).lower() for b in BLOCK): continue  # 排除社群與爆料來源
         out.append({'t': title, 'url': it.findtext('link'), 'src': src, 'time': t, 'topic': topic, 'type': '新聞報導', 'k': classify(title)})
     return out[:15]
 
