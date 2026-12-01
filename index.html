@@ -762,6 +762,16 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
 .stbar{display:inline-flex;gap:3px;flex-wrap:wrap}.stbar i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:5px;background:rgba(246,242,255,.05);color:var(--dim)}.stbar i.on{background:var(--gold);color:#1c153f;font-weight:700}
 .sig-empty{color:var(--dim);font-size:14px;padding:14px;text-align:center}
 @media(max-width:800px){.sigsum{grid-template-columns:minmax(0,1fr)}.sig-h{grid-template-columns:minmax(0,1fr)}.sig-d,.sig-t,.sig-st{grid-column:1;grid-row:auto}.sig-d{font-size:12px}.sig-b{padding:0 12px 12px}.sig-b dl{grid-template-columns:minmax(0,1fr)}.sigrow{grid-template-columns:minmax(0,1fr)}}
+
+.sm-more{margin-left:auto;font-size:13px}
+.sigmini{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.smi{display:grid;grid-template-columns:3em auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px 8px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(8,6,26,.42);border:1px solid var(--ln);border-left:3px solid #a993f0;text-decoration:none;color:var(--ink);transition:background .2s}
+.smi.sys{border-left-color:#ff9ec7}.smi:hover{background:rgba(40,32,90,.5)}.smi:hover b{color:#f8e7bd}
+.smi-d{font:700 12px "Inter Tight",sans-serif;color:var(--gold);grid-row:span 2}
+.smi .sg{font-size:11px;padding:1px 7px;border-radius:6px;border:1px solid var(--ln)}
+.smi .sg.sys{color:#ffc2d6;border-color:rgba(255,158,199,.5);background:rgba(255,143,177,.1)}.smi .sg.str{color:#d6cbff;border-color:rgba(200,178,253,.5);background:rgba(200,178,253,.1)}
+.smi b{font-size:14px;line-height:1.4;min-width:0}.smi em{grid-column:2/-1;font-style:normal;font-size:11.5px;color:var(--dim)}
+@media(max-width:600px){.smi{grid-template-columns:minmax(0,1fr)}.smi-d,.smi em{grid-column:1;grid-row:auto}.smi .sg{justify-self:start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -861,19 +871,10 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
     <div class="trends stag" id="trends"></div>
   </div>
   <div class="grid2b" style="margin-top:16px">
-    <div class="panel sheet game">
-      <canvas id="fx" aria-hidden="true"></canvas>
-      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2"/></svg><h2>資金獵人</h2></div>
-      <p class="n">預測接下來 20 秒哪個族群資金淨增加最多，答對累積經驗值升級</p>
-      <div class="g-top">
-        <div class="lv"><b id="gLv">Lv.1</b><span id="gTitle">見習生</span></div>
-        <div class="xp"><div class="xp-t"><span id="gXpT">0 / 500 XP</span></div><div class="flow"><i id="gXp" style="--c:var(--up);left:0;width:0%"></i></div></div>
-        <svg class="cd" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#0b0a1f" stroke-width="5"/><circle id="gRing" cx="22" cy="22" r="18" fill="none" stroke="#ff8fb1" stroke-width="5" stroke-dasharray="113" stroke-dashoffset="0" transform="rotate(-90 22 22)"/><text id="gSec" x="22" y="23" text-anchor="middle" dominant-baseline="middle" fill="#f6f2ff" font-size="10" font-weight="600">20.0</text></svg>
-      </div>
-      <div class="g-stats" id="gStats"></div>
-      <div class="opts" id="gOpts"></div>
-      <p class="g-msg" id="gMsg" aria-live="polite">選一個族群開始本回合。</p>
-      <div class="g-cols"><div><h3>每日任務</h3><ul class="quests quest-list"></ul></div><div><h3>徽章</h3><div class="badges" id="gBadges"></div></div></div>
+    <div class="panel sheet">
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"/></svg><h2>最新風險訊號</h2><a class="golink sm-more" href="#risk">全部 →</a></div>
+      <p class="n">近期產業與政策消息，依系統性／結構性分類｜點一則看完整分析</p>
+      <ol class="sigmini" id="sigMini"></ol>
     </div>
     <div class="panel sheet">
       <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2"/></svg><h2>今日事件時間軸</h2></div>
@@ -1471,7 +1472,7 @@ let G={xp:0,streak:0,best:0,rounds:0,wins:0,taps:0,tapsTotal:0,inspects:0,day:to
 try{const s=JSON.parse(localStorage.getItem('flowradar_game')||'null');if(s)G={...G,...s}}catch(e){}
 if(G.day!==today){G.day=today;G.taps=0;G.inspects=0;G.roundsToday=0;G.done={};G.views={};G.explains=0;G.clock=0;G.lessonsToday=0;G.whales=0;G.reports=0}
 function saveG(){try{localStorage.setItem('flowradar_game',JSON.stringify(G))}catch(e){}}
-const QUESTS=[{id:'q1',t:'完成 1 次資金預測',goal:1,get:()=>G.roundsToday||0},{id:'q2',t:'連續答對 2 次',goal:2,get:()=>G.streak},{id:'q3',t:'在地球上點選 3 個地區',goal:3,get:()=>G.taps},{id:'q4',t:'查看 5 段族群資金明細',goal:5,get:()=>G.inspects},
+const QUESTS=[{id:'q3',t:'在地球上點選 3 個地區',goal:3,get:()=>G.taps},{id:'q4',t:'查看 5 段族群資金明細',goal:5,get:()=>G.inspects},
  {id:'q10',t:'產生並複製 1 份報告',goal:1,get:()=>G.reports||0},{id:'q5',t:'逛遍 12 個分頁',goal:12,get:()=>Object.keys(G.views||{}).length},{id:'q6',t:'點開 3 個「?」指標說明',goal:3,get:()=>G.explains||0},{id:'q7',t:'在景氣時鐘找出目前階段',goal:1,get:()=>G.clock||0},{id:'q8',t:'完成 1 堂總經學院課程',goal:1,get:()=>G.lessonsToday||0},{id:'q9',t:'點選 2 顆大戶鯨魚泡泡',goal:2,get:()=>G.whales||0}];
 const BADGES=[{t:'首勝',ok:()=>G.wins>=1,i:'M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.2l6-.7z'},{t:'三連勝',ok:()=>G.best>=3,i:'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-3 0-5 1-8z'},{t:'地球漫遊',ok:()=>G.tapsTotal>=10,i:IC['外資']},{t:'十場老手',ok:()=>G.rounds>=10,i:'M4 20h16M6 20V10M12 20V4M18 20v-7'},{t:'慧眼',ok:()=>G.wins>=5&&G.wins/G.rounds>=.5,i:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6'}];
 const QICON={q1:'M12 2l3 6 6 1-4.5 4 1 6.5L12 16l-5.5 3.5 1-6.5L3 9l6-1z',q2:'M13 2L4 14h7l-1 8 9-12h-7z',q3:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20',q4:'M4 20V10M10 20V4M16 20v-7M22 20H2',q10:'M6 2h9l5 5v15H6zM15 2v5h5M9 13h8M9 17h6',q5:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',q6:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01',q7:'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 6v6l4 2',q8:'M2 8l10-5 10 5-10 5zM6 10v5c3 3 9 3 12 0v-5',q9:'M3 14c3-6 9-7 13-4 2-2 4-2 5-1-1 1-2 3-2 5 0 4-5 6-10 5-3-.5-5-2-6-5zM16 12h.01'};
@@ -1479,6 +1480,9 @@ function questIcons(){return QUESTS.map(q=>{const v=Math.min(q.goal,q.get()),d=G
 let round=null;
 function renderGame(){
   const lv=Math.floor(G.xp/500),into=G.xp%500;
+  QUESTS.forEach(q=>{if(!G.done[q.id]&&q.get()>=q.goal){G.done[q.id]=1;G.xp+=50;saveG();toast(`任務完成：${q.t}　+50 XP`)}});
+  document.querySelectorAll('.quest-list').forEach(el=>{if(el.classList.contains('qicons'))el.innerHTML=questIcons()});
+  if(!document.getElementById('gLv'))return;
   document.getElementById('gLv').textContent=`Lv.${lv+1}`;document.getElementById('gTitle').textContent=TITLES[Math.min(lv,TITLES.length-1)];
   document.getElementById('gXp').style.width=(into/5)+'%';document.getElementById('gXpT').textContent=`${into} / 500 XP`;
   document.getElementById('gStats').innerHTML=[['場次',G.rounds],['勝率',G.rounds?(G.wins/G.rounds*100).toFixed(0)+'%':'—'],['連勝',G.streak],['最佳',G.best]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
@@ -1486,7 +1490,7 @@ function renderGame(){
   const qh=QUESTS.map(q=>{const v=Math.min(q.goal,q.get()),d=G.done[q.id];return `<li class="${d?'ok':''}"><span class="ck">${d?'✓':''}</span><span>${q.t}</span><b>${v}/${q.goal}</b></li>`}).join('');document.querySelectorAll('.quest-list').forEach(el=>el.innerHTML=el.classList.contains('qicons')?questIcons():qh);const al=document.getElementById('aLvl');if(al)al.textContent=`Lv.${lv+1} ${TITLES[Math.min(lv,TITLES.length-1)]}・${G.xp} XP・課程 ${Object.keys(G.lessons||{}).length}/${LESSONS.length}`;
   document.getElementById('gBadges').innerHTML=BADGES.map(b=>`<div class="badge ${b.ok()?'on':''}" title="${b.t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${b.i}"/></svg><small>${b.t}</small></div>`).join('');
   if(!round)document.getElementById('gOpts').innerHTML=D.sectors.map((s,j)=>`<button type="button" class="opt" data-j="${j}">${svgI(s.name)}<span>${esc(s.name)}</span></button>`).join('')}
-document.getElementById('gOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||round)return;const j=+b.dataset.j;
+document.getElementById('gOpts')?.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||round)return;const j=+b.dataset.j;
   round={j,base:D.sectors.map(secTot),end:performance.now()+20000};
   document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;o.classList.toggle('pick',+o.dataset.j===j)});
   document.getElementById('gMsg').textContent=`已押注「${D.sectors[j].name}」，觀察 20 秒內資金變化…`});
@@ -1986,7 +1990,7 @@ function setMarket(m){MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}
   document.querySelectorAll('.mktName').forEach(e=>e.textContent=D.label);
   rkG='全部';BT.sel=null;BT.thr=null;BT.lag=0;try{$('btLag').value=0}catch(e){}
   hist=D.sectors.map(s=>{const t=secTot(s);return [0,1,2,3].map(()=>+(t*(rnd()*1.4-.3)).toFixed(1)).concat(t)});
-  sk.parts=[];sk.links=[];sk.hover=null;$('skTip').hidden=true;kpiEl.innerHTML='';kpiPrev={};logEl.innerHTML='';round=null;$('gMsg').textContent='選一個族群開始本回合。';
+  sk.parts=[];sk.links=[];sk.hover=null;$('skTip').hidden=true;kpiEl.innerHTML='';kpiPrev={};logEl.innerHTML='';round=null;
   $('json').value=JSON.stringify({sources:D.sources,sectors:D.sectors,foreign20:D.foreign20},null,1);
   layoutSankey();renderKpis();renderRank();updateHeadline();drawBars();renderToday();renderTimeline();renderGame();renderHealth();
   D.sectors.slice(0,4).forEach((s,j)=>pushLog(D.sources[j%4],s.name,+(s.v[j%4]/6).toFixed(1)));
@@ -2126,6 +2130,10 @@ $('sigPanel').addEventListener('click',e=>{const c=e.target.closest('.rkc');if(c
   const m=e.target.closest('.ss-c');if(m){SF.c=SF.c===m.dataset.c?'全部':m.dataset.c;renderSig();return}
   const h=e.target.closest('.sig-h');if(h){const li=h.parentElement,o=!li.classList.contains('open');li.classList.toggle('open',o);h.setAttribute('aria-expanded',o)}});
 $('sfQ').addEventListener('input',e=>{SF.q=e.target.value.trim().toLowerCase();renderSig()});
+
+function renderSigMini(){const el=$('sigMini');if(!el)return;el.innerHTML=[...SIGS].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6).map(x=>{const [kn,kc]=SK[x.k];return `<li><a class="smi ${kc}" href="#risk" data-t="${esc(x.t)}"><span class="smi-d">${x.d.slice(5).replace('-','/')}</span><span class="sg kt ${kc}">${kc==='sys'?'◆':'▲'} ${kn}</span><b>${esc(x.t)}</b><em>${esc(x.c)}・${esc(x.ty)}</em></a></li>`}).join('')}
+renderSigMini();
+$('sigMini').addEventListener('click',e=>{const a=e.target.closest('.smi');if(!a)return;SF.q=a.dataset.t.slice(0,8).toLowerCase();setTimeout(()=>{const q=$('sfQ');if(q){q.value=SF.q;renderSig();const li=document.querySelector('#sigList .sig');if(li){li.classList.add('open');li.scrollIntoView({block:'center',behavior:'smooth'})}}},350)});
 /* ---------- crystal cursor star trail ---------- */
 if(matchMedia('(pointer:fine)').matches&&!reduce){const tr={cv:document.getElementById('trail'),ps:[],run:false,h:0};setup(tr);addEventListener('resize',()=>setup(tr));
   let lx=0,ly=0;
