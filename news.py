@@ -76,7 +76,7 @@ def cnyes():
         j = json.loads(get(f'https://api.cnyes.com/media/api/v1/newslist/category/{cat}?limit=30'))
         for d in (j.get('items') or {}).get('data', []):
             t = html.unescape(d.get('title', ''))
-            if re.match(r'^鉅亨速報\s*-\s*Factset', t, re.I): continue  # 個股目標價快訊，雜訊太多
+            if re.match(r'^(鉅亨速報\s*-\s*Factset|盤中速報\s*-)', t, re.I): continue  # 個股目標價快訊，雜訊太多
             img = ((d.get('coverSrc') or {}).get('m') or (d.get('coverSrc') or {}).get('l') or {}).get('src')
             out.append({'t': t, 'url': f"https://news.cnyes.com/news/id/{d['newsId']}", 'src': '鉅亨網', 'img': img, 'sum': html.unescape(re.sub('<[^>]+>', '', d.get('summary') or ''))[:220],
                         'time': dt.datetime.fromtimestamp(d['publishAt'], dt.timezone(dt.timedelta(hours=8))).isoformat(timespec='minutes'),
