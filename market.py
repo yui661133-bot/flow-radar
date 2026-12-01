@@ -61,14 +61,21 @@ def daytrade():
 
 def mtx():
     try:
-        rows = jget('https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate')
+        for k in range(3):
+            try: rows = jget('https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate'); break
+            except Exception:
+                if k == 2: raise
+                time.sleep(6)
         out = {}
         for r in rows:
             if any(k in r['ContractCode'] for k in ('小型臺指', '臺股期貨', '微型臺指')):
                 out.setdefault(r['ContractCode'], {})[r['Item']] = int(num(r['OpenInterest(Net)']))
                 out[r['ContractCode']]['date'] = r['Date']
         return out
-    except Exception as e: LOG.append(f'TAIFEX 失敗：{e}'); return None
+    except Exception as e:
+        LOG.append(f'TAIFEX 失敗：{e}（沿用上次資料）')
+        try: return dict(json.load(open('data/market.json', encoding='utf-8')).get('futures') or {}, stale=True)
+        except Exception: return None
 
 COT = {'13874A': 'S&P 500 E-mini', '209742': 'Nasdaq 100 E-mini', '043602': '美債 10 年期', '098662': '美元指數', '088691': '黃金', '067651': 'WTI 原油'}
 def cot():
