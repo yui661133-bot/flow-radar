@@ -720,8 +720,8 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
 @media(max-width:900px){.acad{grid-template-columns:minmax(0,1fr)}.acmap{position:static}.ls-cols{grid-template-columns:minmax(0,1fr)}.ls-body{font-size:16px}}
 
 .dst{font:600 11px/1 "Inter Tight","Noto Sans TC",sans-serif;display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 8px 3px 3px;border:1px solid currentColor;background:rgba(10,8,30,.4);white-space:nowrap;flex:none}
-.dst b{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:currentColor;font-size:10px}.dst b{color:#1c153f!important}
-.dst.ok{color:#8fe3b8}.dst.b{color:#a9d4ff}.dst.c{color:#cdb9f7}.dst.d{color:#f3d38c}.dst.e{color:#ffc79a}.dst.f{color:#ff9ec7}.dst.g{color:#b9b2d8}.dst.h{color:#9a94bd}
+.dst b{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--dc,#ccc)!important;font-size:10px}.dst b{color:#1c153f!important}
+.dst.ok{color:#8fe3b8;--dc:#8fe3b8}.dst.b{color:#a9d4ff;--dc:#a9d4ff}.dst.c{color:#cdb9f7;--dc:#cdb9f7}.dst.d{color:#f3d38c;--dc:#f3d38c}.dst.e{color:#ffc79a;--dc:#ffc79a}.dst.f{color:#ff9ec7;--dc:#ff9ec7}.dst.g{color:#b9b2d8;--dc:#b9b2d8}.dst.h{color:#9a94bd;--dc:#9a94bd}
 .ph .dst{margin-left:6px}.dst:hover{filter:brightness(1.2)}
 .hyp{color:var(--gold);font-weight:600}.est{font-style:normal;font-size:10.5px;color:var(--gold);border:1px solid rgba(243,211,140,.4);border-radius:5px;padding:0 4px;margin-left:4px}
 .s3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.s3i{background:rgba(8,6,26,.45);border:1px solid var(--ln);border-radius:12px;padding:8px 10px}.s3i small{display:block;font-size:11.5px;color:var(--dim)}.s3i b{font:700 22px "Inter Tight",sans-serif}.s3i em{display:block;font-style:normal;font-size:11px;color:var(--dim)}.s3n{grid-column:1/-1;margin:2px 0 0}
@@ -808,6 +808,52 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
 .ms-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.ms-dots{display:flex;gap:6px}.ms-dots i{width:8px;height:8px;border-radius:50%;background:rgba(246,242,255,.2)}.ms-dots i.on{background:var(--gold);box-shadow:0 0 8px rgba(243,211,140,.8)}
 .ms-foot{font-size:11.5px;color:var(--dim);text-align:center;margin:8px 0 0}
 @media(max-width:600px){.mascot-fab{right:10px;bottom:10px}.mascot-fab .m-svg{width:54px;height:54px}.ms-bubble{min-height:240px}.ds-play{margin-left:0}}
+/* titles more prominent */
+.panel h2{font-size:21px!important;letter-spacing:.04em;position:relative;padding-left:12px;color:#fbf7ff}
+.panel h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:2px;background:linear-gradient(#f3d38c,#ff9ec7)}
+.panel .ph svg+h2{padding-left:12px}
+.mc-h .mk{font-size:15.5px;font-weight:700;color:#fbf7ff}
+.vh{font-size:clamp(30px,3.8vw,44px)!important}
+/* dictionary alignment */
+.ddt{width:100%;table-layout:auto}.ddt th{text-align:left;vertical-align:bottom}.ddt th:nth-child(4),.ddt th:nth-child(5),.ddt td:nth-child(4),.ddt td:nth-child(5){text-align:right}
+.ddt td:nth-child(6),.ddt td:nth-child(7),.ddt td:nth-child(8){white-space:normal!important;min-width:90px}.ddt td:nth-child(7){min-width:150px}.ddt td{vertical-align:middle}
+.ddw{overflow-x:hidden!important}
+/* live panels */
+.nolive{font-size:14px;color:var(--dim);background:rgba(8,6,26,.45);border:1px dashed var(--ln);border-radius:12px;padding:12px 14px}.nolive a{color:#a9c8ff}
+body.live-tw #whaleSum,body.live-tw .demo-whale{display:none}
+.fxseg{margin-left:6px}.fxseg button{min-height:30px;padding:0 12px;font-size:13px}.fxseg button:disabled{opacity:.35}#fxInv{margin-left:auto}
+.fx-verdict{font-size:15px;line-height:1.7;background:linear-gradient(90deg,rgba(243,211,140,.1),rgba(243,211,140,0));border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0 12px}
+.fx-verdict b{color:#f8e7bd}
+.fxk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.fxk-i{background:rgba(8,6,26,.45);border:1px solid var(--ln);border-radius:12px;padding:8px 10px}.fxk-i small{display:block;font-size:12px;color:var(--dim)}.fxk-i b{display:block;font:700 19px "Inter Tight",sans-serif;margin:2px 0}.fxk-i em{font-style:normal;font-size:11px;color:var(--dim)}
+.fxg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:16px}
+.fx-h3{font:700 16px "Noto Serif TC",serif;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#fbf7ff}
+.fxind{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;max-height:620px;overflow:auto;padding-right:4px}
+.fxind li{display:flex;align-items:center;gap:4px;border-radius:9px}.fxind li.on{background:rgba(243,211,140,.1);box-shadow:inset 0 0 0 1px rgba(243,211,140,.4)}
+.fxi{flex:1;display:grid;grid-template-columns:6.5em minmax(0,1fr) 5em;gap:8px;align-items:center;font:inherit;color:var(--ink);background:none;border:0;padding:5px 6px;border-radius:9px;cursor:pointer;text-align:left}
+.fxi:hover{background:rgba(243,211,140,.06)}.fxi:hover .fxi-n{color:#f8e7bd}
+.fxi-n{font-size:13.5px;font-weight:600;line-height:1.2}.fxi-n small{display:block;font-size:10.5px;color:var(--dim);font-weight:400}
+.fxi-b{position:relative;height:9px;border-radius:5px;background:rgba(246,242,255,.05)}.fxi-b::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(243,211,140,.5)}
+.fxi-b i{position:absolute;top:0;bottom:0;border-radius:5px}.fxi-b i.u{background:linear-gradient(90deg,#f7e3c9,#e99ab5)}.fxi-b i.d{background:linear-gradient(90deg,#97b9f2,#dcebfb)}
+.fxi b{text-align:right;font-size:13.5px}
+.fxt{font-size:13px}.fxt td,.fxt th{padding:6px 7px;white-space:nowrap}.fxt th{font-size:11.5px;color:var(--dim);font-weight:600}.fxt th.num,.fxt td.num{text-align:right}.fxt .nm small{display:block;color:var(--dim);font-size:11px}
+.qh{display:inline-grid;place-items:center}.qh svg{display:block}
+.rmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.rmc{background:rgba(8,6,26,.45);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;transition:background .2s,border-color .2s}.rmc:hover{background:rgba(40,32,90,.5);border-color:rgba(243,211,140,.3)}
+.rmc-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rmc-h h3{margin:0;font-size:16px;font-weight:700;color:#fbf7ff;line-height:1.35}.rmc-h .dst{margin-left:auto}
+.rmc-v{font:700 24px "Inter Tight","Noto Sans TC",sans-serif;line-height:1.2}.rmc-v small{font-size:12px;color:var(--dim);margin-left:3px}
+.rmc-c{font-size:13px;font-weight:600}.rmc-r{font-size:13px;line-height:1.6;color:var(--dim);margin:2px 0}
+.rmc-f{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--dim);border-top:1px solid var(--ln);padding-top:5px;margin-top:auto}
+.ser-v{display:flex;align-items:center;gap:8px}.ser-st{font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid currentColor}
+.spk{width:100%;height:46px;display:block}
+.hist{margin-top:8px;border-top:1px solid rgba(243,211,140,.2);padding-top:8px}.hist-h{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--dim);margin-bottom:4px}
+.hist .spk{height:56px;background:rgba(8,6,26,.5);border-radius:8px}
+.hist-t{max-height:190px;overflow:auto;margin:6px 0}.hist-t table{width:100%;font-size:12px;border-collapse:collapse}.hist-t th,.hist-t td{padding:3px 6px;text-align:right;border-bottom:1px solid rgba(200,178,253,.08)}.hist-t th:first-child,.hist-t td:first-child{text-align:left}
+.hist-csv{min-height:30px!important;font-size:12.5px!important;width:100%}.hist-no{color:var(--dim)}
+.pop.wide{width:min(360px,calc(100vw - 16px))}
+@media(max-width:1000px){.fxg{grid-template-columns:minmax(0,1fr)}.fxk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#fxPanel .ph,#rmPanel .ph,#crPanel .ph{flex-wrap:wrap}.panel .ph h2{white-space:nowrap}
+@media(max-width:700px){#fxInv{margin-left:0}.fxseg{margin-left:0}.panel .ph h2{white-space:normal;font-size:19px!important}.fxi{grid-template-columns:5.5em minmax(0,1fr) 4.2em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -958,14 +1004,16 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
 <section data-view="whale" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>大戶動向</h1><p class="sub">大資金在加碼還是撤出？籌碼往誰手上集中？</p>
   <div class="kpis k3 stag" id="whaleSum"></div>
-  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>鯨魚雷達</h2><button type="button" class="qi" data-k="鯨魚雷達怎麼看" data-w="參考 Coinglass 的多空比與熱力圖設計：上方長條是加碼與減碼資金的比例，左圖每顆泡泡是一檔個股（橫軸＝大戶持股變化、縱軸＝持股比、大小＝主力淨買），右圖面積＝主力淨買金額。" data-i="大戶加碼且主力同步買超，代表籌碼集中、股價較有支撐；兩者方向分歧時，常是行情轉折前的訊號。" data-e="2330 大戶週增 0.31 pp、主力淨買 +52.4 億：籌碼往大戶集中，屬於同步加碼。" data-s="集保結算所股權分散表（每週五）、TWSE 券商分點進出（免費）" aria-label="鯨魚雷達說明">?</button><div class="seg2 wseg" id="wPer" role="group" aria-label="期間"><button type="button" data-p="0" aria-pressed="false">日</button><button type="button" data-p="1" aria-pressed="true">週</button><button type="button" data-p="2" aria-pressed="false">月</button></div></div>
+  <div class="panel sheet" id="fxPanel" style="margin-top:16px"></div>
+  <div class="panel sheet demo-whale" style="margin-top:16px"><div class="ph"><h2>鯨魚雷達</h2><button type="button" class="qi" data-k="鯨魚雷達怎麼看" data-w="參考 Coinglass 的多空比與熱力圖設計：上方長條是加碼與減碼資金的比例，左圖每顆泡泡是一檔個股（橫軸＝大戶持股變化、縱軸＝持股比、大小＝主力淨買），右圖面積＝主力淨買金額。" data-i="大戶加碼且主力同步買超，代表籌碼集中、股價較有支撐；兩者方向分歧時，常是行情轉折前的訊號。" data-e="2330 大戶週增 0.31 pp、主力淨買 +52.4 億：籌碼往大戶集中，屬於同步加碼。" data-s="集保結算所股權分散表（每週五）、TWSE 券商分點進出（免費）" aria-label="鯨魚雷達說明">?</button><div class="seg2 wseg" id="wPer" role="group" aria-label="期間"><button type="button" data-p="0" aria-pressed="false">日</button><button type="button" data-p="1" aria-pressed="true">週</button><button type="button" data-p="2" aria-pressed="false">月</button></div></div>
    <div class="ls" id="wLs"></div>
    <div class="wgrid"><div><div class="fig well wfig"><svg id="whale"></svg><div class="tip wtip" id="wTip" hidden></div></div></div><div><div class="tmh"><b>主力淨買熱力圖</b><span>面積＝金額・顏色＝方向</span></div><div class="tmap" id="wTm"></div></div></div>
    <p class="wnote" id="whaleNote">點選泡泡、方塊或表格列，看大戶與主力是否同向。</p></div>
-  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>大戶持倉明細</h2></div><p class="n">依主力淨買排序｜示範數值</p><div class="scroll"><table id="whaleT" class="cgt"></table></div></div>
+  <div class="panel sheet demo-whale" style="margin-top:16px"><div class="ph"><h2>大戶持倉明細</h2></div><p class="n">依主力淨買排序｜示範數值</p><div class="scroll"><table id="whaleT" class="cgt"></table></div></div>
 </section>
 <section data-view="retail" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>散戶溫度</h1><p class="sub">散戶情緒過熱時常是短線高點，極度恐慌時反而常是機會。</p>
+  <div class="panel sheet" id="rmPanel" style="margin-bottom:16px"></div>
   <div class="rtop"><div class="panel sheet"><div class="ph"><h2>散戶情緒儀表</h2><button type="button" class="qi" data-k="怎麼看散戶指標" data-w="散戶資金通常追漲、使用槓桿，而且反應比法人慢。儀表把融資、當沖、小台多空比等指標綜合成 0–100 分。" data-i="當融資、當沖、槓桿 ETF 同時升溫，代表市場情緒偏熱；若同時大戶在減碼，就要小心「籌碼由大戶流向散戶」。每張指標卡右上的「?」都能看說明與資料來源。" data-e="情緒分數 72、大戶同週減碼 0.3 pp：散戶在接棒追價，短線宜降低追高部位。" data-s="TWSE 信用交易、當沖統計；TAIFEX 小台未平倉；集保結算所股權分散表（皆免費）" aria-label="怎麼看散戶指標">?</button></div><p class="n">0＝極度恐慌，100＝極度貪婪｜外圈小圓點＝過去讀數</p><svg id="gauge" class="gaugesvg" viewBox="0 -4 340 234" role="img" aria-label="散戶情緒儀表"></svg><div class="ghl" id="gHist"></div><div class="gcomp" id="gComp"></div></div>
    <div class="panel sheet"><div class="ph"><h2>指數 K 線 × 散戶指標</h2><button type="button" class="qi" data-k="K 線對照回測" data-w="上方為指數日 K 線（含 5 日、20 日均線與成交量），下方疊加選定的散戶指標。指標觸發門檻時會在 K 線上標記訊號。" data-i="下方統計會計算每次訊號後 5 日、20 日的指數平均報酬與勝率，用來判斷這個指標過去是否有參考價值；「加速度」標記指標變化突然加快的日子。" data-e="情緒 ≥ 80 共觸發 6 次，之後 20 日平均 −2.4%、下跌機率 67%：代表極度貪婪對這個市場有一定的反向參考性。" data-s="指數：TWSE 每日收盤行情／Yahoo Finance；指標：TWSE 信用交易、TAIFEX（免費）" aria-label="K 線說明">?</button><span class="demo-t">示範資料</span></div>
     <div class="demo-ban">⚠ 示範序列（隨機生成）— 統計結果僅示範計算方式，禁止作為投資依據</div><div class="kctl"><div class="rkchips" id="kSel"></div><div class="seg2" id="kRange" role="group" aria-label="期間"><button type="button" data-r="60" aria-pressed="false">3 月</button><button type="button" data-r="120" aria-pressed="true">6 月</button><button type="button" data-r="250" aria-pressed="false">1 年</button></div></div>
@@ -980,6 +1028,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
    <div class="sigsum" id="sigSum"></div>
    <div class="sigf"><div class="sigrow"><span>性質</span><div class="rkchips" id="sfK"></div></div><div class="sigrow"><span>類別</span><div class="rkchips" id="sfC"></div></div><div class="sigrow"><span>類型</span><div class="rkchips" id="sfT"></div></div><div class="sigrow"><span>族群</span><div class="rkchips" id="sfS"></div></div><div class="sigrow"><span>搜尋</span><input type="search" id="sfQ" class="sigq" placeholder="關鍵字，例如 台積電、CoreWeave、出口管制"></div></div>
    <ol class="siglist" id="sigList"></ol></div>
+  <div class="panel sheet" id="crPanel" style="margin-bottom:16px"></div>
   <div class="panel sheet" style="margin-bottom:16px"><div class="ph"><h2>當前風險指標燈號</h2></div><p class="n" id="rlSum"></p><div class="rlgrid stag" id="rlGrid"></div><p class="n" style="margin-top:10px">示範數值；全部可由免費來源取得</p></div>
   <div class="kpis k2 stag" id="riskScore"></div>
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>系統性風險雷達</h2></div><p class="n">分數越高風險越大（0–100）</p><svg id="radar" class="radarsvg" viewBox="0 0 340 300" role="img" aria-label="系統性風險雷達"></svg><ul class="syslist" id="sysList"></ul></div>
@@ -2030,10 +2079,10 @@ function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='flow';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.vtabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   G.views=G.views||{};if(!G.views[v]){G.views[v]=1;saveG();renderGame()}
-  if(v==='macro')renderMacro();if(v==='whale')renderWhale();if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig()}if(v==='academy')renderAcademy();if(v==='cycle')renderCycle();if(v==='trump')renderTrump();if(v==='cb')renderCB();if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report')renderReport();
+  if(v==='macro')renderMacro();if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig()}if(v==='academy')renderAcademy();if(v==='cycle')renderCycle();if(v==='trump')renderTrump();if(v==='cb')renderCB();if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report')renderReport();
   document.querySelectorAll('[data-view="'+v+'"] .reveal').forEach(el=>el.classList.add('in'));scrollTo({top:0})}
 addEventListener('hashchange',route);
-function setMarket(m){setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
+function setMarket(m){setTimeout(()=>{if(typeof renderLive==='function')renderLive()},0);setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
   document.querySelectorAll('.mkt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   document.querySelectorAll('.unitT').forEach(e=>e.textContent=D.flowUnit);$('m20').textContent=D.main20;$('gHome').textContent='定位'+D.home;
   document.querySelectorAll('.mktName').forEach(e=>e.textContent=D.label);
@@ -2052,7 +2101,7 @@ function confettiAt(host){const cv=host;fx.cv=cv;confetti()}
 
 const popEl=document.getElementById('pop');let popFor=null;
 function openPop(b){if(popFor===b&&!popEl.hidden){closePop();return}popFor=b;const d=b.dataset;
-  popEl.innerHTML=`<button type="button" class="pop-x" aria-label="關閉">×</button><h4>${d.k}</h4><p><b>是什麼</b>${d.w}</p>${d.i?`<p><b>對資金的影響</b>${d.i}</p>`:''}${d.e?`<p class="pop-ex"><b>例句</b>${d.e}</p>`:''}${d.s?`<p class="pop-src"><b>免費資料來源</b>${d.s}</p>`:''}`;
+  popEl.innerHTML=`<button type="button" class="pop-x" aria-label="關閉">×</button><h4>${d.k}</h4><p><b>是什麼</b>${d.w}</p>${d.i?`<p><b>對資金的影響</b>${d.i}</p>`:''}${d.e?`<p class="pop-ex"><b>例句</b>${d.e}</p>`:''}${d.s?`<p class="pop-src"><b>免費資料來源</b>${d.s}</p>`:''}${d.hist?histHtml(d.hist):''}`;popEl.classList.toggle('wide',!!d.hist);
   popEl.hidden=false;const r=b.getBoundingClientRect(),pw=popEl.offsetWidth,ph=popEl.offsetHeight;let x=r.left+r.width/2-pw/2,y=r.bottom+10;
   x=Math.max(8,Math.min(innerWidth-pw-8,x));if(y+ph>innerHeight-8)y=Math.max(8,r.top-ph-10);popEl.style.left=x+'px';popEl.style.top=y+'px';
   popEl.style.setProperty('--ax',(r.left+r.width/2-x)+'px');popEl.classList.toggle('above',y<r.top);
@@ -2188,8 +2237,8 @@ const DSUM={date:'2026/12/01',mk:{
  tw:{verdict:'景氣擴張後期・動能降溫；資金由內資撐盤，壓力集中在股市、尚未傳導到信用市場',tone:'中性偏謹慎',
   sections:[
    {tag:'結論',t:'擴張還在，但「踩油門」的階段過了',x:'台灣製造業仍在擴張區，但領先指標同步轉弱；股市位階偏高、內資接手外資。總體環境判為「擴張後期」：不是衰退訊號，而是報酬與風險比開始變差。',p:['製造業 PMI 58.6（前值 62.5），連 14 月擴張但為 4 月以來最慢','新增訂單 56.6（−6.6），電子業新訂單降到 50.0 持平','未來六個月展望 55.2，創今年新低']},
-   {tag:'支持證據',t:'為什麼還不是轉空',x:'需求沒有消失，只是成長變慢；信用與金融壓力指標仍平穩，股市回檔目前屬於評價修正。',p:['PMI、NMI 仍明顯高於 50（58.6／55.3）','美國高收益債利差 3.68%（11/27），未見信用壓力','聖路易金融壓力指數 −0.07（11/20），低於 0 代表壓力低於歷史平均','12/1 三大法人合計買超 257 億元，投信 +238 億撐盤']},
-   {tag:'反對證據',t:'需要擔心的地方',x:'領先指標比同時指標先轉弱，加上 AI 供應鏈出現結構性變數，位階又偏高，容錯空間變小。',p:['電子業新訂單持平、客戶存貨連 3 個月偏高（50.2）','原物料價格指數 75、交期 65，成本壓力未退','外資 12/1 僅買超 17 億元，主力買盤是投信','美國遠端存取新規、雲端大廠支出不再上修（見風險訊號）','VIX 23.81（11/27）高於長期均值，股市波動仍大']},
+   {tag:'支持證據',t:'為什麼還不是轉空',x:'需求沒有消失，只是成長變慢；信用與金融壓力指標仍平穩，股市回檔目前屬於評價修正。',p:['PMI、NMI 仍明顯高於 50（58.6／55.3）','高收益債利差 3.68%、BBB 利差 1.22%（11/27），壓力只在 CCC 級（14.09），尚未擴散','聖路易金融壓力指數 −0.07（11/20），低於 0 代表壓力低於歷史平均','12/1 三大法人合計買超 257 億元，投信 +238 億撐盤']},
+   {tag:'反對證據',t:'需要擔心的地方',x:'領先指標比同時指標先轉弱，加上 AI 供應鏈出現結構性變數，位階又偏高，容錯空間變小。',p:['電子業新訂單持平、客戶存貨連 3 個月偏高（50.2）','原物料價格指數 75、交期 65，成本壓力未退','近 20 日外資賣超約 9,181 億元（估算），半導體占 6,047 億；投信同期買超 3,056 億','外資台指期淨空單 109,983 口（11/30）','美國遠端存取新規、雲端大廠支出不再上修（見風險訊號）','VIX 23.81（11/27）高於長期均值，股市波動仍大']},
    {tag:'何時會判斷錯',t:'這個判讀的失效條件',x:'以下情況出現時，應重新評估「擴張後期」的判斷。',p:['偏多失效：12 月 PMI 新訂單跌破 52、外銷訂單轉負','偏空失效：新訂單回升到 60 以上、外資連續回補','信用傳導：高收益債利差升破 4.5%、金融壓力指數轉正']},
    {tag:'接下來觀察',t:'這週到月中的關鍵',x:'月資料有公布時差，12 月上旬會補上 11 月的通膨與出口。',p:['12 月上旬：台灣 11 月 CPI、出口與外銷訂單','美國 11 月 ISM 製造業（美東 12/1 公布）','12 月中：Fed 與台灣央行利率決策','Oracle 12 月中財報：AI 算力需求是否降溫']}]},
  us:{verdict:'利率高原期・殖利率曲線正斜率收窄；信用平穩，風險集中在 AI 資本支出與估值',tone:'中性',
@@ -2219,6 +2268,91 @@ function closeMascot(){$('mascotStage').hidden=true;clearInterval(msTimer)}
 $('mascotFab').addEventListener('click',openMascot);$('msNext').addEventListener('click',()=>msShow(msI+1));$('msPrev').addEventListener('click',()=>msShow(msI-1));
 $('mascotStage').addEventListener('click',e=>{if(e.target.id==='mascotStage'||e.target.closest('.ms-x'))closeMascot()});
 addEventListener('keydown',e=>{if($('mascotStage').hidden)return;if(e.key==='Escape')closeMascot();if(e.key==='ArrowRight')msShow(msI+1);if(e.key==='ArrowLeft')msShow(msI-1)});
+/* ---------- 每日真實資料（GitHub Actions 產生的 data/*.json） ---------- */
+const LIVE={},HIST={},GH_URL='https://yui661133-bot.github.io/flow-radar/';
+const SER_INFO={
+ BAMLH0A0HYM2:{t:'高收益債利差',w:'體質較弱、評等 BB 以下企業的債券殖利率，比公債高出多少。越高代表這些公司借錢越貴。',th:[4,6],hb:'門檻參考：2022 年升息高峰約 5.9、2020 年疫情約 10.9、2008 年約 20（研究假設）'},
+ BAMLH0A3HYC:{t:'CCC 級債利差',w:'評等最低一群企業的融資成本，最早反映「高殖利率公司借不到錢」。',th:[10,15],hb:'門檻參考：2016 年能源債危機與 2020 年疫情約 20（研究假設）'},
+ BAMLC0A4CBBB:{t:'BBB 投資級利差',w:'投資級最邊緣的企業。若連 BBB 都擴大，代表壓力從弱企業擴散到主流企業。',th:[1.6,2.5],hb:'門檻參考：2022 年約 2.4、2020 年約 4.9（研究假設）'},
+ DRTSCILM:{t:'銀行收緊企業放款比例',w:'聯準會放款主管調查（季）：回報收緊大中型企業放款標準的銀行淨比例。',th:[10,30],hb:'門檻參考：2008 年約 84、2020 年約 71、2023 年銀行事件約 51（研究假設）'},
+ TOTCI:{t:'銀行工商業放款餘額',w:'美國銀行對企業的放款總額，持續成長代表企業仍借得到錢。'},
+ NFCI:{t:'芝加哥金融條件指數',w:'0 代表歷史平均；負值代表金融條件比平均寬鬆，正值代表偏緊。',th:[0,.5],hb:'0 以上為偏緊；2008 年超過 2（研究假設）'},
+ STLFSI4:{t:'聖路易金融壓力指數',w:'綜合利率、利差、波動率的壓力指標，0 代表平均水準。',th:[0,1.5],hb:'2020 年 3 月約 5（研究假設）'},
+ VIXCLS:{t:'VIX 恐慌指數',w:'S&P 500 選擇權隱含波動率，反映股市預期波動。',th:[20,30],hb:'長期均值約 19–20（研究假設）'},
+ WRMFNS:{t:'散戶貨幣基金規模',w:'美國散戶放在貨幣市場基金的錢，可視為「場邊現金」。增加代表資金躲進現金。'},
+ REVOLSL:{t:'循環信用（信用卡）餘額',w:'美國消費者的信用卡等循環借款，反映消費與借錢意願。'},
+ DRTSCLCC:{t:'銀行收緊信用卡放款比例',w:'回報收緊信用卡核卡與額度標準的銀行淨比例（季）。',th:[10,30],hb:'2008 年約 50（研究假設）'},
+ DGS10:{t:'美國 10 年期公債殖利率',w:'全球資產的折現基準。'},ICSA:{t:'初領失業金人數',w:'每週新申請失業給付人數，最即時的就業指標。'},CCSA:{t:'續領失業金人數',w:'持續領取失業給付人數，上升代表找工作變難。'}};
+async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [f,s,n]=await Promise.all([get('data/flows.json'),get('data/series.json'),get('data/snapshot.json')]);
+  LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.ok=!!(f||s);
+  if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
+  if(n&&n.generated_at){const b=document.querySelector('#updBtn b');if(b)b.textContent=n.generated_at.slice(0,10).replace(/-/g,'/')}
+  renderLive()}
+function renderLive(){try{renderFX()}catch(e){console.log(e)}try{renderRM()}catch(e){console.log(e)}try{renderCR()}catch(e){console.log(e)}}
+function noLive(el,what){el.innerHTML=`<div class="ph"><h2>${what}</h2></div><p class="nolive">這一區使用每天自動擷取的官方資料，此版本讀不到。請改用 <a href="${GH_URL}" target="_blank" rel="noopener">GitHub 版資金星盤 ↗</a>。</p>`}
+/* 歷史紀錄（? 旁的 ⟲） */
+function histBtn(key,title){return `<button type="button" class="qi qh" data-k="${esc(title)}｜歷史紀錄" data-w="${esc((HIST[key]||{}).name||title)}" data-hist="${esc(key)}" aria-label="${esc(title)}歷史紀錄"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></button>`}
+function spark(obs,w=260,h=56,col='#f3d38c'){if(!obs||obs.length<2)return '';const v=obs.map(o=>o[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,X=i=>i/(v.length-1)*w,Y=x=>h-4-(x-mn)/r*(h-8);
+  return `<svg class="spk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${v.map((x,i)=>`${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1])}" r="2.6" fill="#fff4d8"/></svg>`}
+function nfmt(x,u){if(x===null||x===undefined||isNaN(x))return '—';const a=Math.abs(x);return (a>=1e5?(x/1e4).toFixed(1)+' 萬':a>=1000?x.toLocaleString('en-US',{maximumFractionDigits:1}):(+x.toFixed(a<10?2:1)).toString())+(u&&u.length<4?u:'')}
+function histHtml(key){const H=HIST[key];if(!H||!H.obs||!H.obs.length)return '<p class="hist-no">尚無歷史資料</p>';const o=H.obs,v=o.map(x=>x[1]),last=v[v.length-1],rank=Math.round(v.filter(x=>x<=last).length/v.length*100);
+  return `<div class="hist"><div class="hist-h"><span>${o[0][0]} → ${o[o.length-1][0]}（${o.length} 筆）</span><span>區間 ${nfmt(Math.min(...v))}～${nfmt(Math.max(...v))}｜目前位於第 ${rank} 百分位</span></div>${spark(o)}
+   <div class="hist-t"><table><thead><tr><th>日期</th><th>數值</th><th>變化</th></tr></thead><tbody>${o.slice(-14).reverse().map((x,i,a)=>{const p=a[i+1],d=p?x[1]-p[1]:null;return `<tr><td>${x[0]}</td><td>${nfmt(x[1])}</td><td class="${d>0?'up':d<0?'dn':''}">${d===null?'':(d>0?'+':'')+nfmt(d)}</td></tr>`}).join('')}</tbody></table></div>
+   <button type="button" class="btn hist-csv" data-csv="${esc(key)}">複製全部 CSV</button>${H.src?`<p class="pop-src"><b>來源</b>${H.url?`<a href="${H.url}" target="_blank" rel="noopener">${esc(H.src)} ↗</a>`:esc(H.src)}</p>`:''}</div>`}
+document.addEventListener('click',e=>{const c=e.target.closest('.hist-csv');if(!c)return;const H=HIST[c.dataset.csv];const t='date,value\n'+H.obs.map(x=>x.join(',')).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('已複製 CSV，可貼到 Excel 回測'),()=>toast('無法複製，請手動選取表格'))});
+/* ---- 外資布局地圖 ---- */
+let FXP='20',FXI='f',FXSEL=null;
+function renderFX(){const el=$('fxPanel');if(!el)return;const F=LIVE.flows&&LIVE.flows.foreign;document.body.classList.toggle('live-tw',!!F&&MKT==='tw');
+  if(MKT!=='tw'){el.hidden=true;return}el.hidden=false;if(!F){noLive(el,'外資布局地圖');return}
+  if(FXI==='t'&&FXP==='1')FXP='5';const K=FXI+FXP,inds=F.industries.filter(g=>g.ind!=='其他'||Math.abs(g[K])>1).map(g=>({...g,v:g[K]})).sort((a,b)=>b.v-a.v),mx=Math.max(...inds.map(g=>Math.abs(g.v)))||1;
+  inds.forEach(g=>HIST['ind:'+g.ind]={name:`${g.ind}：外資每日買賣超（億元，估算）`,unit:'億',src:'TWSE T86 三大法人買賣超日報',obs:F.dates.map((d,i)=>[d,g.daily[i]]).reverse()});
+  const all=[...F.top_buy,...F.top_sell];all.forEach(s=>{if(s.f)HIST['stk:'+s.c]={name:`${s.c} ${s.n}：外資每日買賣超（億元，估算）`,unit:'億',src:'TWSE T86',obs:F.dates.map((d,i)=>[d,s.f[i]]).reverse()}});
+  const sumF=F.industries.reduce((a,g)=>a+(g['f'+FXP]||0),0),sumT=F.industries.reduce((a,g)=>a+(g['t'+(FXP==='1'?'5':FXP)]||0),0),TX=(LIVE.flows.taifex||{}).MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate||[],txF=TX.find(r=>r.ContractCode==='臺股期貨'&&/外資/.test(r.Item)),txT=TX.find(r=>r.ContractCode==='臺股期貨'&&r.Item==='投信');
+  const worst=[...F.industries].sort((a,b)=>a.f20-b.f20)[0],best=[...F.industries].filter(g=>g.ind!=='ETF').sort((a,b)=>b.f20-a.f20)[0],pl=FXP==='1'?'今日':`近 ${FXP} 日`;
+  const verdict=`近 20 日外資在<b>${esc(worst.ind)}</b>賣超最多（${fmt(worst.f20)} 億），同期投信在該產業${worst.t20>=0?'買超':'賣超'} ${fmt(worst.t20)} 億${worst.f20<0&&worst.t20>0?'，屬於「外資出、投信接」':''}；外資加碼最多的是<b>${esc(best.ind)}</b>（${fmt(best.f20)} 億）。`;
+  const rows=(list,dir)=>list.filter(s=>!FXSEL||s.ind===FXSEL).slice(0,12).map(s=>{const v=s['f'+FXP];return `<tr><td class="nm"><b>${esc(s.c)} ${esc(s.n)}</b><small>${esc(s.ind)}</small></td><td class="num ${v>=0?'up':'dn'}"><b>${fmt(v)}</b></td><td class="num ${s.f5>=0?'up':'dn'}">${fmt(s.f5)}</td><td class="num">${s.streak>0?`連買 ${s.streak}`:s.streak<0?`連賣 ${-s.streak}`:'—'}</td><td class="num">${s.qfii==null?'—':s.qfii.toFixed(1)+'%'}</td><td class="num">${s.big==null?'—':s.big.toFixed(1)+'%'}</td><td class="num ${s.t20>=0?'up':'dn'}">${fmt(s.t20)}</td><td>${histBtn('stk:'+s.c,s.n)}</td></tr>`}).join('')||'<tr><td colspan="8" class="n">此產業沒有進入前 25 名的個股</td></tr>';
+  const head=`<thead><tr><th>標的</th><th class="num">外資${pl}</th><th class="num">5 日</th><th class="num">連續</th><th class="num">外資持股</th><th class="num">千張大戶</th><th class="num">投信 20 日</th><th></th></tr></thead>`;
+  const buys=[...F.top_buy].sort((a,b)=>b['f'+FXP]-a['f'+FXP]),sells=[...F.top_sell].sort((a,b)=>a['f'+FXP]-b['f'+FXP]);
+  el.innerHTML=`<div class="ph"><h2>外資布局地圖</h2>${stChip('A')}${stChip('C')}<button type="button" class="qi" data-k="外資布局地圖" data-w="用證交所每日三大法人買賣超（T86），逐檔加總到產業，看外資與投信的資金實際流向哪裡。" data-i="外資連續賣超、投信同步買超（外資出、投信接）時，籌碼由國際資金轉到國內法人；若投信也轉賣，賣壓才會真正擴大。" data-e="近 20 日外資賣超半導體、投信買超：代表外資在調節權值股，國內基金逢低承接。" data-s="TWSE T86 三大法人買賣超日報、MI_QFIIS 外資持股、集保股權分散表、TAIFEX 三大法人期貨（皆免費）" aria-label="說明">?</button>
+    <div class="seg2 fxseg" id="fxInv"><button type="button" data-i="f" aria-pressed="${FXI==='f'}">外資</button><button type="button" data-i="t" aria-pressed="${FXI==='t'}">投信</button></div><div class="seg2 fxseg" id="fxPer">${['1','5','20'].map(p=>`<button type="button" data-p="${p}" aria-pressed="${FXP===p}" ${FXI==='t'&&p==='1'?'disabled':''}>${p==='1'?'今日':p+' 日'}</button>`).join('')}</div></div>
+   <p class="n">資料日 ${F.dates[0]}（向前 ${F.dates.length} 個交易日）｜金額＝買賣超股數 × 最新收盤價，單位億元（估算）｜每個交易日 18:47 自動更新</p>
+   <p class="fx-verdict">${verdict}</p>
+   <div class="fxk">${[[`外資${pl}合計`,fmt(sumF)+' 億',sumF>=0?'up':'dn','上市個股＋ETF 加總'],[`投信${FXP==='1'?'近 5 日':pl}合計`,fmt(sumT)+' 億',sumT>=0?'up':'dn','國內基金動向'],['外資台指期淨部位',txF?(+txF['OpenInterest(Net)']).toLocaleString()+' 口':'—',txF&&+txF['OpenInterest(Net)']<0?'dn':'up',txF?`${txF.Date} 未平倉｜負值＝淨空單`:'TAIFEX'],['投信台指期淨部位',txT?(+txT['OpenInterest(Net)']).toLocaleString()+' 口':'—','',txT?'多為避險或 ETF 部位':''],['千張大戶持股比（全市場）',LIVE.flows.tdcc_big_market!=null?LIVE.flows.tdcc_big_market+'%':'—','',`集保 ${LIVE.flows.tdcc_date||''}｜每週五更新`]].map(([k,v,c,n])=>`<div class="fxk-i"><small>${k}</small><b class="${c}">${v}</b><em>${n}</em></div>`).join('')}</div>
+   <div class="fxg"><div><h3 class="fx-h3">產業資金流向（${FXI==='f'?'外資':'投信'}・${pl}）${FXSEL?`<button type="button" class="chip fx-clear">清除篩選：${esc(FXSEL)} ×</button>`:''}</h3><ol class="fxind">${inds.map(g=>{const w=Math.log1p(Math.abs(g.v))/Math.log1p(mx)*50;return `<li class="${FXSEL===g.ind?'on':''}"><button type="button" class="fxi" data-ind="${esc(g.ind)}"><span class="fxi-n">${esc(g.ind)}<small>${g.n} 檔</small></span><span class="fxi-b"><i class="${g.v>=0?'u':'d'}" style="${g.v>=0?'left:50%':'right:50%'};width:${w.toFixed(1)}%"></i></span><b class="${g.v>=0?'up':'dn'}">${fmt(g.v)}</b></button>${histBtn('ind:'+g.ind,g.ind)}</li>`}).join('')}</ol></div>
+    <div><h3 class="fx-h3">外資加碼前 12${FXSEL?`・${esc(FXSEL)}`:''}</h3><div class="scroll"><table class="fxt">${head}<tbody>${rows(buys)}</tbody></table></div>
+     <h3 class="fx-h3" style="margin-top:14px">外資減碼前 12${FXSEL?`・${esc(FXSEL)}`:''}</h3><div class="scroll"><table class="fxt">${head}<tbody>${rows(sells)}</tbody></table></div></div></div>`;
+  el.querySelector('#fxInv').onclick=e=>{const b=e.target.closest('button');if(b){FXI=b.dataset.i;renderFX()}};el.querySelector('#fxPer').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){FXP=b.dataset.p;renderFX()}};
+  el.querySelectorAll('.fxi').forEach(b=>b.onclick=()=>{FXSEL=FXSEL===b.dataset.ind?null:b.dataset.ind;renderFX()});const c=el.querySelector('.fx-clear');if(c)c.onclick=()=>{FXSEL=null;renderFX()}}
+/* ---- 散戶資金流向（月資料，人工查證）＋美國序列 ---- */
+const RMON=[
+ {k:'證券劃撥存款餘額',v:'4 兆 1,963 億',ch:'−5,018 億（史上最大月減）',c:'dn',per:'2026/10 月底',src:'中央銀行 金融情況（11/23 公布）',nx:'12 月下旬',w:'散戶放在券商交割帳戶、準備買股票的錢，俗稱「散戶風向球」。',r:'9 月才創 4 兆 6,981 億新高，10 月大跌 2,728 點後單月流出 5,018 億。央行提醒：轉帳便利，月底餘額波動大，不宜單獨解讀為信心崩潰。',h:[['2025-10',38697],['2026-08',45712],['2026-09',46981],['2026-10',41963]],u:'億'},
+ {k:'上市櫃融資餘額',v:'8,454 億',ch:'+111 億（續創新高，年增 106%）',c:'up',per:'2026/10 月底',src:'中央銀行／TWSE、TPEx',nx:'每日（上市部分已自動擷取）',w:'散戶借錢買股的總額。',r:'劃撥存款大減、融資卻創新高：現金型散戶撤出、槓桿型散戶加碼，籌碼結構轉差。上市融資 11/30 為 4,310.6 億元（自動擷取，僅上市）。',h:[['2026-08',7589],['2026-09',8343],['2026-10',8454]],u:'億'},
+ {k:'M1B／M2 年增率',v:'7.08%／7.11%',ch:'M1B 低於 M2（死亡交叉）',c:'dn',per:'2026/10',src:'中央銀行',nx:'12 月下旬',w:'M1B 是活存等隨時可動用的錢，M2 再加上定存。M1B 增速高於 M2，代表定存轉活存、準備投資。',r:'目前 M1B 略低於 M2：沒有看到「解定存進股市」。央行也提醒數位轉帳普及後，這個指標參考性下降。',h:[['2025-10',-0.20],['2026-10',-0.03]],u:'pp',hn:'M1B − M2 年增率差（百分點）'},
+ {k:'外匯存款',v:'10 兆 160 億',ch:'較 9 月 −431 億',c:'dn',per:'2026/10',src:'中央銀行',nx:'12 月下旬',w:'民眾與企業放在銀行的外幣存款。增加常代表資金想留在海外或看好美元。',r:'9 月首破 10 兆後小幅回落，央行說明企業把營運資金暫泊海外、退休基金投資海外。',h:[['2026-08',96488],['2026-09',100591],['2026-10',100160]],u:'億'},
+ {st:'B',k:'信用卡簽帳（五大銀行合計）',v:'3,758.79 億',ch:'玉山單月 980 億，年增 21%',c:'up',per:'2026/10',src:'各銀行公布（鉅亨網整理）',nx:'每月中旬',w:'一般人刷卡消費金額，反映消費意願與財富效果。',r:'消費仍強，股市財富效果尚未明顯反轉。金管會全體發卡機構 10 月數據：資料不足。',h:[],u:'億'},
+ {k:'散戶成交比重',v:'資料不足',ch:'',c:'',per:'—',src:'中央銀行 金融情況',nx:'12 月下旬',w:'本國自然人占集中市場成交金額比例。',r:'2026/10 的比重本次未查得，不填估計值。',h:[],u:'%'}];
+function rmCard(x,key){if(x.h&&x.h.length)HIST[key]={name:x.hn||x.k,unit:x.u,src:x.src,obs:x.h};return `<article class="rmc"><div class="rmc-h"><h3>${esc(x.k)}</h3>${why(x.w,x.r,x.k,x.src)}${x.h&&x.h.length?histBtn(key,x.k):''}${stChip(x.st||(/不足/.test(x.v)?'H':'A'))}</div><b class="rmc-v ${/不足/.test(x.v)?'nod':''}">${esc(x.v)}</b><div class="rmc-c ${x.c}">${esc(x.ch)}</div><p class="rmc-r">${esc(x.r)}</p><div class="rmc-f"><span>${esc(x.per)}</span><span>下次：${esc(x.nx)}</span></div></article>`}
+function serCard(sid){const H=HIST[sid],I=SER_INFO[sid]||{};if(!H)return '';const o=H.obs,last=o[o.length-1],lt=Date.parse(last[0])-28*864e5,ago=[...o].reverse().find(x=>Date.parse(x[0])<=lt)||o[Math.max(0,o.length-2)],d1=last[1]-ago[1],th=I.th;
+  const st=th?(last[1]>=th[1]?['壓力','dn']:last[1]>=th[0]?['升溫','gold']:['平穩','okc']):null;
+  return `<article class="rmc ser"><div class="rmc-h"><h3>${esc(I.t||H.name)}</h3>${why(I.w||'',I.hb||'',I.t||sid,H.src)}${histBtn(sid,I.t||sid)}${stChip('A')}</div>
+   <div class="ser-v"><b class="rmc-v">${nfmt(last[1])}<small>${esc(H.unit.length<4?H.unit:'')}</small></b>${st?`<span class="ser-st ${st[1]}">${st[0]}</span>`:''}</div>
+   <div class="rmc-c ${d1>0?'up':d1<0?'dn':''}">較 ${ago[0]}：${d1>0?'+':''}${nfmt(d1)}</div>${spark(o,260,46,st&&st[1]==='dn'?'#ff9ec7':'#c8b2fd')}<div class="rmc-f"><span>${last[0]}</span><span>${esc(H.src)}</span></div></article>`}
+function renderRM(){const el=$('rmPanel');if(!el)return;const us=MKT==='us';
+  if(us&&!LIVE.series){noLive(el,'散戶資金流向');return}
+  el.innerHTML=`<div class="ph"><h2>散戶資金流向：一般人的錢去哪了？</h2>${us?'':stChip('A')}</div><p class="n">${us?'美國官方週／月資料，每日自動更新（FRED）':'台灣官方月資料，人工查證後寫入（月資料有公布時差）｜按 ⟲ 看歷史紀錄、複製 CSV 回測'}</p>
+   ${us?'':`<p class="fx-verdict">10 月出現<b>「現金撤、槓桿進」</b>：證券劃撥存款單月流出 5,018 億創紀錄，但融資餘額續創新高；M1B 低於 M2，沒有看到解定存進股市；刷卡消費仍強。</p>`}
+   <div class="rmg">${us?['WRMFNS','REVOLSL','DRTSCLCC','ICSA'].map(serCard).join(''):RMON.map((x,i)=>rmCard(x,'rm:'+i)).join('')}</div>`}
+/* ---- 企業融資與信用壓力 ---- */
+function renderCR(){const el=$('crPanel');if(!el)return;if(!LIVE.series){noLive(el,'企業融資與信用壓力');return}
+  const g=sid=>{const o=(HIST[sid]||{}).obs||[];return o.length?{l:o[o.length-1][1],f:o[0][1],fd:o[0][0]}:null},c=g('BAMLH0A3HYC'),b=g('BAMLC0A4CBBB'),h=g('BAMLH0A0HYM2');
+  const msg=c&&b?`CCC 級利差自 ${c.fd} 的 ${c.f.toFixed(2)} 擴大到 <b>${c.l.toFixed(2)}</b>（+${(c.l-c.f).toFixed(2)}），BBB 僅 ${b.f.toFixed(2)}→${b.l.toFixed(2)}：<b>壓力集中在最弱的高殖利率企業，尚未擴散到投資級</b>。這類公司再融資變貴，但銀行整體放款仍在成長。`:'';
+  const F=LIVE.flows&&LIVE.flows.foreign,f20=F?F.industries.reduce((a,x)=>a+x.f20,0):null,t20=F?F.industries.reduce((a,x)=>a+x.t20,0):null;
+  el.innerHTML=`<div class="ph"><h2>企業融資壓力：高殖利率公司還借得到錢嗎？</h2>${stChip('A')}</div><p class="n">美國信用市場每日／每週官方數據（FRED），自動更新｜狀態門檻為研究假設，依歷史壓力期設定，按 ? 看依據、按 ⟲ 看歷史</p>
+   ${msg?`<p class="fx-verdict">${msg}</p>`:''}<div class="rmg">${['BAMLH0A3HYC','BAMLH0A0HYM2','BAMLC0A4CBBB','DRTSCILM','TOTCI','NFCI','STLFSI4','VIXCLS'].map(serCard).join('')}</div>
+   <h3 class="fx-h3" style="margin-top:18px">散戶還在把錢投入股市嗎？</h3>
+   <div class="rmg">${rmCard(RMON[0],'rm:0')}${rmCard(RMON[1],'rm:1')}${serCard('WRMFNS')}${F?`<article class="rmc"><div class="rmc-h"><h3>法人 20 日動向</h3>${stChip('C')}</div><b class="rmc-v ${f20>=0?'up':'dn'}">外資 ${fmt(f20)} 億</b><div class="rmc-c ${t20>=0?'up':'dn'}">投信 ${fmt(t20)} 億</div><p class="rmc-r">外資撤、投信接時，國內資金（含散戶申購的基金）在承接賣壓。</p><div class="rmc-f"><span>${F.dates[0]}</span><span>TWSE T86（估算）</span></div></article>`:''}</div>`}
+loadLive();
 /* ---------- crystal cursor star trail ---------- */
 if(matchMedia('(pointer:fine)').matches&&!reduce){const tr={cv:document.getElementById('trail'),ps:[],run:false,h:0};setup(tr);addEventListener('resize',()=>setup(tr));
   let lx=0,ly=0;
