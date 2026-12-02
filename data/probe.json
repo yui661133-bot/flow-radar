@@ -1,0 +1,80 @@
+{
+ "mof_en": {
+  "err": "HTTP Error 404: Not Found"
+ },
+ "mof_jp": {
+  "s": 200,
+  "url": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/week.csv",
+  "ct": "text/csv",
+  "len": 258019,
+  "head": "対外及び対内証券売買契約等の状況 (週次・指定報告機関ベース）,,,,,,,,,,,,,,,,,,,最終更新日 令和8年11月27日,,, International Transactions in Securities (Weekly; based on reports from designated major investors),,,,,,,,,,,,,,,,,,,\"Final Update November 27 , 2026\",,, ,,,,,,,,,,,,,,,,,,,,,, ,,,,,,,,,,,,,,,,,,,単位： 億円,,, ,,,,,,,,,,,,,,,,,,,Unit: 100 million Yen,,, ,,,,,,,,,,,,,,,,,,,,,, ,,,,,,,,,,,,,,,,,,,,,, ,１．対外証券投資 【居住者による取得・処分】,,,,,,,,,,,2．対内証券投資 【非居住者による取得・処分】,,,,,,,,,, ,1. Portfolio Investment Assets,,,,,,,,,,,2. Portfolio Investment Liabilities,,,,,,,,,, ,,,,,,,,,,,,,,,,,,,,,, \"期間 Period\", 株式 ・投資ファンド持分,,, 中 長 期 債 ,,, 小 計, 短 期 債,,, 合 計, 株式 ・投資ファンド持分,,, 中 長 期 債 ,,, 小 計, 短 期 債,,, 合 計 ,Equity and investment fund shares,,, Long-term debt securities,,,Subtotal,Short-term debt securities,,,Total,Equity and investment fund shares,,, Long-term debt securities,,,Subtotal,Short-term debt securities,,,Total ,取得,処分,ネット,取得,処分,ネット,ネット,取得,処分,ネット,ネット,取得,処分,ネット,取得,処分,ネット,ネット,取得,処分,ネット,ネット ,Acquisition,Disposition,Net,Acquisition,Disposition,Net,Net,Acquisition,Disposition,Net,Net,Acquisition,Disposition,Net,Acquisition,Disposition,Net,Net,Acquisition,Disposition,Net,Net 2005．1．2〜 1．8,\"1,689 \",\"1,419 ",
+  "links": []
+ },
+ "mof_page": {
+  "s": 200,
+  "url": "https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
+  "ct": "text/html",
+  "len": 22622,
+  "head": "<!DOCTYPE html> <html lang=\"en\"> <head prefix=\"og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#\"> <!-- meta --> <meta charset=\"UTF-8\"> <meta name=\"robots\" content=\"index,follow\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"format-detection\" content=\"telephone=no\"> <meta name=\"copyright\" content=\"Copyright (C) Ministry of Finance, The Japanese Government\" /> <meta name=\"description\" content=\"toppage of International Transactions in Securities\" /> <meta name=\"keywords\" content=\"International Transactions in Securities,weekly,monthly,based on reports from designated major investors\" /> <meta name=\"date\" content=\"2026-11-25\" /> <!-- og --> <meta property=\"og:title\" content=\"International Transactions in Securities : Ministry of Finance\" /> <meta property=\"og:type\" content=\"article\" /> <meta property=\"og:url\" content=\"https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm\" /> <meta property=\"og:image\" content=\"https://www.mof.go.jp/english/common/images/og_img.png\" /> <meta",
+  "links": [
+   "../../../../../policy/international_policy/reference/itn_transactions_in_securities/si.csv",
+   "/policy/international_policy/reference/itn_transactions_in_securities/montha1.csv",
+   "/policy/international_policy/reference/itn_transactions_in_securities/montha2.csv",
+   "/policy/international_policy/reference/itn_transactions_in_securities/monthb1.csv",
+   "/policy/international_policy/reference/itn_transactions_in_securities/monthb2.csv",
+   "/policy/international_policy/reference/itn_transactions_in_securities/monthb3.csv",
+   "/policy/international_policy/reference/itn_transactions_in_securities/monthb4.csv",
+   "/policy/international_policy/reference/itn_transactions_in_securities/week.csv"
+  ]
+ },
+ "nsdl": {
+  "s": 200,
+  "url": "https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
+  "ct": "text/html; charset=utf-8",
+  "len": 59070,
+  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <head><title> Latest (Daily Trends in FPI Investments) </title> <script type=\"text/javascript\"> function PrintData() { var prtGrid = document.getElementById('rpt'); prtGrid.border = 1; var prtwin = window.open('', 'PrintGridViewData', 'left=100,top=100,width=1000,height=1000,tollbar=0,scrollbars=1,status=0,resizable=1'); prtwin.document.write(prtGrid.outerHTML); prtwin.document.close(); prtwin.focus(); prtwin.print(); prtwin.close(); } </script> <script type=\"text/javascript\"> function ExportDIVtoExcel() { var html = ''; html += $(\"#rpt\").html(); html = $.trim(html); html = html.replace(/>/g, '&gt;'); html = html.replace(/</g, '&lt;'); $(\"input[id$='HdnValexceldata']\").val(html); } </script> <script src=\"https://www.fpi.nsdl.co.in/web/Scripts",
+  "links": [],
+  "table": "||||Stock exchanges compile the provisional FII/FPI trade data on the basis of information provided by trading members during trading activities on T day. The data in respect of confirmed FII/FPI trades is compiled on the basis of reports submitted to depositories by Custodians constitutes trades conducted by FIIs/FPIs on and up to the previous trading day(s).||||||Daily Trends in FPI Investments on 01-Dec-2026||||Reporting |Date||Debt/Debt-VRR/Equity/Hybrid||Investment Route||Gross Purchases(Rs. Crore)||Gross Sales (Rs. Crore)||Net Investment (Rs. Crore)||Net Investment US($) million||Conversion |(1 USD TO INR)*||||01-Dec-2026||Equity||Stock Exchange||79313.60||69439.69||9873.91||1066.64|| Rs.92.5699||||Primary market & others||283.46||11.28||272.18||29.40||||Sub-total||79597.06||69450.97||10146.09||1096.04||||Debt-General Limit||Stock Exchange||78.06||214.49||(136.43)||(14.74)||||Primary market & others||0.00||16.36||(16.36)||(1.77)||||Sub-total||78.06||230.85||(152.79)||(16.51)||||Debt-VRR||Stock Exchange||138.31||0.00||138.31||14.94||||Primary market & others||0.00||105.24||(105.24)||(11.37)||||Sub-total||138.31||105.24||33.07||3.57||||Debt-FAR||Stock Exchange||541.22||5427.29||(4886.07)||(527.82)||||Primary market & others||0.00||0.00||0.00||0.00||||Sub-total||541.22||5427.29||(4886.07)||(527.82)||||Hybrid||Stock Exchange||27.46||142.56||(115.10)||(12.43)||||Primary market & others||0.00||0.00||0.00||0.00||||Sub-total||27.46||142.56||(115.10)||(12.43)||||Mutual Funds||Equity schemes||35.24||4.24||31.00||3.35||||Debt schemes||0.00||0.00||0.00||0.00||||Hybrid schemes||0.00||0.00||0.00||0.00||||Solution oriented schemes||0.00||0.00|<td align='ri"
+ },
+ "nsdl_y": {
+  "s": 200,
+  "url": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6",
+  "ct": "text/html; charset=utf-8",
+  "len": 64421,
+  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <head id=\"Head1\"><title> FPI Net Investment Details (Calendar Year) </title> <script type=\"text/javascript\"> function PrintData() { var prtGrid = document.getElementById('rpt'); prtGrid.border = 1; var prtwin = window.open('', 'PrintGridViewData', 'left=100,top=100,width=1000,height=1000,tollbar=0,scrollbars=1,status=0,resizable=1'); prtwin.document.write(prtGrid.outerHTML); prtwin.document.close(); prtwin.focus(); prtwin.print(); prtwin.close(); } </script> <script type=\"text/javascript\"> function ExportDIVtoExcel() { var html = ''; html += $(\"#rpt\").html(); html = $.trim(html); //vinay 12042022 html = html.replace('Currency:', ''); var pattern1 = '<select id=\\\"ddlCurr\\\".+?</select>'; var r2 = html.match(pattern1); html = html",
+  "links": [],
+  "table": "| | | |FPI Net Investment Details (Calendar Year)| | | | ||Year:|| | |2002| |2003| |2004| |2005| |2006| |2007| |2008| |2009| |2010| |2011| |2012| |2013| |2014| |2015| |2016| |2017| |2018| |2019| |2020| |2021| |2022| |2023| |2024| |2025| |2026| | | | | | | | | || | | ||||&nbsp;||Monthly FPI Net Investments (Calendar Year - 2026)|||Currency: |||INR||USD||||||Calendar Year||INR Crores||||Equity||Debt||Hybrid||Mutual Funds||Alternative Investment Funds(AIFs)||Total||||Equity||Debt-General Limit||Debt-VRR|<th align='center' style='text-align:center;font-size:10pt"
+ },
+ "tic_s1": {
+  "s": 200,
+  "url": "https://ticdata.treasury.gov/Publish/s1_globl.txt",
+  "ct": "text/plain",
+  "len": 3212186,
+  "head": " \"U.S. Transactions with Foreigners in Long-term Domestic and Foreign Securities, by Type and Country \" All amounts in millions of dollars. \"[Refer to cntrysec.html file for \"\"Cntry Code\"\" identification.]\" Gross purchases by foreigners from U.S. residents Gross sales by foreigners to U.S. residents --------------- --------------- --------------- --------------- --------------- ---------- --------------- --------------- --------------- --------------- --------------- ---------- Domestic securities Domestic securities --------------- --------------- --------------- ---------- --------------- --------------- --------------- ---------- Marketable Marketable U.S. U.S. Treasury Bonds of Treasury Bonds of and U.S. and U.S. Federal Gov't Federal Gov't Financing corps. & U.S. Financing corps. & U.S. Bank federally corporate U.S. Foreign securities Bank federally corporate U.S. Foreign securities bonds & sponsored & other corporate --------------- ---------- bonds & sponsored & other corporate",
+  "links": []
+ },
+ "tic_mfh": {
+  "s": 200,
+  "url": "https://ticdata.treasury.gov/Publish/mfh.txt",
+  "ct": "text/plain",
+  "len": 7486,
+  "head": " MAJOR FOREIGN HOLDERS OF TREASURY SECURITIES (in billions of dollars) HOLDINGS 1/ AT END OF PERIOD Jan Dec Nov Oct Sep Aug Jul Jun May Apr Mar Feb Jan Country 2023 2022 2022 2022 2022 2022 2022 2022 2022 2022 2022 2022 2022 ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Japan 1104.4 1076.3 1082.3 1064.4 1116.4 1196.0 1230.7 1232.7 1219.9 1215.0 1229.0 1303.0 1299.9 China, Mainland 859.4 867.1 870.2 877.9 901.7 938.6 939.2 938.8 951.8 976.0 1013.2 1028.7 1033.8 United Kingdom 668.3 654.5 645.8 641.3 664.8 646.5 636.6 617.3 636.5 614.3 636.5 627.0 610.7 Belgium 331.1 354.3 332.9 327.2 325.0 287.8 285.4 273.5 268.2 255.6 264.5",
+  "links": []
+ },
+ "tic_page": {
+  "s": 200,
+  "url": "https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/tic-forms-instructions/securities-b-portfolio-holdings-of-us-and-foreign-securities",
+  "ct": "text/html; charset=utf-8",
+  "len": 101030,
+  "head": "<!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title>Securities (B): Portfolio Holdings of U.S. and Foreign Securities | U.S. Department of the Treasury</title><meta name=description content=\"The Department of the Treasury manages federal finances, collects taxes and duties, enforces finance and tax laws, and protects the nation's financial systems.\"><meta name=MobileOptimized content=\"width\"><meta name=HandheldFriendly content=\"true\"><link rel=canonical href=https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/tic-forms-instructions/securities-b-portfolio-holdings-of-us-and-foreign-securities><meta property=\"og:site_name\" content=\"U.S. Department of the Treasury\"><meta property=\"og:title\" content=\"Securities (B): Portfolio Holdings of U.S. and Foreign Securities\"><meta property=\"og:type\" content=\"article\"><meta property=\"og:url\" content=\"https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/tic-forms-instructions/securities-b-portfolio-holdings-of-us-and-foreign-securities\"><meta property=\"og:desc",
+  "links": []
+ },
+ "twse_bfi": {
+  "s": 200,
+  "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261125&response=json",
+  "ct": "application/json;charset=UTF-8",
+  "len": 1774,
+  "head": "{\"stat\":\"OK\",\"date\":\"20261125\",\"title\":\"115年11月25日 三大法人買賣金額統計表\",\"fields\":[\"單位名稱\",\"買進金額\",\"賣出金額\",\"買賣差額\"],\"data\":[[\"自營商(自行買賣)\",\"10,802,832,920\",\"18,165,685,022\",\"-7,362,852,102\"],[\"自營商(避險)\",\"54,361,558,811\",\"59,831,923,239\",\"-5,470,364,428\"],[\"投信\",\"71,743,846,506\",\"16,709,122,211\",\"55,034,724,295\"],[\"外資及陸資(不含外資自營商)\",\"457,832,326,822\",\"581,487,124,975\",\"-123,654,798,153\"],[\"外資自營商\",\"0\",\"0\",\"0\"],[\"合計\",\"594,740,565,059\",\"676,193,855,447\",\"-81,453,290,388\"]],\"params\":{\"type\":\"day\",\"dayDate\":\"20261125\",\"response\":\"json\",\"controller\":\"fund\",\"action\":\"BFI82U\",\"lang\":\"zh\",\"monthDate\":null,\"weekDate\":null},\"notes\":[\"自營商(自行買賣)金額係指證券自營商自行買賣有價證券之統計。\",\"自營商(避險)金額僅含證券商因辦理業務產生避險需求之買賣金額，不包含擔任造市商及流動量提供者之買賣金額。\",\"投信表示本國投資信託基金。\",\"外資及陸資表示依「華僑及外國人投資證券管理辦法」及「大陸地區投資人來臺從事證券投資及期貨交易管理辦法」辦理登記等投資人。\",\"因外資自營商買賣金額已計入自營商買賣金額，故不納入三大法人買賣金額之合計數計算。\",\"本統計資訊含一般、零股、盤後定價、鉅額，不含拍賣、標購。\",\"本資訊以當日原始成交情形統計，不以證券商申報錯帳、更正帳號等調整後資料統計。\",\"外幣成交值係以本公司當日下午3時30分公告匯率換算後加入成交金額。<br>公告匯率請參考本公司首頁>產品與服務>交易系統>雙幣ETF專區>代號對應及每日公告匯率。\"],\"hints\":\"單位：元\"}",
+  "links": []
+ }
+}
