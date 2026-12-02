@@ -64,6 +64,22 @@ def who_of(s):
     s = s or ''
     return '外資' if '外資' in s else '投信' if '投信' in s else '自營商' if '自營' in s else None
 
+def calendar(y, m):
+    """官方交易日曆：證交所 FMTQIK（每日市場成交資訊）列出當月每個交易日；與期交所交易日相同。失敗回 None。"""
+    for k in range(3):
+        try:
+            r = urllib.request.Request(f'https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={y}{m:02d}01&response=json', headers=UA)
+            with urllib.request.urlopen(r, timeout=40) as f: j = json.loads(f.read().decode('utf-8'))
+            if j.get('stat') != 'OK': return []
+            out = []
+            for row in j.get('data') or []:
+                a = row[0].strip().split('/')
+                out.append(f'{int(a[0]) + 1911}-{int(a[1]):02d}-{int(a[2]):02d}')
+            return sorted(out)
+        except Exception:
+            time.sleep(5 * (k + 1))
+    return None
+
 def month(y, m):
     """回傳 (資料 dict, 失敗來源 list, 來源空檔 set)"""
     a = dt.date(y, m, 1); b = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
@@ -95,7 +111,7 @@ def month(y, m):
             if c is None: continue
             d = r['交易日期']
             if d not in px or ex < px[d][0]: px[d] = (ex, c)
-        for d, (ex, c) in px.items(): day(d)['tx_px'] = c
+        for d, (ex, c) in px.items(): day(d)['tx_px'] = c; day(d)['tx_ex'] = ex  # 近月契約月份，用於標示換月
         time.sleep(3)
     except Exception as e: LOG.append(f'{y}-{m} TX 行情：{e}'); fails.append('TX 行情')
     for cid, key in (('MTX', 'mtx'), ('TMF', 'tmf')):
@@ -206,30 +222,47 @@ def merge_day(old, new):
         else: out[k] = a
     return out
 
-def coverage(D, y, m, empty, prev_meta):
-    days = sorted(k for k in D if k[:4].isdigit())
-    exp = len(days)  # 交易日 = 任一來源出現過的日期聯集（期交所休市日不會出現）
-    cov = {}
+HORIZON_DAYS = 1080  # 期交所三大法人下載約提供近 3 年；超出才可能是「官方不提供」
+
+def coverage(D, y, m, empty, prev_meta, cal=None):
+    """分母＝官方交易日曆（證交所 FMTQIK）；日曆取得失敗才退回資料日期聯集並標記，月份不得判定完整。
+    今天（資料可能尚未公布）不列入應有筆數，標為 pending。"""
+    have_days = sorted(k for k in D if k[:4].isdigit())
+    today = NOW.date().isoformat()
+    if cal:
+        days = [d for d in cal if d < today or d in D]; src = 'twse_fmtqik'
+    else:
+        days = have_days; src = 'union_fallback'
+    pending = [d for d in (cal or []) if d >= today and d not in D]
+    all_missing = [d for d in days if d not in D]
+    month_end = f'{y}-{m:02d}-28'
+    old = (NOW.date() - dt.date(y, m, 28)).days > HORIZON_DAYS
+    exp = len(days)
+    cov, miss = {}, {}
     for k in COV_KEYS:
         if k in LISTED:
             days_k = [d for d in days if d >= LISTED[k]]
             if not days_k: cov[k] = 'n/a'; continue
         else: days_k = days
-        inst_none = not any(valid(D[d].get(x)) for d in days for x in ('tx_f', 'tx_t', 'tx_d'))
-        if k in ('tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf') and inst_none and ('inst' in empty or prev_meta == 'legacy'):
+        inst_none = not any(valid((D.get(d) or {}).get(x)) for d in days for x in ('tx_f', 'tx_t', 'tx_d'))
+        # 「官方不提供」只用於超出期交所約 3 年下載範圍的月份；近期月份回傳空檔視為暫時缺失、會重抓
+        if k in ('tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf') and inst_none and old and ('inst' in empty or prev_meta == 'legacy'):
             cov[k] = 'source_unavailable'; continue
-        if k == 'opt_f' and not any(valid(D[d].get(k)) for d in days) and ('opt' in empty or prev_meta == 'legacy'):
+        if k == 'opt_f' and not any(valid((D.get(d) or {}).get(k)) for d in days) and old and ('opt' in empty or prev_meta == 'legacy'):
             cov[k] = 'source_unavailable'; continue
         if k in ('mtx', 'tmf'):
-            have = sum(1 for d in days_k if (D[d].get(k) or {}).get('ratio') is not None)
+            ok = [d for d in days_k if ((D.get(d) or {}).get(k) or {}).get('ratio') is not None]
         else:
-            have = sum(1 for d in days_k if valid(D[d].get(k)))
-        cov[k] = [have, len(days_k)]
-    return {'trading_days': exp, 'coverage': cov}
+            ok = [d for d in days_k if valid((D.get(d) or {}).get(k))]
+        cov[k] = [len(ok), len(days_k)]
+        lost = [d for d in days_k if d not in ok]
+        if lost: miss[k] = lost[:31]
+    return {'trading_days': exp, 'calendar_src': src, 'all_sources_missing': all_missing, 'pending': pending, 'coverage': cov, 'missing': miss}
 
 def complete(meta):
     if not meta or not meta.get('trading_days'): return False
-    gone = set(meta.get('src_gone') or [])  # 期交所已不再提供該月（約 3 年滾動窗口）：無法再改善，不重抓
+    if meta.get('calendar_src') != 'twse_fmtqik': return False  # 沒有官方日曆的月份不得判定完整
+    gone = set(meta.get('src_gone') or []) if meta.get('src_gone_old') else set()  # 期交所已不再提供該月（約 3 年滾動窗口）：無法再改善，不重抓
     skip = ({'tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf'} if 'inst' in gone else set()) | ({'opt_f'} if 'opt' in gone else set())
     for k, v in (meta.get('coverage') or {}).items():
         if k in skip: continue
@@ -244,9 +277,16 @@ def carrying_cost(days):
     多空翻轉或歸零 → 原部位全數結算，新部位成本＝當日收盤價。
     未實現損益＝(收盤價−成本)×淨口數×200 元；金額單位萬元。起算日為第一筆同時具備部位與價格的交易日。"""
     out, pos, cost, real = {}, None, None, 0.0
+    rolls, gaps, prev_ex, started = [], [], None, False
     for d in sorted(days):
         v = days[d]; f = v.get('tx_f'); p = v.get('tx_px')
-        if not f or f[2] is None or p is None: continue
+        if not f or f[2] is None or p is None:
+            if started: gaps.append(d)  # 起算後的資料缺口：該日不更新模型（缺口期間的實際交易無法得知）
+            continue
+        started = True
+        ex = v.get('tx_ex')
+        if prev_ex and ex and ex != prev_ex: rolls.append(d)  # 參考價格換到下一個近月契約
+        prev_ex = ex or prev_ex
         N = f[2]
         if pos is None or pos == 0: cost = p if N else None
         elif (N > 0) == (pos > 0) and N != 0:
@@ -259,7 +299,7 @@ def carrying_cost(days):
         un = (p - cost) * N * MULT if cost is not None else 0.0
         out[d] = [round(cost, 2) if cost is not None else None, p, N, dn, round(un / 1e4, 2), round(real / 1e4, 2), round((un + real) / 1e4, 2)]
         pos = N
-    return out
+    return out, rolls, gaps
 
 def atomic_dump(obj, f):
     tmp = f + '.tmp'
@@ -296,6 +336,8 @@ def main():
             if done >= BACKFILL: continue
             done += 1
         new, fails, empty = month(y, m)
+        cal = calendar(y, m); time.sleep(2)
+        if cal is None: fails.append('交易日曆（證交所 FMTQIK）')
         if not new and not old:
             if i >= 2: LOG.append(f'{y}-{m:02d} 無資料')
             continue
@@ -303,27 +345,32 @@ def main():
         for d in old:
             if d not in merged: merged[d] = old[d]  # 新資料缺此日：保留舊有效資料
         merged = {d: v for d, v in sorted(merged.items()) if has_data(v)}  # 尚未公布（全空）的日期不寫入
-        meta = coverage(merged, y, m, empty, old_meta)
+        meta = coverage(merged, y, m, empty, old_meta, cal)
         meta['updated'] = NOW.isoformat(timespec='seconds')
         if fails: meta['fails'] = [{'src': s, 'at': meta['updated']} for s in fails]
-        if empty: meta['src_gone'] = sorted(empty)
+        if empty: meta['src_gone'] = sorted(empty); meta['src_gone_old'] = (NOW.date() - dt.date(y, m, 28)).days > HORIZON_DAYS
         if 'inst' in empty: meta['note'] = '期交所三大法人下載僅提供近約 3 年，此月份來源不提供'
         atomic_dump(dict(merged, _meta=meta), f)
     have = sorted(x[:7] for x in os.listdir('data/chips') if x[:4].isdigit() and x.endswith('.json'))
     last = {}; cov = {}
     for k in have:
         d = load(f'data/chips/{k}.json'); mt = d.get('_meta') or {}
-        cov[k] = {'td': mt.get('trading_days'), 'c': mt.get('coverage'), 'complete': complete(mt), 'fails': len(mt.get('fails') or [])}
+        cov[k] = {'td': mt.get('trading_days'), 'c': mt.get('coverage'), 'complete': complete(mt), 'fails': len(mt.get('fails') or []), 'cal': mt.get('calendar_src'), 'all_missing': mt.get('all_sources_missing') or [], 'pending': mt.get('pending') or []}
     alld = {}
     for k in have: alld.update({a: b for a, b in load(f'data/chips/{k}.json').items() if not a.startswith('_')})
-    fc = carrying_cost(alld)
+    fc, rolls, gaps = carrying_cost(alld)
     for k in have[-3:]: last.update({a: b for a, b in load(f'data/chips/{k}.json').items() if not a.startswith('_')})
     keys = sorted(last)[-60:]
     atomic_dump({'generated_at': NOW.isoformat(timespec='seconds'), 'months': have, 'coverage': cov,
                  'latest': {k: last[k] for k in keys}, 'log': LOG,
-                 'fcost': {'cols': ['持倉成本', '近月收盤', '淨未平倉', '淨額日變動', '未實現損益(萬)', '已實現損益(萬)', '總損益(萬)'],
-                           'start': min(fc) if fc else None, 'rows': {d: fc[d] for d in sorted(fc)[-260:]},
-                           'note': '估算：每日淨部位變化×臺股期貨近月收盤價累積加權平均成本；減碼計入已實現損益；起算日前的部位成本未知，起算初期誤差較大。'},
+                 'fcost': {'name': '外資淨部位隱含成本模型',
+                           'cols': ['模型隱含成本', '參考價格（近月收盤）', '淨未平倉', '淨額日變動', '模型未實現損益(萬)', '模型已實現損益(萬)', '模型總損益(萬)'],
+                           'start': min(fc) if fc else None, 'rows': {d: fc[d] for d in sorted(fc)[-260:]}, 'rolls': rolls[-24:], 'gaps': gaps,
+                           'method': '每日淨未平倉變化×當日臺股期貨近月收盤價累積加權平均；同方向減碼以參考價格計入已實現；多空翻轉或歸零時全數結算。乘數每點 200 元。',
+                           'limits': ['無法取得外資實際成交價格與個別帳戶成本', '淨部位只反映多空相抵後的結果：同日加碼與平倉、多空雙邊交易、淨部位不變但換倉都看不到',
+                                      '未平倉為全部月份合計，參考價格為近月契約，兩者口徑不同；換月日前後價差會造成跳動', '期貨每日結算的保證金損益未逐日模擬',
+                                      '起算日前的部位成本未知，以起算日參考價格作為初始成本', '資料缺口期間不更新模型'],
+                           'disclaimer': '模型結果不代表外資真實持倉成本，不能據以推斷外資會在某價位停損、被追繳或護盤。'},
                  'listed': LISTED, 'complete_threshold': COMPLETE,
                  'source': 'TAIFEX 期貨交易所 下載專區（三大法人、期貨每日行情、P/C 比、大額交易人未沖銷部位）',
                  'note': '小台／微台「非法人淨部位代理指標」= −(外資＋投信＋自營商 淨未平倉)，三類齊全且全市場未平倉有效時才計算；非散戶精確部位。'},
