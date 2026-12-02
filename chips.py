@@ -119,6 +119,7 @@ def month(y, m):
         time.sleep(3)
     except Exception as e: LOG.append(f'{y}-{m} 大額交易人：{e}'); fails.append('大額交易人')
     for d, v in D.items():
+        drop_placeholders(v)
         for k in ('mtx', 'tmf'):
             o = v.pop('_' + k, None)
             if not o: continue
@@ -149,6 +150,22 @@ def merge(old, new):
     if isinstance(old, list) and isinstance(new, list) and len(old) == len(new):
         return [b if b is not None else a for a, b in zip(old, new)]
     return new if valid(new) else old
+
+def drop_placeholders(v):
+    """期交所在資料公布前會回傳全為 0 的列：三類法人台指期多空皆 0、或外資選擇權全為 0 → 視為尚未公布，不是 0"""
+    tx = [v.get(k) for k in ('tx_f', 'tx_t', 'tx_d') if v.get(k)]
+    if tx and all(a[0] == 0 and a[1] == 0 for a in tx):
+        for k in ('tx_f', 'tx_t', 'tx_d'): v.pop(k, None)
+        for k in ('_mtx', '_tmf'):
+            if k in v: v[k] = {x: y for x, y in v[k].items() if x == 'OI'}
+        for k in ('mtx', 'tmf'):
+            if k in v and v[k].get('inst_net') == 0: v[k] = dict(v[k], inst_net=None, who=[], noninst_net=None, ratio=None)
+    o = v.get('opt_f')
+    if o and all(all(x in (0, None) for x in a) for a in o.values()): v.pop('opt_f', None)
+    return v
+
+def has_data(v):
+    return any(valid(v.get(k)) for k in ('tx_f', 'tx_t', 'tx_d', 'opt_f', 'pc', 'big')) or any((v.get(k) or {}).get('oi') is not None for k in ('mtx', 'tmf'))
 
 def normalize(v):
     """舊格式修正：選擇權淨額改為買賣皆有效才計算；小台／微台未驗證法人類別者不得有比率"""
@@ -225,6 +242,8 @@ def main():
         old = load(f) if os.path.exists(f) else {}
         old_meta = old.pop('_meta', None); old.pop('_miss', None)
         if old_meta is None and old: old = {d: normalize(v) for d, v in old.items()}
+        old = {d: drop_placeholders(v) for d, v in old.items()}
+        old = {d: v for d, v in old.items() if has_data(v)}
         if i >= 2 and old:
             if old_meta is None:  # 舊格式：先就地補算覆蓋率，不重抓
                 old = {d: normalize(v) for d, v in old.items()}
@@ -243,7 +262,7 @@ def main():
         merged = {d: merge_day(old[d], new[d]) if d in old else new[d] for d in new}
         for d in old:
             if d not in merged: merged[d] = old[d]  # 新資料缺此日：保留舊有效資料
-        merged = dict(sorted(merged.items()))
+        merged = {d: v for d, v in sorted(merged.items()) if has_data(v)}  # 尚未公布（全空）的日期不寫入
         meta = coverage(merged, y, m, empty, old_meta)
         meta['updated'] = NOW.isoformat(timespec='seconds')
         if fails: meta['fails'] = [{'src': s, 'at': meta['updated']} for s in fails]
