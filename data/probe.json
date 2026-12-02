@@ -1,41 +1,36 @@
 {
- "ici_flows": {
-  "err": "HTTP Error 403: Forbidden"
- },
- "ici_combined": {
-  "err": "HTTP Error 403: Forbidden"
- },
- "ici_mmf": {
-  "err": "HTTP Error 403: Forbidden"
- },
- "gld_csv": {
-  "status": 200,
-  "url": "https://api.spdrgoldshares.com/api/v1/barlist?underlying=gld",
-  "len": 410092,
-  "head": "%PDF-1.5\r\n%\r\n2 0 obj\r\n<<\r\n/Type /XObject\r\n/Subtype /Image\r\n/Width 1489\r\n/Height 680\r\n/ColorSpace /DeviceGray\r\n/BitsPerComponent 8\r\n/Interpolate false\r\n/Filter /FlateDecode\r\n/Length 15691\r\n>>\r\nstream\r\nxw@\u0003\u000e=\u0005ٸ\u0011\u0004=ʲ޳,We(+^JM\u001cT{oe(\u0010\u0004dCQ|\u001e{s}|/\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
-  "files": [],
-  "tables": 0,
-  "snip": "%",
-  "table": ""
- },
- "gld_page": {
-  "status": 200,
-  "url": "https://www.spdrgoldshares.com/usa/gld/",
-  "len": 253599,
-  "head": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" data-next-head=\"\"/><link rel=\"canonical\" href=\"https://www.spdrgoldshares.com/usa/gld/\" data-next-head=\"\"/><title data-next-head=\"\">SPDR® Gold Shares (Tic",
-  "files": [],
-  "tables": 2,
-  "snip": " ",
-  "table": "||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||Share Price at Close||4 - Gold Spot Price taken as at 4:30pm NY time which may differ from the LBMA Gold Price PM of the same day.||5 - Returns are annualized.||||||<th"
- },
- "iau": {
-  "status": 200,
-  "url": "https://www.ishares.com/us/products/239561/ishares-gold-trust-fund",
-  "len": 1700641,
-  "head": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" prefix=\"og: http://ogp.me/ns#\" lang=\"en-US\" xml:lang=\"en-US\">\n<head>\n<link rel=\"preload\" href=\"/blk-one02-c-assets/include/bundles/minified-18c06369bf4b8bb0cfc0a7c47047278e.css\" as=\"style\" />\n<link rel=\"preload\" href=\"/blk-one02-c-assets/inc",
-  "files": [],
-  "tables": 8,
-  "snip": " ",
-  "table": "||||||||||||Total Return (%)||||||||||||||||||||Market Price (%)||||||||||</butto"
- }
+ "api_urls": [
+  "https://api.spdrgoldshares.com/api/v1/barlist?underlying=gld",
+  "https://api.spdrgoldshares.com/api/v1/historical-archive?product=gld&amp;exchange=NYSE&amp;lang=en"
+ ],
+ "js": [
+  "/_next/static/27-Hr1ImDpNwGvGcymbom/_buildManifest.js",
+  "/_next/static/27-Hr1ImDpNwGvGcymbom/_ssgManifest.js",
+  "/_next/static/chunks/1099.bbf62b1de4a020dc.js",
+  "/_next/static/chunks/1756-4ce9d677654ea07f.js",
+  "/_next/static/chunks/2166.57b9156b742afe44.js",
+  "/_next/static/chunks/2216.71a531d6f2f2bcd7.js",
+  "/_next/static/chunks/3324.9572fe7601177c6a.js",
+  "/_next/static/chunks/3454.32fe1dcf6c4b4678.js",
+  "/_next/static/chunks/371.62e45fbb1171bd5e.js",
+  "/_next/static/chunks/4487.4c6f32c2b13a1d03.js",
+  "/_next/static/chunks/4544.8d0d6e3edbefbe7b.js",
+  "/_next/static/chunks/480.6b7dd75ab29ec319.js",
+  "/_next/static/chunks/5211.c021eaad18980079.js",
+  "/_next/static/chunks/5296.35dcac8571719942.js",
+  "/_next/static/chunks/5695-35ae7541b839abcf.js",
+  "/_next/static/chunks/6335.f197290dc231d14e.js",
+  "/_next/static/chunks/7259.497259e5f706e5e9.js",
+  "/_next/static/chunks/7966.7e53fe25dbd37891.js",
+  "/_next/static/chunks/870.6d99ecb25f0c3304.js",
+  "/_next/static/chunks/982.4a6152f414f488aa.js"
+ ],
+ "tonnes": [
+  " AWAITING Tonnes <span class=\"PerformanceIndicator_performanceIndicator__value__k3oL_ Perfo",
+  "2e24f4881\",\"status\":true,\"field_arrow_position\":\"left\",\"field_backend_api_id\":\"total_ounces\",\"field_indicator_size\":\"medium\",\"field_unit\":\"Ounces\"},{\"type\":\"paragraph--metric_value\",\"id\":\"b35e163e-dbcc-4362-8ce1-99259a76865a\",\"status\":true,\"field_arrow_position\":\"left\",\"field_backend_api_id\":\"total_tonnes\",\"field_indicator_size\":\"medium\",\"field_unit\":\"Tonnes\"}]},{\"type\":\"paragraph--data_point\",\"id\":\"30088f8e-babd-4b4e-91b2-b052cca6efb3\",\"status\":true,\"field_backend_api_id\":\"shares_outstanding\",\"",
+  ",\"field_backend_api_id\":\"total_ounces\",\"field_indicator_size\":\"medium\",\"field_unit\":\"Ounces\"},{\"type\":\"paragraph--metric_value\",\"id\":\"b35e163e-dbcc-4362-8ce1-99259a76865a\",\"status\":true,\"field_arrow_position\":\"left\",\"field_backend_api_id\":\"total_tonnes\",\"field_indicator_size\":\"medium\",\"field_unit\":\"Tonnes\"}]},{\"type\":\"paragraph--data_point\",\"id\":\"30088f8e-babd-4b4e-91b2-b052cca6efb3\",\"status\":true,\"field_backend_api_id\":\"shares_outstanding\",\"field_data_value\":null,\"field_datetime_value\":null,\"fi"
+ ],
+ "https://api.spdrgoldshares.com/api/v1/historical-archive": "HTTP Error 422: Unprocessable Entity",
+ "https://api.spdrgoldshares.com/api/v1/funds/gld": "HTTP Error 404: Not Found",
+ "https://api.spdrgoldshares.com/api/v1/fund-data?underlying=gld": "HTTP Error 404: Not Found"
 }
