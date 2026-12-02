@@ -1106,6 +1106,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .xls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.xl{background:rgba(255,255,255,.035);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.xl small{color:var(--dim);font-size:12.5px}.xl b{font:600 22px "Inter Tight",sans-serif;color:#fff6e2}.xl b span{font-size:12px;color:var(--dim);margin-left:4px;font-weight:400}.xl em{font-style:normal;font-size:12px;color:#cfc8ea}.xl p{margin:0;font-size:12.5px;line-height:1.7;color:#cfc8ea}
 .xcot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}.xc{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid rgba(200,178,253,.07)}.xc b{font-size:14.5px;color:#f1ecff}.xc span{display:block;font-size:12px;color:var(--dim)}.xc em{font-style:normal;font-size:12px;color:#cfc8ea}
 @media(max-width:1000px){.xls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.xls,.xcot{grid-template-columns:minmax(0,1fr)}}
+.rg-hf{display:block;font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:3px;font-style:normal}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1818,7 +1819,7 @@ function pushLog(src,sec,d){const li=document.createElement('li'),col=d>=0?UP:DN
 function updateHeadline(){const top=[...D.sectors].sort((a,b)=>secTot(b)-secTot(a)),f=tot(0),worst=top[top.length-1];
   document.getElementById('headline').textContent=`${D.sources[0]}${f>=0?'淨買':'淨賣'} ${Math.abs(f).toFixed(0)} ${U()}，資金集中流向${top[0].name}與${top[1].name}`;
   const rg=[...D.regions].sort((a,b)=>b.v-a.v);
-  document.getElementById('subline').textContent=`全球資金本週主要湧入${rg[0].name}，${D.home}淨流入 ${fmt((regBy(D.home)||{v:0}).v)} 億美元；${D.label}族群中流出最多的是${worst.name}（${fmt(secTot(worst))} ${U()}）。`}
+  document.getElementById('subline').textContent=REG_META?`近 3 個月外國人淨${REG_META.eq>=0?'買':'賣'}美股 ${Math.abs(REG_META.eq).toFixed(0)} 億美元；美國投資人最加碼${rg.filter(r=>r.name!=='美國')[0].name}、最減碼${rg.filter(r=>r.name!=='美國').slice(-1)[0].name}（財政部 TIC，至 ${REG_META.m.replace('-','/')}）。${D.label}族群中流出最多的是${worst.name}（${fmt(secTot(worst))} ${U()}）。`:`全球資金本週主要湧入${rg[0].name}，${D.home}淨流入 ${fmt((regBy(D.home)||{v:0}).v)} 億美元；${D.label}族群中流出最多的是${worst.name}（${fmt(secTot(worst))} ${U()}）。`}
 function tick(){const j=Math.floor(Math.random()*D.sectors.length),i=Math.floor(Math.random()*D.sources.length),s=D.sectors[j],d=+((Math.random()-.42)*(i===0?8:3)).toFixed(1);if(!d)return;
   s.v[i]=+(s.v[i]+d).toFixed(1);hist[j][hist[j].length-1]=+secTot(s).toFixed(1);D.foreign20[D.foreign20.length-1]=+tot(0).toFixed(1);
   pushLog(D.sources[i],s.name,d);layoutSankey();fbFlash(j,i,d);beat();renderKpis();renderRank();updateHeadline();drawBars();renderToday();renderHealth()}
@@ -2618,8 +2619,8 @@ const SER_INFO={
  DRTSCLCC:{t:'銀行收緊信用卡放款比例',w:'回報收緊信用卡核卡與額度標準的銀行淨比例（季）。',th:[10,30],hb:'2008 年約 50（研究假設）'},
  DGS10:{t:'美國 10 年期公債殖利率',w:'全球資產的折現基準。'},ICSA:{t:'初領失業金人數',w:'每週新申請失業給付人數，最即時的就業指標。'},CCSA:{t:'續領失業金人數',w:'持續領取失業給付人數，上升代表找工作變難。'}};
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [f,s,n,mk,lr,xa]=await Promise.all([get('data/flows.json'),get('data/series.json'),get('data/snapshot.json'),get('data/market.json'),get('data/longrun.json'),get('data/xasset.json')]);
-  LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.ok=!!(f||s);
+  const [f,s,n,mk,lr,xa,rg]=await Promise.all([get('data/flows.json'),get('data/series.json'),get('data/snapshot.json'),get('data/market.json'),get('data/longrun.json'),get('data/xasset.json'),get('data/regions.json')]);
+  LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
   if(n&&n.generated_at){const b=document.querySelector('#updBtn b');if(b)b.textContent=n.generated_at.slice(0,10).replace(/-/g,'/')}
   renderLive()}
@@ -2798,7 +2799,7 @@ function kLive(){const T=LIVE.mkt&&LIVE.mkt.taiex;if(!T||T.length<90)return null
   const rsi=c.map((_,i)=>{if(i<14)return null;let g=0,l=0;for(let j=i-13;j<=i;j++){const d=c[j]-c[j-1];d>0?g+=d:l-=d}return l===0?100:100-100/(1+g/l)});
   const st=60,cut=a=>a.slice(st);return {o:o.slice(st),ind:[cut(vr),cut(bias),cut(rsi)],real:true}}
 const KDEF_LIVE=[['成交值／20 日均量','倍',1.5,0.7,'量比'],['季線（60 日）乖離','%',8,-6,'乖離'],['RSI 14','',70,30,'RSI']];
-function renderMarketLive(){try{renderTapeLive()}catch(e){console.log(e)}try{f20Live();applyTwLive();renderKpis();updateHeadline()}catch(e){console.log(e)}try{(CH.idx?Promise.resolve():loadChips()).then(()=>{try{renderHealth()}catch(e){console.log(e)}})}catch(e){console.log(e)}
+function renderMarketLive(){try{if(regLive())renderRegions()}catch(e){console.log(e)}try{renderTapeLive()}catch(e){console.log(e)}try{f20Live();applyTwLive();renderKpis();updateHeadline()}catch(e){console.log(e)}try{(CH.idx?Promise.resolve():loadChips()).then(()=>{try{renderHealth()}catch(e){console.log(e)}})}catch(e){console.log(e)}
   try{const c=cotLive();if(c){COT.length=0;COT.push(...c);COT_LIVE=true}}catch(e){console.log(e)}
   try{const p=posTwLive();if(p){POS_TW.splice(0,POS_TW.length,...p,...POS_TW.filter(x=>!/外資台指期/.test(x[0])&&/投信持股|外資持股/.test(x[0])).map(x=>[x[0],'資料不足',x[2].replace(/近 3 年 PR \d+/,'待接官方統計'),0,x[4]]));POS_LIVE=true}}catch(e){console.log(e)}
   try{const r=rlLive();if(r){RL.length=0;RL.push(...r);RL_LIVE=true}}catch(e){console.log(e)}
@@ -3013,9 +3014,8 @@ function applyTwLive(){const FI=LIVE.flows&&LIVE.flows.foreign;if(MKT!=='tw'||!F
   setN('族群籌碼位階','TWSE T86：今日、5 日、20 日為外資＋投信合計；連續天數與位階依近 20 日計算（非 1 年）');
   setN('今日趨勢',`依 ${dd} 法人產業資金分布自動判讀`);
   setN('今日事件時間軸','台北時間｜台股固定排程與當日政策事件（公布時間為約略值）');
-  setN('區域資金地圖','全球跨區域資金流向需付費資料（EPFR 等），目前沒有免費官方來源，此區為示範');
   const th=document.querySelector('.rankt thead');if(th)th.innerHTML=th.innerHTML.replace('1 年位階','20 日強度');
-  retag({'族群資金天秤':'C','即時資金事件':'C','族群籌碼位階':'C','今日趨勢':'C','今日事件時間軸':'A','區域資金地圖':'H'});try{renderXAsset()}catch(e){console.log(e)}return true}
+  retag({'族群資金天秤':'C','即時資金事件':'C','族群籌碼位階':'C','今日趨勢':'C','今日事件時間軸':'A',...(REG_META?{}:{'區域資金地圖':'H'})});try{renderXAsset()}catch(e){console.log(e)}return true}
 const _ra=renderAssets;renderAssets=function(){if(LIVE.xa&&LIVE.xa.daily)return renderXAsset();_ra()};
 const _rr2=rankRows;rankRows=function(){if(MKT==='tw'&&D.sectors[0]&&D.sectors[0].live)return D.sectors.map(s=>({n:s.name,t:secTot(s),d5:s.d5,d20:s.d20}));return _rr2()};
 /* ---------- 美國景氣循環（FRED：CFNAI、NBER 衰退、GDP、零售、就業、物價、聯準會） ---------- */
@@ -3211,6 +3211,26 @@ function renderXAsset(){const el=$('assets');if(!el)return;const X=LIVE.xa,P=el.
     return `<div class="xc"><div><b>${esc(c.name)}</b><span>${mdd(l[0])}・淨${l[1]>=0?'多':'空'} ${nf(Math.abs(l[1]))} 口・週 ${l[1]-p[1]>=0?'+':'−'}${nf(Math.abs(l[1]-p[1]))}</span></div>${pctBar(pr)}<em>3 年 PR ${pr}・1 年 PR ${r1}・${pr>=85?'多方擁擠':pr<=15?'空方擁擠':'中性'}</em></div>`}).join('')}</div><p class="n">非商業交易人淨部位在近 3 年的百分位；≥85 或 ≤15 代表部位擁擠，常見反向訊號。資料為週二部位、週五公布。</p>`}
   el.className='xa-wrap';el.innerHTML=`<h3 class="xa-h" style="margin-top:4px">跨資產表現</h3>${tbl}${liqH}${cotH}`;
   P.classList.remove('is-demo');try{retag({'跨資產表現・流動性・部位':'A'})}catch(e){}}
+/* ---------- 區域資金地圖：官方資料（TIC 月、台灣日、日本週、印度日） ---------- */
+const REG_POS={'美國':[40.7,-74,'t'],'歐洲':[50.1,8.7,'t'],'英國':[51.5,-.1,'l'],'瑞士':[46.9,7.4,'b'],'日本':[35.7,139.7,'r'],'台灣':[25.03,121.5,'b'],'韓國':[37.5,127,'t'],'中國':[39.9,116.4,'l'],'香港':[22.3,114.2,'l'],'印度':[19,72.8,'b'],'新加坡':[1.3,103.8,'r'],'加拿大':[49.3,-123.1,'l']};
+let REG_HF={},REG_META=null;
+function regLive(){const R=LIVE.reg;if(!R||!R.tic||!R.tic.us_buy)return false;const T=R.tic,s3=o=>o&&o.length?o.slice(-3).reduce((a,x)=>a+x[1],0)/100:null,lastM=o=>o&&o.length?o[o.length-1][0].slice(0,7):null;
+  const regs=[];Object.entries(T.us_buy).forEach(([n,o])=>{const v=s3(o),p=REG_POS[n];if(v!=null&&p)regs.push({name:n,lat:p[0],lon:p[1],v:+v.toFixed(1),a:p[2]})});
+  const us=s3(T.total_eq);if(us!=null)regs.push({name:'美國',lat:40.7,lon:-74,v:+us.toFixed(1),a:'t'});
+  const arcs=[];regs.forEach(r=>{if(r.name!=='美國'&&r.v>0)arcs.push(['美國',r.name,Math.abs(r.v)])});
+  Object.entries(T.buy_us||{}).map(([n,o])=>[n,s3(o)]).filter(x=>x[1]>0&&REG_POS[x[0]]).sort((a,b)=>b[1]-a[1]).slice(0,5).forEach(([n,v])=>arcs.push([n,'美國',+v.toFixed(1)]));
+  /* 高頻官方外資統計 */
+  REG_HF={};const tw=R.taiwan,jp=R.japan,ind=R.india;
+  if(tw&&tw.obs&&tw.obs.length&&tw.fx){const a=tw.obs.slice(-20),s=a.reduce((x,y)=>x+y[1],0)/tw.fx;REG_HF['台灣']=`外資近 ${a.length} 日 ${s>=0?'+':'−'}${Math.abs(s).toFixed(1)} 億美元（證交所，至 ${mdd(a[a.length-1][0])}）`}
+  if(jp&&jp.obs&&jp.obs.length&&jp.fx){const a=jp.obs.slice(-4),s=a.reduce((x,y)=>x+y[1],0)/jp.fx;REG_HF['日本']=`外資近 4 週 ${s>=0?'+':'−'}${Math.abs(s).toFixed(1)} 億美元（財務省週報，至 ${mdd(a[a.length-1][0])}）`}
+  if(ind&&ind.obs&&ind.obs.length){const a=ind.obs.slice(-20),s=a.reduce((x,y)=>x+y[1],0)/100;REG_HF['印度']=`外資 FPI 近 ${a.length} 日 ${s>=0?'+':'−'}${Math.abs(s).toFixed(1)} 億美元（NSDL，至 ${mdd(a[a.length-1][0])}${a.length<5?'，累積中':''}）`}
+  REG_META={m:lastM(T.total_eq)||lastM(Object.values(T.us_buy)[0]),tsy:s3(T.total_tsy),eq:us,out:s3(T.us_total_eq)};
+  ['tw','us'].forEach(k=>{MK[k].regions=regs;MK[k].arcs=arcs});D=MK[MKT];return true}
+const _rReg=renderRegions;renderRegions=function(){_rReg();if(!REG_META)return;
+  const sg=v=>v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(0);$('regSum').innerHTML=`<span>外國人淨買美股 <b class="${REG_META.eq>=0?'up':'dn'}">${sg(REG_META.eq)}</b></span><span>淨買美債 <b class="${REG_META.tsy>=0?'up':'dn'}">${sg(REG_META.tsy)}</b></span><span>美國人淨買海外股 <b class="${REG_META.out>=0?'up':'dn'}">${sg(REG_META.out)}</b></span>`;
+  document.querySelectorAll('#regRank .rgi').forEach(li=>{const n=li.dataset.n,h=REG_HF[n];if(h&&!li.querySelector('.rg-hf'))li.querySelector('.rgt').insertAdjacentHTML('beforeend',`<small class="rg-hf">${esc(h)}</small>`)});
+  const P=$('mapBox').closest('.panel'),pn=P&&P.querySelector('p.n');if(pn)pn.innerHTML=`<b>近 3 個月</b>美國投資人淨買各國股票（美國節點＝外國人淨買美股），單位億美元｜美國財政部 TIC，資料至 ${REG_META.m.replace('-','/')}（約延遲 6–7 週）｜台灣、日本、印度另附官方高頻外資統計｜線條＝主要資金方向`;
+  try{retag({'區域資金地圖':'A'});P.classList.remove('is-demo')}catch(e){}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
