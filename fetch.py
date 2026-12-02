@@ -145,6 +145,15 @@ def score(data):
         rows.append({'key': key, 'max_age_days': max_age, 'present': bool(d), 'age_days': age, 'ok': ok})
     return round(sum(r['ok'] for r in rows) / len(rows), 3), rows
 
+# 網站版本（前端介面，見 index.html SITE_VERSION）與資料模型版本（擷取欄位與計算規則）分開管理
+VERSIONS = {"data_model": "flow-radar-0.17", "site_min": "v23",
+            "note": "data_model 變更代表欄位或計算規則改變；網站版本 vNN 只代表介面版本，兩者不是同一版本號"}
+
+def dump(obj, path):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f: json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
 def main():
     data = []
     data += treasury_curve()
@@ -154,14 +163,39 @@ def main():
     data += twse_institutional() + twse_margin() + tdcc_holders() + eurostat_hicp()
     snap = {"generated_at": NOW.isoformat(timespec="seconds"), "model_version": "flow-radar-0.17",
             "items": data}
+    # 日期欄位分離：period＝資料所屬期間（官方資料日期）；fetched_at／generated_at＝本站擷取時間，兩者不得混用
+    for d in data:
+        d["data_date"] = d.get("period"); d["fetched_at"] = snap["generated_at"]
+        if d["status"] in ("A", "C") and d.get("value") is None:
+            d["status"] = "H"; d["note"] = (d.get("note") or "") + "（來源回應成功但數值缺失，列為異常）"
     snap["coverage"], snap["expected"] = score(data)
+    snap["anomalies"] = [d["key"] for d in data if d["status"] in ("G", "H")]
+    snap["versions"] = VERSIONS
     os.makedirs("data/history", exist_ok=True)
-    with open("data/snapshot.json", "w", encoding="utf-8") as f:
-        json.dump(snap, f, ensure_ascii=False, indent=1)
+    # 1) 每日原始快照：當日第一次擷取，只新增不覆蓋
     hist = f"data/history/{NOW:%Y-%m-%d}.json"
-    if not os.path.exists(hist):  # 歷史快照不覆蓋
-        with open(hist, "w", encoding="utf-8") as f:
-            json.dump(snap, f, ensure_ascii=False, indent=1)
+    if not os.path.exists(hist):
+        dump(snap, hist)
+    # 2) 修訂紀錄：同一指標、同一資料期間的數值與先前不同 → 記錄為官方修訂
+    lv_path = "data/latest_valid.json"
+    try: lv = json.load(open(lv_path, encoding="utf-8"))
+    except Exception: lv = {"items": {}}
+    try: rv = json.load(open("data/revisions.json", encoding="utf-8"))
+    except Exception: rv = {"log": []}
+    for d in data:
+        old = lv["items"].get(d["key"])
+        if d["status"] in ("A", "C") and d.get("value") is not None:
+            if old and old.get("period") == d.get("period") and old.get("value") != d["value"]:
+                rv["log"].append({"key": d["key"], "period": d.get("period"), "old": old.get("value"), "new": d["value"],
+                                  "first_seen": old.get("fetched_at"), "revised_at": snap["generated_at"]})
+            # 3) 最新有效版本：只以有效值更新；本次失敗時保留上次有效值與其資料日期
+            lv["items"][d["key"]] = {"value": d["value"], "period": d.get("period"), "unit": d.get("unit"), "src": d.get("src"),
+                                     "fetched_at": snap["generated_at"] if not (old and old.get("period") == d.get("period") and old.get("value") == d["value"]) else old.get("fetched_at")}
+        elif old:
+            d["last_valid"] = old  # 前端可顯示「最近有效值（資料日期）」並標示過期，不冒充最新
+    lv["generated_at"] = snap["generated_at"]; rv["log"] = rv["log"][-500:]
+    dump(lv, lv_path); dump(rv, "data/revisions.json")
+    dump(snap, "data/snapshot.json")
     bad = [d["key"] for d in data if d["status"] == "H"]
     print(f"items={len(data)} coverage={snap['coverage']:.0%} missing={bad}")
 
