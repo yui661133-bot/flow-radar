@@ -121,6 +121,23 @@ def calendar():
                 out.append({'date': r['date'], 'tw': f'{d:%Y-%m-%d} {tm}', 'name': name, 'sid': sid})
     return out
 
+XA = {'SP500': ('S&P 500', 'pct'), 'NASDAQCOM': ('那斯達克', 'pct'), 'DJIA': ('道瓊', 'pct'), 'NIKKEI225': ('日經 225', 'pct'),
+      'DGS10': ('美債 10 年殖利率', 'bp'), 'DGS2': ('美債 2 年殖利率', 'bp'), 'DTWEXBGS': ('美元指數（廣義）', 'pct'), 'DEXTAUS': ('美元／台幣', 'pct'),
+      'DCOILWTICO': ('WTI 原油', 'pct'), 'CBBTCUSD': ('比特幣', 'pct'), 'CBETHUSD': ('以太幣', 'pct'), 'VIXCLS': ('VIX', 'pt'),
+      'BAMLC0A0CM': ('投資級債利差', 'bp'), 'BAMLH0A0HYM2': ('高收益債利差', 'bp')}
+LIQ = {'WALCL': ('聯準會總資產', '百萬美元'), 'WRESBAL': ('銀行準備金', '百萬美元'), 'WTREGEN': ('財政部 TGA 帳戶', '百萬美元'),
+       'RRPONTSYD': ('隔夜逆回購', '十億美元'), 'WRMFNS': ('零售貨幣市場基金', '十億美元')}
+def xasset():
+    st = (NOW - dt.timedelta(days=430)).strftime('%Y-%m-%d'); out = {'daily': {}, 'liq': {}}
+    for sid, (name, kind) in XA.items():
+        try: out['daily'][sid] = {'name': name, 'kind': kind, 'obs': fred(sid, observation_start=st)}
+        except Exception as e: LOG.append(f'跨資產 {sid} 失敗：{e}')
+    st3 = (NOW - dt.timedelta(days=365 * 3 + 30)).strftime('%Y-%m-%d')
+    for sid, (name, unit) in LIQ.items():
+        try: out['liq'][sid] = {'name': name, 'unit': unit, 'obs': fred(sid, observation_start=st3, frequency='w', aggregation_method='eop') if sid == 'RRPONTSYD' else fred(sid, observation_start=st3)}
+        except Exception as e: LOG.append(f'流動性 {sid} 失敗：{e}')
+    return out
+
 def main():
     os.makedirs('data', exist_ok=True)
     quotes, long = {}, {}
@@ -149,6 +166,11 @@ def main():
                 if sid in OLDL: long[sid] = dict(OLDL[sid], stale=True)
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'taiex': taiex(), 'margin': margin(), 'daytrade': daytrade(), 'futures': mtx(),
            'cot': cot(), 'quotes': quotes, 'log': LOG}
+    if FRED_KEY:
+        try:
+            xa = xasset(); xa['generated_at'] = NOW.isoformat(timespec='seconds')
+            json.dump(xa, open('data/xasset.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        except Exception as e: LOG.append(f'跨資產失敗：{e}')
     try: out['calendar'] = calendar() if FRED_KEY else []
     except Exception as e: LOG.append(f'FRED 行事曆失敗：{e}'); out['calendar'] = []
     json.dump(out, open('data/market.json', 'w', encoding='utf-8'), ensure_ascii=False)
