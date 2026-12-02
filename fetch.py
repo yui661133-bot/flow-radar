@@ -45,21 +45,12 @@ def fred(series, name, unit="%"):
 
 
 def treasury_curve():
-    y = NOW.year
-    url = (f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
-           f"?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
-    try:
-        rows = list(csv.DictReader(io.StringIO(get(url))))
-        last, prev = rows[0], rows[1]
-        sp = lambda r: round(float(r["10 Yr"]) - float(r["2 Yr"]), 3)
-        sp3 = lambda r: round(float(r["10 Yr"]) - float(r["3 Mo"]), 3)
-        src = "U.S. Treasury Daily Par Yield Curve"
-        return [rec("UST10Y", "美國 10 年期公債殖利率", float(last["10 Yr"]), last["Date"], src, url, "%", float(prev["10 Yr"])),
-                rec("UST2Y", "美國 2 年期公債殖利率", float(last["2 Yr"]), last["Date"], src, url, "%", float(prev["2 Yr"])),
-                rec("T10Y2Y", "10Y−2Y 利差", sp(last), last["Date"], src + "（計算）", url, "pp", sp(prev), status="C"),
-                rec("T10Y3M", "10Y−3M 利差", sp3(last), last["Date"], src + "（計算）", url, "pp", sp3(prev), status="C")]
-    except Exception as e:
-        return [missing("UST", "美國公債殖利率曲線", "U.S. Treasury", url, e)]
+    """美國公債殖利率：財政部 CSV 網址已改版（舊路徑 404），改用 FRED 轉載之財政部 H.15 序列"""
+    out = []
+    for key, sid, name, unit in (('UST10Y', 'DGS10', '美國 10 年期公債殖利率', '%'), ('UST2Y', 'DGS2', '美國 2 年期公債殖利率', '%'),
+                                 ('T10Y2Y', 'T10Y2Y', '10Y−2Y 利差', 'pp'), ('T10Y3M', 'T10Y3M', '10Y−3M 利差', 'pp')):
+        r = fred(sid, name, unit); r['key'] = key; out.append(r)
+    return out
 
 
 # ---------- 台灣 ----------
@@ -101,8 +92,9 @@ def tdcc_holders():
 
 # ---------- 歐元區 ----------
 def eurostat_hicp():
-    url = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr"
-           f"?geo=EA&coicop=CP00&sinceTimePeriod={NOW.year-1}-{NOW.month:02d}&format=JSON&lang=en")
+    # Eurostat 2026 起改用 ECOICOP 2（prc_hicp_minr，coicop18=TOTAL，unit=RCH_A 年增率）；舊表 prc_hicp_manr 停在 2025-12
+    url = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr"
+           f"?geo=EA&coicop18=TOTAL&unit=RCH_A&sinceTimePeriod={NOW.year-1}-{NOW.month:02d}&format=JSON&lang=en")
     try:
         j = json.loads(get(url))
         idx = j["dimension"]["time"]["category"]["index"]
@@ -112,7 +104,7 @@ def eurostat_hicp():
             return [missing("EA_HICP", "歐元區 HICP", "Eurostat", url, "回傳無數值")]
         last, prev = per[-1], (per[-2] if len(per) > 1 else None)
         age = (NOW.year * 12 + NOW.month) - (int(last[:4]) * 12 + int(last[5:7]))
-        return [rec("EA_HICP", "歐元區 HICP 年增率", val[idx[last]], last, "Eurostat prc_hicp_manr", url, "%",
+        return [rec("EA_HICP", "歐元區 HICP 年增率", val[idx[last]], last, "Eurostat prc_hicp_minr", url, "%",
                     val[idx[prev]] if prev else None, status="A" if age <= 3 else "G",
                     note="" if age <= 3 else f"最新期間落後 {age} 個月，標為過期")]
     except Exception as e:
