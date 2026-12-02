@@ -1,36 +1,86 @@
 {
- "api_urls": [
-  "https://api.spdrgoldshares.com/api/v1/barlist?underlying=gld",
-  "https://api.spdrgoldshares.com/api/v1/historical-archive?product=gld&amp;exchange=NYSE&amp;lang=en"
+ "ct": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+ "len": 545118,
+ "head": "PK\u0003\u0004\u0014\u0000\u0000\b\b\u0000B\u0011]w\u0001\u0000\u0000\"\u0006\u0000\u0000\u0013\u0000\u0004\u0000[Content_Types].xmlSV\u0000\u0000ŔN0\u0010E|E-Jv\u0010j\u0005%T|'Uq_$i\"\u0011RM(L=3N6\u0010P9a6`\tIe9{]<,(\u0014Y\u001eM'W\u0003&$*F9\u0016\u0015\u0018`M\u0011\u001eÒ{Q\u0012h0ᅳ\u0011lLc&g\u0007%!\u0010!\fi\u001e\r0#?ܷ3VT8XT\u0005HW\rIv?\u000215`o\u0014\u0000Bb\u0005\u0010Z#y\u0006X<Ƚ<x03R6`|\u0017~mz\u0006AY\u0010[:J\u001do]X9t\u0019lצx\u001eGN\u0005@\u0004z\u0010w\u000b\u0017|\u0010?\u0012\u000fi7 ou\u001au\u000eD\u0000\u0012\u0003\u001dҋwW_m\u001c:Ƃ<%(Sh+oF\u001dPK\u0003\u0004\u0014\u0000\u0000\b\b\u0000B\u0011]\u001778\u0000\u0000\u0000K\u0002\u0000\u0000\u000b\u0000\u0004\u0000_rels/.relsSV\u0000\u0000j0\f{\n{1F^ʠ2\u0007l$-}y\u0005ÎOvy\u001a;؋Ӱ.JP޵\u001a^\u0003Y\u001aű3GWwg\u001e)>\fqQCDb!]i$L3\f2n\u001eo\u0006T\u000b:Z\rh[4ი]\u0002yN,ە\u000f>>\u000fj\n-'\rV)#EF\u0003^6n8q\"KH>_\u0019ׄeƏ<⇄Udv\rTPK\u0003\u0004\u0014\u0000\u0000\b\b\u0000B\u0011]\u0000\u0000\u0000F\u0003\u0000\u0000\u001a\u0000\u0004\u0000xl/_rels/workbook.xml.relsSV\u0000\u0000j0\u0010}\nZC)s)\\[\u0001LlIh?~\rm\u001c\b\u0007ӓ\u0015;1f1\u000e\r#)(\u001c\u0004ƛu\n^;\u0010\u0019=x\n&$V\u0017'\u001c4\u001d} L\u001c)^Jj,2\u001fХQsA7{ݡ,Vƹ\u0007T'bg\u0014ĝ)@Sx\u001b|눎DHiHֱCVpY\u0001y>\\3.\u001eӿaX,1\\Z\u00113&%5a}ܓE#\u000b5\u001d3L\u0003#O\tPK\u0003\u0004\u0014\u0000\u0000\b\b\u0000B\u0011]R\u0010\u0001\u0000\u0000t\u0003\u0000\u0000\u0010\u0000\u0004\u0000docProps/app.xmlSV\u0000\u0000Sn0\u0010+\bc*FP\u0014\u0006 \u0006l-P$e\u0004__J\u00159\u0014(OZa$]og\u0005g贯;|v3J*aOH^}\u0003dXVpT&\u0010t-,]>r\u0018\u000f׵ѸEļ(>\u000b<&t\u0015V7a\u0014gEWG/SzJ>`TFGONQbZYh-tR\u0014Pn5X\\faU%=!\b6`\")٥E:Ss\u000b\b{;% \u001api`6Pꧏ &bL\u000epʝbs\u0003!k\u0018d|mqgEQo 9\u001e<Ǖ!m\u0018\u001eG߲O+6\u0005h-{1\u001d~/7K\u0006pybD=wDOƽ>\n\u0012^vr\u0006\"VyƄ\\i?x\fiـ;`uX\u000f|V7%'Q\u0000PK\u0003\u0004\u0014\u0000\u0000\b\b\u0000B\u0011]ls\u0001\u0000\u0000\u0002\u0000\u0000\u0011",
+ "WRMFNS": [
+  9,
+  {
+   "realtime_start": "2026-11-30",
+   "realtime_end": "2026-11-30",
+   "date": "2026-11-02",
+   "value": "3037.6"
+  }
  ],
- "js": [
-  "/_next/static/27-Hr1ImDpNwGvGcymbom/_buildManifest.js",
-  "/_next/static/27-Hr1ImDpNwGvGcymbom/_ssgManifest.js",
-  "/_next/static/chunks/1099.bbf62b1de4a020dc.js",
-  "/_next/static/chunks/1756-4ce9d677654ea07f.js",
-  "/_next/static/chunks/2166.57b9156b742afe44.js",
-  "/_next/static/chunks/2216.71a531d6f2f2bcd7.js",
-  "/_next/static/chunks/3324.9572fe7601177c6a.js",
-  "/_next/static/chunks/3454.32fe1dcf6c4b4678.js",
-  "/_next/static/chunks/371.62e45fbb1171bd5e.js",
-  "/_next/static/chunks/4487.4c6f32c2b13a1d03.js",
-  "/_next/static/chunks/4544.8d0d6e3edbefbe7b.js",
-  "/_next/static/chunks/480.6b7dd75ab29ec319.js",
-  "/_next/static/chunks/5211.c021eaad18980079.js",
-  "/_next/static/chunks/5296.35dcac8571719942.js",
-  "/_next/static/chunks/5695-35ae7541b839abcf.js",
-  "/_next/static/chunks/6335.f197290dc231d14e.js",
-  "/_next/static/chunks/7259.497259e5f706e5e9.js",
-  "/_next/static/chunks/7966.7e53fe25dbd37891.js",
-  "/_next/static/chunks/870.6d99ecb25f0c3304.js",
-  "/_next/static/chunks/982.4a6152f414f488aa.js"
+ "WIMFNS": [
+  0,
+  null
  ],
- "tonnes": [
-  " AWAITING Tonnes <span class=\"PerformanceIndicator_performanceIndicator__value__k3oL_ Perfo",
-  "2e24f4881\",\"status\":true,\"field_arrow_position\":\"left\",\"field_backend_api_id\":\"total_ounces\",\"field_indicator_size\":\"medium\",\"field_unit\":\"Ounces\"},{\"type\":\"paragraph--metric_value\",\"id\":\"b35e163e-dbcc-4362-8ce1-99259a76865a\",\"status\":true,\"field_arrow_position\":\"left\",\"field_backend_api_id\":\"total_tonnes\",\"field_indicator_size\":\"medium\",\"field_unit\":\"Tonnes\"}]},{\"type\":\"paragraph--data_point\",\"id\":\"30088f8e-babd-4b4e-91b2-b052cca6efb3\",\"status\":true,\"field_backend_api_id\":\"shares_outstanding\",\"",
-  ",\"field_backend_api_id\":\"total_ounces\",\"field_indicator_size\":\"medium\",\"field_unit\":\"Ounces\"},{\"type\":\"paragraph--metric_value\",\"id\":\"b35e163e-dbcc-4362-8ce1-99259a76865a\",\"status\":true,\"field_arrow_position\":\"left\",\"field_backend_api_id\":\"total_tonnes\",\"field_indicator_size\":\"medium\",\"field_unit\":\"Tonnes\"}]},{\"type\":\"paragraph--data_point\",\"id\":\"30088f8e-babd-4b4e-91b2-b052cca6efb3\",\"status\":true,\"field_backend_api_id\":\"shares_outstanding\",\"field_data_value\":null,\"field_datetime_value\":null,\"fi"
+ "MMMFFAQ027S": [
+  0,
+  null
  ],
- "https://api.spdrgoldshares.com/api/v1/historical-archive": "HTTP Error 422: Unprocessable Entity",
- "https://api.spdrgoldshares.com/api/v1/funds/gld": "HTTP Error 404: Not Found",
- "https://api.spdrgoldshares.com/api/v1/fund-data?underlying=gld": "HTTP Error 404: Not Found"
+ "CBBTCUSD": [
+  91,
+  {
+   "realtime_start": "2026-12-01",
+   "realtime_end": "2026-12-01",
+   "date": "2026-11-30",
+   "value": "59340.39"
+  }
+ ],
+ "CBETHUSD": [
+  91,
+  {
+   "realtime_start": "2026-12-01",
+   "realtime_end": "2026-12-01",
+   "date": "2026-11-30",
+   "value": "1658.25"
+  }
+ ],
+ "WALCL": [
+  13,
+  {
+   "realtime_start": "2026-11-29",
+   "realtime_end": "2026-11-29",
+   "date": "2026-11-25",
+   "value": "6732044"
+  }
+ ],
+ "RRPONTSYD": [
+  66,
+  {
+   "realtime_start": "2026-12-01",
+   "realtime_end": "2026-12-01",
+   "date": "2026-12-01",
+   "value": "0.57"
+  }
+ ],
+ "WTREGEN": [
+  13,
+  {
+   "realtime_start": "2026-11-28",
+   "realtime_end": "2026-11-28",
+   "date": "2026-11-25",
+   "value": "902038"
+  }
+ ],
+ "WRESBAL": [
+  13,
+  {
+   "realtime_start": "2026-11-29",
+   "realtime_end": "2026-11-29",
+   "date": "2026-11-25",
+   "value": "2963667"
+  }
+ ],
+ "BAMLC0A0CM": [
+  65,
+  {
+   "realtime_start": "2026-12-01",
+   "realtime_end": "2026-12-01",
+   "date": "2026-11-30",
+   "value": "0.96"
+  }
+ ],
+ "GOLDAMGBD228NLBM": "HTTP Error 400: Bad Request"
 }
