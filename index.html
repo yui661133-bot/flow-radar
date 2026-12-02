@@ -1134,6 +1134,47 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .fold-btn{display:inline-flex;align-items:center;gap:7px;max-width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(46,37,104,.45);border:1px solid var(--ln);border-radius:99px;min-height:36px;padding:0 14px;margin:8px 0 6px;cursor:pointer}
 .fold-btn:hover{border-color:rgba(243,211,140,.5)}.fold-on{color:#f3d38c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52vw}.fold-car{opacity:.7;transition:transform .2s}.fold-btn[aria-expanded=true] .fold-car{transform:rotate(180deg)}
 .fold-closed .sigf .sigrow,.fold-closed .nwc,.fold-closed .nwf>.rkchips{display:none!important}
+/* 風險總覽：閃電、掃光 */
+#sigSum.sigsum{display:block}.rs-mh span{white-space:nowrap}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0 12px}
+@media(max-width:760px){.rs{grid-template-columns:minmax(0,1fr)}}
+.rs-k{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rs-card{position:relative;overflow:hidden;isolation:isolate;min-height:150px;padding:16px 16px 14px!important;border-radius:16px!important;display:flex;flex-direction:column;justify-content:flex-end}
+.rs-card.sys{background:radial-gradient(120% 90% at 80% 0%,rgba(255,143,177,.18),transparent 60%),linear-gradient(160deg,#221a4d,#120d2c)!important;border-color:rgba(255,143,177,.28)!important}
+.rs-card.str{background:radial-gradient(120% 90% at 80% 0%,rgba(200,178,253,.18),transparent 60%),linear-gradient(160deg,#211c4f,#110d2b)!important;border-color:rgba(200,178,253,.28)!important}
+.rs-card.on{box-shadow:0 0 0 1.5px #f3d38c inset}
+.rs-n{font:700 44px/1 "Inter Tight",sans-serif!important;text-shadow:0 0 18px currentColor}
+.rs-card.sys .rs-n{color:#ffb6cc}.rs-card.str .rs-n{color:#d7c8ff}
+.rs-pips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.rs-pip{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(246,242,255,.07);color:var(--dim)}
+.rs-pip.l3{color:#ffd0dd;background:rgba(255,143,177,.18)}.rs-pip.l2{color:#f3d38c;background:rgba(243,211,140,.12)}
+.rs-bolt{position:absolute;right:14px;top:10px;width:40px;height:80px;z-index:-1;fill:#fff1c9;filter:drop-shadow(0 0 6px #ffd6e4) drop-shadow(0 0 16px #ff8fb1);opacity:.18}
+.rs-bolt.b2{right:52px;top:30px;width:24px;height:48px;transform:rotate(12deg)}
+.rs-flash{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 78% 20%,rgba(255,241,201,.55),transparent 70%);opacity:0;pointer-events:none}
+.rs-crack{position:absolute;right:10px;top:12px;width:110px;height:56px;z-index:-1;fill:none;stroke:#d7c8ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #a993f0);opacity:.35}
+.rs-sweep{position:absolute;inset:-40% auto -40% -60%;width:40%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);transform:skewX(-18deg);pointer-events:none}
+.rs-m{gap:6px!important}.rs-mh{display:flex;align-items:baseline;gap:10px;margin:0 6px 4px}.rs-mh span{font-weight:700;color:#f8e7bd}.rs-mh small{font-size:11.5px;color:var(--dim)}
+.storm .rs-mh span{color:#ffb6cc;text-shadow:0 0 10px rgba(255,143,177,.6)}
+.rs-c{grid-template-columns:7.5em 1fr 2em!important;gap:10px!important}.rs-c.on{background:rgba(243,211,140,.08)}
+.rs-bar{position:relative;display:flex;height:10px;border-radius:6px;background:rgba(246,242,255,.05);overflow:hidden}
+.rs-bar i.sys,.rs-bar i.str{height:100%!important;border-radius:0!important}
+.rs-bar i.sys{background:linear-gradient(90deg,#ffd0dd,#ff8fb1)!important;box-shadow:0 0 10px rgba(255,143,177,.6)}.rs-bar i.str{background:linear-gradient(90deg,#e6ddff,#a993f0)!important}
+.rs-shine{position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+@media (prefers-reduced-motion:no-preference){
+ .rs-sweep{animation:rsSweep 4.6s cubic-bezier(.4,0,.2,1) infinite}.rs-card.str .rs-sweep{animation-delay:2.3s}
+ .rs-card.sys .rs-bolt{animation:rsBolt var(--fl) linear infinite}.rs-card.sys .rs-bolt.b2{animation-delay:.12s}
+ .rs-card.sys .rs-flash{animation:rsFlash var(--fl) linear infinite}
+ .rs-crack{stroke-dasharray:220;animation:rsCrack 6s ease-in-out infinite}
+ .rs-shine{animation:rsShine 3.2s ease-in-out infinite;animation-delay:var(--d)}
+ .rs-bar i.sys,.rs-bar i.str{animation:rsGrow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);transform-origin:left}
+ .storm .rs-card.sys{animation:rsShake var(--fl) linear infinite}
+}
+@keyframes rsSweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes rsBolt{0%,86%,100%{opacity:.16}87%{opacity:1}88.5%{opacity:.3}90%{opacity:.95}93%{opacity:.16}}
+@keyframes rsFlash{0%,86%,100%{opacity:0}87%{opacity:.9}88.5%{opacity:.15}90%{opacity:.7}94%{opacity:0}}
+@keyframes rsCrack{0%{stroke-dashoffset:220;opacity:.15}40%,70%{stroke-dashoffset:0;opacity:.5}100%{stroke-dashoffset:0;opacity:.15}}
+@keyframes rsShine{0%,60%{left:-30%}100%{left:110%}}
+@keyframes rsGrow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes rsShake{0%,86%,92%,100%{transform:none}87%{transform:translate(1px,-1px)}88.5%{transform:translate(-1px,1px)}90%{transform:translate(1px,0)}}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 
@@ -3457,6 +3498,19 @@ function foldScan(){document.querySelectorAll('.sigf,.nwc').forEach(el=>{const P
   if(b.dataset.t!==txt+closed){b.innerHTML=txt;b.dataset.t=txt+closed}})}
 document.addEventListener('click',e=>{const b=e.target.closest('.fold-btn');if(b){FOLD[b.dataset.key]=FOLD[b.dataset.key]===false;foldScan();return}if(e.target.closest('.sigf,.nwc,.nwf'))setTimeout(foldScan,30)});
 {let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(foldScan,80)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});setTimeout(foldScan,600)}
+/* ---------- 風險訊號總覽：雷雲閃電＋掃光（風險越多閃得越頻繁；減少動態時靜止） ---------- */
+{const _rSig=renderSig;renderSig=function(){_rSig.apply(this,arguments);const el=$('sigSum');if(!el)return;
+  const sy=SIGS.filter(x=>x.k==='系統'),st=SIGS.filter(x=>x.k!=='系統'),hi=a=>a.filter(x=>x.lv>=3).length,cats={};SIGS.forEach(x=>{cats[x.c]=cats[x.c]||{系統:0,結構:0};cats[x.c][x.k==='系統'?'系統':'結構']++});
+  const lvl=sy.length+hi(sy)*2>=8?'storm':sy.length+hi(sy)*2>=4?'warn':'calm',mx=Math.max(1,...Object.values(cats).map(v=>v.系統+v.結構));
+  const bolt=`<svg class="rs-bolt" viewBox="0 0 60 120" aria-hidden="true"><path d="M34 2 L14 58 L30 58 L20 118 L48 46 L31 46 L42 2 Z"/></svg>`;
+  const crack=`<svg class="rs-crack" viewBox="0 0 120 60" aria-hidden="true"><path d="M2 40 L22 34 L30 44 L48 22 L60 30 L74 12 L90 26 L118 8"/><path d="M48 22 L52 6 M74 12 L80 40"/></svg>`;
+  const pips=a=>[3,2,1].map(l=>{const n=a.filter(x=>x.lv===l).length;return n?`<span class="rs-pip l${l}">${['','低','中','高'][l]} ${n}</span>`:''}).join('');
+  el.innerHTML=`<div class="rs ${lvl}"><div class="rs-k">
+    <button type="button" class="ss-b rs-card sys${SF.k==='系統'?' on':''}" data-k="系統" style="--fl:${lvl==='storm'?'3.2s':lvl==='warn'?'5.5s':'9s'}">${bolt}${bolt.replace('rs-bolt','rs-bolt b2')}<i class="rs-flash"></i><i class="rs-sweep"></i>
+      <b class="rs-n">${sy.length}</b><span>系統性訊號</span><em>信用・流動性・利率・槓桿</em><div class="rs-pips">${pips(sy)}</div></button>
+    <button type="button" class="ss-b rs-card str${SF.k==='結構'?' on':''}" data-k="結構">${crack}<i class="rs-sweep"></i>
+      <b class="rs-n">${st.length}</b><span>結構性訊號</span><em>政策・供應鏈・集中度・獲利</em><div class="rs-pips">${pips(st)}</div></button></div>
+   <div class="ss-m rs-m"><div class="rs-mh"><span>${lvl==='storm'?'⚡ 雷雨警報':lvl==='warn'?'⚡ 雷雲聚集':'☁ 天氣穩定'}</span><small>依系統性訊號數量與嚴重度（研究判讀）</small></div>${Object.entries(cats).sort((a,b)=>(b[1].系統+b[1].結構)-(a[1].系統+a[1].結構)).map(([c,v],i)=>`<button type="button" class="ss-c rs-c${SF.c===c?' on':''}" data-c="${esc(c)}" style="--d:${i*.08}s"><span>${esc(c)}</span><span class="rs-bar"><i class="sys" style="width:${v.系統/mx*100}%"></i><i class="str" style="width:${v.結構/mx*100}%"></i><i class="rs-shine"></i></span><b>${v.系統+v.結構}</b></button>`).join('')}</div></div>`}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
