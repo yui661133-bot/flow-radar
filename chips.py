@@ -12,6 +12,7 @@
   opt_f               臺指選擇權 外資 c / p：[買方未平倉, 賣方未平倉, 淨額, 契約金額淨額(千元)]；買賣任一缺值 → 淨額 null
   pc                  P/C 比：[成交量比 %, 未平倉比 %]
   big                 臺股期貨全部月份 前五大／前十大交易人 [買, 賣, 買, 賣, 全市場未沖銷部位]
+  bigs                同上，限「特定法人」（前五特法／前十特法）
 
 統計限制（非法人淨部位代理指標）：
   - 非三大法人 ≠ 散戶：包含期貨自營以外的法人、外資以外的境外帳戶、大額自然人與造市者。
@@ -31,7 +32,7 @@ WHO = ('外資', '投信', '自營商')
 # 商品上市日：之前屬「不適用」，不計為缺失
 LISTED = {'tmf': '2024-07-29', 'mtx': '2001-04-09'}
 # 期交所下載專區「三大法人」僅提供近約 3 年；更早月份屬來源不提供
-COV_KEYS = ('tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf', 'opt_f', 'pc', 'big')
+COV_KEYS = ('tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf', 'opt_f', 'pc', 'big', 'bigs')
 COMPLETE = 0.95
 
 def down(url, p):
@@ -114,8 +115,10 @@ def month(y, m):
     except Exception as e: LOG.append(f'{y}-{m} P/C：{e}'); fails.append('P/C')
     try:
         for r in down('https://www.taifex.com.tw/cht/3/largeTraderFutDown', p):
-            if r.get('商品(契約)', '').strip() != 'TX' or r.get('到期月份(週別)', '').strip() not in ('999999', '999912') or r.get('交易人類別', '').strip() != '0': continue
-            day(r['日期'])['big'] = [n(r['前五大交易人買方']), n(r['前五大交易人賣方']), n(r['前十大交易人買方']), n(r['前十大交易人賣方']), n(r['全市場未沖銷部位數'])]
+            cat = r.get('交易人類別', '').strip()
+            if r.get('商品(契約)', '').strip() != 'TX' or r.get('到期月份(週別)', '').strip() not in ('999999', '999912') or cat not in ('0', '1'): continue
+            # 交易人類別 0＝全部交易人、1＝特定法人（前五／前十特法）
+            day(r['日期'])['big' if cat == '0' else 'bigs'] = [n(r['前五大交易人買方']), n(r['前五大交易人賣方']), n(r['前十大交易人買方']), n(r['前十大交易人賣方']), n(r['全市場未沖銷部位數'])]
         time.sleep(3)
     except Exception as e: LOG.append(f'{y}-{m} 大額交易人：{e}'); fails.append('大額交易人')
     for d, v in D.items():
@@ -165,7 +168,7 @@ def drop_placeholders(v):
     return v
 
 def has_data(v):
-    return any(valid(v.get(k)) for k in ('tx_f', 'tx_t', 'tx_d', 'opt_f', 'pc', 'big')) or any((v.get(k) or {}).get('oi') is not None for k in ('mtx', 'tmf'))
+    return any(valid(v.get(k)) for k in ('tx_f', 'tx_t', 'tx_d', 'opt_f', 'pc', 'big', 'bigs')) or any((v.get(k) or {}).get('oi') is not None for k in ('mtx', 'tmf'))
 
 def normalize(v):
     """舊格式修正：選擇權淨額改為買賣皆有效才計算；小台／微台未驗證法人類別者不得有比率"""
