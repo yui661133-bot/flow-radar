@@ -15,8 +15,11 @@ def jget(url):
     return json.loads(get(url))
 
 def num(x):
-    try: return float(str(x).replace(',', '').strip())
-    except: return 0.0
+    """數值解析：無法解析（'--'、空白、None）回傳 None，不當成 0"""
+    try:
+        v = float(str(x).replace(',', '').strip())
+        return v
+    except Exception: return None
 
 def col(fields, *keys):
     for i, f in enumerate(fields):
@@ -25,74 +28,147 @@ def col(fields, *keys):
 
 def trading_days(n):
     d, out = NOW.date(), []
-    while len(out) < n + 12:
+    while len(out) < n:
         if d.weekday() < 5: out.append(d)
         d -= dt.timedelta(days=1)
     return out
 
 def company_map():
+    m = {}
     try:
         rows = jget('https://openapi.twse.com.tw/v1/opendata/t187ap03_L')
-        return {r['公司代號'].strip(): IND.get(str(r.get('產業別','')).strip().zfill(2), '其他') for r in rows}
-    except Exception as e:
-        LOG.append(f'產業對照失敗：{e}'); return {}
-
-def close_prices():
+        m.update({r['公司代號'].strip(): IND.get(str(r.get('產業別', '')).strip().zfill(2), '其他') for r in rows})
+    except Exception as e: LOG.append(f'上市產業對照失敗：{e}')
     try:
-        rows = jget('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL')
-        return {r['Code']: num(r['ClosingPrice']) for r in rows if num(r.get('ClosingPrice'))}
-    except Exception as e:
-        LOG.append(f'收盤價失敗：{e}'); return {}
+        rows = jget('https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O')
+        m.update({r['SecuritiesCompanyCode'].strip(): IND.get(str(r.get('SecuritiesIndustryCode', '')).strip().zfill(2), '其他') for r in rows})
+    except Exception as e: LOG.append(f'上櫃產業對照失敗：{e}')
+    return m
 
-def t86(day):
-    url = f'https://www.twse.com.tw/rwd/zh/fund/T86?date={day:%Y%m%d}&selectType=ALLBUT0999&response=json'
-    j = jget(url)
+def tables(j):
+    return [t for t in (j.get('tables') or []) if t.get('fields')]
+
+def twse_day(day):
+    """上市：T86 三大法人買賣超股數 + MI_INDEX 當日收盤價 → {code: [名稱, 外資, 投信, 自營, 收盤]}；休市回 None"""
+    j = jget(f'https://www.twse.com.tw/rwd/zh/fund/T86?date={day:%Y%m%d}&selectType=ALLBUT0999&response=json')
     if j.get('stat') != 'OK' or not j.get('data'): return None
     f = j['fields']
-    iF, iT, iD, iA = col(f, '外陸資買賣超股數', '不含'), col(f, '投信買賣超股數'), col(f, '自營商買賣超股數'), col(f, '三大法人買賣超股數')
-    return {r[0].strip(): (r[1].strip(), num(r[iF]), num(r[iT]), num(r[iD]), num(r[iA])) for r in j['data']}
+    iF, iT, iA = col(f, '外陸資買賣超股數', '不含'), col(f, '投信買賣超股數'), col(f, '三大法人買賣超股數')
+    time.sleep(3.2)
+    px = {}
+    q = jget(f'https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={day:%Y%m%d}&type=ALLBUT0999&response=json')
+    for t in tables(q):
+        if '證券代號' in t['fields'] and '收盤價' in t['fields']:
+            ic, ip = t['fields'].index('證券代號'), t['fields'].index('收盤價')
+            px = {r[ic].strip(): num(r[ip]) for r in t['data']}
+    out = {}
+    for r in j['data']:
+        c = r[0].strip(); F, T, A = num(r[iF]), num(r[iT]), num(r[iA])
+        D = None if None in (A, F, T) else A - F - T  # 自營商＝三大法人合計 − 外資 − 投信（任一缺值 → null）
+        out[c] = [r[1].strip(), F, T, D, px.get(c)]
+    return out
 
-def foreign_flows(cmap, px):
-    days = {}
-    for d in trading_days(20):
-        if len(days) >= 20: break
-        try:
-            t = t86(d)
-            if t: days[d.isoformat()] = t
-        except Exception as e:
-            LOG.append(f'T86 {d} 失敗：{e}')
-        time.sleep(3.2)  # TWSE 有頻率限制
+def tpex_day(day):
+    """上櫃：三大法人買賣明細 + 上櫃收盤行情（同一交易日）"""
+    j = jget(f'https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date={day:%Y/%m/%d}&response=json')
+    T = [t for t in tables(j) if t.get('data')]
+    if j.get('stat') not in ('ok', 'OK') or not T: return None
+    time.sleep(3.2)
+    q = jget(f'https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date={day:%Y/%m/%d}&type=EW&response=json')
+    px = {}
+    for t in tables(q):
+        if t['fields'] and t['fields'][0].strip() == '代號' and any('收盤' in x for x in t['fields']):
+            ip = [i for i, x in enumerate(t['fields']) if '收盤' in x][0]
+            px = {r[0].strip(): num(r[ip]) for r in t['data']}
+    out = {}
+    # 欄位：代號, 名稱, [外資不含外資自營商 買/賣/超], [外資自營商], [外資合計], [投信], [自營自行], [自營避險], [自營合計], 三大法人合計
+    for r in T[0]['data']:
+        if len(r) < 24: continue
+        c = r[0].strip()
+        out[c] = [r[1].strip(), num(r[4]), num(r[13]), num(r[22]), px.get(c)]
+    return out
+
+CACHE = 'data/t86'
+MAX_NEW = int(os.environ.get('FLOWS_MAX_NEW_DAYS', '25'))
+
+def load_days(n=60):
+    """逐交易日快取 data/t86/YYYY-MM-DD.json：{twse:{...}, tpex:{...}} 或 {closed:true}；每次最多補 MAX_NEW 天"""
+    os.makedirs(CACHE, exist_ok=True)
+    days, fetched = {}, 0
+    for d in trading_days(n + 20):
+        if len(days) >= n: break
+        f = f'{CACHE}/{d}.json'; c = {}
+        if os.path.exists(f):
+            try: c = json.load(open(f, encoding='utf-8'))
+            except Exception: c = {}
+        if c.get('closed'): continue
+        need = [m for m in ('twse', 'tpex') if not c.get(m)]
+        if need and fetched < MAX_NEW:
+            fetched += 1
+            for m in need:
+                try:
+                    v = twse_day(d) if m == 'twse' else tpex_day(d)
+                    if v: c[m] = v
+                except Exception as e: LOG.append(f'{m} {d} 失敗：{e}')
+                time.sleep(3.2)
+            if not c.get('twse') and not c.get('tpex') and d < NOW.date() - dt.timedelta(days=1) and not [x for x in LOG if str(d) in x]:
+                c = {'closed': True}  # 過去平日兩市都無資料且無錯誤 → 休市
+            tmp = f + '.tmp'; json.dump(c, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); os.replace(tmp, f)
+        if c.get('twse') or c.get('tpex'): days[d.isoformat()] = c
+    for x in sorted(os.listdir(CACHE))[:-400]: os.remove(f'{CACHE}/{x}')  # 保留約 400 個日曆檔
+    return days
+
+def ssum(a):
+    v = [x for x in a if x is not None]
+    return round(sum(v), 2) if v else None
+
+def foreign_flows(cmap):
+    days = load_days(60)
     if not days: return None
-    dates = sorted(days)[::-1]
-    def val(code, shares): return shares * px.get(code, 0) / 1e8  # 億元（以最新收盤價估算）
+    dates = sorted(days)[::-1]; N = len(dates)
+    def val(sh, px): return None if sh is None or px is None else round(sh * px / 1e8, 2)  # 億元：當日股數 × 當日收盤價（估算）
     stocks = {}
     for k, d in enumerate(dates):
-        for code, (name, f, t, dl, a) in days[d].items():
-            s = stocks.setdefault(code, {'c': code, 'n': name, 'ind': cmap.get(code, 'ETF' if code.startswith('00') else '其他'), 'f': [0]*len(dates), 't': [0]*len(dates), 'd': [0]*len(dates)})
-            s['f'][k], s['t'][k], s['d'][k] = round(val(code, f), 2), round(val(code, t), 2), round(val(code, (a or 0) - (f or 0) - (t or 0)), 2)  # 自營商＝三大法人合計 − 外資 − 投信
+        for mkt in ('twse', 'tpex'):
+            for code, (name, f, t, dl, px) in (days[d].get(mkt) or {}).items():
+                s = stocks.setdefault(code, {'c': code, 'n': name, 'mkt': '上市' if mkt == 'twse' else '上櫃',
+                                             'ind': 'ETF' if code.startswith('00') else cmap.get(code, '其他'),
+                                             'f': [None] * N, 't': [None] * N, 'd': [None] * N})
+                s['f'][k], s['t'][k], s['d'][k] = val(f, px), val(t, px), val(dl, px)
     for s in stocks.values():
-        s['f1'], s['f5'], s['f20'] = s['f'][0], round(sum(s['f'][:5]), 2), round(sum(s['f'][:20]), 2)
-        s['t1'], s['t5'], s['t20'] = s['t'][0], round(sum(s['t'][:5]), 2), round(sum(s['t'][:20]), 2)
+        for x in ('f', 't', 'd'):
+            a = s[x]; s[x + '1'] = a[0]
+            for w in (5, 20, 60): s[f'{x}{w}'] = ssum(a[:w]) if N >= w else None
         streak = 0
         for v in s['f']:
+            if v is None: break
             if v > 0 and streak >= 0: streak += 1
             elif v < 0 and streak <= 0: streak -= 1
             else: break
         s['streak'] = streak
     inds = {}
+    KS = ('f1', 'f5', 'f20', 'f60', 't1', 't5', 't20', 't60', 'd1', 'd5', 'd20', 'd60')
     for s in stocks.values():
-        g = inds.setdefault(s['ind'], {'ind': s['ind'], 'f1': 0, 'f5': 0, 'f20': 0, 't1': 0, 't5': 0, 't20': 0, 'd1': 0, 'n': 0, 'daily': [0]*len(dates), 'tdaily': [0]*len(dates)})
-        s['d1'] = s['d'][0]
-        for k in ('f1', 'f5', 'f20', 't1', 't5', 't20', 'd1'): g[k] = round(g[k] + s[k], 2)
-        g['tdaily'] = [round(a + b, 2) for a, b in zip(g['tdaily'], s['t'])]
-        g['daily'] = [round(a + b, 2) for a, b in zip(g['daily'], s['f'])]
-        g['n'] += 1
-    top = sorted(stocks.values(), key=lambda s: s['f20'])
+        g = inds.setdefault(s['ind'], dict({k: None for k in KS}, ind=s['ind'], n=0, n_otc=0,
+                                           daily=[None] * N, tdaily=[None] * N, ddaily=[None] * N))
+        for k in KS:
+            if s[k] is not None: g[k] = round((g[k] or 0) + s[k], 2)
+        for arr, src in (('daily', 'f'), ('tdaily', 't'), ('ddaily', 'd')):
+            g[arr] = [a if b is None else round((a or 0) + b, 2) for a, b in zip(g[arr], s[src])]
+        g['n'] += 1; g['n_otc'] += s['mkt'] == '上櫃'
+    for g in inds.values():
+        g['daily60'] = g['daily']; g['daily'] = g['daily'][:20]; g['tdaily'] = g['tdaily'][:20]
+    top = sorted([s for s in stocks.values() if s['f20'] is not None], key=lambda s: s['f20'])
     keep = top[:25] + top[-25:][::-1]
-    for s in stocks.values(): s.pop('d', None)
+    for s in stocks.values(): s.pop('d', None); s['f'] = s['f'][:20]
     for s in keep: s.pop('t', None)
-    return {'dates': dates, 'industries': sorted(inds.values(), key=lambda g: -g['f20']), 'top_buy': top[-25:][::-1], 'top_sell': top[:25],
-            'note': '金額＝買賣超股數 × 最新收盤價（估算，C 類）；ETF 另列', 'source': 'TWSE T86 三大法人買賣超日報、STOCK_DAY_ALL、t187ap03_L'}
+    has = {m: sum(1 for d in dates if days[d].get(m)) for m in ('twse', 'tpex')}
+    scope = '上市＋上櫃' if has['tpex'] >= N * 0.9 else '僅上市（上櫃資料不足）' if has['tpex'] == 0 else f'上市＋部分上櫃（{has["tpex"]}/{N} 日）'
+    return {'dates': dates, 'industries': sorted(inds.values(), key=lambda g: -(g['f20'] or 0)), 'top_buy': top[-25:][::-1], 'top_sell': top[:25],
+            'scope': scope, 'coverage': {'days': N, 'twse_days': has['twse'], 'tpex_days': has['tpex'], 'need_days': 60},
+            'estimated': True,
+            'note': '金額＝各交易日買賣超股數 × 當日收盤價（估算，C 類；非實際成交金額）；當日無收盤價者不計入；ETF 另列',
+            'source': 'TWSE T86、MI_INDEX、t187ap03_L；TPEx 三大法人買賣明細、上櫃收盤行情、mopsfin_t187ap03_O'}
 
 def qfii(codes):
     url = f'https://www.twse.com.tw/rwd/zh/fund/MI_QFIIS?selectType=ALLBUT0999&response=json'
@@ -102,20 +178,37 @@ def qfii(codes):
     except Exception as e:
         LOG.append(f'外資持股比失敗：{e}'); return {}, None
 
-def tdcc():
+def tdcc(px=None):
+    """集保股權分散表（TDCC opendata 1-5）：級距 1–15 為持股分級，15 = 1,000,001 股以上（千張大戶），
+    16 = 差異數調整，17 = 合計。缺少的級距保持 null，不補 0。
+    全市場千張大戶占比提供三種彙總：股數加權（Σ大戶股數 ÷ Σ集保股數）、市值加權（以最新收盤價）、個股等權（各股比例平均）。
+    大戶持股比例變化 ≠ 主力淨買超：可能來自股權移轉、增資、集保轉換或帳戶合併。"""
     url = 'https://opendata.tdcc.com.tw/getOD.ashx?id=1-5'
     try:
         rows = list(csv.reader(io.StringIO(get(url))))[1:]
         per, date = {}, rows[0][0] if rows else None
         for r in rows:
-            code, lv, pct, sh = r[1].strip(), int(r[2]), num(r[5]), num(r[4])
-            d = per.setdefault(code, {'big': 0, 'small': 0, 'sh_big': 0, 'sh_tot': 0})
-            if lv == 15: d['big'] = pct; d['sh_big'] = sh
-            if 1 <= lv <= 8: d['small'] = round(d['small'] + pct, 2)
+            if len(r) < 6: continue
+            code, lv, sh, pct = r[1].strip(), int(r[2]), num(r[4]), num(r[5])
+            d = per.setdefault(code, {'lv': {}, 'sh_tot': None})
+            if 1 <= lv <= 15: d['lv'][lv] = (sh, pct)
             if lv == 17: d['sh_tot'] = sh
-        tot_big = sum(d['sh_big'] for c, d in per.items() if not c.startswith('00'))
-        tot = sum(d['sh_tot'] for c, d in per.items() if not c.startswith('00'))
-        return per, date, round(tot_big / tot * 100, 2) if tot else None
+        out = {}
+        for c, d in per.items():
+            L = d['lv']; big = L.get(15)
+            small_lv = [L.get(i) for i in range(1, 9)]
+            out[c] = {'big': big[1] if big else None, 'sh_big': big[0] if big else None, 'sh_tot': d['sh_tot'],
+                      'small': round(sum(x[1] for x in small_lv), 2) if all(x and x[1] is not None for x in small_lv) else None,
+                      'levels': len(L)}
+        stk = {c: d for c, d in out.items() if not c.startswith('00') and d['sh_big'] is not None and d['sh_tot']}
+        tb, tt = sum(d['sh_big'] for d in stk.values()), sum(d['sh_tot'] for d in stk.values())
+        px = px or {}
+        mv = [(d['sh_big'] * px[c], d['sh_tot'] * px[c]) for c, d in stk.items() if px.get(c)]
+        agg = {'share_weighted': round(tb / tt * 100, 2) if tt else None,
+               'mcap_weighted': round(sum(a for a, _ in mv) / sum(b for _, b in mv) * 100, 2) if mv else None,
+               'equal_weighted': round(sum(d['big'] for d in stk.values() if d['big'] is not None) / len(stk), 2) if stk else None,
+               'n_stocks': len(stk), 'n_priced': len(mv)}
+        return out, date, agg
     except Exception as e:
         LOG.append(f'集保失敗：{e}'); return {}, None, None
 
@@ -139,30 +232,55 @@ FRED_SERIES = {
  'TOTCI':('銀行工商業放款餘額','十億美元'),'REVOLSL':('循環信用（信用卡）餘額','十億美元'),
 }
 
-def fred_hist(sid, n=60):
+# 依頻率指定起始日：日資料 2015 起、週資料 2005 起、月／季資料 1990 起（各序列實際範圍以回傳為準，寫入 range）
+FRED_START = {'D': '2015-01-01', 'W': '2005-01-01', 'M': '1990-01-01', 'Q': '1990-01-01'}
+FRED_FREQ = {'DGS10': 'D', 'DGS2': 'D', 'T10Y3M': 'D', 'BAMLH0A0HYM2': 'D', 'BAMLH0A3HYC': 'D', 'BAMLC0A4CBBB': 'D', 'VIXCLS': 'D',
+             'STLFSI4': 'W', 'NFCI': 'W', 'ICSA': 'W', 'CCSA': 'W', 'WRMFNS': 'W', 'TOTCI': 'W',
+             'UNRATE': 'M', 'FEDFUNDS': 'M', 'REVOLSL': 'M', 'DRTSCILM': 'Q', 'DRTSCLCC': 'Q'}
+
+def fred_hist(sid):
+    fq = FRED_FREQ.get(sid, 'M')
     url = 'https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(
-        {'series_id': sid, 'api_key': FRED_KEY, 'file_type': 'json', 'sort_order': 'desc', 'limit': n})
-    obs = [o for o in jget(url)['observations'] if o['value'] != '.']
-    return [[o['date'], float(o['value'])] for o in obs][::-1]
+        {'series_id': sid, 'api_key': FRED_KEY, 'file_type': 'json', 'observation_start': FRED_START[fq]})
+    for k in range(3):
+        try: obs = jget(url)['observations']; break
+        except Exception:
+            if k == 2: raise
+            time.sleep(5)
+    return fq, [[o['date'], float(o['value'])] for o in obs if o['value'] != '.']
 
 def main():
     os.makedirs('data/history', exist_ok=True)
     series = {}
+    try: prev = json.load(open('data/series.json', encoding='utf-8')).get('series', {})
+    except Exception: prev = {}
     if FRED_KEY:
         for sid, (name, unit) in FRED_SERIES.items():
-            try: series[sid] = {'name': name, 'unit': unit, 'src': f'FRED／{sid}', 'url': f'https://fred.stlouisfed.org/series/{sid}', 'obs': fred_hist(sid)}
-            except Exception as e: LOG.append(f'FRED {sid} 失敗：{e}')
-    cmap, px = company_map(), close_prices()
-    ff = foreign_flows(cmap, px)
+            try:
+                fq, obs = fred_hist(sid)
+                series[sid] = {'name': name, 'unit': unit, 'src': f'FRED／{sid}', 'url': f'https://fred.stlouisfed.org/series/{sid}', 'freq': fq,
+                               'range': [obs[0][0], obs[-1][0]] if obs else None, 'obs': obs}
+            except Exception as e:
+                LOG.append(f'FRED {sid} 失敗：{e}')
+                if sid in prev: series[sid] = dict(prev[sid], stale=True)  # 保留上次有效資料並標記過期
+    cmap = company_map()
+    ff = foreign_flows(cmap)
     codes = {s['c'] for s in (ff['top_buy'] + ff['top_sell'])} if ff else set()
     q, qdate = qfii(codes)
-    td, tddate, big_mkt = tdcc()
+    lastpx = {}
+    if ff:
+        dd = load_days(1)
+        for c in dd.values():
+            for m in ('twse', 'tpex'): lastpx.update({k: v[4] for k, v in (c.get(m) or {}).items() if v[4]})
+    td, tddate, agg = tdcc(lastpx)
+    big_mkt = agg and agg['share_weighted']
     if ff:
         for s in ff['top_buy'] + ff['top_sell']:
             s['qfii'] = q.get(s['c']); t = td.get(s['c'], {})
             s['big'], s['small'] = t.get('big'), t.get('small')
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'foreign': ff, 'qfii_date': qdate,
-           'tdcc_date': tddate, 'tdcc_big_market': big_mkt, 'taifex': taifex(), 'log': LOG}
+           'tdcc_date': tddate, 'tdcc_big_market': big_mkt, 'tdcc_agg': agg,
+           'tdcc_note': '千張大戶＝持股分級 15（1,000,001 股以上）；全市場比例為股數加權（另附市值加權、個股等權）；大戶持股變化不等於主力淨買超', 'taifex': taifex(), 'log': LOG}
     json.dump(out, open('data/flows.json', 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump({'generated_at': out['generated_at'], 'series': series}, open('data/series.json', 'w', encoding='utf-8'), ensure_ascii=False)
     print('flows ok' if ff else 'flows missing', len(series), 'series;', LOG)

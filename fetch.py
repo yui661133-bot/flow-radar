@@ -119,6 +119,40 @@ def eurostat_hicp():
         return [missing("EA_HICP", "歐元區 HICP", "Eurostat", url, e)]
 
 
+# 固定應有資料序列與時效要求（日曆天）：coverage = 有效且符合時效的項目數 ÷ 應有項目數
+EXPECTED = {
+    'UST10Y': 5, 'UST2Y': 5, 'T10Y2Y': 5, 'T10Y3M': 5,
+    'FEDFUNDS': 70, 'CPIAUCSL': 75, 'BAMLH0A0HYM2': 5, 'VIXCLS': 5, 'STLFSI4': 12, 'ICSA': 12,
+    'BFI82U:外資': 5, 'BFI82U:投信': 5, 'BFI82U:自營商': 5, 'BFI82U:合計': 5,
+    'MARGIN_BAL': 5, 'TDCC_1-5': 12, 'EA_HICP': 100,
+}
+
+def period_date(p):
+    p = str(p or '').strip()
+    for fmt in ('%Y-%m-%d', '%Y%m%d', '%Y-%m', '%Y/%m/%d'):
+        try:
+            d = dt.datetime.strptime(p[:len(dt.date.today().strftime(fmt))] if fmt != '%Y-%m' else p[:7], fmt).date()
+            if fmt == '%Y-%m':  # 月資料以該月月底計算時效
+                d = (dt.date(d.year + (d.month == 12), d.month % 12 + 1, 1) - dt.timedelta(days=1))
+            return d
+        except Exception: continue
+    return None
+
+def score(data):
+    rows = []
+    for key, max_age in EXPECTED.items():
+        hit = [d for d in data if d['key'] == key or (key.startswith('BFI82U:') and d['key'].startswith(key))]
+        d = hit[0] if hit else None
+        pd = period_date(d and d.get('period'))
+        age = (NOW.date() - pd).days if pd else None
+        ok = bool(d and d['status'] in ('A', 'C') and d.get('value') is not None and age is not None and age <= max_age)
+        if d:
+            d['age_days'] = age; d['fresh'] = ok
+            if d['status'] in ('A', 'C') and not ok and age is not None:
+                d['status'] = 'G'; d['note'] = (d.get('note') or '') + f'（資料日期落後 {age} 天，超過時效 {max_age} 天）'
+        rows.append({'key': key, 'max_age_days': max_age, 'present': bool(d), 'age_days': age, 'ok': ok})
+    return round(sum(r['ok'] for r in rows) / len(rows), 3), rows
+
 def main():
     data = []
     data += treasury_curve()
@@ -126,8 +160,9 @@ def main():
              fred("BAMLH0A0HYM2", "美國高收益債利差", "pp"), fred("VIXCLS", "VIX", "pt"),
              fred("STLFSI4", "聖路易金融壓力指數", "pt"), fred("ICSA", "初領失業金人數", "人")]
     data += twse_institutional() + twse_margin() + tdcc_holders() + eurostat_hicp()
-    snap = {"generated_at": NOW.isoformat(timespec="seconds"), "model_version": "flow-radar-0.13",
-            "coverage": round(sum(d["status"] in ("A", "C") for d in data) / len(data), 3), "items": data}
+    snap = {"generated_at": NOW.isoformat(timespec="seconds"), "model_version": "flow-radar-0.17",
+            "items": data}
+    snap["coverage"], snap["expected"] = score(data)
     os.makedirs("data/history", exist_ok=True)
     with open("data/snapshot.json", "w", encoding="utf-8") as f:
         json.dump(snap, f, ensure_ascii=False, indent=1)
