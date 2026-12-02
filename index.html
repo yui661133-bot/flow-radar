@@ -593,7 +593,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(243,211,140,.0
 .gbeam{animation:gbeam 3.4s cubic-bezier(.45,.05,.3,1) infinite}@keyframes gbeam{0%{transform:rotate(0deg);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:rotate(var(--to));opacity:0}}
 .ghl i{background:#fff4d8!important;border:0!important}
 
-.wprog{stroke-dasharray:1;stroke-dashoffset:1;animation:wdraw 1.6s cubic-bezier(.3,.1,.2,1) .2s forwards}@keyframes wdraw{to{stroke-dashoffset:0}}
+/* 已走路徑：以裁切矩形展開，避免 pathLength＋non-scaling-stroke 在 Chrome 計算錯誤導致金線停在半途 */.wclip{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:wclipin 1.6s cubic-bezier(.3,.1,.2,1) .2s forwards}@keyframes wclipin{to{transform:scaleX(1)}}.wdot{filter:drop-shadow(0 0 3px #fff1c9);opacity:.9}@keyframes wdraw{to{stroke-dashoffset:0}}
 .wflow{stroke-dasharray:.07 1.2;stroke-dashoffset:.07;opacity:0;filter:drop-shadow(0 0 3px #fff1c9);animation:wflow 2.4s cubic-bezier(.4,0,.6,1) 1.8s infinite}
 @keyframes wflow{0%{stroke-dashoffset:.07;opacity:0}10%{opacity:.95}85%{opacity:.95}100%{stroke-dashoffset:-.93;opacity:0}}
 .wmark{animation:none!important;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;box-shadow:0 0 0 2px rgba(243,211,140,.22),0 0 10px rgba(243,211,140,.8);opacity:0;animation:wpop .5s cubic-bezier(.3,1.6,.5,1) 1.6s forwards!important}
@@ -1071,7 +1071,7 @@ select option{background:#1e1850;color:#f6f2ff}
 .ic-why{background:rgba(255,255,255,.04)}.ic-why b{color:#e6dcff}.ic-c{color:#e6dcff!important}
 .rd-s{color:#efeaff}
 .chc,.rl,.rmc,.ds-s,.ic,.nkey{box-shadow:none}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.rv-in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(var(--rvy,28px)) scale(.975);transition:opacity .75s ease var(--rvd,0s),transform .9s cubic-bezier(.16,.84,.24,1) var(--rvd,0s)}.rv.rv-in{opacity:1;transform:none}.rv.rv-out{transition-duration:.35s;transition-delay:0s}
 @media(max-width:640px){.nlead{grid-template-columns:minmax(0,1fr)!important}.nl-img{aspect-ratio:16/9!important}}
 .us-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:8px}
 .usclk{width:100%;height:auto;display:block}.usclk .qt{font:700 15px "Noto Serif TC",serif;fill:#efeaff;opacity:.75}
@@ -1108,7 +1108,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 @media(max-width:1000px){.xls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.xls,.xcot{grid-template-columns:minmax(0,1fr)}}
 .rg-hf{display:block;font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:3px;font-style:normal}
 .chcov{margin-top:14px;font-size:13px}.chcov summary{cursor:pointer;color:var(--dim)}.chcov-n{font-size:12.5px;color:var(--dim);line-height:1.6;margin:6px 0}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1694,22 +1694,31 @@ function bakeMap(){const {W,H,dpr}=mp;const off=document.createElement('canvas')
 function mapArc(a,t){const [x0,y0]=mapXY(a.f.lat,a.f.lon),[x1,y1]=mapXY(a.t.lat,a.t.lon),mx=(x0+x1)/2,my=(y0+y1)/2-Math.hypot(x1-x0,y1-y0)*.28,u=1-t;
   return [u*u*x0+2*u*t*mx+t*t*x1,u*u*y0+2*u*t*my+t*t*y1]}
 function drawMap(dt,t){const {c,W,H}=mp;if(!c||W<20||!mp.off)return;c.clearRect(0,0,W,H);c.drawImage(mp.off,0,0,W,H);
-  const arcs=D.arcs.map(([f,to,v])=>({f:regBy(f),t:regBy(to),v,key:f+to})).filter(a=>a.f&&a.t);
-  for(const a of arcs){const [x0,y0]=mapXY(a.f.lat,a.f.lon),[x1,y1]=mapXY(a.t.lat,a.t.lon),g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(134,182,255,.35)');g.addColorStop(1,'rgba(255,143,177,.55)');
-    c.strokeStyle=g;c.lineWidth=.6+a.v/16;c.lineCap='round';c.beginPath();for(let i=0;i<=36;i++){const p=mapArc(a,i/36);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.stroke();
-    if(dt){mp.acc=mp.acc||{};mp.acc[a.key]=(mp.acc[a.key]||0)+dt*a.v/12;while(mp.acc[a.key]>1&&mp.parts.length<110){mp.acc[a.key]--;mp.parts.push({a,t:0,z:pickZ()})}}}
+  const arcs=D.arcs.map(([f,to,v])=>({f:regBy(f),t:regBy(to),v,key:f+to})).filter(a=>a.f&&a.t),amx=Math.max(...arcs.map(a=>a.v),1);
+  /* 線寬與粒子量依「相對最大流量」縮放：數值單位改為億美元後不再出現過粗色帶 */
+  for(const a of arcs){const k=a.v/amx;const [x0,y0]=mapXY(a.f.lat,a.f.lon),[x1,y1]=mapXY(a.t.lat,a.t.lon),g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(134,182,255,.35)');g.addColorStop(1,'rgba(255,143,177,.55)');
+    c.strokeStyle=g;c.lineWidth=.8+3.2*Math.sqrt(k);c.lineCap='round';c.beginPath();for(let i=0;i<=36;i++){const p=mapArc(a,i/36);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.stroke();
+    if(dt){mp.acc=mp.acc||{};mp.acc[a.key]=(mp.acc[a.key]||0)+dt*(.5+2.5*k);while(mp.acc[a.key]>1&&mp.parts.length<110){mp.acc[a.key]--;mp.parts.push({a,t:0,z:pickZ()})}}}
   for(let z=0;z<3;z++)for(const q of mp.parts){if(q.z!==z)continue;const pts=[];for(let k=0;k<LAY[z].tail+1;k++){const tt=q.t-k*.025;if(tt<0)break;pts.push(mapArc(q.a,tt))}comet(c,pts,UP,z)}
   mp.parts=mp.parts.filter(q=>{q.t+=(.24+.1*q.z)*dt;if(q.t>1){if(q.z===2&&mp.sparks.length<20){const e=mapXY(q.a.t.lat,q.a.t.lon);mp.sparks.push({x:e[0],y:e[1],l:1,col:UP})}return false}return true});
   mp.sparks=mp.sparks.filter(s=>{s.l-=dt*1.6;if(s.l>0)ring(c,s.x,s.y,6+(1-s.l)*14,s.col,s.l*.45);return s.l>0});
-  const mx=Math.max(...D.regions.map(r=>Math.abs(r.v)))||1,sm=W<500;mp.hubs=[];
+  const mx=Math.max(...D.regions.map(r=>Math.abs(r.v)))||1,sm=W<500,LB=[];mp.hubs=[];
   for(const r of D.regions){const [x,y]=mapXY(r.lat,r.lon),col=r.v>=0?UP:DN,hl=mp.hl===r.name,rr=((sm?3.5:5)+Math.sqrt(Math.abs(r.v)/mx)*(sm?5:9))*(hl?1.45:1);mp.hubs.push({n:r.name,x,y});
     if(hl){const hg=c.createRadialGradient(x,y,0,x,y,rr*4);hg.addColorStop(0,rgba(col,.55));hg.addColorStop(.4,rgba(col,.18));hg.addColorStop(1,rgba(col,0));c.fillStyle=hg;c.beginPath();c.arc(x,y,rr*4,0,7);c.fill();
       c.strokeStyle='rgba(248,231,189,.9)';c.lineWidth=1.3;c.beginPath();c.arc(x,y,rr+7+Math.sin(t*4)*1.5,0,7);c.stroke();c.strokeStyle='rgba(248,231,189,.35)';c.beginPath();c.arc(x,y,rr+13+Math.sin(t*4)*2,0,7);c.stroke()}
     const ph=(((t*.6+r.lat/40)%1)+1)%1;ring(c,x,y,rr+ph*rr*1.6,col,(1-ph)*.45);
     c.save();c.translate(x,y);c.rotate(Math.PI/4);const g=c.createLinearGradient(-rr,-rr,rr,rr);g.addColorStop(0,'#ffffff');g.addColorStop(.45,col);g.addColorStop(1,r.v>=0?'#b25f99':'#5e6fd0');
     c.shadowColor=col;c.shadowBlur=hl?22:8;c.fillStyle=g;c.fillRect(-rr*.72,-rr*.72,rr*1.44,rr*1.44);c.shadowBlur=0;c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1;c.strokeRect(-rr*.72,-rr*.72,rr*1.44,rr*1.44);c.restore();
-    let lx=x+rr+6,ly=y,al='left';if(r.a==='l'){lx=x-rr-6;al='right'}else if(r.a==='t'){lx=x;ly=y-rr-(sm?16:20);al='center'}else if(r.a==='b'){lx=x;ly=y+rr+(sm?16:20);al='center'}
-    if(!sm||Math.abs(r.v)>=10||r.name===D.home||hl||mp.z>1.6)tag(c,lx,ly,al,r.name,fmt(r.v),col,(sm?9:12)*(hl?1.12:1),FLAGIMG[r.name],hl)}
+    if(!sm||Math.abs(r.v)>=10||r.name===D.home||hl||mp.z>1.6)LB.push({r,x,y,rr,col,hl,fs:(sm?9:12)*(hl?1.12:1)})}
+  /* 標籤避讓：依數值大小優先擺放，依序嘗試 預設→右→左→上→下，避開已放標籤與節點 */
+  const placed=mp.hubs.map(h=>{const r=8;return [h.x-r,h.y-r,h.x+r,h.y+r]}),hit=(b,q)=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3]);
+  LB.sort((a,b)=>(b.hl-a.hl)||Math.abs(b.r.v)-Math.abs(a.r.v)).forEach(L=>{const {r,x,y,rr,fs}=L;c.font=`600 ${fs}px ${FONT}`;
+    const w=Math.max(c.measureText(r.name).width+(FLAGIMG[r.name]?fs*1.25+5:0),c.measureText(fmt(r.v)).width)+12,h=fs*2+10,gap=sm?14:18;
+    const cand={r:[x+rr+6,y,'left'],l:[x-rr-6,y,'right'],t:[x,y-rr-gap,'center'],b:[x,y+rr+gap,'center'],tr:[x+rr+4,y-rr-gap*.9,'left'],br:[x+rr+4,y+rr+gap*.9,'left'],tl:[x-rr-4,y-rr-gap*.9,'right'],bl:[x-rr-4,y+rr+gap*.9,'right']};
+    const box=([lx,ly,al])=>{const bx=al==='left'?lx:al==='right'?lx-w:lx-w/2;return [bx-3,ly-h/2-3,bx+w+3,ly+h/2+3]};
+    let best=null,bs=1e9;[r.a||'r','r','l','t','b','tr','br','tl','bl'].forEach(k=>{const cd=cand[k==='t'||k==='b'||k==='l'||k==='r'||k.length===2?k:'r'];const b=box(cd);
+      let sc=placed.reduce((a,q)=>a+(hit(b,q)?1:0),0)*10+(b[0]<0||b[2]>W||b[1]<0||b[3]>H?5:0)+(k===r.a?0:.5);if(sc<bs){bs=sc;best=[cd,b]}});
+    placed.push(best[1]);tag(c,best[0][0],best[0][1],best[0][2],r.name,fmt(r.v),L.col,fs,FLAGIMG[r.name],L.hl)});
 }
 
 /* ---------- 族群資金天秤 (diverging stacked bars) ---------- */
@@ -2123,8 +2132,9 @@ function wave(pos,w=260,h=56){const pts=[];for(let k=0;k<=60;k++){const x=k/60;p
   return `<svg class="wave" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="1"><stop stop-color="#86b6ff"/><stop offset=".5" stop-color="#ff9ec7"/><stop offset="1" stop-color="#86b6ff"/></linearGradient><linearGradient id="${id}p" gradientUnits="userSpaceOnUse" x1="0" x2="${mx.toFixed(1)}"><stop stop-color="#f3d38c" stop-opacity=".25"/><stop offset="1" stop-color="#fff1c9"/></linearGradient></defs>
    <line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="rgba(246,242,255,.1)" stroke-dasharray="2 3"/>
    <polyline points="${pts.join(' ')}" fill="none" stroke="url(#${id})" stroke-width="1.4" opacity=".55" vector-effect="non-scaling-stroke"/>
-   <polyline class="wprog" pathLength="1" points="${done.join(' ')}" fill="none" stroke="url(#${id}p)" stroke-width="2.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-   <polyline class="wflow" pathLength="1" points="${done.join(' ')}" fill="none" stroke="#fffaf0" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-duration:${dur}s"/></svg>
+   <clipPath id="${id}c"><rect class="wclip" x="0" y="0" width="${(mx+2).toFixed(1)}" height="${h}"/></clipPath>
+   <polyline clip-path="url(#${id}c)" points="${done.join(' ')}" fill="none" stroke="url(#${id}p)" stroke-width="2.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+   ${reduce?'':`<circle r="2.4" fill="#fffaf0" class="wdot"><animateMotion dur="${dur}s" begin="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1" path="M${done.join(' L')}"/></circle>`}</svg>
    <span class="wmark" style="left:${pos*100}%;top:${my/h*100}%"><i></i></span><span class="wl"><i>谷底</i><i>上升</i><i>高峰</i><i>下降</i><i>谷底</i></span>`}
 function renderCycle(){const C=CY[MKT];renderHz();
   const inv=x=>/殖利率|ERP/.test(x[0]),hp=x=>inv(x)?100-x[2]:x[2],avg=Math.round(C.pos.reduce((a,x)=>a+hp(x),0)/C.pos.length),zone=avg>=80?'高檔區':avg>=60?'偏高':avg>=40?'中性':avg>=20?'偏低':'低檔區';
@@ -2968,8 +2978,13 @@ function thumbFallback(x,cls){const L=logoOf(x),ini=esc((x.src||'?').replace(/^(
   return `<span class="${cls} lgo">${L?`<img src="https://www.google.com/s2/favicons?domain=${L[0]}&sz=128" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${ini}'}))">`:`<b>${ini}</b>`}</span>`}
 /* ---------- 捲動淡入浮上 ---------- */
 const RV_SEL='.panel,.nr,.nkey,.nlead,.ic,.rp-card,.kpi,.mcard,.rmc,.chc,.rl';
-const rvIO='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
-function rvScan(){if(!rvIO)return;document.querySelectorAll(RV_SEL).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&!el.closest('[hidden]'))return;el.classList.add('rv');rvIO.observe(el)})}
+/* 上下捲動都會浮出：離開視窗後重置，依離開方向決定下次從上方或下方浮入；同一列卡片依序錯開 */
+const rvIO='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;
+  if(e.isIntersecting){const sib=el.parentElement?[...el.parentElement.children].filter(x=>x.classList.contains('rv')&&!x.classList.contains('rv-in')):[],i=Math.max(0,sib.indexOf(el));
+    el.style.setProperty('--rvd',(Math.min(i,5)*.07)+'s');el.classList.remove('rv-out');el.classList.add('rv-in')}
+  else if(el.classList.contains('rv-in')){const above=e.boundingClientRect.bottom<=0;el.style.setProperty('--rvy',above?'-28px':'28px');el.classList.add('rv-out');el.classList.remove('rv-in')}}),{rootMargin:'0px 0px -5% 0px'}):null;
+function rvScan(){if(!rvIO)return;document.querySelectorAll(RV_SEL).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const r=el.getBoundingClientRect(),vis=r.top<innerHeight&&r.bottom>0&&!el.closest('[hidden]');
+  el.classList.add('rv');if(vis)el.classList.add('rv-in');rvIO.observe(el)})}
 if(rvIO){let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(rvScan,60)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(rvScan,80));setTimeout(rvScan,300)}
 /* ---------- 盤勢體檢／五條件：台股改用真實資料 ---------- */
 function twHealthLive(){if(MKT!=='tw')return null;const L=typeof twLive==='function'?twLive():null,T=LIVE.mkt&&LIVE.mkt.taiex;if(!L||!T||T.length<30)return null;
@@ -3265,9 +3280,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reader').hidden
 if(matchMedia('(pointer:fine)').matches&&!reduce){const tr={cv:document.getElementById('trail'),ps:[],run:false,h:0};setup(tr);addEventListener('resize',()=>setup(tr));
   let lx=0,ly=0;
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const d=Math.hypot(e.clientX-lx,e.clientY-ly);if(d<6)return;lx=e.clientX;ly=e.clientY;
-    const n=Math.min(3,1+(d/30|0));for(let i=0;i<n;i++){tr.h=(tr.h+14)%360;tr.ps.push({x:e.clientX+15+(Math.random()-.5)*7,y:e.clientY+21+(Math.random()-.5)*7,vx:(Math.random()-.5)*26,vy:12+Math.random()*26,r:2.5+Math.random()*4.5,l:1,h:tr.h,rot:Math.random()*.6})}
-    if(tr.ps.length>70)tr.ps.splice(0,tr.ps.length-70);if(!tr.run){tr.run=true;let last=performance.now();const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const {c,W,H}=tr;c.clearRect(0,0,W,H);
-      tr.ps=tr.ps.filter(p=>{p.l-=dt*1.5;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.l<=0)return false;const r=p.r*(.4+.6*p.l);c.save();c.translate(p.x,p.y);c.rotate(p.rot);star4c(c,0,0,r,`hsl(${p.h},95%,84%)`,p.l);c.restore();return true});
+    const n=Math.min(3,1+(d/30|0));for(let i=0;i<n;i++){tr.h=(tr.h+14)%360;tr.ps.push({x:e.clientX+15+(Math.random()-.5)*7,y:e.clientY+21+(Math.random()-.5)*7,vx:(Math.random()-.5)*26,vy:12+Math.random()*26,r:2+Math.random()*3.2,l:1,h:tr.h,rot:Math.random()*.6})}
+    if(tr.ps.length>45)tr.ps.splice(0,tr.ps.length-45);if(!tr.run){tr.run=true;let last=performance.now();const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const {c,W,H}=tr;c.clearRect(0,0,W,H);
+      tr.ps=tr.ps.filter(p=>{p.l-=dt*2.1;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.l<=0)return false;const r=p.r*(.4+.6*p.l);c.save();c.translate(p.x,p.y);c.rotate(p.rot);star4c(c,0,0,r,`hsl(${p.h},95%,84%)`,p.l);c.restore();return true});
       if(tr.ps.length)requestAnimationFrame(loop);else{c.clearRect(0,0,W,H);tr.run=false}};requestAnimationFrame(loop)}})}
 /* ---------- loop ---------- */
 let paused=reduce,last=performance.now();const onScreen=new Set();
