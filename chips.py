@@ -1,16 +1,38 @@
 """資金星盤：台指期籌碼歷史（TAIFEX 官方下載檔，免費）
-每月一檔 data/chips/YYYY-MM.json，每次執行補當月與上月，並往回補最多 BACKFILL 個缺漏月份（最早到 2015-01）。
-欄位：
+每月一檔 data/chips/YYYY-MM.json；每次執行重抓當月與上月，並往回補最多 BACKFILL 個「覆蓋率不足」的月份（最早到 2015-01）。
+
+欄位（每個交易日）：
   tx_f / tx_t / tx_d  臺股期貨 外資、投信、自營 未平倉 [多, 空, 淨]（口）
-  mtx / tmf           小台、微台：三大法人未平倉多空合計與全市場未平倉 → 非三大法人淨部位（估算）與比率
-  opt_f               臺指選擇權 外資 CALL / PUT 未平倉 [買, 賣, 淨]（口）與契約金額淨額（千元）
+  mtx / tmf           小台、微台：
+                        inst_net    三大法人淨未平倉（外資＋投信＋自營，三類齊全才計算）
+                        oi          全市場未平倉（一般交易時段、全部契約月份含週契約、不含價差委託列）
+                        noninst_net 非法人淨部位代理指標 = −inst_net（口）
+                        ratio       非法人淨部位代理指標 ÷ 全市場未平倉（%）
+                        who         實際取得的法人類別，例如 ["外資","投信","自營商"]
+  opt_f               臺指選擇權 外資 c / p：[買方未平倉, 賣方未平倉, 淨額, 契約金額淨額(千元)]；買賣任一缺值 → 淨額 null
   pc                  P/C 比：[成交量比 %, 未平倉比 %]
-  big                 臺股期貨全部月份 前五大／前十大交易人 [買, 賣]，全市場未平倉（全部交易人）
+  big                 臺股期貨全部月份 前五大／前十大交易人 [買, 賣, 買, 賣, 全市場未沖銷部位]
+
+統計限制（非法人淨部位代理指標）：
+  - 非三大法人 ≠ 散戶：包含期貨自營以外的法人、外資以外的境外帳戶、大額自然人與造市者。
+  - 三大法人資料為各身份別「全部契約月份」合計；分母取同一交易日、同一商品、一般交易時段的全部月份未平倉，
+    兩者統計範圍一致，但期交所三大法人資料不含盤後交易時段新增部位的拆分，屬代理指標而非精確散戶部位。
+
+寫入規則：
+  - 欄位層級合併：新抓到的有效值覆蓋舊值；新資料缺值時保留舊有有效值，絕不以缺值覆蓋。
+  - 原子寫入：先寫暫存檔再 os.replace。
+  - 每月 _meta：updated、fails（本次失敗的來源與時間）、coverage（各指標 實際筆數／應有筆數，未上市為 n/a）。
 """
 import csv, io, json, os, time, datetime as dt, urllib.request, urllib.parse
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; flow-radar/1.0)'}
 BACKFILL = int(os.environ.get('CHIPS_BACKFILL', '18')); LOG = []
+WHO = ('外資', '投信', '自營商')
+# 商品上市日：之前屬「不適用」，不計為缺失
+LISTED = {'tmf': '2024-07-29', 'mtx': '2001-04-09'}
+# 期交所下載專區「三大法人」僅提供近約 3 年；更早月份屬來源不提供
+COV_KEYS = ('tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf', 'opt_f', 'pc', 'big')
+COMPLETE = 0.95
 
 def down(url, p):
     for k in range(4):  # 期交所偶爾回 520／逾時：退避重試
@@ -34,67 +56,162 @@ def n(x):
     try: return float(str(x).replace(',', ''))
     except Exception: return None
 
+def sub(a, b):
+    return None if a is None or b is None else a - b
+
+def who_of(s):
+    s = s or ''
+    return '外資' if '外資' in s else '投信' if '投信' in s else '自營商' if '自營' in s else None
+
 def month(y, m):
+    """回傳 (資料 dict, 失敗來源 list, 來源空檔 set)"""
     a = dt.date(y, m, 1); b = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
     if b > NOW.date(): b = NOW.date()
     p = {'queryStartDate': f'{a:%Y/%m/%d}', 'queryEndDate': f'{b:%Y/%m/%d}'}
-    D = {}; miss = []
+    D = {}; fails = []; empty = set()
     day = lambda d: D.setdefault(d.replace('/', '-'), {})
     try:
         R = down('https://www.taifex.com.tw/cht/3/futContractsDateDown', dict(p, commodityId=''))
-        if R and not any('外資' in (r.get('身份別') or r.get('身分別') or '') for r in R): LOG.append(f'{y}-{m} 三大法人欄位：{list(R[0].items())[:4]}')
-        if not R: LOG.append(f'{y}-{m} 三大法人：空檔')
+        if R and not any(who_of(r.get('身份別') or r.get('身分別')) for r in R): LOG.append(f'{y}-{m} 三大法人欄位：{list(R[0].items())[:4]}')
+        if not R: empty.add('inst')
         for r in R:
-            nm, who, d = r.get('商品名稱'), r.get('身份別') or r.get('身分別'), r.get('日期')
+            nm, w, d = r.get('商品名稱'), who_of(r.get('身份別') or r.get('身分別')), r.get('日期')
             L, S = n(r.get('多方未平倉口數')), n(r.get('空方未平倉口數'))
-            if L is None: continue
+            if not w or not d or L is None or S is None: continue
             if nm == '臺股期貨':
-                k = 'tx_f' if '外資' in (who or '') else 'tx_t' if '投信' in (who or '') else 'tx_d' if '自營' in (who or '') else None
-                if k: day(d)[k] = [L, S, L - S]
+                day(d)[{'外資': 'tx_f', '投信': 'tx_t', '自營商': 'tx_d'}[w]] = [L, S, L - S]
             elif nm in ('小型臺指期貨', '微型臺指期貨'):
-                o = day(d).setdefault('mtx' if nm.startswith('小型') else 'tmf', {'L': 0, 'S': 0}); o['L'] += L; o['S'] += S; o['inst'] = 1
+                o = day(d).setdefault('_mtx' if nm.startswith('小型') else '_tmf', {})
+                o[w] = [L, S]
         time.sleep(3)
-    except Exception as e: LOG.append(f'{y}-{m} 三大法人期貨：{e}'); miss.append(f'三大法人期貨')
+    except Exception as e: LOG.append(f'{y}-{m} 三大法人期貨：{e}'); fails.append('三大法人期貨')
     for cid, key in (('MTX', 'mtx'), ('TMF', 'tmf')):
+        if f'{b}' < LISTED[key]: continue
         try:
             oi = {}
             for r in down('https://www.taifex.com.tw/cht/3/futDataDown', dict(p, down_type='1', commodity_id=cid)):
+                # 一般交易時段；排除價差委託列（到期月份含 "/"）；週契約保留，與三大法人「全部月份」範圍一致
                 if r.get('交易時段') != '一般' or '/' in r.get('到期月份(週別)', ''): continue
                 v = n(r.get('未沖銷契約數'))
                 if v is not None: oi[r['交易日期']] = oi.get(r['交易日期'], 0) + v
-            for d, v in oi.items():
-                o = day(d).setdefault(key, {'L': 0, 'S': 0}); o['OI'] = v
+            for d, v in oi.items(): day(d).setdefault('_' + key, {})['OI'] = v
             time.sleep(3)
-        except Exception as e: LOG.append(f'{y}-{m} {cid} 行情：{e}'); miss.append(f'{cid} 行情')
+        except Exception as e: LOG.append(f'{y}-{m} {cid} 行情：{e}'); fails.append(f'{cid} 行情')
     try:
-        for r in down('https://www.taifex.com.tw/cht/3/callsAndPutsDateDown', dict(p, commodityId='TXO')):
-            if '外資' not in (r.get('身份別') or r.get('身分別') or ''): continue
-            cp = 'c' if r.get('買賣權別', '').upper().startswith('C') else 'p'
+        R = down('https://www.taifex.com.tw/cht/3/callsAndPutsDateDown', dict(p, commodityId='TXO'))
+        if not R: empty.add('opt')
+        for r in R:
+            if who_of(r.get('身份別') or r.get('身分別')) != '外資': continue
+            cp = 'c' if r.get('買賣權別', '').upper().startswith('C') or '買權' in r.get('買賣權別', '') else 'p'
             B, S, V = n(r.get('買方未平倉口數')), n(r.get('賣方未平倉口數')), n(r.get('未平倉契約金額買賣淨額(千元)'))
-            day(r['日期']).setdefault('opt_f', {})[cp] = [B, S, (B or 0) - (S or 0), V]
+            day(r['日期']).setdefault('opt_f', {})[cp] = [B, S, sub(B, S), V]
         time.sleep(3)
-    except Exception as e: LOG.append(f'{y}-{m} 選擇權法人：{e}'); miss.append(f'選擇權法人')
+    except Exception as e: LOG.append(f'{y}-{m} 選擇權法人：{e}'); fails.append('選擇權法人')
     try:
         for r in down('https://www.taifex.com.tw/cht/3/pcRatioDown', p):
             day(r['日期'])['pc'] = [n(r.get('買賣權成交量比率%')), n(r.get('買賣權未平倉量比率%'))]
         time.sleep(3)
-    except Exception as e: LOG.append(f'{y}-{m} P/C：{e}'); miss.append(f'P/C')
+    except Exception as e: LOG.append(f'{y}-{m} P/C：{e}'); fails.append('P/C')
     try:
         for r in down('https://www.taifex.com.tw/cht/3/largeTraderFutDown', p):
             if r.get('商品(契約)', '').strip() != 'TX' or r.get('到期月份(週別)', '').strip() not in ('999999', '999912') or r.get('交易人類別', '').strip() != '0': continue
             day(r['日期'])['big'] = [n(r['前五大交易人買方']), n(r['前五大交易人賣方']), n(r['前十大交易人買方']), n(r['前十大交易人賣方']), n(r['全市場未沖銷部位數'])]
         time.sleep(3)
-    except Exception as e: LOG.append(f'{y}-{m} 大額交易人：{e}'); miss.append(f'大額交易人')
+    except Exception as e: LOG.append(f'{y}-{m} 大額交易人：{e}'); fails.append('大額交易人')
     for d, v in D.items():
         for k in ('mtx', 'tmf'):
-            o = v.get(k)
-            if o and o.get('OI') and o.get('inst'):
-                net = o['S'] - o['L']  # 非三大法人淨部位 = −(法人多 − 法人空)
-                v[k] = {'inst_net': o['L'] - o['S'], 'oi': o['OI'], 'retail_net': net, 'ratio': round(net / o['OI'] * 100, 2)}
-            elif o: v[k] = {'inst_net': o['L'] - o['S'] if o.get('inst') else None, 'oi': o.get('OI'), 'retail_net': None, 'ratio': None}
-    out = dict(sorted(D.items()))
-    if miss and out: out['_miss'] = miss
+            o = v.pop('_' + k, None)
+            if not o: continue
+            got = [w for w in WHO if w in o]
+            inst = sum(o[w][0] - o[w][1] for w in WHO) if len(got) == 3 else None
+            oi = o.get('OI')
+            ok = inst is not None and oi and oi > 0
+            v[k] = {'inst_net': inst, 'oi': oi, 'who': got,
+                    'noninst_net': -inst if ok else None,
+                    'ratio': round(-inst / oi * 100, 2) if ok else None}
+    return D, fails, empty
+
+def valid(x):
+    """欄位是否含有效值（非 None、非空）"""
+    if x is None: return False
+    if isinstance(x, list): return any(e is not None for e in x)
+    if isinstance(x, dict):
+        if 'ratio' in x: return x.get('ratio') is not None or x.get('oi') is not None
+        return any(valid(e) for e in x.values())
+    return True
+
+def merge(old, new):
+    """欄位層級合併：新有效值覆蓋，新缺值保留舊值；list 逐元素、dict 逐鍵"""
+    if isinstance(old, dict) and isinstance(new, dict):
+        out = dict(old)
+        for k, v in new.items(): out[k] = merge(old.get(k), v) if k in old else v
+        return out
+    if isinstance(old, list) and isinstance(new, list) and len(old) == len(new):
+        return [b if b is not None else a for a, b in zip(old, new)]
+    return new if valid(new) else old
+
+def normalize(v):
+    """舊格式修正：選擇權淨額改為買賣皆有效才計算；小台／微台未驗證法人類別者不得有比率"""
+    o = v.get('opt_f')
+    if isinstance(o, dict):
+        for cp, a in o.items():
+            if isinstance(a, list) and len(a) >= 3: a[2] = sub(a[0], a[1])
+    for k in ('mtx', 'tmf'):
+        x = v.get(k)
+        if isinstance(x, dict) and 'who' not in x:
+            x.pop('retail_net', None); x.pop('inst', None)
+            x['who'] = None  # 舊資料未逐類驗證
+            x['noninst_net'] = None; x['ratio'] = None
+    return v
+
+def merge_day(old, new):
+    out = merge(old, new)
+    for k in ('mtx', 'tmf'):
+        a, b = (old or {}).get(k), new.get(k)
+        if b is None: continue
+        if b.get('ratio') is not None or not (a and a.get('ratio') is not None and a.get('who') and len(a['who']) == 3):
+            out[k] = b if (b.get('oi') is not None or not a) else dict(b, oi=a.get('oi'))
+        else: out[k] = a
     return out
+
+def coverage(D, y, m, empty, prev_meta):
+    days = sorted(k for k in D if k[:4].isdigit())
+    exp = len(days)  # 交易日 = 任一來源出現過的日期聯集（期交所休市日不會出現）
+    cov = {}
+    for k in COV_KEYS:
+        if k in LISTED:
+            days_k = [d for d in days if d >= LISTED[k]]
+            if not days_k: cov[k] = 'n/a'; continue
+        else: days_k = days
+        inst_none = not any(valid(D[d].get(x)) for d in days for x in ('tx_f', 'tx_t', 'tx_d'))
+        if k in ('tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf') and inst_none and ('inst' in empty or prev_meta == 'legacy'):
+            cov[k] = 'source_unavailable'; continue
+        if k == 'opt_f' and not any(valid(D[d].get(k)) for d in days) and ('opt' in empty or prev_meta == 'legacy'):
+            cov[k] = 'source_unavailable'; continue
+        if k in ('mtx', 'tmf'):
+            have = sum(1 for d in days_k if (D[d].get(k) or {}).get('ratio') is not None)
+        else:
+            have = sum(1 for d in days_k if valid(D[d].get(k)))
+        cov[k] = [have, len(days_k)]
+    return {'trading_days': exp, 'coverage': cov}
+
+def complete(meta):
+    if not meta or not meta.get('trading_days'): return False
+    gone = set(meta.get('src_gone') or [])  # 期交所已不再提供該月（約 3 年滾動窗口）：無法再改善，不重抓
+    skip = ({'tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf'} if 'inst' in gone else set()) | ({'opt_f'} if 'opt' in gone else set())
+    for k, v in (meta.get('coverage') or {}).items():
+        if k in skip: continue
+        if isinstance(v, list) and v[1] and v[0] / v[1] < COMPLETE: return False
+    return True
+
+def atomic_dump(obj, f):
+    tmp = f + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as fh: json.dump(obj, fh, ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, f)
+
+def load(f):
+    try: return json.load(open(f, encoding='utf-8'))
+    except Exception: return {}
 
 def main():
     os.makedirs('data/chips', exist_ok=True)
@@ -105,23 +222,47 @@ def main():
     done = 0
     for i, (y, m) in enumerate(months):
         f = f'data/chips/{y}-{m:02d}.json'
-        if i >= 2 and os.path.exists(f):
-            try: ok = '_miss' not in json.load(open(f, encoding='utf-8'))
-            except Exception: ok = False
-            if ok: continue
+        old = load(f) if os.path.exists(f) else {}
+        old_meta = old.pop('_meta', None); old.pop('_miss', None)
+        if old_meta is None and old: old = {d: normalize(v) for d, v in old.items()}
+        if i >= 2 and old:
+            if old_meta is None:  # 舊格式：先就地補算覆蓋率，不重抓
+                old = {d: normalize(v) for d, v in old.items()}
+                old_meta = coverage(old, y, m, set(), 'legacy')
+                old_meta['updated'] = 'legacy'
+                atomic_dump(dict(old, _meta=old_meta), f)
+            if complete(old_meta):
+                continue
         if i >= 2:
             if done >= BACKFILL: continue
             done += 1
-        D = month(y, m)
-        if D: json.dump(D, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-        elif i >= 2: LOG.append(f'{y}-{m:02d} 無資料')
-    have = sorted(x[:7] for x in os.listdir('data/chips') if x[:4].isdigit())
-    last = {}
-    for k in have[-3:]: last.update({a: b for a, b in json.load(open(f'data/chips/{k}.json', encoding='utf-8')).items() if a != '_miss'})
+        new, fails, empty = month(y, m)
+        if not new and not old:
+            if i >= 2: LOG.append(f'{y}-{m:02d} 無資料')
+            continue
+        merged = {d: merge_day(old[d], new[d]) if d in old else new[d] for d in new}
+        for d in old:
+            if d not in merged: merged[d] = old[d]  # 新資料缺此日：保留舊有效資料
+        merged = dict(sorted(merged.items()))
+        meta = coverage(merged, y, m, empty, old_meta)
+        meta['updated'] = NOW.isoformat(timespec='seconds')
+        if fails: meta['fails'] = [{'src': s, 'at': meta['updated']} for s in fails]
+        if empty: meta['src_gone'] = sorted(empty)
+        if 'inst' in empty: meta['note'] = '期交所三大法人下載僅提供近約 3 年，此月份來源不提供'
+        atomic_dump(dict(merged, _meta=meta), f)
+    have = sorted(x[:7] for x in os.listdir('data/chips') if x[:4].isdigit() and x.endswith('.json'))
+    last = {}; cov = {}
+    for k in have:
+        d = load(f'data/chips/{k}.json'); mt = d.get('_meta') or {}
+        cov[k] = {'td': mt.get('trading_days'), 'c': mt.get('coverage'), 'complete': complete(mt), 'fails': len(mt.get('fails') or [])}
+    for k in have[-3:]: last.update({a: b for a, b in load(f'data/chips/{k}.json').items() if not a.startswith('_')})
     keys = sorted(last)[-60:]
-    json.dump({'generated_at': NOW.isoformat(timespec='seconds'), 'months': have, 'latest': {k: last[k] for k in keys}, 'log': LOG,
-               'source': 'TAIFEX 期貨交易所 下載專區（三大法人、期貨每日行情、P/C 比、大額交易人未沖銷部位）'},
-              open('data/chips/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    atomic_dump({'generated_at': NOW.isoformat(timespec='seconds'), 'months': have, 'coverage': cov,
+                 'latest': {k: last[k] for k in keys}, 'log': LOG,
+                 'listed': LISTED, 'complete_threshold': COMPLETE,
+                 'source': 'TAIFEX 期貨交易所 下載專區（三大法人、期貨每日行情、P/C 比、大額交易人未沖銷部位）',
+                 'note': '小台／微台「非法人淨部位代理指標」= −(外資＋投信＋自營商 淨未平倉)，三類齊全且全市場未平倉有效時才計算；非散戶精確部位。'},
+                'data/chips/index.json')
     print('months', len(have), 'log', LOG[:5])
 
 if __name__ == '__main__':
