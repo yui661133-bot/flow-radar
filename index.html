@@ -1120,6 +1120,12 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .vg-menu a:hover,.vg-menu a:focus-visible{color:var(--ink);background:rgba(246,242,255,.07)}
 .vg-menu a[aria-current=page]{color:#1c153f;background:var(--holo);background-size:200% 100%;font-weight:600}
 .vg-menu a[aria-current=page] .vst{box-shadow:0 0 0 1.5px #1c153f}
+.vhelp{order:99;margin-left:auto;flex:none;width:32px;height:32px;align-self:center;border-radius:50%;border:1px solid rgba(243,211,140,.35);background:rgba(246,242,255,.04);color:var(--dim);font:600 14px/1 inherit;cursor:pointer}
+.vhelp:hover,.vhelp[aria-expanded=true]{color:var(--ink);border-color:rgba(243,211,140,.7)}
+.vhelp-pop{position:fixed;z-index:40;width:min(280px,calc(100vw - 16px));padding:14px 16px;border-radius:14px;background:rgba(23,18,57,.97);border:1px solid rgba(243,211,140,.25);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:13px;color:var(--dim);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s}
+.vhelp-pop.open{opacity:1;visibility:visible;transform:none}.vhelp-pop b{display:block;color:var(--ink);font-size:13px;margin:2px 0 6px}
+.vhelp-pop ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.vhelp-pop li{display:flex;align-items:center;gap:6px}
+.vhelp-pop .vh2 em{font-style:normal;font-weight:700;color:var(--ink);width:16px}.vhelp-pop p{margin:4px 0 0;font-size:12px;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1136,7 +1142,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
   <button class="btn icb ticon" id="cmdBtn" type="button" aria-label="搜尋（Ctrl+K）" title="搜尋（Ctrl+K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button><button class="btn ticon" id="healthBtn" type="button" aria-label="資料健檢" title="資料健檢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></button><button class="btn ticon" id="pause" type="button" aria-pressed="false" aria-label="暫停動畫" title="暫停動畫"></button>
 </header>
 <div class="tape is-demo-tape" aria-label="示範行情跑馬燈（非即時報價）"><span class="tape-l">示範行情・非即時</span><div id="tape"></div></div>
-<div class="vlegend" aria-label="資料狀態圖例"><span><i class="vst auto"></i>自動更新</span><span><i class="vst manual"></i>人工查證</span><span><i class="vst mix"></i>部分自動</span><span><i class="vst demo"></i>示範（畫面偏灰）</span></div><nav class="vtabs" aria-label="分頁"><a href="#flow">資金流向</a><a href="#news">即時新聞</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">散戶</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#bt">回測</a><a href="#report">報告</a><a href="#academy">總經學院</a></nav>
+<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">即時新聞</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">散戶</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#bt">回測</a><a href="#report">報告</a></nav>
 
 <main>
 <section data-view="flow" class="band reveal" id="globe-sec">
@@ -1344,12 +1350,6 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
   <h1 class="vh">自動報告</h1><p class="sub">依目前<span class="mktName">台股</span>數據自動產生日報、週報、月報，可一鍵複製貼到筆記或社群。</p>
   <div class="panel sheet"><div class="rp-bar"><div class="seg2" id="repTabs" role="group" aria-label="報告類型"><button type="button" data-k="d" aria-pressed="true">日報</button><button type="button" data-k="w" aria-pressed="false">週報</button><button type="button" data-k="m" aria-pressed="false">月報</button></div><span class="rp-act"><button class="btn" type="button" id="repRefresh">重新產生</button><button class="btn" type="button" id="repCopy">複製全文</button></span></div>
    <article class="rpdoc" id="repDoc"></article><textarea id="repTxt" hidden aria-label="報告文字"></textarea></div>
-</section>
-<section data-view="academy" class="band" hidden>
-  <h1 class="vh">總經學院</h1><p class="sub" id="aLvl"></p>
-  <div class="acad"><aside class="panel sheet acmap"><div class="ph"><h2>課程地圖</h2></div><p class="n">依序學習，答對解鎖下一課（每課 80 XP）</p><ol class="path" id="path"></ol>
-    <div class="qbox"><div class="ph"><h2>寶物任務</h2></div><p class="n">點圖示揭開任務，完成各得 50 XP，每天重置</p><div class="qicons quest-list" id="qIcons"></div><div class="qdesc" id="qDesc">點一個寶物看看任務是什麼。</div></div></aside>
-   <div class="panel sheet game acmain"><canvas id="academyFx" class="fxc" aria-hidden="true"></canvas><div class="lesson" id="lesson"></div></div></div>
 </section>
 </main>
 <button type="button" class="mascot-fab" id="mascotFab" aria-label="打開星盤小助手今日總結"><span class="m-bub">今日總結</span><svg viewBox="0 0 80 80" class="m-svg" aria-hidden="true"><use href="#mascotSym"/></svg></button>
@@ -2117,9 +2117,9 @@ function renderAcademy(){const done=G.lessons||{},next=LESSONS.findIndex((_,i)=>
    <div class="ls-quiz"><div class="ls-q"><span>小測驗</span>${esc(L.q)}</div><div class="ls-o">${opts.map(({o,k},j)=>`<button type="button" class="opt" data-k="${k}"><i>${'ABC'[j]}</i>${esc(o)}</button>`).join('')}</div>
    <p class="g-msg" id="lsMsg">${done[curLesson]?'已完成，可以再複習一次。':'答對可獲得 80 XP，並解鎖下一課。'}</p></div>
    <div class="ls-nav"><button type="button" class="btn" data-nav="-1" ${curLesson?'':'disabled'}>← 上一課</button><a class="golink" href="#${L.v}">看相關數據 →</a><button type="button" class="btn" data-nav="1" ${curLesson<LESSONS.length-1&&(done[curLesson]||curLesson<next)?'':'disabled'}>下一課 →</button></div>`}
-$('lesson').addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(!n||n.disabled)return;curLesson=Math.max(0,Math.min(LESSONS.length-1,curLesson+ +n.dataset.nav));renderAcademy();$('lesson').scrollIntoView({block:'nearest',behavior:'smooth'})});
-$('path').addEventListener('click',e=>{const b=e.target.closest('.stone');if(!b||b.disabled)return;curLesson=+b.dataset.l;renderAcademy()});
-$('lesson').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const L=LESSONS[curLesson],ok=+b.dataset.k===L.a;
+$('lesson')?.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(!n||n.disabled)return;curLesson=Math.max(0,Math.min(LESSONS.length-1,curLesson+ +n.dataset.nav));renderAcademy();$('lesson').scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('path')?.addEventListener('click',e=>{const b=e.target.closest('.stone');if(!b||b.disabled)return;curLesson=+b.dataset.l;renderAcademy()});
+$('lesson')?.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const L=LESSONS[curLesson],ok=+b.dataset.k===L.a;
   $('lesson').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.k===L.a)o.classList.add('win')});if(!ok)b.classList.add('bad');
   if(ok){G.lessons=G.lessons||{};const first=!G.lessons[curLesson];G.lessons[curLesson]=1;if(first){G.xp+=80;G.lessonsToday=(G.lessonsToday||0)+1;confettiAt($('academyFx'))}saveG();
     $('lsMsg').innerHTML=(first?'答對！+80 XP，下一課已解鎖。':'答對！')+`<span class="ls-why">${esc(L.why||'')}</span>`;setTimeout(()=>{if(curLesson<LESSONS.length-1&&!(G.lessons[curLesson+1]))curLesson++;renderAcademy();renderGame()},1500)}
@@ -2393,7 +2393,7 @@ $('btLagBars').addEventListener('click',e=>{const b=e.target.closest('.lagb');if
 $('btThr').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){BT.thr=v;renderBT()}});
 
 /* ---------- command palette ---------- */
-function cmdItems(){const v=[['flow','資金流向','族群資金天秤、地球、區域地圖'],['cycle','週期位階','短中長期週期、康波、位階溫度計'],['macro','總經','景氣象限、總經指標、各國對照'],['cb','各國央行','利率階梯、鷹鴿光譜'],['inst','機構觀點','基金倉位、COT、分析師共識'],['whale','大戶','鯨魚雷達、個股大戶'],['retail','散戶','情緒儀表、散戶指標'],['risk','系統風險','風險燈號、雷達'],['trump','川普專區','關稅追蹤、產業影響'],['bt','回測','年增圖、比較圖、條件回測'],['report','報告','日報、週報、月報'],['academy','總經學院','課程與任務']];
+function cmdItems(){const v=[['flow','資金流向','族群資金天秤、地球、區域地圖'],['cycle','週期位階','短中長期週期、康波、位階溫度計'],['macro','總經','景氣象限、總經指標、各國對照'],['cb','各國央行','利率階梯、鷹鴿光譜'],['inst','機構觀點','基金倉位、COT、分析師共識'],['whale','大戶','鯨魚雷達、個股大戶'],['retail','散戶','情緒儀表、散戶指標'],['risk','系統風險','風險燈號、雷達'],['trump','川普專區','關稅追蹤、產業影響'],['bt','回測','年增圖、比較圖、條件回測'],['report','報告','日報、週報、月報']];
   const it=v.map(([h,n,d])=>({t:n,d,go:()=>{location.hash=h}}));
   ['tw','us'].forEach(m=>MK[m].macro.ind.forEach(x=>it.push({t:`${x.k}（${MK[m].label}）`,d:`${x.v}｜${x.st}`,go:()=>{if(MKT!==m)setMarket(m);location.hash='macro'}})));
   it.push({t:'切換台股／美股',d:'目前：'+D.label,go:()=>setMarket(MKT==='tw'?'us':'tw')},{t:'資料健檢',d:'檢查哪些數據是實際、哪些是示範',go:openHealth},{t:'暫停／播放動畫',d:'',go:()=>$('pause').click()});return it}
@@ -2410,7 +2410,7 @@ $('cmd').addEventListener('click',e=>{if(e.target.id==='cmd')closeCmd()});
 $('cmdBtn').addEventListener('click',openCmd);
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('cmd').hidden?openCmd():closeCmd()}if(e.key==='Escape'){closeDlg();closeCmd()}});
 /* router + market */
-const VIEWS=['flow','news','chips','cycle','macro','cb','inst','whale','retail','risk','trump','bt','report','academy'];
+const VIEWS=['flow','news','chips','cycle','macro','cb','inst','whale','retail','risk','trump','bt','report'];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='flow';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.vtabs a, .vg-menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
@@ -2518,7 +2518,7 @@ $('kChart').addEventListener('pointermove',e=>{const G2=KX.geo;if(!G2)return;con
 $('kChart').addEventListener('pointerleave',()=>{$('kTip').hidden=true;const k=$('kX');if(k)k.setAttribute('opacity',0)});
 new ResizeObserver(()=>renderK()).observe($('kChart'));
 
-$('qIcons').addEventListener('click',e=>{const b=e.target.closest('.qic');if(!b)return;const q=QUESTS.find(x=>x.id===b.dataset.q),v=Math.min(q.goal,q.get()),d=G.done[q.id];
+$('qIcons')?.addEventListener('click',e=>{const b=e.target.closest('.qic');if(!b)return;const q=QUESTS.find(x=>x.id===b.dataset.q),v=Math.min(q.goal,q.get()),d=G.done[q.id];
   $('qIcons').querySelectorAll('.qic').forEach(x=>x.classList.toggle('sel',x===b));b.classList.add('seen');
   $('qDesc').innerHTML=`<b>${d?'✦ 已完成':'✧ 任務揭曉'}</b>${esc(q.t)}<span>${v}/${q.goal}・獎勵 50 XP</span>`});
 
@@ -2778,7 +2778,7 @@ function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;con
   const m=el.querySelector('.nw-more');if(m)m.onclick=()=>{NWN+=25;renderNews()}}
 loadNews();setInterval(loadNews,10*60*1000);
 /* ---------- 真實／示範 視覺區分 ---------- */
-const VIEW_ST={chips:['auto','期交所資料每日自動更新'],news:['auto','每 2 小時自動更新'],flow:['mix','部分自動更新（新聞、風險訊號），部分示範'],cycle:['demo','示範為主（今日總結為人工判讀）'],macro:['manual','人工查證官方數據'],cb:['manual','人工查證官方數據'],inst:['demo','示範資料'],whale:['auto','外資布局每日自動更新（台股）'],retail:['mix','資金流向為官方數據；情緒儀表、K 線為示範'],risk:['auto','信用壓力每日自動更新；部分燈號示範'],trump:['manual','人工整理新聞與政策'],bt:['demo','示範序列'],report:['demo','示範'],academy:['edu','教學內容']};
+const VIEW_ST={chips:['auto','期交所資料每日自動更新'],news:['auto','每 2 小時自動更新'],flow:['mix','部分自動更新（新聞、風險訊號），部分示範'],cycle:['demo','示範為主（今日總結為人工判讀）'],macro:['manual','人工查證官方數據'],cb:['manual','人工查證官方數據'],inst:['auto','COT、機構倉位每週自動更新；分析師共識資料不足'],whale:['auto','外資布局每日自動更新（台股）'],retail:['mix','台股自動更新；美股情緒與 K 線資料不足'],risk:['auto','信用壓力每日自動更新；部分燈號示範'],trump:['manual','人工整理新聞與政策'],bt:['mix','美股以 FRED 月資料回測；台股長期資料累積中'],report:['auto','由自動資料產生；資料不足的段落不判讀']};
 function markViews(){document.querySelectorAll('.vtabs a, .vg-menu a').forEach(a=>{const v=a.getAttribute('href').slice(1),st=VIEW_ST[v];if(!st||a.querySelector('.vst'))return;a.insertAdjacentHTML('beforeend',`<i class="vst ${st[0]}" title="${st[1]}"></i>`);a.title=st[1]});
   document.querySelectorAll('.panel .ph .dst').forEach(c=>{const p=c.closest('.panel');if(!p||p.id&&/fxPanel|rmPanel|crPanel|newsPanel/.test(p.id))return;const st=c.dataset.st;p.classList.toggle('is-demo',st==='F'||st==='H');p.classList.toggle('is-real',st==='A')});
   ['fxPanel','crPanel'].forEach(id=>{const p=$(id);if(p&&LIVE.ok){p.classList.add('is-auto');const ph=p.querySelector('.ph');if(ph&&!ph.querySelector('.auto-b'))ph.querySelector('h2').insertAdjacentHTML('afterend','<span class="auto-b">● 每日自動更新</span>')}});
@@ -2800,7 +2800,7 @@ function renderTapeLive(){const M=LIVE.mkt;if(!M)return;const it=[],q=M.quotes||
   if(!it.length)return;
   const h=it.map(([n,p,c,d,bp])=>`<span>${esc(n)}<b>${esc(p)}</b>${c!=null?`<em class="${c>=0?'up':'dn'}" style="font-style:normal">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(2)}%</em>`:bp!=null?`<em class="${bp>=0?'up':'dn'}" style="font-style:normal">${bp>=0?'▲':'▼'} ${Math.abs(bp)} bp</em>`:''}<i class="tp-d">${d}</i></span>`).join('');
   $('tape').innerHTML=h+h;const w=document.querySelector('.tape');w.classList.remove('is-demo-tape');w.setAttribute('aria-label','收盤行情跑馬燈（每日自動更新）');
-  const l=w.querySelector('.tape-l');if(l)l.textContent='收盤行情・每日更新'}
+  const l=w.querySelector('.tape-l');if(l)l.remove()}
 /* COT：投機（非商業）淨部位在近 3 年的百分位 */
 function cotLive(){const C=LIVE.mkt&&LIVE.mkt.cot;if(!C||!Object.keys(C).length)return null;
   return Object.values(C).map(c=>{const o=c.obs,last=o[o.length-1],pr=prRank(o.map(x=>x[1]),last[1]),wk=o.length>1?last[1]-o[o.length-2][1]:0;
@@ -3331,14 +3331,14 @@ addEventListener('hashchange',()=>setTimeout(applyGate,60));setTimeout(applyGate
 tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cloneNode(true);nb.removeAttribute('title');nb.setAttribute('aria-pressed','false');nb.disabled=true;b.replaceWith(nb)}}
 /* ---------- 上方選單分組：新聞／籌碼／總經／研究工具 為下拉 ---------- */
 (function(){const nav=document.querySelector('nav.vtabs');if(!nav)return;const LK={};nav.querySelectorAll('a[href^="#"]').forEach(a=>LK[a.getAttribute('href').slice(1)]=a);const A=h=>LK[h]||null;
-  const G=[['flow'],{k:'新聞',it:['news','trump']},{k:'籌碼',it:['chips','whale','retail']},{k:'總經',it:['macro','cb','inst']},['cycle'],['risk'],{k:'研究工具',it:['bt','report']},['academy']];
+  const G=[['flow'],{k:'新聞',it:['news','trump']},{k:'籌碼',it:['chips','whale','retail']},{k:'總經',it:['macro','cb','inst']},['cycle'],['risk'],{k:'研究工具',it:['bt','report']}];
   const frag=document.createDocumentFragment(),grps=[];
   G.forEach(g=>{if(Array.isArray(g)){const a=A(g[0]);if(a)frag.appendChild(a);return}
     const w=document.createElement('div');w.className='vg';const b=document.createElement('button');b.type='button';b.className='vg-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','true');
     b.innerHTML=`<span class="vg-k">${g.k}</span><span class="vg-cur"></span><svg class="vg-car" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     const m=document.createElement('div');m.className='vg-menu';m.setAttribute('role','menu');g.it.forEach(h=>{const a=A(h);if(a){a.setAttribute('role','menuitem');m.appendChild(a)}});
     w.append(b);document.body.appendChild(m);frag.appendChild(w);grps.push({w,b,m,g})});/* 選單掛在 body：避免被選單列的 backdrop-filter／橫向捲動裁切 */
-  nav.innerHTML='';nav.appendChild(frag);
+  const hb=document.getElementById('vHelp');nav.innerHTML='';nav.appendChild(frag);if(hb)nav.appendChild(hb);
   const close=()=>grps.forEach(x=>{x.w.classList.remove('open');x.m.classList.remove('open');x.b.setAttribute('aria-expanded','false')});
   const place=x=>{const r=x.b.getBoundingClientRect();x.m.style.left=Math.max(8,Math.min(innerWidth-x.m.offsetWidth-8,r.left))+'px';x.m.style.top=(r.bottom+6)+'px'};
   const open=x=>{close();x.w.classList.add('open');x.m.classList.add('open');x.b.setAttribute('aria-expanded','true');place(x)};
@@ -3352,6 +3352,14 @@ tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cl
     x.b.querySelector('.vg-cur').textContent=on&&a&&a.firstChild?'・'+a.firstChild.textContent.trim():''})};
   addEventListener('hashchange',()=>setTimeout(sync,0));sync();
 })();
+/* ---------- 資料狀態說明：收進選單列右側的「?」 ---------- */
+(function(){const b=document.getElementById('vHelp');if(!b)return;const p=document.createElement('div');p.className='vhelp-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label','資料狀態說明');
+  p.innerHTML=`<b>分頁小圓點</b><ul><li><i class="vst auto"></i>自動更新</li><li><i class="vst manual"></i>人工查證</li><li><i class="vst mix"></i>部分自動</li><li><i class="vst demo"></i>示範／資料不足（畫面偏灰）</li></ul>
+  <b>面板標籤</b><ul class="vh2"><li><em>A</em>官方數據</li><li><em>B</em>第三方／新聞</li><li><em>C</em>計算衍生</li><li><em>D</em>研究判讀</li><li><em>E</em>代理指標</li><li><em>G</em>過期</li><li><em>H</em>資料不足</li></ul><p>行情為收盤資料，每天 08:00、18:00 更新，非盤中即時。</p>`;
+  document.body.appendChild(p);const place=()=>{const r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right-p.offsetWidth))+'px'};
+  const set=o=>{p.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o)place()};
+  b.addEventListener('click',e=>{e.stopPropagation();set(!p.classList.contains('open'))});document.addEventListener('click',e=>{if(!e.target.closest('.vhelp-pop'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>set(false));document.querySelector('nav.vtabs').addEventListener('scroll',()=>set(false),{passive:true})})();
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
