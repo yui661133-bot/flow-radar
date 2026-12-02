@@ -1144,7 +1144,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 
 <header class="top">
   <div class="logo"><svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d38c"/><stop offset=".5" stop-color="#ff9ec7"/><stop offset="1" stop-color="#8fd3ff"/></linearGradient></defs><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-opacity=".7"/><ellipse cx="16" cy="16" rx="6" ry="14" stroke="url(#lg)" stroke-opacity=".5"/><path d="M2 16h28" stroke="url(#lg)" stroke-opacity=".5"/><path d="M8 22 C12 10 20 8 26 9" stroke="#ff9ec7" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="9" r="2.4" fill="#fff"/></svg>資金星盤</div>
-  <button type="button" class="upd" id="updBtn" title="點開資料健檢查看各指標的資料期間"><span>資料更新</span><b>2026/12/01</b></button><button type="button" class="live sim" id="simBtn" aria-pressed="false" title="切換示範動態；預設關閉，避免誤認為即時行情"><i></i><span>收盤資料・非盤中即時</span></button><span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <button type="button" class="upd" id="updBtn" title="點開資料健檢查看各指標的資料期間"><span>資料更新</span><b>—</b></button><button type="button" class="live sim" id="simBtn" aria-pressed="false" title="切換示範動態；預設關閉，避免誤認為即時行情"><i></i><span>收盤資料・非盤中即時</span></button><span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
   <div class="mkt" role="group" aria-label="市場"><button type="button" data-m="tw" aria-pressed="true">台股</button><button type="button" data-m="us" aria-pressed="false">美股</button></div>
   <span class="clock" id="clock"></span>
   <button class="btn icb ticon" id="cmdBtn" type="button" aria-label="搜尋（Ctrl+K）" title="搜尋（Ctrl+K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button><button class="btn ticon" id="healthBtn" type="button" aria-label="資料健檢" title="資料健檢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></button><button class="btn ticon" id="pause" type="button" aria-pressed="false" aria-label="暫停動畫" title="暫停動畫"></button>
@@ -1386,7 +1386,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 <div class="toast" id="toast" role="status"></div><div class="pop" id="pop" role="dialog" aria-label="指標說明" hidden></div>
 <div class="dlgw" id="dlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-label="資料健檢"><button type="button" class="dlg-x" aria-label="關閉">×</button><div id="dlgBody"></div></div></div>
 <div class="dlgw cmdw" id="cmd" hidden><div class="dlg cmdbox" role="dialog" aria-modal="true" aria-label="搜尋"><input id="cmdIn" type="search" placeholder="搜尋分頁、指標或指令…" autocomplete="off"><ul id="cmdL"></ul><p class="n">↑↓ 選擇・Enter 開啟・Esc 關閉</p></div></div>
-<footer>資料最新更新：2026/12/01（台北）・版本 v17｜標示 A 的為已查證官方數據，F 為示範資料；跑馬燈與示範動態為模擬，非即時行情。</footer>
+<footer id="siteFoot">資料狀態載入中…｜標示 A 為官方數據、C 為計算衍生、H 為資料不足；行情為收盤資料，非盤中即時。僅供研究參考，非投資建議。</footer>
 
 <script>
 /* claude.ai 版：讀不到 data/ 時，改用發佈時嵌入的資料快照 */
@@ -1395,6 +1395,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 </script>
 <script>
 {
+const SITE_VERSION='v25';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2335,7 +2336,7 @@ function dataDict(){const rows=[];['tw','us'].forEach(m=>MK[m].macro.ind.forEach
   CMP.forEach(r=>[['政策利率',r[1]],['CPI',r[3]],['製造業 PMI',r[6]],['GDP',r[7]]].forEach(([k,v])=>rows.push({mk:r[0],k,v,prev:'',per:k==='CPI'?r[5]:'',src:r[9]||'',nx:'',st:/資料不足/.test(v)?'H':'A',note:''})));
   Object.entries(SEC_ST).forEach(([k,c])=>{if(c==='F'||c==='D')rows.push({mk:'模組',k,v:'',prev:'',per:'',src:'',nx:'',st:c,note:c==='F'?'版面示範，不可作為投資依據':'網站分析判讀，非官方數據'})});return rows}
 function openHealth(){const H=dataHealth(),tot=H.reduce((a,x)=>a+x[2],0),ok=H.reduce((a,x)=>a+x[1],0),DD=dataDict(),cnt={};DD.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);
-  $('dlgBody').innerHTML=`<h3>資料健檢</h3><p class="n">網站資料最新更新：2026/12/01（台北）｜版本 v17｜A 官方・B 第三方・C 衍生・D 研究判讀・E 代理・F 示範・G 過期・H 資料不足</p><div class="hl-sum"><b>${Math.round(ok/tot*100)}%</b><span>整體實際數據覆蓋率（${ok}/${tot} 項）｜${Object.keys(DST).filter(k=>cnt[k]).map(k=>`${k} ${cnt[k]}`).join('・')}</span></div>
+  $('dlgBody').innerHTML=`<h3>資料健檢</h3><p class="n">資料擷取：${LIVE.snap&&LIVE.snap.generated_at?esc(LIVE.snap.generated_at.slice(0,16).replace('T',' ')):'未載入'}（台北）｜網站 ${SITE_VERSION}・資料模型 ${LIVE.snap&&LIVE.snap.model_version||'—'}｜A 官方・B 第三方・C 衍生・D 研究判讀・E 代理・F 示範・G 過期・H 資料不足</p><div class="hl-sum"><b>${Math.round(ok/tot*100)}%</b><span>整體實際數據覆蓋率（${ok}/${tot} 項）｜${Object.keys(DST).filter(k=>cnt[k]).map(k=>`${k} ${cnt[k]}`).join('・')}</span></div>
    <div class="seg2 hltab" role="group"><button type="button" data-t="sum" aria-pressed="true">模組總覽</button><button type="button" data-t="dict" aria-pressed="false">資料字典</button></div>
    <div id="hlSum"><ul class="hlist">${H.map(([k,a,b,miss])=>{const p=a/b;return `<li><div class="hl-h"><b>${k}</b><span class="${p>=1?'okc':p>0?'midc':'noc'}">${p>=1?'完整':p>0?`${a}/${b} 實際`:'示範'}</span></div><span class="meter"><i style="left:0;width:${p*100}%;background:${p>=1?'#7fe3b0':p>0?'#f3d38c':'#8cb9ff'}"></i></span>${miss.length?`<small>待補：${miss.map(esc).join('、')}</small>`:''}</li>`}).join('')}</ul></div>
    <div id="hlDict" hidden><div class="ddbar"><input type="search" id="ddQ" placeholder="篩選指標、國家或狀態…"><button type="button" class="btn" id="ddCopy">複製 JSON</button><button type="button" class="btn" id="ddCsv">複製 CSV</button></div><div class="scroll ddw"><table class="ddt"><thead><tr><th>狀態</th><th>市場</th><th>指標</th><th>目前值</th><th>前值</th><th>資料期間</th><th>發布機構／來源</th><th>下次公布</th></tr></thead><tbody>${DD.map(r=>`<tr data-q="${esc((r.mk+r.k+r.src+DST[r.st][1]).toLowerCase())}"><td>${stChip(r.st)}</td><td>${esc(r.mk)}</td><td><b>${esc(r.k)}</b>${r.note?`<small class="srcn">${esc(r.note)}</small>`:''}</td><td class="num">${esc(r.v||'')}</td><td class="num">${esc(r.prev||'')}</td><td>${esc(r.per||'')}</td><td>${esc(r.src||'')}</td><td>${esc(r.nx||'')}</td></tr>`).join('')}</tbody></table></div></div>
@@ -2674,6 +2675,7 @@ async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?
   LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
   if(n&&n.generated_at){const b=document.querySelector('#updBtn b');if(b)b.textContent=n.generated_at.slice(0,10).replace(/-/g,'/')}
+  {const ft=document.getElementById('siteFoot');if(ft)ft.textContent=`資料擷取 ${n&&n.generated_at?n.generated_at.slice(0,16).replace('T',' '):'未載入'}（台北）・網站 ${SITE_VERSION}・資料模型 ${n&&n.model_version||'—'}｜A 官方數據、C 計算衍生、H 資料不足；行情為收盤資料，非盤中即時。僅供研究參考，非投資建議。`}
   renderLive()}
 function renderLive(){try{renderFX()}catch(e){console.log(e)}try{renderRM()}catch(e){console.log(e)}try{renderCR()}catch(e){console.log(e)}try{renderMarketLive();liveNotes()}catch(e){console.log(e)}try{renderUSCycle()}catch(e){console.log(e)}try{epuLive()}catch(e){console.log(e)}try{renderAnalog()}catch(e){console.log(e)}if(LIVE.ok)document.body.classList.add('has-live');document.body.classList.toggle('mk-us',MKT==='us');usWhaleNote()}
 function usWhaleNote(){const sec=document.querySelector('[data-view=whale]');if(!sec)return;let n=sec.querySelector('.us-wh');if(MKT!=='us'||!LIVE.ok){if(n)n.remove();return}if(!n){n=document.createElement('div');n.className='panel sheet us-wh';n.style.marginTop='16px';$('whaleSum').after(n)}n.innerHTML='<div class="insuf"><b>美股大戶資料：尚未串接</b>機構持股比、暗池成交、大額選擇權異動都需要付費資料（例如 FINRA 授權、OPRA）。可免費取得的 SEC 13F 為季資料、約延遲 45 天，規劃中；目前不顯示示範數字。期貨部位請看「機構觀點」的 CFTC COT（已串接）。</div>'}
