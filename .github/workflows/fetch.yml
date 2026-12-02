@@ -23,6 +23,9 @@ jobs:
       - run: python market.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - run: python regions.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - run: python chips.py
         env: { CHIPS_BACKFILL: "4" }
       - name: commit snapshot (history is append-only)
