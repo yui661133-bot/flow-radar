@@ -32,7 +32,7 @@ WHO = ('外資', '投信', '自營商')
 # 商品上市日：之前屬「不適用」，不計為缺失
 LISTED = {'tmf': '2024-07-29', 'mtx': '2001-04-09'}
 # 期交所下載專區「三大法人」僅提供近約 3 年；更早月份屬來源不提供
-COV_KEYS = ('tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf', 'opt_f', 'pc', 'big', 'bigs')
+COV_KEYS = ('tx_f', 'tx_t', 'tx_d', 'mtx', 'tmf', 'opt_f', 'pc', 'big', 'bigs', 'tx_px')
 COMPLETE = 0.95
 
 def down(url, p):
@@ -86,6 +86,18 @@ def month(y, m):
                 o[w] = [L, S]
         time.sleep(3)
     except Exception as e: LOG.append(f'{y}-{m} 三大法人期貨：{e}'); fails.append('三大法人期貨')
+    try:  # 臺股期貨近月收盤價（一般時段、排除價差與週契約）：外資持倉成本估算用
+        px = {}
+        for r in down('https://www.taifex.com.tw/cht/3/futDataDown', dict(p, down_type='1', commodity_id='TX')):
+            ex = r.get('到期月份(週別)', '').strip()
+            if r.get('交易時段') != '一般' or '/' in ex or 'W' in ex.upper(): continue
+            c = n(r.get('收盤價'))
+            if c is None: continue
+            d = r['交易日期']
+            if d not in px or ex < px[d][0]: px[d] = (ex, c)
+        for d, (ex, c) in px.items(): day(d)['tx_px'] = c
+        time.sleep(3)
+    except Exception as e: LOG.append(f'{y}-{m} TX 行情：{e}'); fails.append('TX 行情')
     for cid, key in (('MTX', 'mtx'), ('TMF', 'tmf')):
         if f'{b}' < LISTED[key]: continue
         try:
@@ -224,6 +236,31 @@ def complete(meta):
         if isinstance(v, list) and v[1] and v[0] / v[1] < COMPLETE: return False
     return True
 
+MULT = 200  # 臺股期貨每點 200 元
+
+def carrying_cost(days):
+    """外資臺股期貨持倉成本（估算）：以每日淨未平倉變化 × 當日近月收盤價累積加權平均成本。
+    加碼（同方向、部位變大）→ 成本加權平均；減碼 → 以收盤價與成本差計入已實現損益，成本不變；
+    多空翻轉或歸零 → 原部位全數結算，新部位成本＝當日收盤價。
+    未實現損益＝(收盤價−成本)×淨口數×200 元；金額單位萬元。起算日為第一筆同時具備部位與價格的交易日。"""
+    out, pos, cost, real = {}, None, None, 0.0
+    for d in sorted(days):
+        v = days[d]; f = v.get('tx_f'); p = v.get('tx_px')
+        if not f or f[2] is None or p is None: continue
+        N = f[2]
+        if pos is None or pos == 0: cost = p if N else None
+        elif (N > 0) == (pos > 0) and N != 0:
+            if abs(N) >= abs(pos): cost = (cost * abs(pos) + p * (abs(N) - abs(pos))) / abs(N)
+            else: real += (p - cost) * (abs(pos) - abs(N)) * (1 if pos > 0 else -1) * MULT
+        else:
+            real += (p - cost) * abs(pos) * (1 if pos > 0 else -1) * MULT
+            cost = p if N else None
+        dn = None if pos is None else N - pos
+        un = (p - cost) * N * MULT if cost is not None else 0.0
+        out[d] = [round(cost, 2) if cost is not None else None, p, N, dn, round(un / 1e4, 2), round(real / 1e4, 2), round((un + real) / 1e4, 2)]
+        pos = N
+    return out
+
 def atomic_dump(obj, f):
     tmp = f + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as fh: json.dump(obj, fh, ensure_ascii=False, separators=(',', ':'))
@@ -277,10 +314,16 @@ def main():
     for k in have:
         d = load(f'data/chips/{k}.json'); mt = d.get('_meta') or {}
         cov[k] = {'td': mt.get('trading_days'), 'c': mt.get('coverage'), 'complete': complete(mt), 'fails': len(mt.get('fails') or [])}
+    alld = {}
+    for k in have: alld.update({a: b for a, b in load(f'data/chips/{k}.json').items() if not a.startswith('_')})
+    fc = carrying_cost(alld)
     for k in have[-3:]: last.update({a: b for a, b in load(f'data/chips/{k}.json').items() if not a.startswith('_')})
     keys = sorted(last)[-60:]
     atomic_dump({'generated_at': NOW.isoformat(timespec='seconds'), 'months': have, 'coverage': cov,
                  'latest': {k: last[k] for k in keys}, 'log': LOG,
+                 'fcost': {'cols': ['持倉成本', '近月收盤', '淨未平倉', '淨額日變動', '未實現損益(萬)', '已實現損益(萬)', '總損益(萬)'],
+                           'start': min(fc) if fc else None, 'rows': {d: fc[d] for d in sorted(fc)[-260:]},
+                           'note': '估算：每日淨部位變化×臺股期貨近月收盤價累積加權平均成本；減碼計入已實現損益；起算日前的部位成本未知，起算初期誤差較大。'},
                  'listed': LISTED, 'complete_threshold': COMPLETE,
                  'source': 'TAIFEX 期貨交易所 下載專區（三大法人、期貨每日行情、P/C 比、大額交易人未沖銷部位）',
                  'note': '小台／微台「非法人淨部位代理指標」= −(外資＋投信＋自營商 淨未平倉)，三類齊全且全市場未平倉有效時才計算；非散戶精確部位。'},
