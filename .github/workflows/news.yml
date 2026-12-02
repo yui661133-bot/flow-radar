@@ -1,7 +1,5 @@
 name: fetch-news
 on:
-  schedule:
-    - cron: "17 */2 * * *"   # 每 2 小時
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,7 +1,5 @@
 name: fetch-free-data
 on:
-  schedule:
-    - cron: "43 10 * * 1-5"   # 台北 18:47（台股盤後資料公布後）
   workflow_dispatch:
 permissions:
   contents: write

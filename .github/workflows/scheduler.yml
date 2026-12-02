@@ -1,0 +1,26 @@
+name: scheduler
+# 定時觸發（台北時間）：資料 08:00、18:00；新聞每 2 小時。
+# GitHub 排程會延遲數分鐘，故提早 10 分鐘排入。
+on:
+  schedule:
+    - cron: "50 23 * * *"   # 台北 08:00 資料更新
+    - cron: "50 9 * * *"    # 台北 18:00 資料更新
+    - cron: "5 */2 * * *"   # 新聞每 2 小時
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          R=${{ github.repository }}
+          if [ "$CRON" = "5 */2 * * *" ]; then
+            gh workflow run news.yml -R $R
+          else
+            gh workflow run fetch.yml -R $R
+            gh workflow run news.yml -R $R
+          fi
