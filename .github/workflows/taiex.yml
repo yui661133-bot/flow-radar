@@ -1,0 +1,20 @@
+name: taiex-backfill
+on:
+  workflow_dispatch:
+    inputs:
+      months: { description: "每次回補幾個月", default: "200" }
+permissions: { contents: write }
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  taiex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python taiex_hist.py
+        env: { TAIEX_MAX_NEW: "${{ inputs.months }}" }
+      - run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data; git diff --cached --quiet || git commit -m "taiex: backfill $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done

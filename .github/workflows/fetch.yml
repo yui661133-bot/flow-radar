@@ -26,6 +26,9 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - run: python chips.py
         env: { CHIPS_BACKFILL: "4" }
+      - run: python taiex_hist.py
+        continue-on-error: true
+        env: { TAIEX_MAX_NEW: "6" }
       - name: commit snapshot (history is append-only)
         run: |
           git config user.name "flow-radar-bot"
