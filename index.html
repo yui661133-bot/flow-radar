@@ -1100,6 +1100,12 @@ select option{background:#1e1850;color:#f6f2ff}
 .an-h{font:700 16px "Noto Serif TC",serif;color:#efeaff;margin:22px 0 6px}.an-pk td{font-variant-numeric:tabular-nums}.an-sum{font-size:15px;line-height:1.8;color:#e9e3fa;margin:12px 0 6px}
 @media(max-width:700px){.an-out{grid-template-columns:minmax(0,1fr)}}
 body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{display:none!important}
+.xa-h{font:700 16px "Noto Serif TC",serif;color:#efeaff;margin:22px 0 8px}
+.xat{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:14px;min-width:620px}.xat th,.xat td{padding:8px 10px}.xat thead th{color:var(--dim);font-weight:500;font-size:12.5px}.xat tbody th{text-align:left;font-weight:600;color:#efeaff;white-space:nowrap}.xat tbody th small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.xat .num{text-align:right;font-variant-numeric:tabular-nums}.xat td.xh{text-align:right;font-variant-numeric:tabular-nums;background:rgba(var(--c),var(--a));color:#fbf8ff;border-radius:6px}.xat td.na{text-align:right;color:var(--dim)}
+.xls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.xl{background:rgba(255,255,255,.035);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.xl small{color:var(--dim);font-size:12.5px}.xl b{font:600 22px "Inter Tight",sans-serif;color:#fff6e2}.xl b span{font-size:12px;color:var(--dim);margin-left:4px;font-weight:400}.xl em{font-style:normal;font-size:12px;color:#cfc8ea}.xl p{margin:0;font-size:12.5px;line-height:1.7;color:#cfc8ea}
+.xcot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}.xc{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid rgba(200,178,253,.07)}.xc b{font-size:14.5px;color:#f1ecff}.xc span{display:block;font-size:12px;color:var(--dim)}.xc em{font-style:normal;font-size:12px;color:#cfc8ea}
+@media(max-width:1000px){.xls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.xls,.xcot{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -2612,8 +2618,8 @@ const SER_INFO={
  DRTSCLCC:{t:'銀行收緊信用卡放款比例',w:'回報收緊信用卡核卡與額度標準的銀行淨比例（季）。',th:[10,30],hb:'2008 年約 50（研究假設）'},
  DGS10:{t:'美國 10 年期公債殖利率',w:'全球資產的折現基準。'},ICSA:{t:'初領失業金人數',w:'每週新申請失業給付人數，最即時的就業指標。'},CCSA:{t:'續領失業金人數',w:'持續領取失業給付人數，上升代表找工作變難。'}};
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [f,s,n,mk,lr]=await Promise.all([get('data/flows.json'),get('data/series.json'),get('data/snapshot.json'),get('data/market.json'),get('data/longrun.json')]);
-  LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.ok=!!(f||s);
+  const [f,s,n,mk,lr,xa]=await Promise.all([get('data/flows.json'),get('data/series.json'),get('data/snapshot.json'),get('data/market.json'),get('data/longrun.json'),get('data/xasset.json')]);
+  LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.ok=!!(f||s);
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
   if(n&&n.generated_at){const b=document.querySelector('#updBtn b');if(b)b.textContent=n.generated_at.slice(0,10).replace(/-/g,'/')}
   renderLive()}
@@ -3008,9 +3014,9 @@ function applyTwLive(){const FI=LIVE.flows&&LIVE.flows.foreign;if(MKT!=='tw'||!F
   setN('今日趨勢',`依 ${dd} 法人產業資金分布自動判讀`);
   setN('今日事件時間軸','台北時間｜台股固定排程與當日政策事件（公布時間為約略值）');
   setN('區域資金地圖','全球跨區域資金流向需付費資料（EPFR 等），目前沒有免費官方來源，此區為示範');
-  setN('跨資產資金','跨資產週流量需付費資料（EPFR、ICI 週報部分可用），目前為示範');
   const th=document.querySelector('.rankt thead');if(th)th.innerHTML=th.innerHTML.replace('1 年位階','20 日強度');
-  retag({'族群資金天秤':'C','即時資金事件':'C','族群籌碼位階':'C','今日趨勢':'C','今日事件時間軸':'A','區域資金地圖':'H','跨資產資金':'H'});return true}
+  retag({'族群資金天秤':'C','即時資金事件':'C','族群籌碼位階':'C','今日趨勢':'C','今日事件時間軸':'A','區域資金地圖':'H'});try{renderXAsset()}catch(e){console.log(e)}return true}
+const _ra=renderAssets;renderAssets=function(){if(LIVE.xa&&LIVE.xa.daily)return renderXAsset();_ra()};
 const _rr2=rankRows;rankRows=function(){if(MKT==='tw'&&D.sectors[0]&&D.sectors[0].live)return D.sectors.map(s=>({n:s.name,t:secTot(s),d5:s.d5,d20:s.d20}));return _rr2()};
 /* ---------- 美國景氣循環（FRED：CFNAI、NBER 衰退、GDP、零售、就業、物價、聯準會） ---------- */
 let UCP=0,UMP=0;
@@ -3175,6 +3181,36 @@ const _rBT=renderBT;renderBT=function(){const sec=document.querySelector('[data-
   if(MKT==='tw'){sec.querySelectorAll('.panel,.kpis,.demo-ban,.live-ban').forEach(x=>x.style.display='none');if(!box){box=document.createElement('div');box.className='panel sheet bt-tw';sec.appendChild(box)}box.style.display='';
     box.innerHTML=`<div class="insuf"><b>台股回測：資料不足，暫停顯示</b>台股的景氣燈號、出口、PMI 等長期月資料尚未自動串接，加權指數也只有約 14 個月日線；為避免把示範序列的結果當成研究結論，這裡先不顯示。<br><br>美股已接上 FRED 2001 年至今的真實月資料，可切換到美股使用。<br><br><button type="button" class="btn" onclick="document.querySelector('[data-m=us]').click()">切換到美股真實回測</button></div>`;return}
   sec.querySelectorAll('.panel,.kpis,.demo-ban,.live-ban').forEach(x=>x.style.display='');if(box)box.style.display='none';_rBT()};
+/* ---------- 跨資產：表現熱力表、聯準會流動性、CFTC 投機部位（全部免費官方資料） ---------- */
+function xaChg(o,days,kind){if(!o||o.length<2)return null;const L=o[o.length-1],t=new Date(L[0]);let base;
+  if(days==='ytd'){base=o.filter(x=>x[0]<`${t.getFullYear()}-01-01`).pop()}else{const c=new Date(t-days*864e5).toISOString().slice(0,10);base=o.filter(x=>x[0]<=c).pop()}
+  if(!base)return null;return kind==='pct'?(L[1]/base[1]-1)*100:kind==='bp'?(L[1]-base[1])*100:L[1]-base[1]}
+function renderXAsset(){const el=$('assets');if(!el)return;const X=LIVE.xa,P=el.closest('.panel');if(!X||!X.daily){return}
+  const h=P.querySelector('.ph h2');if(h)h.textContent='跨資產表現・流動性・部位';const pn=P.querySelector('p.n');if(pn)pn.textContent='全球資金往哪類資產移動：價格表現（FRED、TWSE）、聯準會流動性（FRED）、期貨投機部位（CFTC）。資產別資金流需付費（EPFR、ICI），改用這三組免費官方資料交叉判讀。';
+  const T=LIVE.mkt&&LIVE.mkt.taiex,rows=[];if(T&&T.length)rows.push(['加權指數',T.map(r=>[r[0],r[4]]),'pct']);
+  Object.values(X.daily).forEach(s=>rows.push([s.name,s.obs,s.kind]));
+  const P2=[['1 日',1],['1 週',7],['1 月',30],['3 月',91],['今年','ytd']],fv=(v,k)=>v==null?'—':(v>=0?'+':'−')+(k==='pct'?Math.abs(v).toFixed(1)+'%':k==='bp'?Math.abs(v).toFixed(0)+' bp':Math.abs(v).toFixed(1));
+  const cell=(v,k,name)=>{if(v==null)return '<td class="na">—</td>';const inv=/殖利率|利差|VIX|美元/.test(name),s=k==='pct'?v/8:k==='bp'?v/60:v/6,a=Math.min(1,Math.abs(s)),pos=(v>=0)!==inv;
+    return `<td class="xh" style="--a:${(.08+a*.42).toFixed(2)};--c:${pos?'255,143,177':'134,182,255'}">${fv(v,k)}</td>`};
+  const tbl=`<div class="tscroll"><table class="xat"><thead><tr><th>資產</th><th class="num">最新</th>${P2.map(p=>`<th class="num">${p[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,o,k])=>{const L=o[o.length-1];return `<tr><th>${esc(n)}<small>${mdd(L[0])}</small></th><td class="num">${k==='bp'&&/利差/.test(n)?L[1].toFixed(2)+'%':k==='bp'?L[1].toFixed(2)+'%':nf(L[1],L[1]<100?2:0)}</td>${P2.map(p=>cell(xaChg(o,p[1],k),k,n)).join('')}</tr>`}).join('')}</tbody></table></div>
+   <p class="n">粉色＝對風險資產有利（股價漲；殖利率、利差、VIX、美元降），藍色＝不利；顏色深淺代表幅度。殖利率與利差以 bp（0.01%）計。</p>`;
+  /* 流動性 */
+  const Lq=X.liq||{},g=k=>Lq[k]&&Lq[k].obs,W=g('WALCL'),TG=g('WTREGEN'),RR=g('RRPONTSYD');let liqH='';
+  if(W&&TG){const rrAt=d=>{if(!RR)return 0;const x=RR.filter(y=>y[0]<=d).pop();return x?x[1]*1000:0},tgAt=d=>{const x=TG.filter(y=>y[0]<=d).pop();return x?x[1]:null};
+    const NL=W.map(x=>{const t=tgAt(x[0]);return t==null?null:[x[0],(x[1]-t-rrAt(x[0]))/1e6]}).filter(Boolean),last=NL[NL.length-1],ch=n=>NL.length>n?last[1]-NL[NL.length-1-n][1]:null;
+    const card=(t,v,u,c4,c13,sp,w)=>`<div class="xl"><small>${t}</small><b>${v}<span>${u}</span></b><em>4 週 ${c4==null?'—':(c4>=0?'+':'−')+Math.abs(c4).toFixed(2)}・13 週 ${c13==null?'—':(c13>=0?'+':'−')+Math.abs(c13).toFixed(2)}</em>${sparkL(sp)}<p>${w}</p></div>`;
+    const ser=(o,div)=>o.map(x=>[x[0],x[1]/div]),cc=(o,n)=>o.length>n?o[o.length-1][1]-o[o.length-1-n][1]:null;
+    const res=W&&g('WRESBAL')?ser(g('WRESBAL'),1e6):null,mm=g('WRMFNS')?ser(g('WRMFNS'),1e3):null;
+    liqH=`<h3 class="xa-h">聯準會流動性</h3><div class="xls">${card('淨流動性',last[1].toFixed(2),'兆美元',ch(4),ch(13),NL.slice(-104),'聯準會總資產 − 財政部帳戶（TGA）− 隔夜逆回購。上升通常有利風險資產，是市場常用的資金水位代理。')}
+     ${res?card('銀行準備金',res[res.length-1][1].toFixed(2),'兆美元',cc(res,4),cc(res,13),res.slice(-104),'銀行存在聯準會的錢；太低時短期利率容易飆升（2019 年回購危機）。'):''}
+     ${card('財政部 TGA 帳戶',(TG[TG.length-1][1]/1e6).toFixed(2),'兆美元',cc(ser(TG,1e6),4),cc(ser(TG,1e6),13),ser(TG,1e6).slice(-104),'財政部存款增加會從市場抽走資金（發債吸金），減少則釋放資金。')}
+     ${mm?card('零售貨幣市場基金',mm[mm.length-1][1].toFixed(2),'兆美元',cc(mm,4),cc(mm,13),mm.slice(-104),'散戶停泊在貨幣基金的現金；持續上升代表資金偏好保守、場邊現金增加。'):''}</div>
+     <p class="n">資料日 ${mdd(last[0])}（週資料，每週四公布）｜FRED：WALCL、WTREGEN、RRPONTSYD、WRESBAL、WRMFNS</p>`}
+  /* COT */
+  const C=LIVE.mkt&&LIVE.mkt.cot;let cotH='';if(C){cotH=`<h3 class="xa-h">期貨投機部位（CFTC 非商業）</h3><div class="xcot">${Object.values(C).map(c=>{const o=c.obs,l=o[o.length-1],p=o.length>1?o[o.length-2]:l,pr=prRank(o.map(x=>x[1]),l[1]),r1=prRank(o.slice(-52).map(x=>x[1]),l[1]);
+    return `<div class="xc"><div><b>${esc(c.name)}</b><span>${mdd(l[0])}・淨${l[1]>=0?'多':'空'} ${nf(Math.abs(l[1]))} 口・週 ${l[1]-p[1]>=0?'+':'−'}${nf(Math.abs(l[1]-p[1]))}</span></div>${pctBar(pr)}<em>3 年 PR ${pr}・1 年 PR ${r1}・${pr>=85?'多方擁擠':pr<=15?'空方擁擠':'中性'}</em></div>`}).join('')}</div><p class="n">非商業交易人淨部位在近 3 年的百分位；≥85 或 ≤15 代表部位擁擠，常見反向訊號。資料為週二部位、週五公布。</p>`}
+  el.className='xa-wrap';el.innerHTML=`<h3 class="xa-h" style="margin-top:4px">跨資產表現</h3>${tbl}${liqH}${cotH}`;
+  P.classList.remove('is-demo');try{retag({'跨資產表現・流動性・部位':'A'})}catch(e){}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
