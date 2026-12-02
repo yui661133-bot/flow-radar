@@ -1,0 +1,41 @@
+{
+ "ici_flows": {
+  "err": "HTTP Error 403: Forbidden"
+ },
+ "ici_combined": {
+  "err": "HTTP Error 403: Forbidden"
+ },
+ "ici_mmf": {
+  "err": "HTTP Error 403: Forbidden"
+ },
+ "gld_csv": {
+  "status": 200,
+  "url": "https://api.spdrgoldshares.com/api/v1/barlist?underlying=gld",
+  "len": 410092,
+  "head": "%PDF-1.5\r\n%\r\n2 0 obj\r\n<<\r\n/Type /XObject\r\n/Subtype /Image\r\n/Width 1489\r\n/Height 680\r\n/ColorSpace /DeviceGray\r\n/BitsPerComponent 8\r\n/Interpolate false\r\n/Filter /FlateDecode\r\n/Length 15691\r\n>>\r\nstream\r\nxw@\u0003\u000e=\u0005ٸ\u0011\u0004=ʲ޳,We(+^JM\u001cT{oe(\u0010\u0004dCQ|\u001e{s}|/\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+  "files": [],
+  "tables": 0,
+  "snip": "%",
+  "table": ""
+ },
+ "gld_page": {
+  "status": 200,
+  "url": "https://www.spdrgoldshares.com/usa/gld/",
+  "len": 253599,
+  "head": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" data-next-head=\"\"/><link rel=\"canonical\" href=\"https://www.spdrgoldshares.com/usa/gld/\" data-next-head=\"\"/><title data-next-head=\"\">SPDR® Gold Shares (Tic",
+  "files": [],
+  "tables": 2,
+  "snip": " ",
+  "table": "||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||Share Price at Close||4 - Gold Spot Price taken as at 4:30pm NY time which may differ from the LBMA Gold Price PM of the same day.||5 - Returns are annualized.||||||<th"
+ },
+ "iau": {
+  "status": 200,
+  "url": "https://www.ishares.com/us/products/239561/ishares-gold-trust-fund",
+  "len": 1700641,
+  "head": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" prefix=\"og: http://ogp.me/ns#\" lang=\"en-US\" xml:lang=\"en-US\">\n<head>\n<link rel=\"preload\" href=\"/blk-one02-c-assets/include/bundles/minified-18c06369bf4b8bb0cfc0a7c47047278e.css\" as=\"style\" />\n<link rel=\"preload\" href=\"/blk-one02-c-assets/inc",
+  "files": [],
+  "tables": 8,
+  "snip": " ",
+  "table": "||||||||||||Total Return (%)||||||||||||||||||||Market Price (%)||||||||||</butto"
+ }
+}
