@@ -1108,6 +1108,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 @media(max-width:1000px){.xls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.xls,.xcot{grid-template-columns:minmax(0,1fr)}}
 .rg-hf{display:block;font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:3px;font-style:normal}
 .chcov{margin-top:14px;font-size:13px}.chcov summary{cursor:pointer;color:var(--dim)}.chcov-n{font-size:12.5px;color:var(--dim);line-height:1.6;margin:6px 0}
+.panel.gated>*:not(.ph):not(.gate-insuf):not(p.n){display:none!important}.panel.gated>p.n{opacity:.6}.gate-insuf{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 
@@ -2157,17 +2158,21 @@ function fiveCond(){const m=tot(3),f5=D.foreign20.slice(-5),fb=f5.filter(v=>v>0)
   [['利空不跌','CPI 公布日 S&P 500 仍收漲 +0.3%',1],['站上月線','S&P 500 高於 20 日線 +2.1%',1],['量價確認','上漲日成交量為下跌日 1.3 倍',1]];
   const lim=MKT==='tw'?15:8;
   return base.concat([['融資乾淨',`今日${D.sources[3]} ${fmt(m)} ${U()}，${m<lim?'增幅溫和':'增加偏快，籌碼轉熱'}`,m<lim?1:0],['法人續買',`${D.sources[0]}近 5 日買超 ${fb} 天（${fmt(f5.reduce((a,b)=>a+b,0))} ${U()}）`,fb>=4?1:0]])}
-function renderHealth(){const el=$('health');if(!el)return;const {S,all}=healthScores(),st=all>=60?'偏多':all>=45?'中性':'偏空',col=all>=60?UP:all>=45?'#f3d38c':DN,F=fiveCond(),ok=F.filter(x=>x[2]).length;
+function renderHealth(){const el=$('health');if(!el)return;if(MKT==='us'||MKT==='tw')try{posLive()}catch(e){}const HS=healthScores(),{S,all}=HS,F=fiveCond();
+  if(all==null||!F){$('hScore').innerHTML='<div class="insuf"><b>資料不足，暫不判讀</b>可用的真實資料分項不到一半，不產生體檢分數。</div>';['hHz','hS3','hRows','fiveN','fiveL'].forEach(k=>{if($(k))$(k).innerHTML=''});if($('fiveV'))$('fiveV').textContent='資料不足，暫不判讀。';try{retag({'盤勢體檢':'H','五條件進場檢核':'H'})}catch(e){}return}
+  const st=all>=60?'偏多':all>=45?'中性':'偏空',col=all>=60?UP:all>=45?'#f3d38c':DN,ok=F.filter(x=>x[2]).length;
   const R=46,Cc=2*Math.PI*R;
   $('hScore').innerHTML=`<svg viewBox="0 0 120 120" class="hring"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#86b6ff"/><stop offset=".5" stop-color="#f3d38c"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(8,6,26,.7)" stroke-width="9"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#hg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(Cc*all/100).toFixed(1)} ${Cc.toFixed(1)}" transform="rotate(-90 60 60)" class="harc"/><text x="60" y="56" text-anchor="middle" font-size="28" font-weight="700" fill="#f6f2ff">${all}</text><text x="60" y="78" text-anchor="middle" font-size="13" fill="${col}" font-weight="600">${st}</text></svg>`;
-  {const v=k=>S.find(x=>x[0]===k)[1],sh=Math.round((v('資金面')+v('情緒'))/2),md=Math.round((v('總經面')+ok*20)/2),lg=Math.round((v('位階')+100-Math.round(D.risk.str.reduce((a,x)=>a+x[2],0)/D.risk.str.length))/2),tg=x=>x>=60?'偏多':x>=45?'中性':'偏空';
-   $('hHz').innerHTML=[['短線',sh,'資金＋情緒'],['中線',md,'總經＋五條件'],['長線',lg,'位階＋結構風險']].map(([k,x,n])=>`<div class="hz2"><small>${k}</small><b class="${x>=60?'up':x>=45?'gold':'dn'}">${x} ${tg(x)}</b><em>${n}</em></div>`).join('')}
-  {const v=k=>S.find(x=>x[0]===k)[1],trend=Math.round((v('資金面')+v('總經面')+v('位階'))/3),risk=Math.round((100-v('風險')+(100-v('情緒')))/2),eq=Math.round(S.reduce((a,x)=>a+x[1],0)/S.length),H=dataHealth(),rel=Math.round(H.reduce((a,x)=>a+x[1],0)/H.reduce((a,x)=>a+x[2],0)*100);
-   $('hS3').innerHTML=[['A 市場趨勢分數',trend,'資金＋總經＋位階 等權',trend>=60?'up':trend>=45?'gold':'dn'],['B 市場風險分數',risk,'系統性風險＋情緒過熱（越高越危險）',risk>=60?'up':risk>=40?'gold':'dn'],['C 資料可靠度',rel,'實際數據覆蓋率（其餘為示範）',rel>=80?'okc':rel>=50?'gold':'dn']].map(([k,x,n,c])=>`<div class="s3i"><small>${k}</small><b class="${c}">${x}</b><em>${n}</em></div>`).join('')+`<p class="n s3n">對照基準：等權重模型 ${eq} 分（加權模型 ${all} 分）。資料可靠度低於 80 時，任何分數都只能作為版面示範。</p>`}
-  $('hRows').innerHTML=S.map(([k,v,go,n])=>`<a class="hrow" href="#${go}"><span class="hk">${k}</span><span class="hb"><i style="width:${v}%;background-size:${(10000/Math.max(v,1)).toFixed(0)}% 100%"></i></span><b>${v}</b><small>${esc(n)}</small></a>`).join('');
+  /* 分項缺值時以「資料不足」顯示，平均只取有資料的分項，不以示範值替代 */
+  const v=k=>{const x=S.find(x=>x[0]===k);return x?x[1]:null},mean=(...a)=>{const b=a.filter(x=>x!=null);return b.length?Math.round(b.reduce((p,q)=>p+q,0)/b.length):null},tg=x=>x>=60?'偏多':x>=45?'中性':'偏空',cls=x=>x==null?'':x>=60?'up':x>=45?'gold':'dn';
+  {const sh=mean(v('資金面'),v('情緒')),md=mean(v('總經面'),ok*20),lg=v('位階');
+   $('hHz').innerHTML=[['短線',sh,'資金＋情緒'],['中線',md,v('總經面')==null?'五條件（總經資料不足）':'總經＋五條件'],['長線',lg,'位階']].map(([k,x,n])=>`<div class="hz2"><small>${k}</small><b class="${cls(x)}">${x==null?'資料不足':x+' '+tg(x)}</b><em>${n}</em></div>`).join('')}
+  {const trend=mean(v('資金面'),v('總經面'),v('位階')),risk=mean(v('風險')==null?null:100-v('風險'),v('情緒')==null?null:100-v('情緒')),eq=mean(...S.map(x=>x[1])),rel=HS.rel??0;
+   $('hS3').innerHTML=[['A 市場趨勢分數',trend,'資金＋總經＋位階 等權（缺項不計）',cls(trend)],['B 市場風險分數',risk,'風險＋情緒過熱（越高越危險）',risk==null?'':risk>=60?'up':risk>=40?'gold':'dn'],['C 資料可靠度',rel,'有真實資料的分項權重占比',rel>=80?'okc':rel>=50?'gold':'dn']].map(([k,x,n,c])=>`<div class="s3i"><small>${k}</small><b class="${c}">${x==null?'—':x}</b><em>${n}</em></div>`).join('')+`<p class="n s3n">對照基準：等權重模型 ${eq} 分（加權模型 ${all} 分）。分數為研究框架，權重與門檻尚未經歷史回測，請搭配籌碼與風險頁判讀。</p>`}
+  $('hRows').innerHTML=S.map(([k,v,go,n])=>`<a class="hrow" href="#${go}"><span class="hk">${k}</span><span class="hb"><i style="width:${v??0}%;background-size:${(10000/Math.max(v??1,1)).toFixed(0)}% 100%"></i></span><b>${v==null?'—':v}</b><small>${esc(n)}</small></a>`).join('');
   $('fiveN').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<ok?'on':''}" style="--d:${i*.12}s"></i>`).join('')+`<b>${ok} / 5</b>`;
   $('fiveL').innerHTML=F.map(([k,n,p])=>`<li class="${p?'ok':'no'}"><span class="fc">${p?'✓':'✕'}</span><div><b>${k}</b><small>${esc(n)}</small></div></li>`).join('');
-  $('fiveV').textContent=`${ok}/5 條件成立（以示範資料計算，條件公式與歷史效果尚未驗證）。`+(ok>=5?'條件齊備不等於保證上漲，仍需搭配風險分數。':ok>=4?`缺：${F.find(x=>!x[2])[0]}。4/5 不應直接解讀為買進訊號。`:'條件不足，以觀察為主。')}
+  $('fiveV').textContent=`${ok}/5 條件成立（${MKT==='tw'?'TWSE／TAIFEX':'FRED'} 真實資料計算；條件門檻為研究假設、尚未回測驗證）。`+(ok>=5?'條件齊備不等於保證上漲，仍需搭配風險分數。':ok>=4?`缺：${F.find(x=>!x[2])[0]}。4/5 不應直接解讀為買進訊號。`:'條件不足，以觀察為主。')}
 
 /* ---------- horizon cycles (short / mid / long) ---------- */
 const HZ={
@@ -2201,29 +2206,35 @@ function renderTrump(){const imp=TR.imp[MKT];
 let repKind='d';
 function rankRows(){const rows=D.sectors.map((s,j)=>{const h=hist[j]||[secTot(s)],t=secTot(s),d5=h.reduce((a,b)=>a+b,0),k=hsh(s.name+MKT),d20=d5*(2.6+(k%13)/10)+t*.4;return {n:s.name,t,d5,d20}});return rows}
 function genReport(kind){const now=new Date(),ds=`${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`,f=D.foreign20,per=kind==='d'?1:kind==='w'?5:20,pn={d:'今日',w:'本週',m:'本月'}[kind];
-  const {all}=healthScores(),F=fiveCond(),ok=F.filter(x=>x[2]).length,M=D.macro,C=CY[MKT],H=HZ[MKT];
-  const inv=x=>/殖利率|ERP/.test(x[0]),pavg=Math.round(C.pos.reduce((a,x)=>a+(inv(x)?100-x[2]:x[2]),0)/C.pos.length);
+  try{posLive()}catch(e){}const HS=healthScores(),all=HS.all,F=fiveCond(),ok=F?F.filter(x=>x[2]).length:null,M=D.macro,C=CY[MKT];
+  const inv=x=>/殖利率|ERP/.test(x[0]),posAuto=MKT==='us'?(C.pos.length&&/自動/.test(C.pos[0][5]||'')):TWPOS_AUTO!=null,pavg=posAuto?Math.round(C.pos.reduce((a,x)=>a+(inv(x)?100-x[2]:x[2]),0)/C.pos.length):null;
+  /* 景氣階段：美國用 CFNAI-MA3（FRED），台灣景氣燈號尚未自動串接 → 不判讀 */
+  const cf=LIVE.long&&LIVE.long.CFNAIMA3&&LIVE.long.CFNAIMA3.obs,cyc=MKT==='us'&&cf&&cf.length>3?(()=>{const v=cf[cf.length-1][1],d=v-cf[cf.length-4][1];return `${v<=-.7?'衰退區':v>=0?(d>=0?'擴張':'高檔放緩'):(d>=0?'復甦':'低於趨勢・走弱')}（CFNAI-MA3 ${v}，${cf[cf.length-1][0].slice(0,7)}）`})():null;
+  const cycTx=cyc?`景氣位於「${cyc}」`:'景氣階段：資料不足，暫不判讀',posTx=pavg!=null?`市場綜合位階 PR ${pavg}（自動資料）`:'位階：資料不足';
   const L=typeof twLive==='function'?twLive():null,FI=LIVE.flows&&LIVE.flows.foreign,IND=FI&&FI.industries?FI.industries.filter(x=>!/ETF/.test(x.ind)):null,fk=kind==='d'?'f1':kind==='w'?'f5':'f20',tk=kind==='w'?'t5':kind==='m'?'t20':null;
   const title=`${D.label}資金${{d:'日報',w:'週報',m:'月報'}[kind]}｜${ds}`,sec=[];let live=false;
   if(L&&IND){live=true;const fs=kind==='d'?L.f:asum(IND,fk),ts=tk?asum(IND,tk):L.t,srt=[...IND].sort((a,b)=>b[fk]-a[fk]),sgnf=v=>(v>=0?'+':'−')+nf(Math.abs(v),1)+' 億';
-    sec.push(['重點摘要','sum',[`${pn}外資${fs>=0?'買超':'賣超'} ${nf(Math.abs(fs),0)} 億${kind==='d'?'':'（估算）'}，投信${ts>=0?'買超':'賣超'} ${nf(Math.abs(ts),0)} 億。`,`外資${pn}最偏好${srt[0].ind}（${sgnf(srt[0][fk])}），賣最多的是${srt[srt.length-1].ind}（${sgnf(srt[srt.length-1][fk])}）。`,`景氣位於「${['復甦','擴張','放緩','衰退'][M.phase]}」，市場綜合位階 PR ${pavg}。`]]);
+    sec.push(['重點摘要','sum',[`${pn}外資${fs>=0?'買超':'賣超'} ${nf(Math.abs(fs),0)} 億${kind==='d'?'':'（估算）'}，投信${ts>=0?'買超':'賣超'} ${nf(Math.abs(ts),0)} 億。`,`外資${pn}最偏好${srt[0].ind}（${sgnf(srt[0][fk])}），賣最多的是${srt[srt.length-1].ind}（${sgnf(srt[srt.length-1][fk])}）。`,`${cycTx}；${posTx}。`,all!=null?`盤勢體檢 ${all} 分、五條件 ${ok}/5（研究框架，未經回測）。`:'']]);
     sec.push(['法人資金流向','flow',kind==='d'?[`外資：${sgnf(L.f)}`,`投信：${sgnf(L.t)}`,`自營商：${sgnf(L.d)}`,L.m!=null?`融資餘額增減：${sgnf(L.m)}`:'',`資料日 ${L.date}・TWSE`]:[`外資 ${per} 日累計：${sgnf(fs)}（股數×收盤價估算）`,`投信 ${per} 日累計：${sgnf(ts)}`,`外資 ${per} 日買超 ${f.slice(-per).filter(v=>v>0).length} 天、賣超 ${f.slice(-per).filter(v=>v<0).length} 天`,`單日最大買超 ${nf(Math.max(...f.slice(-per)),1)} 億、最大賣超 ${nf(Math.abs(Math.min(...f.slice(-per))),1)} 億`]]);
     sec.push([`外資族群排行（${pn}）`,'rank',[...srt.slice(0,4).map((r,i)=>`${i+1}. ${r.ind} ${sgnf(r[fk])}`),'⋯',...srt.slice(-3).map((r,i)=>`${srt.length-2+i}. ${r.ind} ${sgnf(r[fk])}`)]])}
-  else{const fsum=f.slice(-per).reduce((a,b)=>a+b,0),rr=rankRows(),key=kind==='d'?'t':kind==='w'?'d5':'d20',srt=[...rr].sort((a,b)=>b[key]-a[key]);
-    sec.push(['重點摘要','sum',[`盤勢體檢 ${all} 分，五條件達成 ${ok}/5（示範）。`,`${D.sources[0]}${pn}${fsum>=0?'買超':'賣超'} ${Math.abs(fsum).toFixed(1)} ${U()}，主要流向${srt[0].n}、${srt[1].n}。`,`景氣位於「${['復甦','擴張','放緩','衰退'][M.phase]}」，市場綜合位階 PR ${pavg}。`]]);
-    sec.push(['資金流向','flow',D.sources.map((s,i)=>`${s}：${fmt(tot(i))} ${U()}（示範）`)]);sec.push([`族群排行（${pn}）`,'rank',srt.slice(0,7).map((r,i)=>`${i+1}. ${r.n} ${fmt(r[key])} ${U()}`)])}
+  else if(MKT==='us'&&LIVE.xa){live=true;const X=LIVE.xa.daily,ch=(k,n)=>{const o=(X[k]||{}).obs;if(!o||o.length<=n)return null;const a=o[o.length-1][1],b=o[o.length-1-n][1];return X[k].kind==='pct'?(a/b-1)*100:(a-b)*(X[k].kind==='bp'?100:1)};
+    const pc=v=>v==null?'—':(v>=0?'+':'')+v.toFixed(2)+'%',bp=v=>v==null?'—':(v>=0?'+':'')+v.toFixed(0)+' bp',R=REG_META||{};
+    sec.push(['重點摘要','sum',[`S&P 500 ${pn} ${pc(ch('SP500',per))}、那斯達克 ${pc(ch('NASDAQCOM',per))}；10 年期殖利率 ${bp(ch('DGS10',per))}（FRED）。`,`${cycTx}；${posTx}。`,all!=null?`盤勢體檢 ${all} 分、五條件 ${ok}/5（FRED 真實資料；研究框架，未經回測）。`:'盤勢體檢：資料不足，暫不判讀。']]);
+    sec.push(['跨境資金（月資料）','flow',[R.eq!=null?`外國人近 3 個月淨買美股 ${fmt(R.eq)} 億美元`:'',R.tsy!=null?`外國人近 3 個月淨買美債 ${fmt(R.tsy)} 億美元`:'',R.out!=null?`美國投資人近 3 個月淨買海外股票 ${fmt(R.out)} 億美元`:'',R.m?`美國財政部 TIC，資料至 ${R.m.replace('-','/')}（延遲約 6–7 週）`:'TIC 資料不足']]);
+    const hy=ch('BAMLH0A0HYM2',per),vx=ch('VIXCLS',per);sec.push([`跨資產（${pn}）`,'rank',[`美元指數 ${pc(ch('DTWEXBGS',per))}`,`WTI 原油 ${pc(ch('DCOILWTICO',per))}`,`比特幣 ${pc(ch('CBBTCUSD',per))}`,`高收益債利差 ${bp(hy)}`,`VIX ${vx==null?'—':(vx>=0?'+':'')+vx.toFixed(1)+' 點'}`]])}
+  else sec.push(['重點摘要','sum',['資料不足，暫不判讀：此市場的即時資料未載入，不產生報告結論。']]);
   if(MKT==='tw'&&CH.idx&&CH.idx.latest){const ks=Object.keys(CH.idx.latest).sort(),d=CH.idx.latest[ks[ks.length-1]],p=CH.idx.latest[ks[ks.length-1-Math.min(per,ks.length-1)]],r=chRate(d,CH.idx.latest[ks[ks.length-2]]);
     const dl=(a,b)=>a!=null&&b!=null?`（${pn}變化 ${a-b>=0?'+':'−'}${nf(Math.abs(a-b))}）`:'';
     sec.push(['期貨籌碼','chips',[`籌碼評級：${r.lv[1]}（研究假設）`,d.tx_f?`外資台指期淨未平倉 ${nf(d.tx_f[2])} 口${dl(d.tx_f[2],p&&p.tx_f&&p.tx_f[2])}`:'',d.big&&dif(d.big[2],d.big[3])!=null?`前十大淨部位 ${nf(dif(d.big[2],d.big[3]))} 口`:'',d.mtx&&d.mtx.ratio!=null?`小台非法人淨部位代理 ${d.mtx.ratio}%（反向指標）`:'',d.pc?`P/C 未平倉比 ${d.pc[1]}%`:'']])}
-  sec.push(['總經與週期','macro',[M.note,...M.ind.slice(0,kind==='d'?3:5).map(x=>`${x.k}：${x.v}（前期 ${x.prev}，${x.st}）`),`短期：${H.v[0][0]}｜中期：${H.v[1][0]}｜長期：${H.v[2][0]}`]]);
-  sec.push(['位階與風險','risk',[...C.pos.slice(0,kind==='d'?3:6).map(x=>`${x[0]}：${x[1]}，PR ${x[2]}`),...(RL_LIVE?[`風險燈號：危險 ${RL.filter(x=>x[3]===2).length}、警戒 ${RL.filter(x=>x[3]===1).length}、正常 ${RL.filter(x=>x[3]===0).length}`]:[])]]);
+  {const real=M.ind.filter(x=>x.real);sec.push(['總經與週期','macro',[cycTx+'。',...real.slice(0,kind==='d'?3:5).map(x=>`${x.k}：${x.v}（前期 ${x.prev}，${x.asof||''}）`),real.length?'':'其餘總經指標尚未自動串接，資料不足。']])}
+  sec.push(['位階與風險','risk',[...(posAuto?C.pos.slice(0,kind==='d'?3:6).map(x=>`${x[0]}：${x[1]}，PR ${x[2]}`):['位階：自動資料不足，暫不判讀']),...(RL_LIVE?[`風險燈號：危險 ${RL.filter(x=>x[3]===2).length}、警戒 ${RL.filter(x=>x[3]===1).length}、正常 ${RL.filter(x=>x[3]===0).length}`]:[])]]);
   sec.push(['政策（川普專區）','policy',[`經濟政策不確定性 EPU ${TR.epu[0]}（PR ${TR.epu[1]}）。`,...TR.tariffs.slice(0,kind==='d'?2:4).map(x=>`${x[0]}：${x[1]}（${x[2]}）`)]]);
-  sec.push([kind==='d'?'明日關注':kind==='w'?'下週關注':'下月關注','next',(typeof TL_EXTRA!=='undefined'?TL_EXTRA.filter(x=>tlDate(x[0])>=new Date(now.getFullYear(),now.getMonth(),now.getDate())).slice(0,4).map(x=>`${x[0]} ${x[1]}`):[]).concat(((DSUM.mk[MKT]||DSUM.mk.tw).sections.find(x=>x.tag==='接下來觀察')||{p:[]}).p).slice(0,6)]);
+  sec.push([kind==='d'?'明日關注':kind==='w'?'下週關注':'下月關注','next',(typeof TL_EXTRA!=='undefined'?TL_EXTRA.filter(x=>tlDate(x[0])>=new Date(now.getFullYear(),now.getMonth(),now.getDate())).slice(0,6).map(x=>`${x[0]} ${x[1]}`):[]).concat(MKT==='us'&&LIVE.mkt&&Array.isArray(LIVE.mkt.calendar)?LIVE.mkt.calendar.filter(x=>(x.date||'')>=now.toISOString().slice(0,10)).slice(0,4).map(x=>`${(x.date||'').slice(5).replace('-','/')} ${x.name||''}`):[]).slice(0,6)]);
   return {title,sec:sec.map(([h,k,ls])=>[h,ls.filter(Boolean),k]),live}}
 const REP_IC={sum:'✦',flow:'⇄',rank:'≡',chips:'◎',macro:'◐',risk:'△',policy:'§',next:'→'};let repPage=0;
 function repPer(){return innerWidth<700?1:innerWidth<1100?2:4}
 function renderReport(){const r=genReport(repKind),pp=repPer(),pages=Math.ceil(r.sec.length/pp);if(repPage>=pages)repPage=0;const S=r.sec.slice(repPage*pp,repPage*pp+pp);
-  $('repDoc').innerHTML=`<div class="rp-head"><div><div class="rp-t">${esc(r.title)}</div><p class="rp-m">自動產生於 ${new Date().toTimeString().slice(0,5)}｜${r.live?'法人、族群、籌碼為 TWSE／TAIFEX 自動資料；總經為人工查證；位階部分示範':'示範資料'}</p></div>
+  $('repDoc').innerHTML=`<div class="rp-head"><div><div class="rp-t">${esc(r.title)}</div><p class="rp-m">自動產生於 ${new Date().toTimeString().slice(0,5)}｜${!r.live?'資料不足，暫不判讀':MKT==='tw'?'法人、族群、籌碼：TWSE／TPEx／TAIFEX 自動資料；台灣總經尚未自動串接（不判讀）':'市場、利差、流動性、景氣：FRED／美國財政部 TIC 自動資料'}｜分數與門檻為研究假設，未經回測</p></div>
    <div class="rp-nav"><button type="button" class="rp-arr" data-d="-1" aria-label="上一頁" ${repPage?'':'disabled'}>‹</button><span>${repPage+1} / ${pages}</span><button type="button" class="rp-arr" data-d="1" aria-label="下一頁" ${repPage<pages-1?'':'disabled'}>›</button></div></div>
    <div class="rp-grid n${S.length}">${S.map(([h,ls,k],i)=>`<section class="rp-card" style="--d:${i*.06}s"><h3><i>${REP_IC[k]||'✦'}</i><span>${String(repPage*pp+i+1).padStart(2,'0')}</span>${esc(h)}</h3><ul>${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></section>`).join('')}</div>
    <div class="rp-dots">${Array.from({length:pages},(_,i)=>`<button type="button" data-p="${i}" aria-label="第 ${i+1} 頁" class="${i===repPage?'on':''}"></button>`).join('')}</div>`;
@@ -2840,11 +2851,26 @@ function twLive(){if(MKT!=='tw'||!LIVE.snap)return null;const it=LIVE.snap.items
   const f=nsumAll(g('外資及陸資(不含外資自營商)'),g('外資自營商')),t=g('投信'),d=nsumAll(g('自營商(自行買賣)'),g('自營商(避險)')),bx=it.find(y=>/^BFI82U/.test(y.key)),M=LIVE.mkt&&LIVE.mkt.margin,q=LIVE.mkt&&LIVE.mkt.quotes&&LIVE.mkt.quotes.DEXTAUS;
   if(t==null||f==null||d==null)return null;const FI=LIVE.flows&&LIVE.flows.foreign;
   return {f,t,d,m:M?M.margin_amt-M.margin_amt_prev:null,fx:q,date:bx?mdd(bx.period):'',FI}}
-const _rk=renderKpis;renderKpis=function(){const L=twLive();if(!L)return _rk();
+/* 美股首屏：以 FRED 日資料取代示範 KPI 與標題 */
+function usLive(){if(MKT!=='us'||!LIVE.xa||!LIVE.xa.daily)return null;const X=LIVE.xa.daily,g=k=>{const o=(X[k]||{}).obs;return o&&o.length>1?{v:o[o.length-1][1],p:o[o.length-2][1],d:o[o.length-1][0],o}:null};
+  const Q=LIVE.xa.liq||{},W=(Q.WALCL||{}).obs,T=(Q.WTREGEN||{}).obs,R=(Q.RRPONTSYD||{}).obs;let nl=null;
+  if(W&&T&&R){const tm=Object.fromEntries(T),out=[];let j=0;W.forEach(([d,v])=>{if(tm[d]==null)return;while(j<R.length-1&&R[j+1][0]<=d)j++;if(R[j][0]<=d)out.push([d,v-tm[d]-R[j][1]*1000])});if(out.length>4)nl={v:out[out.length-1][1],p:out[out.length-5][1],d:out[out.length-1][0]}}
+  return {sp:g('SP500'),nq:g('NASDAQCOM'),y10:g('DGS10'),hy:g('BAMLH0A0HYM2'),usd:g('DTWEXBGS'),nl}}
+const _rk=renderKpis;renderKpis=function(){const U_=usLive();if(U_){const card=(ic,k,v,note,cls)=>`<div class="kpi sheet"><small>${svgI(ic)}${k}</small><b class="${cls}">${v}</b><em>${note}</em></div>`,pc=x=>x?((x.v/x.p-1)*100):null,sg=v=>v==null?'—':(v>=0?'▲ ':'▼ ')+Math.abs(v).toFixed(2);
+  const sp=U_.sp,y=U_.y10,h=U_.hy,u=U_.usd,n=U_.nl;
+  kpiEl.innerHTML=(sp?card('機構','S&P 500',nf(sp.v),`${sg(pc(sp))}%・FRED ${mdd(sp.d)}`,pc(sp)>=0?'up':'dn'):'')+(y?card('利率','10 年期公債殖利率',y.v.toFixed(2)+'%',`${y.v-y.p>=0?'▲':'▼'} ${Math.abs((y.v-y.p)*100).toFixed(0)} bp・FRED ${mdd(y.d)}`,''):'')
+   +(h?card('風險','高收益債利差',h.v.toFixed(2)+'%',`${h.v-h.p>=0?'▲':'▼'} ${Math.abs((h.v-h.p)*100).toFixed(0)} bp・FRED ${mdd(h.d)}`,h.v-h.p<=0?'up':'dn'):'')
+   +(n?card('ETF','聯準會淨流動性',(n.v/1e6).toFixed(2)+' 兆美元',`4 週 ${n.v-n.p>=0?'+':'−'}${nf(Math.abs(n.v-n.p)/100,0)} 億・${mdd(n.d)}`,n.v>=n.p?'up':'dn'):'')
+   +(u?card('美元現金','美元指數（廣義）',u.v.toFixed(2),`${sg(pc(u))}%・FRED ${mdd(u.d)}`,''):'');return}
+  const L=twLive();if(!L)return _rk();
   const card=(ic,k,v,u,note,cls)=>`<div class="kpi sheet"><small>${svgI(ic)}${k}</small><b class="${cls}">${v}${u?' '+u:''}</b><em>${note}</em></div>`,s=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
   kpiEl.innerHTML=card('外資','外資買賣超',s(L.f),'億',`${L.date} 收盤・TWSE`,L.f>=0?'up':'dn')+card('投信','投信買賣超',s(L.t),'億',`${L.date} 收盤・TWSE`,L.t>=0?'up':'dn')+card('自營商','自營商買賣超',s(L.d),'億','含避險・TWSE',L.d>=0?'up':'dn')
    +(L.m!=null?card('融資','融資餘額增減',s(L.m),'億',`上市・${mdd(LIVE.mkt.margin.date)}`,L.m>=0?'up':'dn'):'')+(L.fx?card('美元現金','新台幣（兌美元）',L.fx.v.toFixed(3),'',`${L.fx.v<L.fx.prev?'▼ 升值':'▲ 貶值'} ${Math.abs(L.fx.v-L.fx.prev).toFixed(3)}・FRED ${mdd(L.fx.date)}`,''):'')};
-const _uh=updateHeadline;updateHeadline=function(){_uh();const L=twLive();if(!L)return;
+const _uh=updateHeadline;updateHeadline=function(){_uh();const U_=usLive();if(U_&&U_.sp){const sp=U_.sp,ch=(sp.v/sp.p-1)*100,R=REG_META||{},hy=U_.hy;
+    $('headline').textContent=R.eq!=null?`外國人近 3 個月淨買美股 ${nf(Math.abs(R.eq),0)} 億美元，S&P 500 ${ch>=0?'收漲':'收跌'} ${Math.abs(ch).toFixed(2)}%`:`S&P 500 ${ch>=0?'收漲':'收跌'} ${Math.abs(ch).toFixed(2)}%`;
+    $('subline').textContent=`${mdd(sp.d)} 收盤（FRED）。`+(hy?`高收益債利差 ${hy.v.toFixed(2)}%（${(hy.v-hy.p)*100>=0?'+':''}${((hy.v-hy.p)*100).toFixed(0)} bp）；`:'')+(R.m?`跨境資金為美國財政部 TIC 月資料，至 ${R.m.replace('-','/')}。`:'')+'美股沒有每日公開的法人買賣統計，類股資金流不顯示。';
+    const eb=document.querySelector('#globe-sec .eyebrow .dst');if(eb){eb.className='dst a';eb.innerHTML='<b>A</b>官方數據';eb.title='FRED、美國財政部 TIC'}return}
+  const L=twLive();if(!L)return;
   const big=Math.abs(L.t)>Math.abs(L.f)?['投信',L.t]:['外資',L.f],oth=big[0]==='投信'?['外資',L.f]:['投信',L.t],w=v=>v>=0?'買超':'賣超';
   let f20=null,ind=null;if(L.FI&&L.FI.industries){f20=asum(L.FI.industries,'f20');ind=[...L.FI.industries].filter(x=>!/ETF/.test(x.ind)).sort((a,b)=>b.f1-a.f1)}
   $('headline').textContent=`${big[0]}${w(big[1])} ${Math.abs(big[1]).toFixed(0)} 億${big[1]>=0?'撐盤':''}，${oth[0]}${w(oth[1])} ${Math.abs(oth[1]).toFixed(0)} 億`;
@@ -2987,16 +3013,46 @@ function rvScan(){if(!rvIO)return;document.querySelectorAll(RV_SEL).forEach(el=>
   el.classList.add('rv');if(vis)el.classList.add('rv-in');rvIO.observe(el)})}
 if(rvIO){let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(rvScan,60)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(rvScan,80));setTimeout(rvScan,300)}
 /* ---------- 盤勢體檢／五條件：台股改用真實資料 ---------- */
+/* 健康分數打包：缺值分項不計入（權重重新分配，非補零）；可靠度＝有資料分項的權重占比 */
+var TWPOS_AUTO=null;
+function hsPack(S){const w=[.3,.2,.2,.15,.15];let a=0,ws=0;S.forEach((x,i)=>{if(x[1]!=null){a+=x[1]*w[i];ws+=w[i]}});
+  return {S,all:ws>=.5?Math.round(a/ws):null,rel:Math.round(ws*100),live:true}}
+function usHealthLive(){if(MKT!=='us'||!LIVE.xa||!LIVE.series)return null;const th=Math.tanh,cl=v=>Math.max(0,Math.min(100,Math.round(v))),SR=LIVE.series,L=LIVE.long||{};
+  const last=o=>o&&o.length?o[o.length-1]:null,back=(o,k)=>o&&o.length>k?o[o.length-1-k]:null;
+  const sp=(LIVE.xa.daily.SP500||{}).obs||[],hy=(SR.BAMLH0A0HYM2||{}).obs,vx=(SR.VIXCLS||{}).obs,nfci=(SR.NFCI||{}).obs,cf=(L.CFNAIMA3||{}).obs,Q=LIVE.xa.liq||{};
+  /* 淨流動性（百萬美元）＝WALCL − WTREGEN − RRPONTSYD×1000；RRP 取當日或之前最近一筆 */
+  const NL=(()=>{const W=(Q.WALCL||{}).obs,T=(Q.WTREGEN||{}).obs,R=(Q.RRPONTSYD||{}).obs;if(!W||!T||!R)return null;const tm=Object.fromEntries(T);let j=0;const out=[];
+    W.forEach(([d,v])=>{if(tm[d]==null)return;while(j<R.length-1&&R[j+1][0]<=d)j++;if(R[j][0]<=d)out.push([d,v-tm[d]-R[j][1]*1000])});return out})();
+  const nl0=last(NL),nl4=back(NL,4),dNL=nl0&&nl4?(nl0[1]-nl4[1])/100:null;/* 億美元 */
+  const h0=last(hy),h20=back(hy,20),dHY=h0&&h20?(h0[1]-h20[1])*100:null;/* bp */
+  const fund=dNL==null&&dHY==null?null:cl(50+(dNL==null?0:25*th(dNL/1500))+(dHY==null?0:25*th(-dHY/30)));
+  const c0=last(cf),macro=c0?cl(50+40*th(c0[1]/.5)):null;
+  /* 位階：S&P 500 與 10 個月均線乖離在近 10 年月資料的分位（posLive 計算）；日資料只有約 1 年，分位樣本不足故不用 */
+  let pos=null,posTx='S&P 500 長期月資料不足';try{posLive()}catch(e){}const pz=(CY.us.pos||[]).find(x=>/10 個月均線/.test(x[0]));if(pz){pos=100-pz[2];posTx=`S&P 500 與 10 個月均線乖離 ${pz[1]}，近 10 年分位 PR ${pz[2]}，越高分數越低`}
+  const v0=last(vx),emo=v0?cl(50+30*th((v0[1]-18)/6)):null,n0=last(nfci),risk=n0?cl(50-45*th(n0[1]/.4)):null;
+  const S=[['資金面',fund,'flow',`聯準會淨流動性 4 週 ${dNL==null?'—':(dNL>=0?'+':'−')+nf(Math.abs(dNL),0)+' 億美元'}；高收益債利差 20 日 ${dHY==null?'—':(dHY>=0?'+':'')+dHY.toFixed(0)+' bp'}`],
+    ['總經面',macro,'macro',c0?`CFNAI 三個月均值 ${c0[1]}（${c0[0].slice(0,7)}），0＝趨勢成長`:'CFNAI 資料不足'],['位階',pos,'cycle',posTx],
+    ['情緒',emo,'retail',v0?`VIX ${v0[1]}（${mdd(v0[0])}），低波動＝偏樂觀，反向計分`:'VIX 資料不足'],['風險',risk,'risk',n0?`芝加哥金融狀況指數 NFCI ${n0[1]}（${mdd(n0[0])}），負值＝寬鬆`:'NFCI 資料不足']];
+  return hsPack(S)}
+function usFiveLive(){if(MKT!=='us'||!LIVE.xa||!LIVE.series)return null;const sp=(LIVE.xa.daily.SP500||{}).obs||[];if(sp.length<220)return null;const SR=LIVE.series;
+  const c=sp.map(x=>x[1]),n=c.length-1,ma=c.slice(-200).reduce((a,b)=>a+b,0)/200,lo5=Math.min(...c.slice(-5)),loP=Math.min(...c.slice(-20,-5));
+  const hy=(SR.BAMLH0A0HYM2||{}).obs||[],vx=(SR.VIXCLS||{}).obs||[],nf_=(SR.NFCI||{}).obs||[],h0=hy[hy.length-1],h20=hy[hy.length-21],v0=vx[vx.length-1],q0=nf_[nf_.length-1],dd=mdd(sp[n][0]);
+  return [['利空不跌',`S&P 500 近 5 日最低 ${nf(lo5)}，${lo5>=loP?'高於':'跌破'}前 15 日低點 ${nf(loP)}（${dd}）`,lo5>=loP?1:0],
+   ['站上年線',`S&P 500 ${nf(c[n])}，${c[n]>=ma?'高於':'低於'} 200 日線 ${nf(ma)}（${((c[n]/ma-1)*100>=0?'+':'')}${((c[n]/ma-1)*100).toFixed(1)}%）`,c[n]>=ma?1:0],
+   ['信用利差收斂',h0&&h20?`高收益債利差 ${h0[1]}%，20 日 ${(h0[1]-h20[1])*100>=0?'+':''}${((h0[1]-h20[1])*100).toFixed(0)} bp`:'資料不足',h0&&h20&&h0[1]<=h20[1]?1:0],
+   ['波動降溫',v0?`VIX ${v0[1]}（${mdd(v0[0])}），門檻 20`:'資料不足',v0&&v0[1]<20?1:0],
+   ['金融條件寬鬆',q0?`NFCI ${q0[1]}（${mdd(q0[0])}），門檻 0`:'資料不足',q0&&q0[1]<0?1:0]]}
 function twHealthLive(){if(MKT!=='tw')return null;const L=typeof twLive==='function'?twLive():null,T=LIVE.mkt&&LIVE.mkt.taiex;if(!L||!T||T.length<30)return null;
   const th=Math.tanh,cl=v=>Math.max(0,Math.min(100,Math.round(v))),FI=LIVE.flows&&LIVE.flows.foreign,f20=FI?asum(FI.industries,'f20'):null,net=L.f+L.t+L.d;
   const fund=cl(50+25*th(net/200)+(f20==null?0:25*th(f20/5000)));/* f20 缺值時該分項不計分（非補零），體檢卡另顯示資料不足 */
   const C=CY.tw,inv=x=>/殖利率|ERP/.test(x[0]),pos=Math.round(C.pos.reduce((a,x)=>a+(inv(x)?100-x[2]:x[2]),0)/C.pos.length);
   const ck=CH.idx&&CH.idx.latest?Object.keys(CH.idx.latest).sort().pop():null,cd=ck?CH.idx.latest[ck]:null,mr=cd&&cd.mtx?cd.mtx.ratio:null,pc=cd&&cd.pc?cd.pc[1]:null;
-  const emo=mr!=null?cl(50-mr*1.2+(pc!=null?(pc-80)*.3:0)):100-D.retail.g;
+  const emo=mr!=null?cl(50-mr*1.2+(pc!=null?(pc-80)*.3:0)):null;
   const R=RL_LIVE?RL:null,risk=R?cl(100-R.reduce((a,x)=>a+x[3],0)/(R.length*2)*100):null;
-  const S=[['資金面',fund,'flow',`今日三大法人 ${net>=0?'+':'−'}${nf(Math.abs(net),0)} 億；外資 20 日 ${f20>=0?'+':'−'}${nf(Math.abs(f20),0)} 億`],['總經面',[72,68,42,28][D.macro.phase],'macro',`景氣${['復甦','擴張','放緩','衰退'][D.macro.phase]}階段（人工查證）`],['位階',100-pos,'cycle',`綜合位階 PR ${pos}，越貴分數越低`],
-    ['情緒',emo,'chips',mr!=null?`小台散戶多空比 ${mr}%${pc!=null?`、P/C 未平倉 ${pc}%`:''}，反向計分`:`散戶情緒 ${D.retail.g}（示範），反向計分`],['風險',risk??100-Math.round(D.risk.sys.reduce((a,x)=>a+x[2],0)/D.risk.sys.length),'risk',R?`風險燈號：危險 ${R.filter(x=>x[3]===2).length}、警戒 ${R.filter(x=>x[3]===1).length}`:'系統性風險（示範）']];
-  const w=[.3,.2,.2,.15,.15];return {S,all:Math.round(S.reduce((a,x,i)=>a+x[1]*w[i],0)),live:true}}
+  /* 位階：只採用自動資料項目；總經：台灣景氣燈號尚未自動串接 → 不計分（不使用人工或示範值） */
+  const S=[['資金面',fund,'flow',`今日三大法人 ${net>=0?'+':'−'}${nf(Math.abs(net),0)} 億；外資 20 日 ${f20==null?'資料不足':(f20>=0?'+':'−')+nf(Math.abs(f20),0)+' 億（估算）'}`],['總經面',null,'macro','台灣景氣燈號等月資料尚未自動串接，資料不足，暫不計分'],['位階',TWPOS_AUTO!=null?100-TWPOS_AUTO:null,'cycle',TWPOS_AUTO!=null?`自動位階項目 PR ${TWPOS_AUTO}，越貴分數越低`:'自動位階資料不足，暫不計分'],
+    ['情緒',emo,'chips',mr!=null?`小台非法人淨部位代理 ${mr}%${pc!=null?`、P/C 未平倉 ${pc}%`:''}，反向計分`:'非法人淨部位代理指標資料不足，暫不計分'],['風險',risk,'risk',R?`風險燈號：危險 ${R.filter(x=>x[3]===2).length}、警戒 ${R.filter(x=>x[3]===1).length}`:'風險燈號資料不足，暫不計分']];
+  return hsPack(S)}
 function twFiveLive(){if(MKT!=='tw')return null;const T=LIVE.mkt&&LIVE.mkt.taiex,M=LIVE.mkt&&LIVE.mkt.margin;if(!T||T.length<30)return null;
   const c=T.map(r=>r[4]),n=c.length-1,ma20=c.slice(-20).reduce((a,b)=>a+b,0)/20,lo20=Math.min(...c.slice(-20)),lo5=Math.min(...c.slice(-5)),loP=Math.min(...c.slice(-20,-5)),K=kMap(),k=K[T[n][0]];
   const f5=D.foreign20.slice(-5),fb=f5.filter(v=>v>0).length,mg=M?M.margin_amt-M.margin_amt_prev:null,mgp=M?mg/M.margin_amt_prev*100:null,dd=mdd(T[n][0]);
@@ -3005,12 +3061,9 @@ function twFiveLive(){if(MKT!=='tw')return null;const T=LIVE.mkt&&LIVE.mkt.taiex
    ['量價確認',`${dd} ${k&&k.chg>=0?'上漲':'下跌'} ${k?Math.abs(k.chg).toFixed(2):'—'}%，成交值為 20 日均 ${k&&k.vr?k.vr.toFixed(2):'—'} 倍`,k&&k.chg>0&&k.vr>=1?1:0],
    ['融資乾淨',M?`上市融資 ${mg>=0?'+':'−'}${nf(Math.abs(mg),1)} 億（${mgp>=0?'+':''}${mgp.toFixed(2)}%），${mgp<0.3?'增幅溫和':'增加偏快，籌碼轉熱'}`:'資料不足',M&&mgp<0.3?1:0],
    ['法人續買',`外資近 5 日買超 ${fb} 天（${fmt(f5.reduce((a,b)=>a+b,0))} 億，估算）`,fb>=3?1:0]]}
-const _hs=healthScores;healthScores=function(){return twHealthLive()||_hs()};
-const _fc=fiveCond;fiveCond=function(){return twFiveLive()||_fc()};
-const _rh=renderHealth;renderHealth=function(){_rh();if(MKT!=='tw'||!twHealthLive())return;
-  $('fiveV').textContent=$('fiveV').textContent.replace('（以示範資料計算，條件公式與歷史效果尚未驗證）','（TWSE 真實資料計算；條件門檻為研究假設、尚未回測驗證）');
-  const c3=$('hS3').querySelectorAll('.s3i')[2];if(c3){c3.querySelector('b').textContent='90';c3.querySelector('b').className='okc';c3.querySelector('em').textContent='資金、情緒、風險為自動資料；總經人工查證；位階部分示範'}
-  const sn=$('hS3').querySelector('.s3n');if(sn)sn.textContent=sn.textContent.replace(/資料可靠度低於 80 時，任何分數都只能作為版面示範。/,'分數為研究框架，權重與門檻尚未經歷史回測，請搭配籌碼與風險頁判讀。');
+const _hs=healthScores;healthScores=function(){return twHealthLive()||usHealthLive()||{S:[],all:null,rel:0,insuf:true}};/* 無真實資料時不退回示範分數 */
+const _fc=fiveCond;fiveCond=function(){return twFiveLive()||usFiveLive()||null};
+const _rh=renderHealth;renderHealth=function(){_rh();if(!(twHealthLive()||usHealthLive())||!fiveCond())return;
   try{retag({'盤勢體檢':'C','五條件進場檢核':'C'})}catch(e){}}
 /* ---------- 資金流向頁：台股族群、時間軸、異動改用真實資料 ---------- */
 let TW_APPLIED=false;
@@ -3086,7 +3139,7 @@ if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>{SAMPLE=
 function siteContext(){const L=[],M=DSUM.mk[MKT]||DSUM.mk.tw;L.push(`市場：${MKT==='tw'?'台股':'美股'}；日期 ${DSUM.date}`,`今日總結：${M.verdict}（${M.tone}）`);
   M.sections.forEach(s=>L.push(`${s.tag}：${s.t}。${s.x} ${s.p.join('；')}`));
   try{const t=twLive();if(t)L.push(`三大法人 ${t.date}：外資 ${t.f.toFixed(1)} 億、投信 ${t.t.toFixed(1)} 億、自營 ${t.d.toFixed(1)} 億、融資增減 ${t.m!=null?t.m.toFixed(1):'—'} 億`)}catch(e){}
-  try{const h=healthScores();L.push(`盤勢體檢 ${h.all} 分：`+h.S.map(x=>`${x[0]} ${x[1]}（${x[3]}）`).join('、'));L.push('五條件：'+fiveCond().map(x=>`${x[0]}${x[2]?'成立':'未成立'}（${x[1]}）`).join('；'))}catch(e){}
+  try{const h=healthScores();L.push(h.all==null?'盤勢體檢：資料不足，暫不判讀':`盤勢體檢 ${h.all} 分（研究框架）：`+h.S.map(x=>`${x[0]} ${x[1]==null?'資料不足':x[1]}（${x[3]}）`).join('、'));L.push('五條件：'+(fiveCond()||[]).map(x=>`${x[0]}${x[2]?'成立':'未成立'}（${x[1]}）`).join('；'))}catch(e){}
   try{if(RL_LIVE)L.push('風險燈號：'+RL.map(x=>`${x[0]} ${x[1]}${['','（警戒）','（危險）'][x[3]]}`).join('、'))}catch(e){}
   try{if(CH.idx){const k=Object.keys(CH.idx.latest).sort().pop(),d=CH.idx.latest[k];L.push(`期貨籌碼 ${k}：外資台指期淨 ${d.tx_f?d.tx_f[2]:'—'} 口、小台非法人淨部位代理 ${d.mtx?d.mtx.ratio:'—'}%、P/C 未平倉 ${d.pc?d.pc[1]:'—'}%`)}}catch(e){}
   try{const q=LIVE.mkt&&LIVE.mkt.quotes;if(q)L.push('行情：'+Object.values(q).map(x=>`${x.name} ${x.v}（${x.date}）`).join('、'))}catch(e){}
@@ -3184,7 +3237,7 @@ function posLive(){if(!LIVE.long)return;const L=lr('VIXCLS'),SP=lr('SP500');
     const zz=(a,x)=>{const m=a.reduce((p,q)=>p+q,0)/a.length,sd=Math.sqrt(a.reduce((p,q)=>p+(q-m)**2,0)/a.length)||1;return +((x-m)/sd).toFixed(1)};const us=[['VIX',v.toFixed(2),pr,zz(t.map(x=>x[1]),v),'近 10 年月底值位階；越高越恐慌','FRED VIXCLS（自動）']];
     if(SP&&SP.length>12){const dev=SP.map((x,i)=>i>=9?(x[1]/(SP.slice(i-9,i+1).reduce((a,b)=>a+b[1],0)/10)-1)*100:null).filter(v=>v!=null),dl=dev[dev.length-1];us.push(['與 10 個月均線乖離',(dl>=0?'+':'')+dl.toFixed(1)+'%',prRank(dev,dl),zz(dev,dl),'約等於 200 日線乖離（月資料）','FRED SP500（自動計算，約 10 年）'])}
     CY.us.pos=us}
-  const tw=CY.tw.pos.filter(x=>/自動/.test(x[5]||''));if(tw.length)CY.tw.pos=tw}
+  const tw=CY.tw.pos.filter(x=>/自動/.test(x[5]||''));if(tw.length){CY.tw.pos=tw;const inv=x=>/殖利率|ERP/.test(x[0]);TWPOS_AUTO=Math.round(tw.reduce((a,x)=>a+(inv(x)?100-x[2]:x[2]),0)/tw.length)}}
 function seasonLive(){if(MKT!=='us'||!lr('NASDAQCOM'))return null;const o=lr('NASDAQCOM'),S=Array.from({length:12},()=>[]);o.forEach((x,i)=>{if(i)S[+x[0].slice(5,7)-1].push((x[1]/o[i-1][1]-1)*100)});return S.map(a=>a.length?+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):0)}
 const _rCy=renderCycle;renderCycle=function(){posLive();const keep=CY[MKT].season,SL=seasonLive();if(SL)CY[MKT].season=SL;try{_rCy()}finally{CY[MKT].season=keep}
   const sp=$('season').closest('.panel'),n=sp&&sp.querySelector('p.n');
@@ -3256,6 +3309,15 @@ const _renderChipsCov=renderChips;renderChips=async function(){await _renderChip
   const lab={tx_f:'外資台指',opt_f:'外資選擇權',mtx:'小台代理',tmf:'微台代理',big:'大額交易人',pc:'P/C'};
   const recent=ks.slice(-12).map(k=>{const c=C[k].c||{};return `<tr><td>${k}</td>${Object.keys(lab).map(x=>{const v=c[x];return `<td class="num">${v==null?'—':v==='n/a'?'<span class="na">未上市</span>':v==='source_unavailable'?'<span class="na">來源不提供</span>':Array.isArray(v)?`${v[0]}/${v[1]}`:'—'}</td>`}).join('')}</tr>`}).join('');
   el.insertAdjacentHTML('beforeend',`<details class="chcov" id="chCov"><summary>資料覆蓋率：${done}/${ks.length} 個月完整${fail?`・${fail} 個月有來源失敗紀錄`:''}</summary><p class="chcov-n">實際筆數／應有交易日數。微台 2024-07-29 上市前標「未上市」不計缺失；期交所三大法人下載只提供近約 3 年，更早月份標「來源不提供」。小台／微台代理指標需外資、投信、自營商三類齊全才計算。</p><div class="rkwrap"><table class="rankt"><thead><tr><th>月份</th>${Object.values(lab).map(x=>`<th style="text-align:right">${x}</th>`).join('')}</tr></thead><tbody>${recent}</tbody></table></div></details>`)};
+/* ---------- 示範資料隔離：沒有免費真實來源的面板，在該市場一律顯示「資料不足，暫不判讀」 ---------- */
+const GATE={us:{'族群資金天秤':'美股類股資金流（ETF 申贖、機構買賣）需付費資料，目前沒有免費官方來源。','即時資金事件':'美股個股大額異動需要盤中逐筆或付費資料。','族群籌碼位階':'同上：缺少美股類股資金流的真實歷史。','今日趨勢':'由類股資金流推算，資料來源同上不足。','機構法人近 20 日買賣超與累計':'美國沒有像證交所三大法人的每日公開統計；跨境資金請看「區域資金地圖」（TIC 月資料）。','散戶情緒儀表':'美股散戶部位（AAII、券商資料）沒有可再散布的免費 API。','指數 K 線 × 散戶指標':'缺少美股散戶指標的真實日資料，不顯示示範序列。'},tw:{}};
+function applyGate(){document.querySelectorAll('.panel .ph h2').forEach(h=>{const t=h.textContent.replace(/^(台股|美股)/,'').trim(),P=h.closest('.panel'),why=(GATE[MKT]||{})[t];if(!P)return;
+  let g=P.querySelector(':scope>.gate-insuf');if(why){if(!g){g=document.createElement('div');g.className='insuf gate-insuf';P.appendChild(g)}g.innerHTML=`<b>資料不足，暫不判讀</b>${why}`;P.classList.add('gated');try{retag({[t]:'H'})}catch(e){}}
+  else if(P.classList.contains('gated')){P.classList.remove('gated');if(g)g.remove()}})}
+{const _sm=setMarket;setMarket=function(){const r=_sm.apply(this,arguments);try{applyGate()}catch(e){}return r}}
+addEventListener('hashchange',()=>setTimeout(applyGate,60));setTimeout(applyGate,1500);
+/* 示範動態（隨機數）停用：不得改動真實資料 */
+tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cloneNode(true);nb.removeAttribute('title');nb.setAttribute('aria-pressed','false');nb.disabled=true;b.replaceWith(nb)}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
