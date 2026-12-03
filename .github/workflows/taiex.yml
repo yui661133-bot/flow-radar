@@ -1,9 +1,11 @@
 name: taiex-backfill
+# 加權指數長期歷史回補：每輪最多 100 分鐘；未補完會自動派送下一輪（最多 round 10），全部完整即停止
 on:
   workflow_dispatch:
     inputs:
       months: { description: "每次回補幾個月", default: "200" }
-permissions: { contents: write }
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
 concurrency: { group: data-commit, cancel-in-progress: false }
 jobs:
   taiex:
@@ -18,4 +20,12 @@ jobs:
       - if: always()
         run: |
           git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data; git diff --cached --quiet || git commit -m "taiex: backfill $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+          git add data; git diff --cached --quiet || git commit -m "taiex: backfill round ${{ inputs.round }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未補完則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          LEFT=$(python -c "import json;m=json.load(open('data/taiex_hist.json'))['months'];print(sum(1 for k,v in m.items() if not v.get('ok')))" 2>/dev/null || echo 999)
+          R=${{ inputs.round }}
+          echo "未完整月份 $LEFT，本輪 $R"
+          if [ "$LEFT" -gt 2 ] && [ "$R" -lt 10 ]; then gh workflow run taiex.yml -R ${{ github.repository }} -f months=${{ inputs.months }} -f round=$((R+1)); fi

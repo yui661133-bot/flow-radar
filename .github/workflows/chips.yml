@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       months: { description: "往回補幾個月", default: "60" }
-permissions: { contents: write }
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
 concurrency: { group: data-commit, cancel-in-progress: false }
 jobs:
   chips:
@@ -18,3 +19,11 @@ jobs:
       - run: |
           git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
           git add data; git diff --cached --quiet || git commit -m "chips: backfill $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未補完則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          LEFT=$(python -c "import json;c=json.load(open('data/chips/index.json'))['coverage'];print(sum(1 for v in c.values() if not v['complete']))" 2>/dev/null || echo 999)
+          R=${{ inputs.round }}
+          echo "未完整月份 $LEFT，本輪 $R"
+          if [ "$LEFT" -gt 3 ] && [ "$R" -lt 6 ]; then gh workflow run chips.yml -R ${{ github.repository }} -f months=${{ inputs.months }} -f round=$((R+1)); fi
