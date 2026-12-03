@@ -249,6 +249,30 @@ def fred_hist(sid):
             time.sleep(5)
     return fq, [[o['date'], float(o['value'])] for o in obs if o['value'] != '.']
 
+def bfi82u(dates):
+    """證交所 BFI82U 三大法人買賣金額統計（上市官方總額，億元）；逐日快取 data/bfi82u/。"""
+    os.makedirs('data/bfi82u', exist_ok=True); out = []
+    for d in dates[:60]:
+        fp = f'data/bfi82u/{d}.json'; rows = None
+        if os.path.exists(fp):
+            try: rows = json.load(open(fp, encoding='utf-8'))
+            except Exception: rows = None
+        if rows is None:
+            try:
+                j = jget(f'https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate={d.replace("-", "")}&response=json')
+                if j.get('stat') != 'OK' or not j.get('data'): continue
+                rows = {r[0].strip(): num(r[3]) for r in j['data']}
+                json.dump(rows, open(fp, 'w', encoding='utf-8'), ensure_ascii=False); time.sleep(0.4)
+            except Exception as e:
+                LOG.append(f'BFI82U {d} 失敗：{e}'); continue
+        g = lambda *ks: next((rows[k] for k in rows if any(x in k for x in ks)), None)
+        f = g('外資及陸資'); fd = g('外資自營商'); t = g('投信'); dl = [v for k, v in rows.items() if k.startswith('自營商') and v is not None]
+        e = lambda v: None if v is None else round(v / 1e8, 2)
+        out.append({'d': d, 'f': e(None if f is None else f + (fd or 0)), 't': e(t), 'd_': e(sum(dl) if dl else None), 'tot': e(g('合計'))})
+    return {'rows': out, 'scope': '上市', 'unit': '億元', 'official': True,
+            'source': 'TWSE BFI82U 三大法人買賣金額統計表', 'url': 'https://www.twse.com.tw/zh/trading/foreign/bfi82u.html',
+            'note': '外資＝外資及陸資（不含外資自營商）＋外資自營商；官方實際成交金額，A 類'} if out else None
+
 def main():
     os.makedirs('data/history', exist_ok=True)
     series = {}
@@ -280,7 +304,7 @@ def main():
             s['big'], s['small'] = t.get('big'), t.get('small')
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'foreign': ff, 'qfii_date': qdate,
            'tdcc_date': tddate, 'tdcc_big_market': big_mkt, 'tdcc_agg': agg,
-           'tdcc_note': '千張大戶＝持股分級 15（1,000,001 股以上）；全市場比例為股數加權（另附市值加權、個股等權）；大戶持股變化不等於主力淨買超', 'taifex': taifex(), 'log': LOG}
+           'tdcc_note': '千張大戶＝持股分級 15（1,000,001 股以上）；全市場比例為股數加權（另附市值加權、個股等權）；大戶持股變化不等於主力淨買超', 'taifex': taifex(), 'bfi82u': bfi82u(ff['dates']) if ff else None, 'log': LOG}
     json.dump(out, open('data/flows.json', 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump({'generated_at': out['generated_at'], 'series': series}, open('data/series.json', 'w', encoding='utf-8'), ensure_ascii=False)
     print('flows ok' if ff else 'flows missing', len(series), 'series;', LOG)

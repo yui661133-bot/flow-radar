@@ -1278,6 +1278,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
   </div>
 </section>
 
+<section data-view="flow" class="band reveal" id="bfi-sec" style="padding-top:0"><div class="panel sheet" id="bfiBox"></div></section>
 <section data-view="flow" class="band reveal" id="map-sec" style="padding-top:0">
   <div class="panel sheet">
     <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><h2>區域資金地圖</h2></div>
@@ -3879,6 +3880,20 @@ async function renderTurn(){const host=$('trnBox');if(!host)return;if(MKT!=='tw'
 {const _rCyS=renderTwCycle;renderTwCycle=async function(){await _rCyS.apply(this,arguments);let b=$('sxBox');const host=$('twCyc');if(host&&!b){b=document.createElement('div');b.id='sxBox';b.className='panel sheet';const hz=host.querySelector('.tc-hz');if(hz)hz.after(b);else host.appendChild(b)}try{await renderSix()}catch(e){console.log(e)}}}
 {const _rMcT=renderMcCyc;renderMcCyc=async function(){await _rMcT.apply(this,arguments);const host=$('mcCyc');if(!host)return;let b=$('trnBox');if(!b){b=document.createElement('div');b.id='trnBox';b.className='panel sheet';host.prepend(b)}try{await renderTurn()}catch(e){console.log(e)}}}
 
+/* 官方三大法人買賣金額（BFI82U，上市）：與產業估算並列核對 */
+function renderBfi(){const host=$('bfiBox');if(!host)return;const b=LIVE.flows&&LIVE.flows.bfi82u,sec=$('bfi-sec');
+  if(MKT!=='tw'){if(sec)sec.hidden=true;return}if(sec)sec.hidden=false;
+  if(!b||!b.rows||!b.rows.length){host.innerHTML='<div class="ph"><h2>三大法人官方金額（上市）</h2><span class="dst h"><b>H</b>資料不足</span></div><p class="n">尚未取得證交所 BFI82U 資料，下次資料更新後顯示。</p>';return}
+  const R=b.rows,f=x=>x==null?'—':(x>=0?'+':'')+x.toFixed(1),cls=x=>x==null?'':x>=0?'up':'dn',
+   sm=(k,w)=>{if(R.length<w)return null;const a=R.slice(0,w).map(r=>r[k]);return a.some(v=>v==null)?null:a.reduce((x,y)=>x+y,0)};
+  const ff=LIVE.flows.foreign,est=ff&&ff.industries?ff.industries.reduce((a,g)=>{const v=g.daily60&&g.daily60[0];return v==null?a:(a??0)+v},null):null;
+  const K=[['外資','f'],['投信','t'],['自營商','d_'],['合計','tot']];
+  host.innerHTML=`<div class="ph"><h2>三大法人官方金額（上市）</h2><span class="dst a"><b>A</b>官方</span></div>
+   <p class="n">單位：億元｜${R[0].d}｜來源：<a href="${b.url}" target="_blank" rel="noopener">${b.source}</a>｜上方族群天秤為股數×收盤價估算（含上櫃），兩者口徑不同</p>
+   <table class="cht"><thead><tr><th></th><th>當日</th><th>5 日</th><th>20 日</th><th>60 日</th></tr></thead><tbody>
+   ${K.map(([n,k])=>`<tr><td>${n}</td>${[1,5,20,60].map(w=>{const v=w===1?R[0][k]:sm(k,w);return `<td class="${cls(v)}">${w>1&&v==null?`累積中（${R.length}/${w}）`:f(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table>
+   ${est!=null&&R[0].f!=null?`<p class="n">核對：外資當日官方 ${f(R[0].f)} 億 vs 產業估算 ${f(est)} 億${Math.sign(est)!==Math.sign(R[0].f)?'｜<b class="dn">方向不一致，以官方為準</b>':''}</p>`:''}`}
+{const _rFB=renderFlowBars;renderFlowBars=function(){const r=_rFB.apply(this,arguments);try{renderBfi()}catch(e){console.log(e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
