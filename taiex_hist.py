@@ -77,7 +77,7 @@ def main():
         if m == 13: y, m = y + 1, 1
     recent = set(ms[-2:])
     todo = [k for k in ms if k in recent or not (meta.get(f'{k[0]}-{k[1]:02d}') or {}).get('ok')]
-    new = 0
+    new, t0 = 0, time.time()
     for (y, m) in sorted(todo, key=lambda k: (k not in recent, -k[0], -k[1])):
         if (y, m) not in recent:
             if new >= MAX_NEW: continue
@@ -93,6 +93,12 @@ def main():
         meta[key] = {'td': len(got) if got else None, 'have': n, 'full': full, 'ok': bool(got) and not err and full == n and (y, m) not in recent,
                      'err': err, 'at': NOW.isoformat(timespec='seconds')}
         if err: LOG.append(f'{key} {err}')
+        print(f'{key} rows={len(got)} err={err} t={time.time() - t0:.0f}s', flush=True)
+        if new and new % 12 == 0: save(rows, meta)  # 每 12 個月存檔一次，逾時中斷也保留已完成部分
+    save(rows, meta)
+
+
+def save(rows, meta):
     srt = sorted(rows)
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'unit': {'price': '點', 'value': '億元'},
            'fields': ['date', 'open', 'high', 'low', 'close', 'value'],
@@ -104,7 +110,7 @@ def main():
     tmp = OUT + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f: json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     os.replace(tmp, OUT)
-    print('rows', len(srt), 'range', out['range'], 'months ok', sum(1 for v in meta.values() if v.get('ok')), '/', len(ms), 'log', LOG[:5])
+    print('saved rows', len(srt), 'range', out['range'], 'months ok', sum(1 for v in meta.values() if v.get('ok')), flush=True)
 
 
 if __name__ == '__main__':
