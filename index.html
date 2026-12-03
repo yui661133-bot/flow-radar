@@ -3890,8 +3890,8 @@ function renderBfi(){const host=$('bfiBox');if(!host)return;const b=LIVE.flows&&
   const K=[['外資','f'],['投信','t'],['自營商','d_'],['合計','tot']];
   host.innerHTML=`<div class="ph"><h2>三大法人官方金額（上市）</h2><span class="dst a"><b>A</b>官方</span></div>
    <p class="n">單位：億元｜${R[0].d}｜來源：<a href="${b.url}" target="_blank" rel="noopener">${b.source}</a>｜上方族群天秤為股數×收盤價估算（含上櫃），兩者口徑不同</p>
-   <table class="cht"><thead><tr><th></th><th>當日</th><th>5 日</th><th>20 日</th><th>60 日</th></tr></thead><tbody>
-   ${K.map(([n,k])=>`<tr><td>${n}</td>${[1,5,20,60].map(w=>{const v=w===1?R[0][k]:sm(k,w);return `<td class="${cls(v)}">${w>1&&v==null?`累積中（${R.length}/${w}）`:f(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table>
+   <div style="overflow-x:auto;max-width:100%"><table class="cht"><thead><tr><th></th><th>當日</th><th>5 日</th><th>20 日</th><th>60 日</th></tr></thead><tbody>
+   ${K.map(([n,k])=>`<tr><td>${n}</td>${[1,5,20,60].map(w=>{const v=w===1?R[0][k]:sm(k,w);return `<td class="${cls(v)}">${w>1&&v==null?`累積中（${R.length}/${w}）`:f(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
    ${est!=null&&R[0].f!=null?`<p class="n">核對：外資當日官方 ${f(R[0].f)} 億 vs 產業估算 ${f(est)} 億${Math.sign(est)!==Math.sign(R[0].f)?'｜<b class="dn">方向不一致，以官方為準</b>':''}</p>`:''}`}
 {const _rFB=renderFlowBars;renderFlowBars=function(){const r=_rFB.apply(this,arguments);try{renderBfi()}catch(e){console.log(e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
