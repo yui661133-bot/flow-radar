@@ -1214,6 +1214,8 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .mc-bf,.mc-nb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:620px){.mc-bf,.mc-nb{grid-template-columns:minmax(0,1fr)}}
 .mc-big,.mc-sm{background:rgba(8,6,26,.32);border-radius:10px;padding:6px}.mc-sp{width:100%;display:block}.mc-big .mc-sp{height:220px}.mc-sm .mc-sp{height:90px}@media(max-width:520px){.mc-big .mc-sp{height:160px}}
 .mc-th{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}@media(max-width:760px){.mc-th{grid-template-columns:minmax(0,1fr)}}.mc-th p{font-size:13px;margin:6px 0;line-height:1.6}.mc-ph{color:#f3d38c;font-weight:700}
+.sx-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}@media(max-width:1000px){.sx-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.sx-g{grid-template-columns:minmax(0,1fr)}}
+.sx-c .tc-hh b{font-size:17px}.trn-k{display:flex;align-items:baseline;gap:12px;margin:8px 0 10px}.trn-k b{font-size:32px;color:#f3d38c;font-variant-numeric:tabular-nums}.trn-k span{font-size:16px}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1477,7 +1479,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 </script>
 <script>
 {
-const SITE_VERSION='v28';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v29';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3819,6 +3821,63 @@ async function renderMcCyc(){const host=$('mcCyc');if(!host)return;const cy=awai
    </div>
    <details class="tc-rule"><summary>四階段判讀規則（研究假設）</summary><p>代理指標「高於歷史中位數且近 3 年上升＝爆發（繁榮）；低於中位數但上升＝擴張（復甦）；高於中位數但下降＝衰退（高檔回落）；低於中位數且下降＝蕭條」。這是把理論對應到數據的簡化規則，未經回測驗證，只描述位置，不是交易訊號。</p></details></div>`}
 {const _rMac=renderMacro;renderMacro=function(){const r=_rMac.apply(this,arguments);renderMcCyc().catch(e=>console.log(e));return r}}
+
+/* ========== 六大循環交叉研究＋景氣轉折監測（國發會、證交所、FRED；規則為研究假設） ========== */
+const SX={nd:null};
+async function sxLoad(){if(SX.nd!==null)return SX.nd;try{const r=await fetch('data/ndc.json',{cache:'no-cache'});SX.nd=r.ok?await r.json():false;if(LIVE.mod)LIVE.mod.ndc={file:'data/ndc.json',http:r.status}}catch(e){SX.nd=false}return SX.nd}
+function sxSer(nd,...keys){if(!nd||!nd.series)return null;for(const k of keys){if(nd.series[k])return nd.series[k];const hit=Object.keys(nd.series).find(c=>c.includes(k));if(hit)return nd.series[hit]}return null}
+function sxYoY(a){if(!a)return null;const m=Object.fromEntries(a);return a.map(([d,v])=>{const p=(+d.slice(0,4)-1)+d.slice(4);return m[p]?[d,(v/m[p]-1)*100]:null}).filter(Boolean)}
+/* 月序列階段：水準相對歷史中位數 × 近 k 期方向；回傳目前、前一階段、轉換月份、速度 */
+function sxStage(a,k,names){if(!a||a.length<k+24)return null;const v=a.map(x=>x[1]),s=[...v].sort((p,q)=>p-q),med=s[Math.floor(s.length/2)];
+  const st=i=>{if(i<k)return null;const up=v[i]>=v[i-k];return up?(v[i]>=med?names[1]:names[0]):(v[i]>=med?names[2]:names[3])};
+  const n=v.length-1,cur=st(n);let j=n,prev=null,chg=null;while(j>k){const s2=st(j-1);if(s2!==cur){prev=s2;chg=a[j][0];break}j--}
+  return {cur,prev,chg,val:v[n],d:a[n][0],speed:v[n]-v[n-k],pr:tcStats(v,v[n]).pr,n:v.length}}
+async function sxBuild(){const nd=await sxLoad(),D=tcData(),f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
+  const score=sxSer(nd,'綜合分數'),lead=sxSer(nd,'領先指標不含趨勢'),coin=sxSer(nd,'同時指標不含趨勢'),m1b=sxYoY(sxSer(nd,'M1B')),loan=sxYoY(sxSer(nd,'放款與投資')),light=sxSer(nd,'景氣對策信號');
+  const PH=['擴張（復甦）','熱絡（高檔）','放緩（高檔回落）','收縮（低檔）'];
+  const C=[];
+  {const s=sxStage(lead,6,PH),sc=score&&score[score.length-1],lt=light&&light[light.length-1];
+   C.push({k:'景氣循環',src:'國發會領先指標（不含趨勢）、景氣對策信號',s,basis:s?[`領先指標 ${s.val.toFixed(2)}（${s.d}），6 個月 ${f(s.speed,2)}`,sc?`景氣對策信號 ${sc[1]} 分${lt?'・'+lt[1]:''}（${sc[0]}）`:'']:[],
+    anti:s?(s.speed>=0&&sc&&sc[1]>=32?['燈號已在偏熱區（≥32 分），歷史上常接近景氣高峰']:s.speed<0&&sc&&sc[1]>=23?['領先指標下降但燈號仍在綠燈以上，可能只是放緩']:[]):[],next:s?(s.speed>=0?'領先指標 6 個月變化轉負 → 轉為放緩':'領先指標 6 個月變化轉正 → 轉為復甦'):''})}
+  C.push({k:'通膨循環',src:'主計總處 CPI（尚未串接）',s:null,why:'台灣 CPI、核心 CPI 尚未自動串接'});
+  {const s=sxStage(loan,6,['信用擴張・低檔回升','信用擴張・高檔','信用收縮・高檔回落','信用收縮・低檔']);C.push({k:'信用循環',src:'國發會：全體金融機構放款與投資（年增率）',s,basis:s?[`放款與投資年增 ${s.val.toFixed(1)}%（${s.d}），6 個月 ${f(s.speed,2)} 個百分點`]:[],anti:[],next:s?(s.speed>=0?'年增率 6 個月變化轉負 → 信用轉向收縮':'年增率回升 → 信用重新擴張'):''})}
+  {const s=sxStage(m1b,6,['資金回溫','資金充沛','資金動能放緩','資金動能偏弱']);C.push({k:'流動性循環',src:'國發會：貨幣總計數 M1B（年增率）',s,basis:s?[`M1B 年增 ${s.val.toFixed(1)}%（${s.d}），6 個月 ${f(s.speed,2)} 個百分點`]:[],anti:['M2 尚未串接，無法判斷 M1B／M2 黃金或死亡交叉'],next:s?(s.speed>=0?'M1B 年增率 6 個月變化轉負 → 資金動能減弱':'M1B 年增率回升 → 資金動能轉強'):''})}
+  C.push({k:'槓桿循環',src:'證交所融資餘額（歷史累積中）',s:null,why:'融資餘額歷史尚未累積，只有最新值'});
+  {const h=TC_HZ[2],x=D?tcHz(D,h):null;C.push({k:'市場趨勢循環',src:'證交所加權指數（120／240 日線）',s:x&&x.cur?{cur:x.cur,prev:x.prev,chg:x.chg,val:D.dev[240][D.n-1],d:D.d[D.n-1],speed:D.dev[240][D.n-1]-D.dev[240][D.n-21],n:D.n}:null,
+    basis:x&&x.cur?[`240 日年線乖離 ${f(D.dev[240][D.n-1])}%，20 日變化 ${f(D.dev[240][D.n-1]-D.dev[240][D.n-21])} 個百分點`]:[],anti:x&&D.hi52[D.n-1]<-10?[`距 52 週高點 ${f(D.hi52[D.n-1])}%`]:[],next:x?tcNext(h,x.cur):''})}
+  return {C,nd}}
+function sxCard(c){const s=c.s,tone=!s?'':/收縮|偏弱|空頭|下降/.test(s.cur)?'dn':/熱絡|高檔|放緩|偏空/.test(s.cur)?'gold':'up';
+  return `<div class="tcg sx-c"><div class="tc-hh"><span>${c.k}</span><b class="${tone}">${s?s.cur:'尚未確認'}</b></div>
+   ${s?`<p class="tc-hm">前一階段 ${s.prev||'—'}${s.chg?`・${s.chg} 轉換`:''}｜變化速度 ${(s.speed>=0?'+':'')+s.speed.toFixed(2)}｜樣本 ${nf(s.n)}${s.pr!=null?`｜歷史 PR ${s.pr}`:''}</p>
+   <div class="tc-ev"><div><em>判斷依據</em>${(c.basis||[]).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div>${(c.anti||[]).length?`<div><em>反向證據</em>${c.anti.map(t=>`<span class="dn">${esc(t)}</span>`).join('')}</div>`:''}</div>
+   <p class="tcg-n">下一階段確認：${esc(c.next||'—')}</p>`:`<p class="tcg-n">${esc(c.why||'資料不足')}；不產生判讀。</p>`}<p class="tcg-n">來源：${esc(c.src)}</p></div>`}
+async function renderSix(){const host=$('sxBox');if(!host)return;const {C,nd}=await sxBuild(),ok=C.filter(c=>c.s).length;
+  host.innerHTML=`<div class="ph"><h2>六大循環交叉研究</h2><span class="dst d"><b>D</b>研究判讀</span></div>
+   <p class="n">六種循環各自判斷、不合併成單一市場階段；經濟循環與股價循環常不同步。有效 ${ok}／6 項｜國發會資料約每月下旬公布上月，回測時延後一個月使用${nd&&nd.range?`｜國發會資料 ${nd.range[0]}–${nd.range[1]}`:''}</p>
+   <div class="sx-g">${C.map(sxCard).join('')}</div>
+   <details class="tc-rule"><summary>階段規則（研究假設）</summary><p>月資料以「水準相對自身歷史中位數」與「近 6 個月方向」分成四階段：低於中位數且上升＝擴張（復甦）、高於中位數且上升＝熱絡、高於中位數且下降＝放緩、低於中位數且下降＝收縮。市場趨勢沿用短中長期卡片的 120／240 日規則。尚未經歷史回測驗證。</p></details>`}
+/* 景氣轉折監測（總經頁・台股）：逐項列出領先轉弱訊號，計數但不給買賣指令 */
+async function renderTurn(){const host=$('trnBox');if(!host)return;if(MKT!=='tw'){host.innerHTML='';host.hidden=true;return}host.hidden=false;const {C,nd}=await sxBuild(),f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
+  const score=sxSer(nd,'綜合分數'),lead=sxSer(nd,'領先指標不含趨勢'),exo=sxSer(nd,'外銷訂單動向'),m1b=sxYoY(sxSer(nd,'M1B'));const L=LIVE.long||{},o=k=>(L[k]||{}).obs||[];
+  const last=a=>a&&a.length?a[a.length-1]:null,chg=(a,k)=>a&&a.length>k?a[a.length-1][1]-a[a.length-1-k][1]:null;
+  const R=[];const add=(name,cond,val,date,src,rule)=>R.push({name,cond,val,date,src,rule});
+  {const s=last(score),mx=score?Math.max(...score.slice(-6).map(x=>x[1])):null;add('景氣對策信號自偏熱區回落',s&&mx!=null?(mx>=32&&s[1]<mx-2):null,s?`${s[1]} 分（近 6 月高點 ${mx}）`:'—',s&&s[0],'國發會','近 6 個月曾 ≥32 分且目前比高點低 2 分以上')}
+  {const c=chg(lead,6),s=last(lead);add('領先指標 6 個月變化轉負',c==null?null:c<0,s?`${s[1].toFixed(2)}（6 個月 ${f(c,2)}）`:'—',s&&s[0],'國發會','不含趨勢指數 6 個月變化 < 0')}
+  {const s=last(exo),c=chg(exo,3);add('外銷訂單動向指數走弱',s?(s[1]<50||c<-3):null,s?`${s[1].toFixed(1)}（3 個月 ${f(c,1)}）`:'—',s&&s[0],'國發會','< 50 或 3 個月下降超過 3 點')}
+  {const s=last(m1b),c=chg(m1b,6);add('M1B 年增率由高檔下滑',s?(c<-2):null,s?`${s[1].toFixed(1)}%（6 個月 ${f(c,1)} 個百分點）`:'—',s&&s[0],'國發會','6 個月下降超過 2 個百分點')}
+  {const a=o('T10Y3M'),s=last(a),mn=a.length?Math.min(...a.slice(-24).map(x=>x[1])):null;add('美國殖利率曲線倒掛後轉正',s&&mn!=null?(mn<0&&s[1]>0):null,s?`${s[1]}（近 2 年低點 ${mn}）`:'—',s&&s[0],'FRED','10Y−3M 近 24 個月曾 < 0 且目前 > 0')}
+  {const a=o('SAHMREALTIME'),s=last(a);add('薩姆規則觸發',s?s[1]>=0.5:null,s?`${s[1]} 個百分點`:'—',s&&s[0],'FRED','≥ 0.5 個百分點')}
+  {const a=o('BAA10Y'),s=last(a),c=chg(a,6);add('信用利差自低點擴大',s?c>0.4:null,s?`${s[1]}（6 個月 ${f(c,2)}）`:'—',s&&s[0],'FRED','Baa 利差 6 個月擴大 > 0.4 個百分點')}
+  {const a=o('ICSA'),s=last(a),c=a.length>6?(s[1]/a[a.length-7][1]-1)*100:null;add('初領失業金趨勢上升',s?c>15:null,s?`${nf(s[1],0)}（6 個月 ${f(c,0)}%）`:'—',s&&s[0],'FRED','6 個月增加 > 15%')}
+  const v=R.filter(x=>x.cond!=null),hit=v.filter(x=>x.cond).length,lvl=v.length<5?'資料不足':hit>=6?'多數領先指標轉弱':hit>=4?'半數轉弱':hit>=2?'少數轉弱，持續觀察':'領先指標大致正常';
+  host.innerHTML=`<div class="ph"><h2>景氣轉折監測</h2><span class="dst d"><b>D</b>研究判讀</span></div>
+   <p class="n">目的：在景氣高峰附近提高警覺、分批調整。台股高點常比景氣高峰早 3–6 個月，因此只看領先類指標。計數門檻為研究假設，尚未回測，不是買賣指令。</p>
+   <div class="trn-k"><b>${hit}／${v.length}</b><span>${lvl}</span></div>
+   <div class="tscroll"><table class="cht mc-t"><thead><tr><th>領先訊號</th><th>目前</th><th>狀態</th><th>規則</th><th>日期・來源</th></tr></thead><tbody>
+   ${R.map(x=>`<tr${x.cond==null?' class="na"':''}><td>${x.name}</td><td class="num">${x.val}</td><td>${x.cond==null?'— 資料不足':x.cond?'<span class="mc-tag f">▼ 轉弱</span>':'<span class="mc-tag">● 未觸發</span>'}</td><td><small>${x.rule}</small></td><td><small>${x.date||'—'}・${x.src}</small></td></tr>`).join('')}</tbody></table></div>
+   <p class="n">參考分批調整（研究假設）：2 項轉弱開始觀察；4 項以上檢視部位；6 項以上大幅降低風險。實際操作請依自身資金需求。</p>`}
+{const _rCyS=renderTwCycle;renderTwCycle=async function(){await _rCyS.apply(this,arguments);let b=$('sxBox');const host=$('twCyc');if(host&&!b){b=document.createElement('div');b.id='sxBox';b.className='panel sheet';const hz=host.querySelector('.tc-hz');if(hz)hz.after(b);else host.appendChild(b)}try{await renderSix()}catch(e){console.log(e)}}}
+{const _rMcT=renderMcCyc;renderMcCyc=async function(){await _rMcT.apply(this,arguments);const host=$('mcCyc');if(!host)return;let b=$('trnBox');if(!b){b=document.createElement('div');b.id='trnBox';b.className='panel sheet';host.prepend(b)}try{await renderTurn()}catch(e){console.log(e)}}}
 
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
