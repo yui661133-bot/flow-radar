@@ -18,13 +18,13 @@ MAX_NEW = int(os.environ.get('TAIEX_MAX_NEW', '8'))
 LOG = []
 
 
-def jget(url):
-    for k in range(3):
+def jget(url, tries=3):
+    for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as f:
                 return json.loads(f.read().decode('utf-8'))
         except Exception as e:
-            if k == 2: raise
+            if k == tries - 1: raise
             time.sleep(6 * (k + 1))
 
 
@@ -37,6 +37,23 @@ def roc(d):
     a = d.strip().split('/')
     return f'{int(a[0]) + 1911}-{int(a[1]):02d}-{int(a[2]):02d}'
 
+
+OHLC_PATHS = ['rwd/zh/TAIEX/MI_5MINS_HIST', 'rwd/zh/indicesReport/MI_5MINS_HIST', 'indicesReport/MI_5MINS_HIST']
+OHLC_OK = None
+
+def ohlc_get(y, m):
+    """證交所改版後指數歷史路徑不一：依序嘗試，記住可用路徑；每條只試一次避免長時間重試"""
+    global OHLC_OK
+    paths = [OHLC_OK] if OHLC_OK else OHLC_PATHS
+    last = None
+    for p in paths:
+        try:
+            j = jget(f'https://www.twse.com.tw/{p}?date={y}{m:02d}01&response=json', tries=1 if not OHLC_OK else 2)
+            OHLC_OK = p
+            return j
+        except Exception as e:
+            last = e; time.sleep(1)
+    raise last
 
 def month(y, m):
     """回傳 {日期: [開, 高, 低, 收, 成交金額億]}, 交易日數, 錯誤"""
@@ -53,7 +70,7 @@ def month(y, m):
     time.sleep(3.2)
     if (y, m) >= OHLC_START:
         try:
-            j = jget(f'https://www.twse.com.tw/rwd/zh/indicesReport/MI_5MINS_HIST?date={y}{m:02d}01&response=json')
+            j = ohlc_get(y, m)
             if j.get('stat') == 'OK':
                 for r in j.get('data') or []:
                     d = roc(r[0]); o, h, l, c = (num(x) for x in r[1:5])
@@ -90,7 +107,14 @@ def main():
         n = sum(1 for d in rows if d.startswith(key))
         ohlc = (y, m) >= OHLC_START
         full = sum(1 for d in rows if d.startswith(key) and rows[d][3] is not None and (not ohlc or rows[d][0] is not None))
-        meta[key] = {'td': len(got) if got else None, 'have': n, 'full': full, 'ok': bool(got) and not err and full == n and (y, m) not in recent,
+        close_n = sum(1 for d in rows if d.startswith(key) and rows[d][3] is not None)
+        prev = meta.get(key) or {}
+        tries = prev.get('ohlc_tries', 0) + (1 if ohlc and full < n else 0)
+        ok_close = bool(got) and close_n == n and not any('FMTQIK' in e for e in err)
+        ok_ohlc = (not ohlc) or full == n
+        # 收盤完整即視為可用；開高低缺漏最多重試 3 次，之後保留缺漏紀錄、不再阻擋
+        meta[key] = {'td': len(got) if got else None, 'have': n, 'close': close_n, 'full': full, 'ok_close': ok_close, 'ok_ohlc': ok_ohlc,
+                     'ohlc_tries': tries, 'ok': ok_close and (ok_ohlc or tries >= 3) and (y, m) not in recent,
                      'err': err, 'at': NOW.isoformat(timespec='seconds')}
         if err: LOG.append(f'{key} {err}')
         print(f'{key} rows={len(got)} err={err} t={time.time() - t0:.0f}s', flush=True)
