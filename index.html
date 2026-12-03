@@ -1208,6 +1208,12 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .hc-正常 b{color:#9fe7c4}.hc-延遲 b,.hc-歷史不足 b{color:#f0c27a}.hc-失敗 b{color:#ff9a93}
 .hc-foot{display:block;margin:24px auto 0;font:inherit;font-size:13px;color:var(--dim);background:none;border:1px solid var(--ln);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}.hc-foot:hover{color:var(--ink)}
 .vhelp-pop .hc-open{margin-top:10px;width:100%}
+.mc-pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:center}@media(max-width:900px){.mc-pg{grid-template-columns:minmax(0,1fr)}}
+.mc-pend{width:100%;max-width:520px;display:block;margin:auto}.mc-pl{text-align:center;font-size:18px;margin:4px 0}.mc-pl b{color:#f3d38c}
+.mc-t td small{color:var(--dim);font-size:11.5px}.mc-t tr.na td{color:var(--dim)}.mc-tag{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(246,242,255,.06);white-space:nowrap}.mc-tag.g{color:#ffc0d3;background:rgba(255,143,177,.14)}.mc-tag.f{color:#b9d2ff;background:rgba(134,182,255,.14)}
+.mc-bf,.mc-nb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:620px){.mc-bf,.mc-nb{grid-template-columns:minmax(0,1fr)}}
+.mc-big,.mc-sm{background:rgba(8,6,26,.32);border-radius:10px;padding:6px}.mc-sp{width:100%;display:block}.mc-big .mc-sp{height:220px}.mc-sm .mc-sp{height:90px}@media(max-width:520px){.mc-big .mc-sp{height:160px}}
+.mc-th{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}@media(max-width:760px){.mc-th{grid-template-columns:minmax(0,1fr)}}.mc-th p{font-size:13px;margin:6px 0;line-height:1.6}.mc-ph{color:#f3d38c;font-weight:700}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1336,6 +1342,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 <section data-view="macro" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>總經儀表</h1><p class="sub">景氣在哪個階段、利率與通膨往哪走，決定資金願不願意冒險。</p>
   <div class="lagnote"><b>為什麼有些數據還是 10 月？</b>月資料都有公布時差：11 月 PMI 已於 12/1 公布並更新；11 月 CPI、出口要到 12 月上旬，景氣對策信號約 12 月下旬才出爐。每張卡片的「資料期間」就是該數字所屬月份。</div>
+  <div id="mcCyc" class="twc"></div>
   <div class="panel sheet is-auto" id="usCyc" style="margin-bottom:16px"></div>
   <div class="panel sheet"><div class="ph"><h2>景氣象限：成長 × 通膨</h2></div><p class="n">美林投資時鐘：橫軸成長動能、縱軸通膨動能，四個象限對應不同的資產表現</p>
    <div class="dsum dsum-top" data-sum></div><div class="clockwrap"><svg id="bizClock" class="isosvg" viewBox="0 0 460 340" role="img" aria-label="景氣象限圖"></svg><div id="clockNote" class="note"></div></div></div>
@@ -1470,7 +1477,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 </script>
 <script>
 {
-const SITE_VERSION='v27';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v28';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3746,6 +3753,73 @@ async function openHC(){await healthChips();const M=LIVE.mod,ks=Object.keys(HEAL
    <p class="n">排程：每天 08:00、18:00 更新資料，新聞每 2 小時；回補工作未完成會自動接續。</p></div>`;dr.hidden=false}
 openHealth=openHC;/* 舊入口（資料更新按鈕）改開新的健康中心 */
 document.addEventListener('click',e=>{if(e.target.closest('.hc-open')){e.preventDefault();openHC();return}if(e.target.closest('#hcDr .tc-x')||e.target.id==='hcDr'){$('hcDr').hidden=true}});
+/* ========== 總經：霍華・馬克斯市場鐘擺、巴菲特指標、景氣循環理論 × 真實資料 ========== */
+const MCY={cy:null};
+async function mcLoad(){if(MCY.cy!==null)return MCY.cy;try{const r=await fetch('data/cycles.json',{cache:'no-cache'});MCY.cy=r.ok?await r.json():false;if(LIVE.mod)LIVE.mod.cycles={file:'data/cycles.json',http:r.status}}catch(e){MCY.cy=false}return MCY.cy}
+const mcLast=a=>a&&a.length?a[a.length-1]:null;
+function mcPR(arr,v){const S=tcStats(arr,v);return S}
+/* 鐘擺項目：score −1（恐懼／保守）～ +1（貪婪／積極）；dir=+1 數值越高越貪婪，−1 相反 */
+function mcItems(cy){const out=[];const add=(k,name,val,unit,S,dir,date,src,why)=>{if(val==null||S.pr==null){out.push({k,name,na:true,why:why||'資料不足'});return}const pr=dir>0?S.pr:100-S.pr;out.push({k,name,val,unit,pr:S.pr,score:(pr-50)/50,date,src,n:S.n,dir})};
+  if(MKT==='us'){const L=LIVE.long||{},o=k=>(L[k]||{}).obs||[];
+    {const b=cy&&cy.buffett,v=mcLast(b);add('val','估值：巴菲特指標',v&&v[1],'%L',v?mcPR(b.map(x=>x[1]),v[1]):{},1,v&&v[0],'Fed Z.1／BEA','季資料尚未載入')}
+    {const a=o('NASDAQCOM'),r=a.map((x,i)=>i>=12?(x[1]/a[i-12][1]-1)*100:null),v=r[r.length-1];add('perf','近期表現：那斯達克 12 個月報酬',v,'%',mcPR(r,v),1,mcLast(a)&&mcLast(a)[0],'FRED')}
+    {const a=o('VIXCLS'),v=mcLast(a);add('mood','投資人情緒：VIX（低＝自滿）',v&&v[1],'',v?mcPR(a.map(x=>x[1]),v[1]):{},-1,v&&v[0],'FRED')}
+    {const a=o('NFCI'),v=mcLast(a);add('credit','信貸條件：NFCI（負＝寬鬆）',v&&v[1],'',v?mcPR(a.map(x=>x[1]),v[1]):{},-1,v&&v[0],'FRED')}
+    {const a=o('BAA10Y'),v=mcLast(a);add('spread','風險溢酬：Baa 公司債利差',v&&v[1],'pp',v?mcPR(a.map(x=>x[1]),v[1]):{},-1,v&&v[0],'FRED')}
+    {const a=o('CFNAIMA3'),v=mcLast(a);add('econ','經濟動能：CFNAI 三個月均值',v&&v[1],'',v?mcPR(a.map(x=>x[1]),v[1]):{},1,v&&v[0],'FRED')}}
+  else{const D=tcData();
+    {const VA=LIVE.val,v=VA&&VA.rows&&VA.rows.length?mcLast(VA.rows):null;if(v&&VA.rows.length>=250)add('val','估值：大盤本益比',v[1],'倍',mcPR(VA.rows.map(r=>r[1]),v[1]),1,v[0],'證交所（自行彙總）');else out.push({k:'val',name:'估值：大盤本益比',na:true,why:v?`每日累積中（${VA.rows.length}／250 日）`:'尚未產生'})}
+    if(D){const n=D.n-1,r=D.c.map((x,i)=>i>=250?(x/D.c[i-250]-1)*100:null);add('perf','近期表現：加權指數 250 日報酬',r[n],'%',mcPR(r,r[n]),1,D.d[n],'證交所');
+      add('pos','價格位階：240 日年線乖離',D.dev[240][n],'%',mcPR(D.dev[240],D.dev[240][n]),1,D.d[n],'證交所')}
+    {const H=tcChipsHist(),v=mcLast(H.mtx.filter(x=>x!=null));const ds=H.ds.filter((d,i)=>H.mtx[i]!=null);add('mood','投資人情緒：小台非法人淨部位代理（偏多＝樂觀）',v,'%',v!=null?mcPR(H.mtx,v):{},1,mcLast(ds),'期交所（約 3 年）')}
+    out.push({k:'lev',name:'槓桿：融資餘額',na:true,why:'融資歷史尚未累積'});out.push({k:'econ',name:'經濟動能：景氣對策信號',na:true,why:'國發會資料尚未串接'});out.push({k:'credit',name:'信貸條件',na:true,why:'台灣信貸條件指標尚未串接'})}
+  return out}
+function mcPendulum(items){const ok=items.filter(x=>!x.na),avg=ok.length>=4?ok.reduce((a,x)=>a+x.score,0)/ok.length:null;
+  const W=520,H=230,cx=W/2,cy0=24,R=170,ang=avg==null?0:avg*55,rad=ang*Math.PI/180,bx=cx+R*Math.sin(rad),by=cy0+R*Math.cos(rad);
+  const arc=(a)=>[cx+R*Math.sin(a*Math.PI/180),cy0+R*Math.cos(a*Math.PI/180)];const [l1,l2]=arc(-55),[r1,r2]=arc(55);
+  const lab=avg==null?'資料不足':avg<=-.35?'偏向恐懼':avg<=-.12?'略偏謹慎':avg<.12?'接近中間':avg<.35?'略偏樂觀':'偏向貪婪';
+  return {avg,lab,ok:ok.length,svg:`<svg viewBox="0 0 ${W} ${H}" class="mc-pend" role="img" aria-label="市場鐘擺：${lab}">
+   <defs><linearGradient id="mcG" x1="0" x2="1"><stop offset="0" stop-color="#86b6ff"/><stop offset=".5" stop-color="#c8b2fd"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs>
+   <path d="M${l1},${l2} A${R},${R} 0 0 0 ${r1},${r2}" fill="none" stroke="url(#mcG)" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+   ${[-55,-27.5,0,27.5,55].map(a=>{const [x,y]=arc(a),[x2,y2]=[cx+(R+10)*Math.sin(a*Math.PI/180),cy0+(R+10)*Math.cos(a*Math.PI/180)];return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="rgba(246,242,255,.35)"/>`}).join('')}
+   <text x="${l1-6}" y="${l2+22}" text-anchor="middle" font-size="13" fill="#b9d2ff">恐懼・保守</text><text x="${r1+6}" y="${r2+22}" text-anchor="middle" font-size="13" fill="#ffc0d3">貪婪・積極</text><text x="${cx}" y="${cy0+R+30}" text-anchor="middle" font-size="12" fill="#bdb6dd">中間點</text>
+   <line x1="${cx}" y1="${cy0}" x2="${bx}" y2="${by}" stroke="#f3d38c" stroke-width="1.6" class="mc-rod" style="--a:${ang}deg"/><circle cx="${cx}" cy="${cy0}" r="4" fill="#f3d38c"/>
+   ${avg==null?'':`<circle cx="${bx}" cy="${by}" r="13" fill="#f3d38c" style="filter:drop-shadow(0 0 8px #f3d38c)"/>`}</svg>`}}
+function mcCycleProxy(arr,win){/* 水準相對中位數 × 近 win 期方向 → 四階段（研究假設） */if(!arr||arr.length<win+20)return null;const v=arr.map(x=>x[1]),n=v.length-1,s=[...v].sort((a,b)=>a-b),med=s[Math.floor(s.length/2)],d=v[n]-v[n-win];
+  const ph=d>=0?(v[n]<med?'擴張（復甦）':'爆發（繁榮）'):(v[n]>=med?'衰退（高檔回落）':'蕭條（低檔）');return {ph,cur:v[n],med,d,date:arr[n][0],pr:tcStats(v,v[n]).pr}}
+function mcSpark(arr,rec,h=70){if(!arr||arr.length<3)return '';const W=300,v=arr.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),X=i=>i*(W-4)/(arr.length-1)+2,Y=x=>4+(hi-x)/((hi-lo)||1)*(h-8);
+  let sh='';if(rec){const t0=arr[0][0],t1=arr[arr.length-1][0],XT=d=>2+(new Date(d)-new Date(t0))/(new Date(t1)-new Date(t0))*(W-4);rec.filter(s=>s.phase==='收縮'&&s.end>=t0.slice(0,7)).forEach(s=>{const a=XT(s.start+'-01'),b=XT(s.end+'-28');sh+=`<rect x="${Math.max(2,a)}" y="0" width="${Math.max(1.5,b-a)}" height="${h}" fill="rgba(134,182,255,.18)"/>`})}
+  return `<svg viewBox="0 0 ${W} ${h}" class="mc-sp" preserveAspectRatio="none">${sh}<path d="${arr.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(x[1]).toFixed(1)).join('')}" fill="none" stroke="#c8b2fd" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>`}
+async function renderMcCyc(){const host=$('mcCyc');if(!host)return;const cy=await mcLoad(),items=mcItems(cy),P=mcPendulum(items),sp=cy&&cy.nber?cy.nber.spans:null,f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
+  const iRow=x=>x.na?`<tr class="na"><td>${esc(x.name)}</td><td colspan="4">— <small>${esc(x.why)}</small></td></tr>`:`<tr><td>${esc(x.name)}</td><td class="num">${x.unit==='%'?f(x.val)+'%':x.unit==='%L'?x.val.toFixed(0)+'%':x.val.toFixed(2)+(x.unit?' '+x.unit:'')}</td><td class="num">PR ${x.pr}</td><td><span class="mc-tag ${x.score>.2?'g':x.score<-.2?'f':''}">${x.score>.2?'▲ 偏貪婪':x.score<-.2?'▼ 偏恐懼':'● 中性'}</span></td><td><small>${String(x.date||'').slice(0,10)}・${esc(x.src)}・${nf(x.n)} 筆</small></td></tr>`;
+  const B=cy&&cy.buffett,bl=mcLast(B),bS=bl?tcStats(B.map(x=>x[1]),bl[1]):{};
+  const J=mcCycleProxy(cy&&cy.juglar,12),K=mcCycleProxy(cy&&cy.kuznets,12),KI=cy&&cy.kitchin&&cy.kitchin.length>14?(()=>{const a=cy.kitchin,n=a.length-1,d=a[n][1]-a[n-12][1];return {cur:a[n][1],d,date:a[n][0],ph:d>0.02?'去庫存壓力（存貨相對銷售上升）':d<-0.02?'回補庫存（存貨相對銷售下降）':'庫存持平'}})():null;
+  const G=cy&&cy.gdp_yoy,gl=mcLast(G),NB=cy&&cy.nber;
+  host.innerHTML=`
+  <div class="panel sheet mc-p"><div class="ph"><h2>市場鐘擺（霍華・馬克斯）</h2><span class="dst d"><b>D</b>研究判讀</span></div>
+   <p class="n">馬克斯在《掌握市場週期》把市場心理比喻成鐘擺：大部分時間不在中間，而是在恐懼與貪婪之間擺盪；越靠近極端，未來報酬與風險越不對稱。這裡把他的「市場溫度」清單對應到可驗證的數據，每項以自身歷史百分位判斷偏向，不加權。</p>
+   <div class="mc-pg"><div>${P.svg}<p class="mc-pl"><b>${P.lab}</b>${P.avg==null?'':`（${P.ok} 項平均 ${f(P.avg*100,0)}）`}</p><p class="n">${P.ok<4?'有效項目少於 4 項，不判讀擺向。':'擺向＝各項偏向的簡單平均，只描述位置，不是賣出訊號或報酬預測。'}</p></div>
+   <div class="tscroll"><table class="cht mc-t"><thead><tr><th>馬克斯清單 → 對應數據</th><th>目前</th><th>歷史位置</th><th>偏向</th><th>日期・來源・樣本</th></tr></thead><tbody>${items.map(iRow).join('')}</tbody></table></div></div>
+   <details class="tc-rule"><summary>馬克斯怎麼用鐘擺（研究筆記）</summary><p>他強調的不是預測高點，而是「知道我們現在在哪裡」：當多數指標同時偏向貪婪（估值高、信貸寬鬆、利差窄、波動低、近期報酬亮眼），應提高謹慎、降低風險部位；偏向恐懼時則反之。他也提醒時機無法精準掌握，鐘擺可能在極端停留很久。</p></details></div>
+  <div class="panel sheet"><div class="ph"><h2>巴菲特指標（股市總市值 ÷ GDP）</h2><span class="dst ${bl&&MKT==='us'?'a':'h'}"><b>${bl&&MKT==='us'?'A':'H'}</b>${bl&&MKT==='us'?'官方數據計算':'資料不足'}</span></div>
+   ${MKT==='us'&&bl?`<div class="mc-bf"><div class="fcc"><small>美國巴菲特指標</small><b>${bl[1].toFixed(0)}%</b><em>${bl[0].slice(0,7)}（季資料）</em></div><div class="fcc"><small>歷史百分位（${B[0][0].slice(0,4)} 起，${nf(bS.n)} 季）</small><b>PR ${bS.pr}</b><em>中位數 ${bS.med.toFixed(0)}%・平均 ${bS.mean.toFixed(0)}%</em></div><div class="fcc"><small>Z 分數</small><b>${bS.z==null?'—':bS.z.toFixed(2)}</b><em>（目前 − 平均）÷ 標準差</em></div></div>
+     <div class="mc-big">${mcSpark(B,sp,120)}</div><p class="n">${esc((cy.notes||{}).buffett||'')}｜藍色區塊為 NBER 衰退期｜巴菲特指標偏高代表股價相對經濟規模昂貴，但可以長時間維持高檔，不能單獨作為進出場時點。</p>`
+   :`<div class="insuf"><b>${MKT==='tw'?'台股：資料不足':'資料不足'}</b>${MKT==='tw'?'台股版需要「上市總市值」歷史與主計總處名目 GDP。總市值目前從今天起每日累積（大盤估值檔），GDP 尚未串接；歷史足夠後再計算，不以估算值代替。美股版請切到美股查看。':'cycles.json 尚未產生（每日排程更新）。'}</div>`}</div>
+  <div class="panel sheet"><div class="ph"><h2>景氣循環理論 × 真實資料</h2><span class="dst c"><b>C</b>計算衍生</span></div>
+   <p class="n">不同學派觀察不同長度的循環；同一時間可能處在不同循環的不同階段，所以不合併成單一結論。資料為美國（FRED），台灣對應資料串接後再補。</p>
+   ${NB?`<div class="mc-nb"><div class="fcc"><small>收縮（衰退）月數占比</small><b>${NB.share_all}%</b><em>${NB.range[0].slice(0,4)}–${NB.range[1].slice(0,4)} 全期</em></div><div class="fcc"><small>1945 年後</small><b>${NB.share_post1945}%</b><em>收縮平均 ${NB.avg_con_post1945} 個月・擴張平均 ${NB.avg_exp_post1945} 個月</em></div><div class="fcc"><small>目前</small><b>${(mcLast(NB.spans)||{}).phase||'—'}</b><em>自 ${(mcLast(NB.spans)||{}).start||'—'} 起 ${(mcLast(NB.spans)||{}).months||'—'} 個月</em></div></div>
+    <p class="n">常見說法是「衰退約占景氣循環的 1/4」。以 NBER 紀錄計算，1854 年以來收縮約占 ${NB.share_all}%，二戰後明顯縮短到約 ${NB.share_post1945}%，擴張平均長達 ${NB.avg_exp_post1945} 個月。景氣大部分時間在擴張，所以「太早退場」的機會成本很高。</p>`:''}
+   ${G?`<h3 class="tc-eh">美國實質 GDP 年增率<small>${gl[0].slice(0,7)}：${f(gl[1])}%｜藍色＝NBER 衰退期</small></h3><div class="mc-big">${mcSpark(G,sp,110)}</div>`:''}
+   <div class="mc-th">
+    <div class="tcg"><h3>西斯蒙第：二分法</h3><p class="tcg-n">最早指出經濟會週期性發生危機，把循環分成「復甦（擴張）」與「衰退（收縮）」兩段，中間的轉折就是峰頂與谷底。</p><p><b>對應數據</b>：NBER 擴張／收縮紀錄（上方統計）。目前：${NB?(mcLast(NB.spans)||{}).phase:'—'}</p></div>
+    <div class="tcg"><h3>基欽週期（3–4 年・庫存）</h3><p class="tcg-n">企業庫存調整帶動的短週期。</p><p><b>代理</b>：存貨銷售比 ${KI?KI.cur.toFixed(2)+'（'+KI.date.slice(0,7)+'，12 個月 '+f(KI.d,2)+'）':'—'}</p><p class="mc-ph">${KI?KI.ph:'資料不足'}</p></div>
+    <div class="tcg"><h3>朱格拉週期（7–11 年・設備投資）</h3><p class="tcg-n">法國經濟學家朱格拉提出，由企業設備投資帶動，分擴張、爆發、衰退、蕭條四階段。</p><p><b>代理</b>：設備投資占 GDP ${J?J.cur.toFixed(1)+'%（PR '+J.pr+'，3 年 '+f(J.d,2)+' 個百分點，'+J.date.slice(0,7)+'）':'—'}</p><p class="mc-ph">${J?J.ph:'資料不足'}</p>${J?`<div class="mc-sm">${mcSpark(cy.juglar,sp,60)}</div>`:''}</div>
+    <div class="tcg"><h3>顧志耐週期（15–25 年・營建）</h3><p class="tcg-n">由住宅與建築投資帶動的中長週期。</p><p><b>代理</b>：住宅投資占 GDP ${K?K.cur.toFixed(1)+'%（PR '+K.pr+'，3 年 '+f(K.d,2)+' 個百分點）':'—'}</p><p class="mc-ph">${K?K.ph:'資料不足'}</p>${K?`<div class="mc-sm">${mcSpark(cy.kuznets,sp,60)}</div>`:''}</div>
+    <div class="tcg"><h3>康德拉季耶夫長波（45–60 年・技術革命）</h3><p class="tcg-n">蘇聯經濟學家康德拉季耶夫提出，由重大技術革命推動，分 PRED 四階段：繁榮（Prosperity）、衰退（Recession）、蕭條（Depression）、回升（Improvement）。</p><p class="mc-ph">理論觀點，無法驗證</p><p class="tcg-n">長波沒有可對應的單一官方序列，歷史樣本也只有 4–5 個，學界對目前所處階段沒有共識，因此只列理論、不產生判讀。</p></div>
+   </div>
+   <details class="tc-rule"><summary>四階段判讀規則（研究假設）</summary><p>代理指標「高於歷史中位數且近 3 年上升＝爆發（繁榮）；低於中位數但上升＝擴張（復甦）；高於中位數但下降＝衰退（高檔回落）；低於中位數且下降＝蕭條」。這是把理論對應到數據的簡化規則，未經回測驗證，只描述位置，不是交易訊號。</p></details></div>`}
+{const _rMac=renderMacro;renderMacro=function(){const r=_rMac.apply(this,arguments);renderMcCyc().catch(e=>console.log(e));return r}}
+
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
