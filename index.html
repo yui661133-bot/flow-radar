@@ -1201,6 +1201,12 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .tc-drk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}.tc-drk div{padding:10px 12px;border-radius:10px;background:rgba(8,6,26,.4)}.tc-drk small{display:block;color:var(--dim);font-size:12px}.tc-drk b{font-size:20px;font-variant-numeric:tabular-nums}.tc-drk em{display:block;font-style:normal;font-size:11.5px;color:var(--dim)}
 .tc-drc{width:100%;height:auto;background:rgba(8,6,26,.35);border-radius:10px}.tc-dr dl{font-size:13px;line-height:1.65}.tc-dr dt{color:#f3d38c;margin-top:10px}.tc-dr dd{margin:2px 0 0;color:var(--dim)}
 .tc-yl{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.tc-yl span{display:flex;justify-content:space-between;padding:6px 10px;border-radius:8px;background:rgba(8,6,26,.4);font-variant-numeric:tabular-nums}.tc-yl em{font-style:normal;color:var(--dim)}
+.hc-k{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 10px}.hc-k div{padding:10px;border-radius:10px;background:rgba(8,6,26,.4);text-align:center}.hc-k b{font-size:22px;display:block}.hc-k small{font-size:11.5px;color:var(--dim)}
+.hc-r{padding:12px 14px;border-radius:12px;background:rgba(8,6,26,.35);margin-top:10px;border-left:3px solid #858296}.hc-r.hc-正常{border-left-color:#7fd6a8}.hc-r.hc-延遲,.hc-r.hc-歷史不足{border-left-color:#e3a55d}.hc-r.hc-失敗,.hc-r.hc-日期無法解析{border-left-color:#ef756e}
+.hc-h{display:flex;justify-content:space-between;gap:8px}.hc-h span{font-size:12.5px;color:var(--dim)}.hc dl{display:grid;grid-template-columns:5.5em 1fr;gap:2px 10px;font-size:12.5px;margin:8px 0 0}.hc dt{color:var(--dim)}.hc dd{margin:0}
+.hc-正常 b{color:#9fe7c4}.hc-延遲 b,.hc-歷史不足 b{color:#f0c27a}.hc-失敗 b{color:#ff9a93}
+.hc-foot{display:block;margin:24px auto 0;font:inherit;font-size:13px;color:var(--dim);background:none;border:1px solid var(--ln);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}.hc-foot:hover{color:var(--ink)}
+.vhelp-pop .hc-open{margin-top:10px;width:100%}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1454,7 +1460,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 <div class="toast" id="toast" role="status"></div><div class="pop" id="pop" role="dialog" aria-label="指標說明" hidden></div>
 <div class="dlgw" id="dlg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-label="資料健檢"><button type="button" class="dlg-x" aria-label="關閉">×</button><div id="dlgBody"></div></div></div>
 <div class="dlgw cmdw" id="cmd" hidden><div class="dlg cmdbox" role="dialog" aria-modal="true" aria-label="搜尋"><input id="cmdIn" type="search" placeholder="搜尋分頁、指標或指令…" autocomplete="off"><ul id="cmdL"></ul><p class="n">↑↓ 選擇・Enter 開啟・Esc 關閉</p></div></div>
-<footer id="siteFoot">資料狀態載入中…｜標示 A 為官方數據、C 為計算衍生、H 為資料不足；行情為收盤資料，非盤中即時。僅供研究參考，非投資建議。</footer>
+<button type="button" class="hc-open hc-foot">資料健康中心</button><footer id="siteFoot">資料狀態載入中…｜標示 A 為官方數據、C 為計算衍生、H 為資料不足；行情為收盤資料，非盤中即時。僅供研究參考，非投資建議。</footer>
 
 <script>
 /* claude.ai 版：讀不到 data/ 時，改用發佈時嵌入的資料快照 */
@@ -1463,7 +1469,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 </script>
 <script>
 {
-const SITE_VERSION='v26';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v27';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2738,9 +2744,13 @@ const SER_INFO={
  REVOLSL:{t:'循環信用（信用卡）餘額',w:'美國消費者的信用卡等循環借款，反映消費與借錢意願。'},
  DRTSCLCC:{t:'銀行收緊信用卡放款比例',w:'回報收緊信用卡核卡與額度標準的銀行淨比例（季）。',th:[10,30],hb:'2008 年約 50（研究假設）'},
  DGS10:{t:'美國 10 年期公債殖利率',w:'全球資產的折現基準。'},ICSA:{t:'初領失業金人數',w:'每週新申請失業給付人數，最即時的就業指標。'},CCSA:{t:'續領失業金人數',w:'持續領取失業給付人數，上升代表找工作變難。'}};
-async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [f,s,n,mk,lr,xa,rg,th]=await Promise.all([get('data/flows.json'),get('data/series.json'),get('data/snapshot.json'),get('data/market.json'),get('data/longrun.json'),get('data/xasset.json'),get('data/regions.json'),get('data/taiex_hist.json')]);LIVE.th=th;
-  LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);
+/* 各模組獨立載入與驗證：HTTP 狀態、JSON 解析、必要欄位、資料日期；不以單一旗標代表全站正常 */
+LIVE.mod={};
+async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va]=res.map(x=>x[0]);files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
+  try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
   if(n&&n.generated_at){const b=document.querySelector('#updBtn b');if(b)b.textContent=n.generated_at.slice(0,10).replace(/-/g,'/')}
   {const ft=document.getElementById('siteFoot');if(ft)ft.textContent=`資料擷取 ${n&&n.generated_at?n.generated_at.slice(0,16).replace('T',' '):'未載入'}（台北）・網站 ${SITE_VERSION}・資料模型 ${n&&n.model_version||'—'}｜A 官方數據、C 計算衍生、H 資料不足；行情為收盤資料，非盤中即時。僅供研究參考，非投資建議。`}
@@ -3420,7 +3430,7 @@ addEventListener('hashchange',()=>setTimeout(applyGate,60));setTimeout(applyGate
 tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cloneNode(true);nb.removeAttribute('title');nb.setAttribute('aria-pressed','false');nb.disabled=true;b.replaceWith(nb)}}
 /* ---------- 上方選單分組：新聞／籌碼／總經／研究工具 為下拉 ---------- */
 (function(){const nav=document.querySelector('nav.vtabs');if(!nav)return;const LK={};nav.querySelectorAll('a[href^="#"]').forEach(a=>LK[a.getAttribute('href').slice(1)]=a);const A=h=>LK[h]||null;
-  const G=[['flow'],{k:'新聞',it:['news','trump']},{k:'籌碼',it:['chips','whale','retail']},{k:'總經',it:['macro','cb','inst']},['cycle'],['risk'],{k:'研究工具',it:['bt','report']}];
+  const G=[{k:'市場總覽',it:['flow','cycle']},{k:'籌碼與資金',it:['chips','inst','whale','retail']},{k:'全球總經',it:['macro','cb']},{k:'風險與事件',it:['risk','trump','news']},{k:'研究工作台',it:['bt','report']}];
   const frag=document.createDocumentFragment(),grps=[];
   G.forEach(g=>{if(Array.isArray(g)){const a=A(g[0]);if(a)frag.appendChild(a);return}
     const w=document.createElement('div');w.className='vg';const b=document.createElement('button');b.type='button';b.className='vg-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','true');
@@ -3444,7 +3454,7 @@ tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cl
 /* ---------- 資料狀態說明：收進選單列右側的「?」 ---------- */
 (function(){const b=document.getElementById('vHelp');if(!b)return;const p=document.createElement('div');p.className='vhelp-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label','資料狀態說明');
   p.innerHTML=`<b>分頁小圓點</b><ul><li><i class="vst auto"></i>自動更新</li><li><i class="vst manual"></i>人工查證</li><li><i class="vst mix"></i>部分自動</li><li><i class="vst demo"></i>示範／資料不足（畫面偏灰）</li></ul>
-  <b>面板標籤</b><ul class="vh2"><li><em>A</em>官方數據</li><li><em>B</em>第三方／新聞</li><li><em>C</em>計算衍生</li><li><em>D</em>研究判讀</li><li><em>E</em>代理指標</li><li><em>G</em>過期</li><li><em>H</em>資料不足</li></ul><p>行情為收盤資料，每天 08:00、18:00 更新，非盤中即時。</p>`;
+  <b>面板標籤</b><ul class="vh2"><li><em>A</em>官方數據</li><li><em>B</em>第三方／新聞</li><li><em>C</em>計算衍生</li><li><em>D</em>研究判讀</li><li><em>E</em>代理指標</li><li><em>G</em>過期</li><li><em>H</em>資料不足</li></ul><p>行情為收盤資料，每天 08:00、18:00 更新，非盤中即時。</p><button type="button" class="hc-open btn">開啟資料健康中心</button>`;
   document.body.appendChild(p);const place=()=>{const r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right-p.offsetWidth))+'px'};
   const set=o=>{p.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o)place()};
   b.addEventListener('click',e=>{e.stopPropagation();set(!p.classList.contains('open'))});document.addEventListener('click',e=>{if(!e.target.closest('.vhelp-pop'))set(false)});
@@ -3600,7 +3610,9 @@ async function renderTwCycle(){const host=$('twCyc');if(!host)return;const D=tcD
   const rowOf=it=>{const ds=it[6]||D.d,arr=it[4],cut=tcCut(ds,arr,TC.win),hv=cut.map(x=>x[1]),cur=arr[arr.length-1],valid=cut.filter(x=>x[1]!=null),S=tcStats(hv,cur);return {it,cur,S,from:valid.length?valid[0][0]:null,to:valid.length?valid[valid.length-1][0]:null,ds,arr}};
   const R=inds.map(rowOf);TC.rows=R;
   const grp=g=>R.filter(r=>r.it[0]===g),bar=r=>{const p=r.S.pr;return `<button type="button" class="tcp" data-id="${r.it[1]}"><span class="tcp-n">${esc(r.it[2])}</span><span class="tcp-b">${p==null?'<i class="na-b"></i>':`<i style="left:${p}%"></i>`}</span><b>${p==null?'—':'PR '+p}</b><small>${r.cur==null?'—':fmtU(r.cur,r.it[3])}</small></button>`};
-  const val=`<div class="tcg"><h3>A 估值位階 <span class="dst h"><b>H</b>資料不足</span></h3><p class="tcg-n">大盤本益比、股價淨值比、殖利率：證交所大盤層級的歷史統計尚未自動串接；不以個股本益比平均代替，不參與評分。</p></div>`;
+  const VA=LIVE.val,vl=VA&&VA.rows&&VA.rows.length?VA.rows[VA.rows.length-1]:null,vh=k=>VA.rows.map(r=>r[k]),vS=k=>VA.rows.length>=250?tcStats(vh(k),vl[k]):{n:VA.rows.length};
+  const val=vl?`<div class="tcg"><h3>A 估值位階 <span class="dst c"><b>C</b>自行彙總</span></h3>${[['本益比','倍',1],['股價淨值比','倍',2],['現金殖利率','%',3],['盈餘殖利率','%',4]].map(([n2,u,k])=>{const S=vS(k);return `<div class="tcp" title="${esc(VA.method||'')}"><span class="tcp-n">${n2}</span><span class="tcp-b">${S.pr==null?'<i class="na-b"></i>':`<i style="left:${S.pr}%"></i>`}</span><b>${S.pr==null?'—':'PR '+S.pr}</b><small>${vl[k]==null?'—':vl[k].toFixed(2)+(u==='%'?'%':' 倍')}</small></div>`}).join('')}<p class="tcg-n">${vl[0].replace(/-/g,'/')}｜上市普通股市值加權（${vl[6]} 家，本益比計入 ${vl[5]} 家，排除虧損）｜歷史自 ${VA.range[0]} 起每日累積，${VA.rows.length} 日${VA.rows.length<250?'，未滿 250 日不計百分位':''}；與證交所月報方法可能不同</p></div>`
+   :`<div class="tcg"><h3>A 估值位階 <span class="dst h"><b>H</b>資料不足</span></h3><p class="tcg-n">大盤估值彙總檔尚未產生（每日排程累積）；不以個股本益比平均代替，不參與評分。</p></div>`;
   const seaHtml=tcSeason(D);
   host.innerHTML=`
   <div class="panel sheet tc-top"><div class="ph"><h2>台股市場綜合判讀</h2><span class="dst d"><b>D</b>研究判讀</span><span class="sig-asof">資料至 ${last.replace(/-/g,'/')}</span></div>
@@ -3703,6 +3715,36 @@ document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest
   if(tw){renderTwCycle().catch(e=>console.log(e));return}_rCyTW.apply(this,arguments)}}
 addEventListener('resize',()=>{clearTimeout(TC.t);TC.t=setTimeout(()=>{if(location.hash==='#cycle'&&MKT==='tw')tcChart(tcData())},220)});
 
+/* ---------- 資料健康中心（入口：選單列「?」與頁尾） ---------- */
+const HEALTH_DEF={flows:['三大法人／產業資金／集保','證交所 T86、櫃買中心、TDCC','每交易日 18:00',1],series:['FRED 美國總經日週月序列','FRED API','每日',3],snapshot:['固定應有序列快照','FRED、證交所、Eurostat','每日',1],
+  market:['行情、期貨、融資、COT、經濟日曆','證交所、期交所、CFTC、FRED','每交易日',1],longrun:['美國長期月資料','FRED','每日（月資料）',35],xasset:['跨資產日資料與流動性','FRED','每日',4],regions:['區域資金（TIC、台日印）','美國財政部、證交所、日本財務省、NSDL','每日（TIC 月資料）',7],
+  taiex_hist:['加權指數長期歷史','證交所 FMTQIK、MI_5MINS_HIST','每交易日',4],valuation:['台股大盤估值（自行彙總）','證交所 OpenAPI','每交易日',4],chips:['期貨籌碼歷史','期交所','每交易日',4],news:['新聞','RSS／官方公告','每 2 小時',1]};
+function hDays(d){if(!d)return null;const t=new Date(String(d).slice(0,10)+'T00:00:00+08:00');return isNaN(t)?null:Math.floor((Date.now()-t)/864e5)}
+function healthEval(o){const M=LIVE.mod,set=(k,dd,rows,extra)=>{const m=M[k]=M[k]||{file:`data/${k}.json`};m.dataDate=dd||null;m.rows=rows;Object.assign(m,extra||{});
+    const age=hDays(dd),lim=(HEALTH_DEF[k]||[])[3]||3;m.age=age;m.state=m.err?'失敗':dd==null?'日期無法解析':age>lim+2?'延遲':(m.hist==='不足'?'歷史不足':'正常')};
+  set('flows',o.f&&o.f.foreign&&o.f.foreign.dates&&o.f.foreign.dates[0],o.f&&o.f.foreign?o.f.foreign.dates.length:0,{gen:o.f&&o.f.generated_at,note:o.f&&o.f.foreign?o.f.foreign.scope:''});
+  {const ks=o.s&&o.s.series?Object.values(o.s.series):[];const last=ks.map(v=>v.range&&v.range[1]).filter(Boolean).sort().pop();set('series',last,ks.length,{gen:o.s&&o.s.generated_at,note:`${ks.filter(v=>v.stale).length} 序列沿用上次有效值`})}
+  set('snapshot',o.n&&o.n.generated_at,o.n&&o.n.items?o.n.items.length:0,{gen:o.n&&o.n.generated_at,note:o.n?`固定清單覆蓋 ${Math.round((o.n.coverage||0)*100)}%｜異常 ${(o.n.anomalies||[]).length}`:''});
+  set('market',o.mk&&o.mk.taiex&&o.mk.taiex.length?o.mk.taiex[o.mk.taiex.length-1][0]:null,o.mk&&o.mk.taiex?o.mk.taiex.length:0,{gen:o.mk&&o.mk.generated_at});
+  {const v=o.lr&&o.lr.series&&o.lr.series.CFNAIMA3;set('longrun',v&&v.obs&&v.obs.length?v.obs[v.obs.length-1][0]:null,o.lr&&o.lr.series?Object.keys(o.lr.series).length:0,{gen:o.lr&&o.lr.generated_at})}
+  {const v=o.xa&&o.xa.daily&&o.xa.daily.SP500;set('xasset',v&&v.obs&&v.obs.length?v.obs[v.obs.length-1][0]:null,o.xa&&o.xa.daily?Object.keys(o.xa.daily).length:0,{gen:o.xa&&o.xa.generated_at})}
+  set('regions',o.rg&&(o.rg.generated_at||'').slice(0,10),o.rg&&o.rg.regions?o.rg.regions.length:0,{gen:o.rg&&o.rg.generated_at,note:'TIC 為月資料，延遲約 6–7 週'});
+  set('taiex_hist',o.th&&o.th.range&&o.th.range[1],o.th?o.th.n:0,{gen:o.th&&o.th.generated_at,hist:o.th&&o.th.n>5000?'完整':'不足',note:o.th&&o.th.range?`${o.th.range[0]} 起`:'回補中'});
+  set('valuation',o.va&&o.va.range&&o.va.range[1],o.va?o.va.n:0,{gen:o.va&&o.va.generated_at,hist:o.va&&o.va.n>=250?'完整':'不足',note:o.va?`每日累積，${o.va.n} 日`:'尚未產生'});
+}
+async function healthChips(){try{const r=await fetch('data/chips/index.json',{cache:'no-cache'});const c=r.ok?await r.json():null,M=LIVE.mod.chips={file:'data/chips/index.json',http:r.status};if(!c){M.err=`HTTP ${r.status}`;M.state='失敗';return}
+  const cv=Object.values(c.coverage||{}),ld=Object.keys(c.latest||{}).sort().pop();M.dataDate=ld;M.rows=cv.length;M.gen=c.generated_at;M.age=hDays(ld);M.note=`${cv.filter(v=>v.complete).length}/${cv.length} 月依官方交易日曆驗證完整`;M.hist=cv.filter(v=>v.complete).length<cv.length*.8?'不足':'完整';M.state=M.age>6?'延遲':M.hist==='不足'?'歷史不足':'正常'}catch(e){}
+  try{const r=await fetch('data/news.json',{cache:'no-cache'});const n=r.ok?await r.json():null,M=LIVE.mod.news={file:'data/news.json',http:r.status};if(!n){M.err=`HTTP ${r.status}`;M.state='失敗';return}const g=n.generated_at||n.updated;M.dataDate=g;M.gen=g;M.rows=(n.items||[]).length;M.age=hDays(g);M.state=M.age>1?'延遲':'正常'}catch(e){}}
+async function openHC(){await healthChips();const M=LIVE.mod,ks=Object.keys(HEALTH_DEF),cnt=st=>ks.filter(k=>(M[k]||{}).state===st).length;let dr=$('hcDr');if(!dr){dr=document.createElement('div');dr.id='hcDr';dr.className='tc-drawer';document.body.appendChild(dr)}
+  const ico={正常:'●',延遲:'▲',失敗:'✕',歷史不足:'◐',日期無法解析:'?'};
+  dr.innerHTML=`<div class="tc-dr hc"><button type="button" class="tc-x" aria-label="關閉">✕</button><small>資料健康中心</small><h3>各模組獨立檢查</h3>
+   <div class="hc-k">${['正常','延遲','失敗','歷史不足'].map(s=>`<div class="hc-${s}"><b>${cnt(s)}</b><small>${ico[s]} ${s}</small></div>`).join('')}<div><b>${ks.length}</b><small>應有模組</small></div></div>
+   <p class="n">「正常」只代表檔案可讀、日期在預期更新頻率內，不代表數值已通過人工核對。來源等級（A–H）與健康狀態分開判定。</p>
+   ${ks.map(k=>{const m=M[k]||{},d=HEALTH_DEF[k];return `<div class="hc-r hc-${m.state||'未載入'}"><div class="hc-h"><b>${ico[m.state]||'○'} ${d[0]}</b><span>${m.state||'未載入'}</span></div>
+     <dl><dt>資料日期</dt><dd>${m.dataDate?String(m.dataDate).slice(0,10):'—'}${m.age!=null?`（${m.age} 天前）`:''}</dd><dt>最近擷取</dt><dd>${m.gen?String(m.gen).slice(0,16).replace('T',' '):'—'}</dd><dt>更新頻率</dt><dd>${d[2]}</dd><dt>筆數</dt><dd>${m.rows==null?'—':nf(m.rows)}</dd>${m.note?`<dt>備註</dt><dd>${esc(m.note)}</dd>`:''}${m.err?`<dt>錯誤</dt><dd class="dn">${esc(m.err)}</dd>`:''}<dt>來源</dt><dd>${d[1]}｜${m.file||''}</dd></dl></div>`}).join('')}
+   <p class="n">排程：每天 08:00、18:00 更新資料，新聞每 2 小時；回補工作未完成會自動接續。</p></div>`;dr.hidden=false}
+openHealth=openHC;/* 舊入口（資料更新按鈕）改開新的健康中心 */
+document.addEventListener('click',e=>{if(e.target.closest('.hc-open')){e.preventDefault();openHC();return}if(e.target.closest('#hcDr .tc-x')||e.target.id==='hcDr'){$('hcDr').hidden=true}});
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
