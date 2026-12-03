@@ -266,7 +266,7 @@ def bfi82u(dates):
             except Exception as e:
                 LOG.append(f'BFI82U {d} 失敗：{e}'); continue
         g = lambda *ks: next((rows[k] for k in rows if any(x in k for x in ks)), None)
-        f = g('外資及陸資'); fd = g('外資自營商'); t = g('投信'); dl = [v for k, v in rows.items() if k.startswith('自營商') and v is not None]
+        f = g('外資及陸資'); fd = next((v for k, v in rows.items() if k.startswith('外資自營商')), None); t = g('投信'); dl = [v for k, v in rows.items() if k.startswith('自營商') and v is not None]
         e = lambda v: None if v is None else round(v / 1e8, 2)
         out.append({'d': d, 'f': e(None if f is None else f + (fd or 0)), 't': e(t), 'd_': e(sum(dl) if dl else None), 'tot': e(g('合計'))})
     return {'rows': out, 'scope': '上市', 'unit': '億元', 'official': True,
