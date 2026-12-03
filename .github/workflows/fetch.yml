@@ -21,6 +21,10 @@ jobs:
       - run: python market.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - run: python cycles.py
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - run: python regions.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
