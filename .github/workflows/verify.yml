@@ -1,0 +1,17 @@
+name: verify-official
+# 官方數據抽樣核對：每次資料更新後可手動或由檢查機器人派送
+on: workflow_dispatch
+permissions: { contents: write }
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python verify.py
+      - run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/verify.json docs/DATA_VERIFY.md; git diff --cached --quiet || git commit -m "verify: official sampling $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
