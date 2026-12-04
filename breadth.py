@@ -1,0 +1,56 @@
+"""台股市場廣度（上市）：證交所 MI_INDEX「漲跌證券數合計」每日上漲／下跌／持平家數。
+每日增量，並向前回補歷史（BREADTH_MAX_NEW 天／輪，最早 2004-02）。缺值不補 0。輸出 data/breadth.json"""
+import json, os, re, time, datetime as dt
+from fetch import get, NOW
+OUT = 'data/breadth.json'; START = dt.date(2004, 2, 11)
+MAX_NEW = int(os.environ.get('BREADTH_MAX_NEW', '60'))
+
+def load():
+    try: return json.load(open(OUT, encoding='utf-8'))
+    except Exception: return {'days': {}, 'tried': {}}
+
+def save(o):
+    d = o['days']; ks = sorted(d)
+    o.update({'source': 'TWSE MI_INDEX 漲跌證券數合計（股票）', 'url': 'https://www.twse.com.tw/zh/trading/historical/mi-index.html',
+              'unit': '家', 'scope': '上市股票', 'range': [ks[0], ks[-1]] if ks else None, 'n': len(ks),
+              'generated_at': NOW.isoformat(timespec='seconds'),
+              'note': '每日上漲、下跌、持平家數（括號內漲跌停不另計）；休市日不列；缺值不補 0'})
+    tmp = OUT + '.tmp'; json.dump(o, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); os.replace(tmp, OUT)
+
+def n0(s):
+    m = re.match(r'\s*([\d,]+)', str(s)); return int(m.group(1).replace(',', '')) if m else None
+
+def day(d):
+    j = json.loads(get(f'https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={d:%Y%m%d}&type=MS&response=json', timeout=25))
+    if j.get('stat') != 'OK': return 'closed'
+    for t in j.get('tables') or []:
+        if '漲跌證券數' in (t.get('title') or ''):
+            f = t.get('fields') or []; ci = next((i for i, x in enumerate(f) if '股票' in x), 2)
+            rows = {r[0].strip(): r for r in t['data']}
+            g = lambda k: next((n0(r[ci]) for kk, r in rows.items() if kk.startswith(k)), None)
+            up, dn, fl = g('上漲'), g('下跌'), g('持平')
+            if up is None or dn is None: return None
+            return [up, dn, fl]
+    return 'closed'
+
+def main():
+    o = load(); D = o['days']; T = o.setdefault('tried', {}); today = NOW.date(); new = 0
+    def go(d):
+        nonlocal new
+        k = d.isoformat()
+        if k in D or (T.get(k) == 'closed' and d < today - dt.timedelta(days=3)) or d.weekday() >= 5: return
+        try: r = day(d)
+        except Exception as e: print('fail', k, e); time.sleep(2); return
+        new += 1
+        if r == 'closed' or r is None: T[k] = 'closed' if r == 'closed' else 'empty'
+        else: D[k] = r
+        if new % 40 == 0: save(o)
+        time.sleep(0.5)
+    for i in range(10):  # 最近 10 天增量
+        go(today - dt.timedelta(days=i))
+    d = min([dt.date.fromisoformat(k) for k in D] or [today]) - dt.timedelta(days=1)
+    while new < MAX_NEW and d >= START:  # 向前回補
+        go(d); d -= dt.timedelta(days=1)
+    save(o); print('breadth days', len(D), 'new requests', new, 'range', o['range'])
+
+if __name__ == '__main__': main()

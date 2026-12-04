@@ -1,0 +1,31 @@
+name: breadth-backfill
+# 市場廣度歷史回補（2004 起）：每輪最多 100 分鐘；未補完會自動派送下一輪（最多 round 10），全部完整即停止
+on:
+  workflow_dispatch:
+    inputs:
+      days: { description: "每輪最多請求天數", default: "3000" }
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  breadth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 100m python breadth.py || true
+        env: { BREADTH_MAX_NEW: "${{ inputs.days }}" }
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data; git diff --cached --quiet || git commit -m "breadth: backfill round ${{ inputs.round }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未補完則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          LEFT=$(python -c "import json;d=json.load(open('data/breadth.json'));print(0 if d['range'][0]<='2004-02-12' else 1)" 2>/dev/null || echo 1)
+          R=${{ inputs.round }}
+          echo "尚未回補到 2004：$LEFT，本輪 $R"
+          if [ "$LEFT" -gt 0 ] && [ "$R" -lt 8 ]; then gh workflow run breadth.yml -R ${{ github.repository }} -f days=${{ inputs.days }} -f round=$((R+1)); fi

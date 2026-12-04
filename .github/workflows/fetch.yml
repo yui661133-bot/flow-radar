@@ -37,6 +37,9 @@ jobs:
       - run: python taiex_hist.py
         continue-on-error: true
         env: { TAIEX_MAX_NEW: "6" }
+      - run: timeout 8m python breadth.py
+        continue-on-error: true
+        env: { BREADTH_MAX_NEW: "120" }
       - name: commit snapshot (history is append-only)
         run: |
           git config user.name "flow-radar-bot"
