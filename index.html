@@ -1239,6 +1239,11 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .trb{min-width:0;flex:1}.trm{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:#a9a6bd;margin-bottom:3px}.trm time{color:#e9e6f2;font-variant-numeric:tabular-nums}
 .trm em{font-style:normal;color:#ffb3c9;border:1px solid rgba(255,143,177,.35);border-radius:99px;padding:0 6px}
 .trb a{color:#f1eefb;text-decoration:none;font-size:14px;line-height:1.5}.trb a:hover{text-decoration:underline}.trb p{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:#b9b6cc}
+.lang-t{margin-left:8px}.lang-t button{min-height:28px;padding:0 10px;font-size:12px}.tr-o{display:block;margin-top:2px;font-size:11.5px;color:#8f8ca6;line-height:1.4}
+.mc-bt{margin-top:16px}.mc-bt h3{font-size:15px;margin:0 0 4px}.mc-cur td{background:rgba(243,211,140,.1)}
+.mc-yr{display:flex;align-items:flex-end;gap:6px;height:150px;margin:14px 0 6px;padding-top:18px}.mc-yr div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;min-width:0}
+.mc-yr i{display:block;width:70%;background:linear-gradient(180deg,#c8b2fd,rgba(200,178,253,.25));border-radius:4px 4px 0 0}.mc-yr .cur i{background:linear-gradient(180deg,#ff8fb1,rgba(255,143,177,.3))}
+.mc-yr small{font-size:10.5px;color:#a9a6bd;margin-top:3px}.mc-yr b{position:absolute;top:-2px;font-size:10.5px;font-weight:600;color:#e9e6f2}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 </style>
 
@@ -1503,7 +1508,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 </script>
 <script>
 {
-const SITE_VERSION='v31';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v32';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2781,8 +2786,8 @@ const SER_INFO={
 /* 各模組獨立載入與驗證：HTTP 狀態、JSON 解析、必要欄位、資料日期；不以單一旗標代表全站正常 */
 LIVE.mod={};
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp]=res.map(x=>x[0]);LIVE.br=br;LIVE.tr=trp;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc]=res.map(x=>x[0]);LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -2889,7 +2894,7 @@ function renderTl(){const all=[...TR.tl.filter(x=>x[1]!=='美國期中選舉'),.
 let NWF='全部',NWQ='',NWN=25,NWC='全部';
 const NW_TAGS=['全部','系統','結構','台股','產業','總經','政策','公司公告','正式政策'];
 function relT(iso){const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'}
-async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}renderNews()}
+async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}trApply();renderNews()}
 function renderNewsMini(){const el=$('newsMini'),N=LIVE.news;if(!el)return;if(!N){noLive(el,'最新新聞');return}
   el.innerHTML=`<div class="ph"><h2>最新新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><a class="btn nm-all" href="#news">看全部新聞 →</a></div><ul class="nm">${N.items.slice(0,6).map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:thumbFallback(x,'nm-ph')}<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${relT(x.time)}・${esc(x.src)}${x.k!=='一般'?`・<b class="${x.k==='系統'?'sys':'str'}">${x.k}性</b>`:''}</span></div></li>`).join('')}</ul>`}
 function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;const N=LIVE.news;
@@ -3798,11 +3803,15 @@ function mcItems(cy){const out=[];const add=(k,name,val,unit,S,dir,date,src,why)
     {const a=o('BAA10Y'),v=mcLast(a);add('spread','風險溢酬：Baa 公司債利差',v&&v[1],'pp',v?mcPR(a.map(x=>x[1]),v[1]):{},-1,v&&v[0],'FRED')}
     {const a=o('CFNAIMA3'),v=mcLast(a);add('econ','經濟動能：CFNAI 三個月均值',v&&v[1],'',v?mcPR(a.map(x=>x[1]),v[1]):{},1,v&&v[0],'FRED')}}
   else{const D=tcData();
-    {const VA=LIVE.val,v=VA&&VA.rows&&VA.rows.length?mcLast(VA.rows):null;if(v&&VA.rows.length>=250)add('val','估值：大盤本益比',v[1],'倍',mcPR(VA.rows.map(r=>r[1]),v[1]),1,v[0],'證交所（自行彙總）');else out.push({k:'val',name:'估值：大盤本益比',na:true,why:v?`每日累積中（${VA.rows.length}／250 日）`:'尚未產生'})}
+    {const VA=LIVE.val,v=VA&&VA.rows&&VA.rows.length?mcLast(VA.rows):null;if(v&&VA.rows.length>=250)add('val','估值：大盤本益比',v[1],'倍',mcPR(VA.rows.map(r=>r[1]),v[1]),1,v[0],'證交所（自行彙總）');else{const p=twM('pe_med',1),pv=mcLast(p);if(p.length>=36)add('val','估值：上市個股本益比中位數（月底）',pv[1],'倍',mcPR(p.map(x=>x[1]),pv[1]),1,pv[0],'證交所 BWIBBU（月底）');else out.push({k:'val',name:'估值：上市本益比',na:true,why:p.length?`本益比月資料回補中（${p.length} 個月）`:'本益比歷史回補中'})}}
     if(D){const n=D.n-1,r=D.c.map((x,i)=>i>=250?(x/D.c[i-250]-1)*100:null);add('perf','近期表現：加權指數 250 日報酬',r[n],'%',mcPR(r,r[n]),1,D.d[n],'證交所');
       add('pos','價格位階：240 日年線乖離',D.dev[240][n],'%',mcPR(D.dev[240],D.dev[240][n]),1,D.d[n],'證交所')}
     {const H=tcChipsHist(),v=mcLast(H.mtx.filter(x=>x!=null));const ds=H.ds.filter((d,i)=>H.mtx[i]!=null);add('mood','投資人情緒：小台非法人淨部位代理（偏多＝樂觀）',v,'%',v!=null?mcPR(H.mtx,v):{},1,mcLast(ds),'期交所（約 3 年）')}
-    out.push({k:'lev',name:'槓桿：融資餘額',na:true,why:'融資歷史尚未累積'});out.push({k:'econ',name:'經濟動能：景氣對策信號',na:true,why:'國發會資料尚未串接'});out.push({k:'credit',name:'信貸條件',na:true,why:'台灣信貸條件指標尚未串接'})}
+    {const m=twM('margin',1),r=m.map((x,i)=>i>=12&&m[i-12][1]?[x[0],(x[1]/m[i-12][1]-1)*100]:null).filter(Boolean),v=mcLast(r);
+      if(r.length>=36)add('lev','槓桿：上市融資餘額 12 個月變化',v[1],'%',mcPR(r.map(x=>x[1]),v[1]),1,v[0],'證交所 MI_MARGN（月底）');else out.push({k:'lev',name:'槓桿：上市融資餘額 12 個月變化',na:true,why:m.length?`融資月資料回補中（${m.length} 個月）`:'融資歷史回補中'})}
+    {const a=ndcS('景氣對策信號綜合分數'),v=mcLast(a);if(a.length>=36)add('econ','經濟動能：景氣對策信號分數',v[1],'分',mcPR(a.map(x=>x[1]),v[1]),1,v[0],'國發會');else out.push({k:'econ',name:'經濟動能：景氣對策信號分數',na:true,why:'國發會資料讀取中'})}
+    {const a=ndcS('全體金融機構放款與投資'),r=a.map((x,i)=>i>=12&&a[i-12][1]?[x[0],(x[1]/a[i-12][1]-1)*100]:null).filter(Boolean),v=mcLast(r);
+      if(r.length>=36)add('credit','信貸條件：金融機構放款與投資年增率',v[1],'%',mcPR(r.map(x=>x[1]),v[1]),1,v[0],'國發會（中央銀行）');else out.push({k:'credit',name:'信貸條件：放款與投資年增率',na:true,why:'國發會資料讀取中'})}}
   return out}
 function mcPendulum(items){const ok=items.filter(x=>!x.na),avg=ok.length>=4?ok.reduce((a,x)=>a+x.score,0)/ok.length:null;
   const W=520,H=230,cx=W/2,cy0=24,R=170,ang=avg==null?0:avg*55,rad=ang*Math.PI/180,bx=cx+R*Math.sin(rad),by=cy0+R*Math.cos(rad);
@@ -3830,11 +3839,12 @@ async function renderMcCyc(){const host=$('mcCyc');if(!host)return;const cy=awai
    <p class="n">馬克斯在《掌握市場週期》把市場心理比喻成鐘擺：大部分時間不在中間，而是在恐懼與貪婪之間擺盪；越靠近極端，未來報酬與風險越不對稱。這裡把他的「市場溫度」清單對應到可驗證的數據，每項以自身歷史百分位判斷偏向，不加權。</p>
    <div class="mc-pg"><div>${P.svg}<p class="mc-pl"><b>${P.lab}</b>${P.avg==null?'':`（${P.ok} 項平均 ${f(P.avg*100,0)}）`}</p><p class="n">${P.ok<4?'有效項目少於 4 項，不判讀擺向。':'擺向＝各項偏向的簡單平均，只描述位置，不是賣出訊號或報酬預測。'}</p></div>
    <div class="tscroll"><table class="cht mc-t"><thead><tr><th>馬克斯清單 → 對應數據</th><th>目前</th><th>歷史位置</th><th>偏向</th><th>日期・來源・樣本</th></tr></thead><tbody>${items.map(iRow).join('')}</tbody></table></div></div>
+   ${mcBtHtml()}
    <details class="tc-rule"><summary>馬克斯怎麼用鐘擺（研究筆記）</summary><p>他強調的不是預測高點，而是「知道我們現在在哪裡」：當多數指標同時偏向貪婪（估值高、信貸寬鬆、利差窄、波動低、近期報酬亮眼），應提高謹慎、降低風險部位；偏向恐懼時則反之。他也提醒時機無法精準掌握，鐘擺可能在極端停留很久。</p></details></div>
-  <div class="panel sheet"><div class="ph"><h2>巴菲特指標（股市總市值 ÷ GDP）</h2><span class="dst ${bl&&MKT==='us'?'a':'h'}"><b>${bl&&MKT==='us'?'A':'H'}</b>${bl&&MKT==='us'?'官方數據計算':'資料不足'}</span></div>
+  <div class="panel sheet"><div class="ph"><h2>巴菲特指標（股市總市值 ÷ GDP）</h2><span class="dst ${(bl&&MKT==='us')||MKT==='tw'?'a':'h'}"><b>${(bl&&MKT==='us')||MKT==='tw'?'A':'H'}</b>${(bl&&MKT==='us')||MKT==='tw'?'官方數據':'資料不足'}</span></div>
    ${MKT==='us'&&bl?`<div class="mc-bf"><div class="fcc"><small>美國巴菲特指標</small><b>${bl[1].toFixed(0)}%</b><em>${bl[0].slice(0,7)}（季資料）</em></div><div class="fcc"><small>歷史百分位（${B[0][0].slice(0,4)} 起，${nf(bS.n)} 季）</small><b>PR ${bS.pr}</b><em>中位數 ${bS.med.toFixed(0)}%・平均 ${bS.mean.toFixed(0)}%</em></div><div class="fcc"><small>Z 分數</small><b>${bS.z==null?'—':bS.z.toFixed(2)}</b><em>（目前 − 平均）÷ 標準差</em></div></div>
      <div class="mc-big">${mcSpark(B,sp,120)}</div><p class="n">${esc((cy.notes||{}).buffett||'')}｜藍色區塊為 NBER 衰退期｜巴菲特指標偏高代表股價相對經濟規模昂貴，但可以長時間維持高檔，不能單獨作為進出場時點。</p>`
-   :`<div class="insuf"><b>${MKT==='tw'?'台股：資料不足':'資料不足'}</b>${MKT==='tw'?'台股版需要「上市總市值」歷史與主計總處名目 GDP。總市值目前從今天起每日累積（大盤估值檔），GDP 尚未串接；歷史足夠後再計算，不以估算值代替。美股版請切到美股查看。':'cycles.json 尚未產生（每日排程更新）。'}</div>`}</div>
+   :MKT==='tw'?bfTW():`<div class="insuf"><b>${MKT==='tw'?'台股：資料不足':'資料不足'}</b>${MKT==='tw'?'台股版需要「上市總市值」歷史與主計總處名目 GDP。總市值目前從今天起每日累積（大盤估值檔），GDP 尚未串接；歷史足夠後再計算，不以估算值代替。美股版請切到美股查看。':'cycles.json 尚未產生（每日排程更新）。'}</div>`}</div>
   <div class="panel sheet"><div class="ph"><h2>景氣循環理論 × 真實資料</h2><span class="dst c"><b>C</b>計算衍生</span></div>
    <p class="n">不同學派觀察不同長度的循環；同一時間可能處在不同循環的不同階段，所以不合併成單一結論。資料為美國（FRED），台灣對應資料串接後再補。</p>
    ${NB?`<div class="mc-nb"><div class="fcc"><small>收縮（衰退）月數占比</small><b>${NB.share_all}%</b><em>${NB.range[0].slice(0,4)}–${NB.range[1].slice(0,4)} 全期</em></div><div class="fcc"><small>1945 年後</small><b>${NB.share_post1945}%</b><em>收縮平均 ${NB.avg_con_post1945} 個月・擴張平均 ${NB.avg_exp_post1945} 個月</em></div><div class="fcc"><small>目前</small><b>${(mcLast(NB.spans)||{}).phase||'—'}</b><em>自 ${(mcLast(NB.spans)||{}).start||'—'} 起 ${(mcLast(NB.spans)||{}).months||'—'} 個月</em></div></div>
@@ -3976,7 +3986,8 @@ function frPrevWd(iso){let d=new Date(Date.parse(iso)-864e5);while(d.getUTCDay()
 function frUsSession(){const n=new Date(Date.now()-5*3600e3);let d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()));const wd=d.getUTCDay();
   if(!(wd>=1&&wd<=5&&n.getUTCHours()>=16)){do{d=new Date(d-864e5)}while(d.getUTCDay()===0||d.getUTCDay()===6)}return d.toISOString().slice(0,10)}
 /* 狀態：ok 綠＝最新｜lag 黃＝每日指標停在前一期｜warn 紅＝落後異常｜na 灰＝尚未找到資料（人工整理／無資料源／讀取失敗） */
-function frEval(t){const k=Object.keys(FS).find(x=>t.startsWith(x));if(!k)return null;const [f,g,why]=FS[k];
+const FS_TW={'巴菲特指標':['m',()=>{const m=LIVE.twh&&LIVE.twh.fsc_t24;if(!m||!m.length)return null;const y=m.map(r=>String(r['年月'])).sort().pop();return y.slice(0,4)+'-'+y.slice(4,6)},'金管會證期局 t24 月資料（官方約延遲 1 個月以上）'],'市場鐘擺':['m','ndc']};
+function frEval(t){const k=Object.keys(FS).find(x=>t.startsWith(x));if(!k)return null;const [f,g,why]=(MKT==='tw'&&FS_TW[k])||FS[k];
   if(f==='man')return {st:'na',txt:'人工',why:why||'非自動資料源'};if(f==='h')return {st:'na',txt:'無資料',why};
   const get=typeof g==='function'?g:FG[g],d=get?get():null;if(!d)return {st:'na',txt:'無資料',why:'資料檔讀取失敗或尚未產生，請看資料健康中心'};
   const dd=frISO(d);
@@ -4047,18 +4058,59 @@ function renderTrFeed(){const sec=document.querySelector('[data-view=trump]');if
   const it=T.items.filter(x=>TRF==='all'||(TRF==='hi'?x.hi:x.kind===TRF)).slice(0,60);
   const fmtT=x=>{const d=x.time.slice(5,10).replace('-','/');return x.date_only?d:d+' '+x.time.slice(11,16)};
   let lastDay='';
-  box.innerHTML=`<div class="ph"><h2>川普動態時間軸</h2><span class="dst a"><b>A</b>官方＋存檔</span></div>
-   <p class="n">依時間新到舊｜貼文 ${T.count.post}・白宮 ${T.count.wh}・總統文件 ${T.count.eo}・新聞 ${T.count.news}｜台北時間｜原文英文｜貼文來自公開存檔 trumpstruth.org（非官方 API）</p>
+  box.innerHTML=`<div class="ph"><h2>川普動態時間軸</h2><span class="dst a"><b>A</b>官方＋存檔</span>${langBtn()}</div>
+   <p class="n">依時間新到舊｜貼文 ${T.count.post}・白宮 ${T.count.wh}・總統文件 ${T.count.eo}・新聞 ${T.count.news}｜台北時間｜中文為機器翻譯（Google 翻譯），僅供參考，可切換原文｜貼文來自公開存檔 trumpstruth.org（非官方 API）</p>
    <div class="seg2 trf" id="trFil">${[['all','全部'],['hi','重要'],['post','貼文'],['wh','白宮'],['eo','行政命令'],['news','新聞']].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${TRF===k}">${n}</button>`).join('')}</div>
    <ol class="trfeed">${it.map(x=>{const day=x.time.slice(0,10),h=day!==lastDay?`<li class="trd">${day.replace(/-/g,'/')}</li>`:'';lastDay=day;
      return h+`<li class="tri k-${x.kind}${x.hi?' hi':''}"><span class="trk">${K[x.kind][0]}</span><div class="trb"><div class="trm"><time>${fmtT(x)}</time><span>${esc(x.src)}</span>${x.tags.map(g=>`<em>${esc(g)}</em>`).join('')}</div>
-      <a href="${esc(x.url||'#')}" target="_blank" rel="noopener">${esc(x.t||x.x.slice(0,120))}</a>${x.x&&x.kind==='post'&&x.x!==x.t?`<p>${esc(x.x)}</p>`:x.x&&x.kind==='eo'?`<p>${esc(x.x)}</p>`:''}</div></li>`}).join('')||'<li class="insuf">此分類目前沒有項目</li>'}</ol>`;
+      ${(()=>{const zh=LANG!=='en',T=zh&&x.tz?x.tz:(x.t||x.x.slice(0,120)),X=zh&&x.xz?x.xz:x.x;return `<a href="${esc(x.url||'#')}" target="_blank" rel="noopener">${esc(T)}</a>${zh&&x.tz?`<small class="tr-o">${esc(x.t)}</small>`:''}${X&&(x.kind==='post'||x.kind==='eo')&&X!==T?`<p>${esc(X)}</p>`:''}`})()}</div></li>`}).join('')||'<li class="insuf">此分類目前沒有項目</li>'}</ol>`;
   box.querySelector('#trFil').onclick=e=>{const b=e.target.closest('button');if(b){TRF=b.dataset.f;renderTrFeed()}};
   /* 關鍵字熱度改用川普相關項目（30 天） */
   const kw=$('trKw');if(kw){const c={};T.items.forEach(x=>x.tags.forEach(g=>c[g]=(c[g]||0)+1));const arr=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=Math.max(1,...arr.map(x=>x[1]));
     kw.innerHTML=arr.map(([k,v])=>`<div class="kw"><span>${esc(k)}</span><span class="meter"><i style="left:0;width:${v/mx*100}%;background:linear-gradient(90deg,#c8b2fd,#ff8fb1)"></i></span><b>${v}</b></div>`).join('');
     const h=kw.closest('.panel').querySelector('.ph h2');if(h)h.textContent='川普議題熱度';const n=kw.closest('.panel').querySelector('p.n');if(n)n.textContent=`近 30 日川普貼文、白宮、總統文件與相關新聞共 ${T.items.length} 則的議題標籤次數（關鍵字比對）`}}
 {const _rT2=renderTrump;renderTrump=function(){_rT2();try{renderTrFeed()}catch(e){console.log(e)}}}
+/* ========== 英文新聞機器翻譯：預設顯示中文，可切回原文 ========== */
+var LANG;LANG=LANG||'zh';try{if(localStorage.getItem('flowradar_lang')==='en')LANG='en'}catch(e){}
+function trApply(){const N=LIVE.news;if(!N||!N.items)return;const sw=x=>{if(!x||!x.tz)return;if(x.t_en==null)x.t_en=x.t;x.t=LANG!=='en'?x.tz:x.t_en};N.items.forEach(x=>{sw(x);(x.rel||[]).forEach(sw)})}
+function langBtn(){return `<span class="seg2 lang-t" role="group" aria-label="新聞語言"><button type="button" data-l="zh" aria-pressed="${LANG!=='en'}">中文</button><button type="button" data-l="en" aria-pressed="${LANG==='en'}">原文</button></span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.lang-t button');if(!b||b.dataset.l===LANG)return;LANG=b.dataset.l;try{localStorage.setItem('flowradar_lang',LANG)}catch(_){}
+  trApply();try{renderNews()}catch(_){}try{renderTrFeed()}catch(_){}});
+{const _rN=renderNews;renderNews=function(){_rN.apply(this,arguments);const el=$('newsPanel'),ph=el&&el.querySelector('.ph');if(ph&&!ph.querySelector('.lang-t'))ph.insertAdjacentHTML('beforeend',langBtn());
+  const n=el&&el.querySelector('p.n');const k=LIVE.news&&LIVE.news.items?LIVE.news.items.filter(x=>x.tz).length:0;if(n&&k&&!n.querySelector('.tr-n'))n.insertAdjacentHTML('beforeend',`｜<span class="tr-n">英文標題 ${k} 則為機器翻譯（Google 翻譯），可切換原文</span>`)}}
+/* ===== 台股月資料（融資、本益比中位數、國發會）與鐘擺回測 ===== */
+function twM(k,i){const d=LIVE.twh&&LIVE.twh[k];if(!d)return [];return Object.keys(d).sort().map(m=>[m,d[m][i]]).filter(x=>x[1]!=null)}
+function ndcS(name){const S=LIVE.ndc&&LIVE.ndc.series;if(!S)return [];const k=S[name]?name:Object.keys(S).find(x=>x.startsWith(name));if(!k)return [];const o=S[k];
+  const arr=Array.isArray(o)?o:Object.entries(o);return arr.filter(x=>typeof x[1]==='number').sort((a,b)=>a[0]<b[0]?-1:1)}
+/* 每月以「當時以前」的資料算各項百分位（最少 36 期），平均成鐘擺分數；再看之後 12 個月加權指數報酬與最大回檔 */
+function mcBacktestTW(){const D=tcData();if(!D)return null;const me={};D.d.forEach((d,i)=>me[d.slice(0,7)]=i);const ms=Object.keys(me).sort();
+  const close=m=>D.c[me[m]];const ser={};
+  ms.forEach((m,j)=>{if(j>=12)(ser.perf=ser.perf||{})[m]=(close(m)/close(ms[j-12])-1)*100;const i=me[m];if(D.dev[240][i]!=null)(ser.pos=ser.pos||{})[m]=D.dev[240][i]});
+  const toMap=a=>Object.fromEntries(a);const mg=twM('margin',1);ser.lev=toMap(mg.map((x,i)=>i>=12?[x[0],(x[1]/mg[i-12][1]-1)*100]:null).filter(Boolean));
+  ser.val=toMap(twM('pe_med',1));ser.econ=toMap(ndcS('景氣對策信號綜合分數'));const ln=ndcS('全體金融機構放款與投資');ser.credit=toMap(ln.map((x,i)=>i>=12?[x[0],(x[1]/ln[i-12][1]-1)*100]:null).filter(Boolean));
+  const keys=Object.keys(ser),hist={};keys.forEach(k=>hist[k]=[]);const rows=[];
+  ms.forEach((m,j)=>{const sc=[];keys.forEach(k=>{const v=ser[k][m];if(v==null)return;hist[k].push(v);if(hist[k].length>=36){const h=hist[k];sc.push((h.filter(x=>x<=v).length/h.length*100-50)/50)}});
+    if(sc.length<4)return;const s=sc.reduce((a,b)=>a+b,0)/sc.length;let f=null,dd=null;
+    if(j+12<ms.length){f=(close(ms[j+12])/close(m)-1)*100;const i0=me[m],i1=me[ms[j+12]];let pk=D.c[i0],mx=0;for(let i=i0;i<=i1;i++){pk=Math.max(pk,D.c[i]);mx=Math.min(mx,D.c[i]/pk-1)}dd=mx*100}
+    rows.push({m,s,n:sc.length,f,dd})});
+  if(rows.length<24)return null;const B=[['偏向恐懼',-9,-.35],['略偏謹慎',-.35,-.12],['接近中間',-.12,.12],['略偏樂觀',.12,.35],['偏向貪婪',.35,9]];
+  const bk=B.map(([n,lo,hi])=>{const r=rows.filter(x=>x.s>lo&&x.s<=hi&&x.f!=null);const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+    return {n,cnt:r.length,f:avg(r.map(x=>x.f)),win:r.length?r.filter(x=>x.f>0).length/r.length*100:null,dd:avg(r.map(x=>x.dd)),worst:r.length?Math.min(...r.map(x=>x.f)):null}});
+  const cur=rows[rows.length-1],cb=B.find(([,lo,hi])=>cur.s>lo&&cur.s<=hi);return {rows,bk,cur,cb:cb&&cb[0],from:rows[0].m}}
+function mcBtHtml(){if(MKT!=='tw')return '';const R=mcBacktestTW();const f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
+  if(!R)return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月</h3><div class="insuf"><b>回補中</b>融資與本益比月資料回補完成後計算（需要至少 4 項、各 36 個月歷史）。</div></div>`;
+  return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月加權指數</h3><p class="n">${R.from} 起 ${R.rows.length} 個月；每月只用當時以前的資料算百分位（不偷看未來）；未含股利；國發會資料為修正後數值。目前位置：<b>${R.cb||'—'}</b>（${R.cur.m}，${R.cur.n} 項）</p>
+   <div class="tscroll"><table class="cht"><thead><tr><th>鐘擺位置</th><th class="num">月數</th><th class="num">平均報酬</th><th class="num">上漲機率</th><th class="num">平均最大回檔</th><th class="num">最差一次</th></tr></thead><tbody>
+   ${R.bk.map(b=>`<tr${b.n===R.cb?' class="mc-cur"':''}><td>${b.n}${b.n===R.cb?' ◀ 目前':''}</td><td class="num">${b.cnt}</td><td class="num ${b.f>=0?'up':'dn'}">${f(b.f)}%</td><td class="num">${b.win==null?'—':b.win.toFixed(0)+'%'}</td><td class="num dn">${f(b.dd)}%</td><td class="num dn">${f(b.worst)}%</td></tr>`).join('')}</tbody></table></div>
+   <p class="n">月份彼此重疊（12 個月視窗），有效獨立樣本遠少於月數；結果是歷史描述，不保證未來。</p></div>`}
+function bfTW(){const T=LIVE.twh||{},a=(T.fsc_t33||[]).map(r=>[String(r['年月']),+r['台灣比率%']]).filter(x=>x[1]>0).sort(),m=(T.fsc_t24||[]).map(r=>[String(r['年月']),+r['市值占GDP比率'],+r['本益比']]).filter(x=>x[1]>0).sort();
+  if(!a.length&&!m.length)return `<div class="insuf"><b>台股：讀取中</b>金管會證期局官方「市值占 GDP 比率」將於下次資料更新後顯示。</div>`;
+  const lm=m[m.length-1],la=a[a.length-1],all=a.map(x=>x[1]),pr=lm&&all.length?Math.round(all.filter(x=>x<=lm[1]).length/all.length*100):null;
+  return `<div class="mc-bf"><div class="fcc"><small>台灣上市市值 ÷ GDP（最新月）</small><b>${lm?lm[1].toFixed(0)+'%':'—'}</b><em>${lm?lm[0].slice(0,4)+'/'+lm[0].slice(4):''}・金管會證期局 t24</em></div>
+   <div class="fcc"><small>相對年資料（${a.length?a[0][0]+'–'+la[0]:''}）</small><b>${pr==null?'—':'PR '+pr}</b><em>${la?`${la[0]} 年底 ${la[1].toFixed(0)}%`:''}｜樣本僅 ${a.length} 年</em></div>
+   <div class="fcc"><small>上市本益比（官方月）</small><b>${lm&&lm[2]?lm[2].toFixed(1)+' 倍':'—'}</b><em>金管會證期局 t24</em></div></div>
+   <div class="mc-yr">${a.map(x=>`<div><i style="height:${(x[1]/Math.max(...all,lm?lm[1]:0)*100).toFixed(0)}%"></i><small>${x[0].slice(2)}</small><b>${x[1].toFixed(0)}</b></div>`).join('')}${lm?`<div class="cur"><i style="height:${(lm[1]/Math.max(...all,lm[1])*100).toFixed(0)}%"></i><small>${lm[0].slice(2,4)}/${lm[0].slice(4)}</small><b>${lm[1].toFixed(0)}</b></div>`:''}</div>
+   <p class="n">官方數據（金管會證期局「證券暨期貨市場重要指標」t33 年資料、t24 月資料）。台灣電子權值股占比高、海外營收大，比率長期高於多數國家，宜看自身歷史變化而非與美國直接比較；年資料只有 ${a.length} 期，百分位僅供參考。</p>`}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
