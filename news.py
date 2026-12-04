@@ -122,6 +122,16 @@ def main():
         tries += 1
         try: it['img'] = og_image(it['url'])
         except Exception: it['img'] = None
+    try:
+        import translate
+        for it in uniq[:200]:
+            z = translate.zh(it['t'], budget=150)
+            if z: it['tz'] = z
+            for r in it.get('rel') or []:
+                z2 = translate.zh(r.get('t', ''), budget=150)
+                if z2: r['tz'] = z2
+        translate.save(); log.append(f"翻譯：快取 {translate.STATS['hit']}、新增 {translate.STATS['new']}、失敗 {translate.STATS['fail']}")
+    except Exception as e: log.append(f'翻譯失敗：{e}')
     os.makedirs('data/news_archive', exist_ok=True)
     json.dump({'generated_at': NOW.isoformat(timespec='minutes'), 'items': uniq[:200], 'log': log,
                'note': '分類為關鍵字自動判斷，未經人工確認'}, open('data/news.json', 'w', encoding='utf-8'), ensure_ascii=False)

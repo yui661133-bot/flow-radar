@@ -90,6 +90,17 @@ def main():
     keep = {re.sub(r'\W+', '', (r['t'] or r['x']).lower())[:80]: r for r in old.get('items', []) if r['time'] >= (NOW - dt.timedelta(days=30)).isoformat()}
     for x in out: keep[re.sub(r'\W+', '', (x['t'] or x['x']).lower())[:80]] = x
     allx = sorted(keep.values(), key=lambda r: r['time'], reverse=True)[:300]
+    try:
+        import translate
+        for r in allx[:150]:
+            if not r.get('tz'):
+                z = translate.zh(r['t'], budget=200)
+                if z: r['tz'] = z
+            if r.get('x') and not r.get('xz') and r['kind'] in ('post', 'eo'):
+                z = translate.zh(r['x'], budget=200)
+                if z: r['xz'] = z
+        translate.save(); LOG.append(f"翻譯：快取 {translate.STATS['hit']}、新增 {translate.STATS['new']}、失敗 {translate.STATS['fail']}")
+    except Exception as e: LOG.append(f'翻譯失敗：{e}')
     cnt = {k: sum(1 for r in allx if r['kind'] == k) for k in ('post', 'wh', 'eo', 'news')}
     json.dump({'generated_at': NOW.isoformat(timespec='seconds'), 'items': allx, 'count': cnt, 'log': LOG,
                'sources': {'post': 'https://trumpstruth.org/', 'wh': 'https://www.whitehouse.gov/news/', 'eo': 'https://www.federalregister.gov/presidential-documents', 'news': 'https://news.google.com/'},
