@@ -9,6 +9,7 @@ def load():
     try: o = json.load(open(OUT, encoding='utf-8'))
     except Exception: o = {'days': {}, 'tried': {}}
     o.setdefault('days', {}); o.setdefault('tried', {})
+    if o.get('tried_v') != 2: o['tried'] = {}
     return o
 
 def merge_remote(o):
@@ -20,11 +21,13 @@ def merge_remote(o):
         if r.returncode == 0:
             rem = json.loads(r.stdout)
             for k, v in rem.get('days', {}).items(): o['days'].setdefault(k, v)
-            for k, v in rem.get('tried', {}).items(): o['tried'].setdefault(k, v)
+            if rem.get('tried_v') == 2:
+                for k, v in rem.get('tried', {}).items(): o['tried'].setdefault(k, v)
     except Exception as e: print('merge_remote', e)
 
 def save(o):
     d = o['days']; ks = sorted(d)
+    o['tried_v'] = 2
     o.update({'source': 'TWSE MI_INDEX 漲跌證券數合計（股票）', 'url': 'https://www.twse.com.tw/zh/trading/historical/mi-index.html',
               'unit': '家', 'scope': '上市股票', 'range': [ks[0], ks[-1]] if ks else None, 'n': len(ks),
               'generated_at': NOW.isoformat(timespec='seconds'),
@@ -33,6 +36,25 @@ def save(o):
 
 def n0(s):
     m = re.match(r'\s*([\d,]+)', str(s)); return int(m.group(1).replace(',', '')) if m else None
+
+def day_all(d):
+    """舊年份沒有「漲跌證券數合計」表：改用當日全部收盤行情逐檔數漲跌（一般股票：4 碼、非 0 開頭）"""
+    j = json.loads(get(f'https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={d:%Y%m%d}&type=ALLBUT0999&response=json', timeout=40))
+    if j.get('stat') != 'OK': return 'closed'
+    for t in j.get('tables') or []:
+        f = t.get('fields') or []
+        if '證券代號' in f and any('漲跌' in x and '+' in x for x in f):
+            ci, si = f.index('證券代號'), next(i for i, x in enumerate(f) if '漲跌' in x and '+' in x)
+            up = dn = fl = 0
+            for r in t.get('data') or []:
+                c = str(r[ci]).strip()
+                if not re.fullmatch(r'[1-9]\d{3}', c): continue
+                sg = re.sub(r'<[^>]+>', '', str(r[si])).strip()
+                if sg == '+': up += 1
+                elif sg == '-': dn += 1
+                else: fl += 1
+            return [up, dn, fl] if up + dn > 0 else None
+    return None
 
 def day(d):
     j = json.loads(get(f'https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={d:%Y%m%d}&type=MS&response=json', timeout=25))
@@ -45,6 +67,8 @@ def day(d):
             up, dn, fl = g('上漲'), g('下跌'), g('持平')
             if up is None or dn is None: return None
             return [up, dn, fl]
+    if any('大盤統計' in (t.get('title') or '') for t in j.get('tables') or []):
+        time.sleep(0.4); return day_all(d)
     return 'closed'
 
 def main():
