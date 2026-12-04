@@ -11,6 +11,18 @@ def load():
     try: return json.load(open(OUT, encoding='utf-8'))
     except Exception: return {}
 
+def merge_remote(o):
+    import subprocess
+    try:
+        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], timeout=60, check=False)
+        r = subprocess.run(['git', 'show', 'origin/main:' + OUT], capture_output=True, text=True, timeout=60)
+        if r.returncode == 0:
+            rem = json.loads(r.stdout)
+            for k in ('margin', 'pe_med'):
+                for kk, v in (rem.get(k) or {}).items(): o.setdefault(k, {}).setdefault(kk, v)
+                o[k + '_miss'] = sorted(set(o.get(k + '_miss', [])) | set(rem.get(k + '_miss', [])))
+    except Exception as e: LOG.append(f'merge {e}')
+
 def save(o):
     o['generated_at'] = NOW.isoformat(timespec='seconds'); o['log'] = LOG[-30:]
     for k in ('margin', 'pe_med'):
@@ -89,6 +101,6 @@ def main():
                 'fsc_t33': '金管會證期局 各國證券市場市值總額佔 GDP 比率表 t33（年）', 'fsc_t24': '金管會證期局 上市股票每股市值、本益比、週轉率之比較 t24（月）'}
     backfill(o, 'margin', margin_at, (2001, 1))
     backfill(o, 'pe_med', pe_at, (2005, 9))
-    save(o); print('requests', N, 'margin', len(o.get('margin', {})), 'pe', len(o.get('pe_med', {})), LOG[-5:])
+    merge_remote(o); save(o); print('requests', N, 'margin', len(o.get('margin', {})), 'pe', len(o.get('pe_med', {})), LOG[-5:])
 
 if __name__ == '__main__': main()
