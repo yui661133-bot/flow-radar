@@ -10,9 +10,11 @@ jobs:
           python - <<'PY'
           import json, datetime as dt, breadth
           from fetch import get
-          j=json.loads(get('https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=MS&response=json'))
-          print(j.get('stat'), [t.get('title') for t in j.get('tables',[])])
-          for t in j.get('tables',[]):
-              if '漲跌' in (t.get('title') or ''): print(t.get('fields'), t.get('data'))
-          for d in [dt.date(2026,12,3), dt.date(2008,9,15), dt.date(2004,3,1)]: print(d, breadth.day(d))
+          for q in ['date=20080915&type=MS','date=20080915&type=ALL','date=20150915&type=MS','date=20201203&type=MS']:
+              try:
+                  j=json.loads(get('https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?'+q+'&response=json'))
+                  print(q, j.get('stat'), list(j.keys())[:12], [t.get('title') for t in j.get('tables',[])][:12])
+                  for t in j.get('tables',[]):
+                      if '漲跌' in (t.get('title') or ''): print('  ', t.get('fields'), t.get('data'))
+              except Exception as e: print(q, 'ERR', e)
           PY
