@@ -1,11 +1,13 @@
 name: scheduler
-# 定時觸發（台北時間）：資料 08:00、18:00；新聞每 2 小時。
-# GitHub 排程會延遲數分鐘，故提早 10 分鐘排入。
+# 定時觸發（台北時間）。GitHub 排程常延遲或漏跑，所以：
+# 1) 資料排多個時段（收盤後 18:00–21:00、早上 06:00–08:00）；
+# 2) 每次觸發都檢查「最近一次資料擷取」時間，太舊就補跑，已是最新就略過，不會重複浪費。
 on:
   schedule:
-    - cron: "50 23 * * *"   # 台北 08:00 資料更新
-    - cron: "50 9 * * *"    # 台北 18:00 資料更新
-    - cron: "5 */2 * * *"   # 新聞每 2 小時
+    - cron: "50 9 * * *"     # 台北 17:50
+    - cron: "35 10,11,12 * * *"  # 台北 18:35、19:35、20:35 補跑
+    - cron: "50 21,22,23 * * *"  # 台北 05:50、06:50、07:50
+    - cron: "5 */2 * * *"    # 新聞每 2 小時（同時檢查資料是否過舊）
   workflow_dispatch:
 permissions:
   actions: write
@@ -18,9 +20,18 @@ jobs:
           CRON: ${{ github.event.schedule }}
         run: |
           R=${{ github.repository }}
-          if [ "$CRON" = "5 */2 * * *" ]; then
-            gh workflow run news.yml -R $R
+          gh workflow run news.yml -R $R
+          LAST=$(gh run list -R $R -w fetch.yml -L 1 --json createdAt -q '.[0].createdAt' || echo "")
+          NOW=$(date -u +%s); L=$( [ -n "$LAST" ] && date -u -d "$LAST" +%s || echo 0 )
+          AGE_H=$(( (NOW - L) / 3600 ))
+          # 台北今天 18:00（UTC 10:00）之後應有當日收盤資料
+          TODAY_CLOSE=$(date -u -d "$(TZ=Asia/Taipei date +%F) 10:00" +%s)
+          [ "$(TZ=Asia/Taipei date +%H)" -lt 18 ] && TODAY_CLOSE=$(( TODAY_CLOSE - 86400 ))
+          echo "last fetch $LAST age ${AGE_H}h, need after $(date -u -d @$TODAY_CLOSE)"
+          if [ "$CRON" != "5 */2 * * *" ] && [ "$L" -lt "$TODAY_CLOSE" ]; then
+            echo "資料時段且尚未擷取收盤後資料 → 執行"; gh workflow run fetch.yml -R $R
+          elif [ "$AGE_H" -ge 8 ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "距上次擷取 ${AGE_H} 小時（或手動）→ 執行"; gh workflow run fetch.yml -R $R
           else
-            gh workflow run fetch.yml -R $R
-            gh workflow run news.yml -R $R
+            echo "資料已是最新，略過"
           fi
