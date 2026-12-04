@@ -4,9 +4,9 @@ from email.utils import parsedate_to_datetime
 from fetch import get, NOW
 TZ = dt.timezone(dt.timedelta(hours=8)); LOG = []
 KEY = [('關稅', r'tariff|duty|duties|reciprocal|section 232|section 301'), ('中國', r'china|chinese|beijing|xi jinping'), ('台灣', r'taiwan'),
-       ('半導體', r'semiconductor|chip|tsmc|nvidia'), ('聯準會', r'federal reserve|\bfed\b|powell|interest rate'), ('貿易協議', r'trade deal|agreement|negotiat'),
+       ('半導體', r'semiconductor|chip|tsmc|nvidia'), ('聯準會', r'federal reserve|\bfed\b|powell|warsh|interest rate|rate (hike|cut)'), ('貿易協議', r'trade deal|agreement|negotiat'),
        ('能源', r'oil|energy|opec|drill'), ('制裁', r'sanction|export control|entity list'), ('股市', r'stock market|dow|nasdaq|s&p'),
-       ('地緣政治', r'russia|ukraine|iran|israel|nato|war'), ('移民', r'immigra|border|deport')]
+       ('地緣政治', r'russia|ukraine|iran|israel|nato|\bwar\b'), ('移民', r'immigra|border|deport')]
 HIGH = {'關稅', '中國', '台灣', '半導體', '聯準會', '制裁'}
 
 def tags(t):
@@ -36,19 +36,26 @@ def rss(url, kind, src, n=30):
     LOG.append(f'{src}：{len(out)} 則'); return out
 
 def fedreg():
-    q = ('https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest'
-         '&conditions[type][]=PRESDOCU&conditions[president][]=donald-trump'
-         '&fields[]=title&fields[]=publication_date&fields[]=signing_date&fields[]=html_url&fields[]=presidential_document_type&fields[]=executive_order_number&fields[]=abstract')
+    base = 'https://www.federalregister.gov/api/v1/documents.json?'
+    E = lambda q: urllib.parse.urlencode(q, safe='')
+    tries = [
+        [('per_page', 20), ('order', 'newest'), ('conditions[type][]', 'PRESDOCU'), ('conditions[president][]', 'donald-trump')],
+        [('per_page', 20), ('order', 'newest'), ('conditions[type][]', 'PRESDOCU')],
+        [('per_page', 20), ('order', 'newest'), ('conditions[presidential_document_type][]', 'executive_order')]]
     out = []
-    try:
-        for d in json.loads(get(q, timeout=25)).get('results', []):
-            ds = d.get('signing_date') or d.get('publication_date')
-            typ = {'executive_order': '行政命令', 'proclamation': '公告', 'memorandum': '備忘錄'}.get(d.get('presidential_document_type') or '', '總統文件')
+    for q in tries:
+        try:
+            res = json.loads(get(base + E(q), timeout=25)).get('results', [])
+        except Exception as e:
+            LOG.append(f'聯邦公報查詢失敗（{len(q)} 條件）：{e}'); continue
+        for d in res:
+            ds = d.get('signing_date') or d.get('publication_date') or ''
+            if ds < '2025-01-20': continue
+            typ = {'executive_order': '行政命令', 'proclamation': '公告', 'memorandum': '備忘錄', 'determination': '決定'}.get(d.get('presidential_document_type') or '', '總統文件')
             no = f" EO {d['executive_order_number']}" if d.get('executive_order_number') else ''
             out.append({'time': f'{ds}T12:00+08:00', 'date_only': True, 'kind': 'eo', 'src': f'聯邦公報・{typ}{no}', 't': d.get('title') or '', 'x': clean(d.get('abstract') or ''), 'url': d.get('html_url')})
-        LOG.append(f'聯邦公報：{len(out)} 則')
-    except Exception as e: LOG.append(f'聯邦公報失敗：{e}')
-    return out
+        if out: break
+    LOG.append(f'聯邦公報：{len(out)} 則'); return out
 
 def gnews(q, n=20):
     url = f'https://news.google.com/rss/search?q={urllib.parse.quote(q + " when:3d")}&hl=en-US&gl=US&ceid=US:en'
