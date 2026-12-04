@@ -1,0 +1,25 @@
+name: probe
+on: { workflow_dispatch: {} }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json, re
+          from fetch import get
+          def J(u):
+              try: return json.loads(get(u, timeout=30))
+              except Exception as e: return {'ERR': str(e)}
+          sw=get('https://openapi.twse.com.tw/v1/swagger.json')
+          for m in re.finditer(r'"(/[^"]+)":\s*\{\s*"get":\s*\{[^{]*?"summary":\s*"([^"]*)"', sw):
+              if re.search('市值|本益|融資|統計|概況|總表', m.group(2)): print('API', m.group(1), m.group(2))
+          j=J('https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=MS&response=json')
+          for t in j.get('tables',[]):
+              if t.get('title'): print('MS', t['title'], t.get('fields'), (t.get('data') or [])[:3])
+          j=J('https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?date=20080930&selectType=ALL&response=json'); print('BW', j.get('stat'), j.get('fields'), (j.get('data') or [])[:2], len(j.get('data') or []))
+          for d in ['20081231','20011231']:
+              j=J(f'https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date={d}&selectType=MS&response=json'); print('MG', d, j.get('stat'), [ (t.get('title'),t.get('fields'),(t.get('data') or [])[:3]) for t in j.get('tables',[])][:2])
+          PY
