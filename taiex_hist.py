@@ -49,15 +49,59 @@ def ohlc_get(y, m):
     for p in paths:
         try:
             j = jget(f'https://www.twse.com.tw/{p}?date={y}{m:02d}01&response=json', tries=1 if not OHLC_OK else 2)
+            if not ohlc_schema_ok(j):  # HTTP 200 但 stat 失敗或欄位不符：不得記為可用路徑
+                last = ValueError(f'{p} stat={j.get("stat")} fields={j.get("fields")}'); continue
             OHLC_OK = p
             return j
         except Exception as e:
             last = e; time.sleep(1)
     raise last
 
+def ohlc_schema_ok(j):
+    f = j.get('fields') or []
+    return j.get('stat') == 'OK' and all(any(k in x for x in f) for k in ('開盤', '最高', '最低', '收盤'))
+
+
+def ohlc_valid(r):
+    """r=[開,高,低,收,成交金額]：四價與金額皆有值，且 高≥max(開,收)、低≤min(開,收)"""
+    o, h, l, c, v = r
+    if None in (o, h, l, c) or v is None: return False
+    return h >= max(o, c) - 1e-6 and l <= min(o, c) + 1e-6
+
+
+def assess(key, rows, src_dates, ohlc, err, recent=False, prev=None):
+    """以獨立來源聯集當分母：FMTQIK 日期、MI_5MINS_HIST 日期、市場廣度（MI_INDEX）日期。
+    回傳月份完整度紀錄。任一來源有、本檔沒有的交易日都算缺漏。"""
+    prev = prev or {}
+    expect = set().union(*src_dates.values()) if src_dates else set()
+    have = {d for d in rows if d.startswith(key)}
+    close_ok = {d for d in have if rows[d][3] is not None}
+    full_ok = {d for d in have if ohlc_valid(rows[d])}
+    missing = sorted(expect - close_ok)
+    td = len(expect) or None
+    bad_ohlc = sorted(d for d in close_ok if ohlc and d not in full_ok)
+    disagree = {k: sorted(expect - v) for k, v in src_dates.items() if expect - v}
+    tries = prev.get('ohlc_tries', 0) + (1 if ohlc and bad_ohlc else 0)
+    ok_close = bool(td) and not missing and not any('FMTQIK' in e for e in err)
+    ok_ohlc = (not ohlc) or not bad_ohlc
+    return {'td': td, 'cal_src': sorted(src_dates), 'have': len(have), 'close': len(close_ok), 'full': len(full_ok) if ohlc else None,
+            'coverage': round(len(close_ok & expect) / td * 100, 1) if td else None, 'missing': missing[:31], 'bad_ohlc': bad_ohlc[:31],
+            'src_disagree': disagree, 'ok_close': ok_close, 'ok_ohlc': ok_ohlc, 'ohlc_tries': tries,
+            'ok': ok_close and (ok_ohlc or tries >= 3) and not recent, 'err': err, 'at': NOW.isoformat(timespec='seconds')}
+
+
+BREADTH = None
+def breadth_dates(key):
+    global BREADTH
+    if BREADTH is None:
+        try: BREADTH = set(json.load(open('data/breadth.json', encoding='utf-8')).get('days', {}))
+        except Exception: BREADTH = set()
+    return {d for d in BREADTH if d.startswith(key)}
+
+
 def month(y, m):
-    """回傳 {日期: [開, 高, 低, 收, 成交金額億]}, 交易日數, 錯誤"""
-    out, err = {}, []
+    """回傳 {日期: [開, 高, 低, 收, 成交金額億]}, 錯誤, 各來源日期, 收盤差異"""
+    out, err, src, diff = {}, [], {}, []
     try:
         j = jget(f'https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={y}{m:02d}01&response=json')
         if j.get('stat') == 'OK':
@@ -65,22 +109,29 @@ def month(y, m):
             for r in j.get('data') or []:
                 v = num(r[iv])
                 out[roc(r[0])] = [None, None, None, num(r[ic]), round(v / 1e8, 2) if v is not None else None]
+            src['FMTQIK'] = set(out)
         else: err.append(f'FMTQIK {j.get("stat")}')
     except Exception as e: err.append(f'FMTQIK {e}')
     time.sleep(3.2)
     if (y, m) >= OHLC_START:
         try:
             j = ohlc_get(y, m)
-            if j.get('stat') == 'OK':
+            if ohlc_schema_ok(j):
+                f = j['fields']; ix = [next(i for i, x in enumerate(f) if k in x) for k in ('開盤', '最高', '最低', '收盤')]
+                ds = set()
                 for r in j.get('data') or []:
-                    d = roc(r[0]); o, h, l, c = (num(x) for x in r[1:5])
+                    d = roc(r[0]); o, h, l, c = (num(r[i]) for i in ix); ds.add(d)
                     row = out.setdefault(d, [None, None, None, None, None])
                     row[0], row[1], row[2] = o, h, l
                     if row[3] is None: row[3] = c
-            else: err.append(f'MI_5MINS_HIST {j.get("stat")}')
+                    elif c is not None and abs(row[3] - c) > 0.011: diff.append([d, row[3], c])  # 兩來源收盤不一致：保留 FMTQIK，記錄差異
+                src['MI_5MINS_HIST'] = ds
+            else: err.append(f'MI_5MINS_HIST 格式或狀態不符 {j.get("stat")}')
         except Exception as e: err.append(f'MI_5MINS_HIST {e}')
         time.sleep(3.2)
-    return out, err
+    b = breadth_dates(f'{y}-{m:02d}')
+    if b: src['MI_INDEX'] = b
+    return out, err, src, diff
 
 
 def main():
@@ -93,31 +144,32 @@ def main():
         ms.append((y, m)); m += 1
         if m == 13: y, m = y + 1, 1
     recent = set(ms[-2:])
+    # 離線複查：用市場廣度（MI_INDEX）日期當獨立日曆，並逐欄檢查開高低收與金額；發現缺漏就改為未完成，交給下面重抓
+    for key, mt in list(meta.items()):
+        if not mt.get('ok'): continue
+        y0, m0 = int(key[:4]), int(key[5:])
+        b = breadth_dates(key)
+        have = {d for d in rows if d.startswith(key) and rows[d][3] is not None}
+        bad = [d for d in have if (y0, m0) >= OHLC_START and not ohlc_valid(rows[d])]
+        miss = sorted(b - have)
+        if miss or (bad and mt.get('ohlc_tries', 0) < 3):
+            mt.update({'ok': False, 'missing': miss[:31], 'bad_ohlc': sorted(bad)[:31], 'recheck': NOW.isoformat(timespec='seconds')})
+            LOG.append(f'{key} 複查不完整：缺 {len(miss)} 日、開高低收或金額異常 {len(bad)} 日')
     todo = [k for k in ms if k in recent or not (meta.get(f'{k[0]}-{k[1]:02d}') or {}).get('ok')]
     new, t0 = 0, time.time()
     for (y, m) in sorted(todo, key=lambda k: (k not in recent, -k[0], -k[1])):
         if (y, m) not in recent:
             if new >= MAX_NEW: continue
             new += 1
-        got, err = month(y, m)
+        got, err, src, diff = month(y, m)
         key = f'{y}-{m:02d}'
         for d, v in got.items():  # 欄位合併：新值缺時保留舊值
             old = rows.get(d, [None] * 5)
             rows[d] = [a if a is not None else b for a, b in zip(v, old)]
-        n = sum(1 for d in rows if d.startswith(key))
-        ohlc = (y, m) >= OHLC_START
-        full = sum(1 for d in rows if d.startswith(key) and rows[d][3] is not None and (not ohlc or rows[d][0] is not None))
-        close_n = sum(1 for d in rows if d.startswith(key) and rows[d][3] is not None)
-        prev = meta.get(key) or {}
-        tries = prev.get('ohlc_tries', 0) + (1 if ohlc and full < n else 0)
-        ok_close = bool(got) and close_n == n and not any('FMTQIK' in e for e in err)
-        ok_ohlc = (not ohlc) or full == n
-        # 收盤完整即視為可用；開高低缺漏最多重試 3 次，之後保留缺漏紀錄、不再阻擋
-        meta[key] = {'td': len(got) if got else None, 'have': n, 'close': close_n, 'full': full, 'ok_close': ok_close, 'ok_ohlc': ok_ohlc,
-                     'ohlc_tries': tries, 'ok': ok_close and (ok_ohlc or tries >= 3) and (y, m) not in recent,
-                     'err': err, 'at': NOW.isoformat(timespec='seconds')}
+        meta[key] = assess(key, rows, src, (y, m) >= OHLC_START, err, (y, m) in recent, meta.get(key))
+        if diff: meta[key]['close_diff'] = diff[:20]
         if err: LOG.append(f'{key} {err}')
-        print(f'{key} rows={len(got)} err={err} t={time.time() - t0:.0f}s', flush=True)
+        print(f'{key} rows={len(got)} cov={meta[key]["coverage"]} err={err} t={time.time() - t0:.0f}s', flush=True)
         if new and new % 12 == 0: save(rows, meta)  # 每 12 個月存檔一次，逾時中斷也保留已完成部分
     save(rows, meta)
 
