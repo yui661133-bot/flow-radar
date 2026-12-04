@@ -1259,15 +1259,15 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
   <span class="clock" id="clock"></span>
   <button class="btn icb ticon" id="cmdBtn" type="button" aria-label="搜尋（Ctrl+K）" title="搜尋（Ctrl+K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button><button class="btn ticon" id="healthBtn" type="button" aria-label="資料健檢" title="資料健檢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></button><button class="btn ticon" id="pause" type="button" aria-pressed="false" aria-label="暫停動畫" title="暫停動畫"></button>
 </header>
-<div class="tape is-demo-tape" aria-label="示範行情跑馬燈（非即時報價）"><span class="tape-l">示範行情・非即時</span><div id="tape"></div></div>
+<div class="tape is-demo-tape" aria-label="收盤行情跑馬燈（非即時報價）"><span class="tape-l">收盤行情・非即時</span><div id="tape"></div></div>
 <nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">即時新聞</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">散戶</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#bt">回測</a><a href="#report">報告</a></nav>
 
 <main>
 <section data-view="flow" class="band reveal" id="globe-sec">
   <div class="hero">
     <div>
-      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>今日資金焦點<span class="dst f" title="版面示範資料"><b>F</b>示範</span></div>
-      <h1 class="grad" id="headline">外資大舉回補，資金集中流向半導體與 AI 伺服器</h1>
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>今日資金焦點<span class="dst h" title="資料載入中"><b>…</b>載入中</span></div>
+      <h1 class="grad" id="headline" data-static="1">載入最新資金數據中…</h1>
       <p class="sub" id="subline">三大法人與融資今日淨流向。</p>
       <div class="chips" id="chips"></div>
     </div>
@@ -1391,9 +1391,9 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 <section data-view="inst" class="band" hidden>
   <h1 class="vh">機構觀點</h1><p class="sub">國際基金怎麼押、分析師怎麼看<span class="mktName">台股</span>：倉位越擁擠，反向風險越高。</p>
   <div class="panel sheet"><div class="ph"><h2>全球基金經理人調查</h2></div><p class="n">美銀 Global Fund Manager Survey 每月公布｜2026/11 實際調查（人工整理新聞摘要，B 類）</p><div class="kpis k4 stag" id="fms"></div><div class="note" id="fmsNote" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px"></div></div>
-  <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>期貨倉位 COT</h2></div><p class="n">美國 CFTC 每週五公布（免費）｜近 3 年百分位，極端值代表擁擠｜示範數值</p><div id="cot"></div></div>
-   <div class="panel sheet"><div class="ph"><h2><span class="mktName">台股</span>機構倉位</h2></div><p class="n">在地法人與基金的持股、期貨部位｜示範數值</p><div id="posLocal"></div></div></div>
-  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>分析師共識</h2></div><p class="n">機構名稱已匿名，數字為示範；實際請參考券商公開報告與新聞摘要</p><div id="anaBar"></div>
+  <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>期貨倉位 COT</h2></div><p class="n">美國 CFTC 每週五公布（免費）｜近 3 年百分位，極端值代表擁擠｜資料載入中</p><div id="cot"></div></div>
+   <div class="panel sheet"><div class="ph"><h2><span class="mktName">台股</span>機構倉位</h2></div><p class="n">在地法人與基金的持股、期貨部位｜資料載入中</p><div id="posLocal"></div></div></div>
+  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>分析師共識</h2></div><p class="n">沒有免費且可驗證的共識資料來源，不顯示數字</p><div id="anaBar"></div>
    <div class="grid2c" style="margin-top:8px"><div class="scroll"><table id="anaT"></table></div><div class="scroll"><table id="anaS"></table></div></div></div>
 </section>
 <section data-view="whale" class="band" hidden>
@@ -1404,14 +1404,14 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
    <div class="ls" id="wLs"></div>
    <div class="wgrid"><div><div class="fig well wfig"><svg id="whale"></svg><div class="tip wtip" id="wTip" hidden></div></div></div><div><div class="tmh"><b>主力淨買熱力圖</b><span>面積＝金額・顏色＝方向</span></div><div class="tmap" id="wTm"></div></div></div>
    <p class="wnote" id="whaleNote">點選泡泡、方塊或表格列，看大戶與主力是否同向。</p></div>
-  <div class="panel sheet demo-whale" style="margin-top:16px"><div class="ph"><h2>大戶持倉明細</h2></div><p class="n">依主力淨買排序｜示範數值</p><div class="scroll"><table id="whaleT" class="cgt"></table></div></div>
+  <div class="panel sheet demo-whale" style="margin-top:16px"><div class="ph"><h2>大戶持倉明細</h2></div><p class="n">依主力淨買排序｜資料載入中</p><div class="scroll"><table id="whaleT" class="cgt"></table></div></div>
 </section>
 <section data-view="retail" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>散戶溫度</h1><p class="sub">散戶情緒過熱時常是短線高點，極度恐慌時反而常是機會。</p>
   <div class="panel sheet" id="rmPanel" style="margin-bottom:16px"></div>
   <div class="rtop"><div class="panel sheet"><div class="ph"><h2>散戶情緒儀表</h2><button type="button" class="qi" data-k="怎麼看散戶指標" data-w="散戶資金通常追漲、使用槓桿，而且反應比法人慢。儀表把融資、當沖、小台多空比等指標綜合成 0–100 分。" data-i="當融資、當沖、槓桿 ETF 同時升溫，代表市場情緒偏熱；若同時大戶在減碼，就要小心「籌碼由大戶流向散戶」。每張指標卡右上的「?」都能看說明與資料來源。" data-e="情緒分數 72、大戶同週減碼 0.3 pp：散戶在接棒追價，短線宜降低追高部位。" data-s="TWSE 信用交易、當沖統計；TAIFEX 小台未平倉；集保結算所股權分散表（皆免費）" aria-label="怎麼看散戶指標">?</button></div><p class="n">0＝極度恐慌，100＝極度貪婪｜外圈小圓點＝過去讀數</p><svg id="gauge" class="gaugesvg" viewBox="0 -4 340 234" role="img" aria-label="散戶情緒儀表"></svg><div class="ghl" id="gHist"></div><div class="gcomp" id="gComp"></div></div>
-   <div class="panel sheet"><div class="ph"><h2>指數 K 線 × 散戶指標</h2><button type="button" class="qi" data-k="K 線對照回測" data-w="上方為指數日 K 線（含 5 日、20 日均線與成交量），下方疊加選定的散戶指標。指標觸發門檻時會在 K 線上標記訊號。" data-i="下方統計會計算每次訊號後 5 日、20 日的指數平均報酬與勝率，用來判斷這個指標過去是否有參考價值；「加速度」標記指標變化突然加快的日子。" data-e="情緒 ≥ 80 共觸發 6 次，之後 20 日平均 −2.4%、下跌機率 67%：代表極度貪婪對這個市場有一定的反向參考性。" data-s="指數：TWSE 每日收盤行情／Yahoo Finance；指標：TWSE 信用交易、TAIFEX（免費）" aria-label="K 線說明">?</button><span class="demo-t" id="kDemoTag">示範資料</span></div>
-    <div class="demo-ban">⚠ 示範序列（隨機生成）— 統計結果僅示範計算方式，禁止作為投資依據</div><div class="kctl"><div class="rkchips" id="kSel"></div><div class="seg2" id="kRange" role="group" aria-label="期間"><button type="button" data-r="60" aria-pressed="false">3 月</button><button type="button" data-r="120" aria-pressed="true">6 月</button><button type="button" data-r="250" aria-pressed="false">1 年</button></div></div>
+   <div class="panel sheet"><div class="ph"><h2>指數 K 線 × 散戶指標</h2><button type="button" class="qi" data-k="K 線對照回測" data-w="上方為指數日 K 線（含 5 日、20 日均線與成交量），下方疊加選定的散戶指標。指標觸發門檻時會在 K 線上標記訊號。" data-i="下方統計會計算每次訊號後 5 日、20 日的指數平均報酬與勝率，用來判斷這個指標過去是否有參考價值；「加速度」標記指標變化突然加快的日子。" data-e="情緒 ≥ 80 共觸發 6 次，之後 20 日平均 −2.4%、下跌機率 67%：代表極度貪婪對這個市場有一定的反向參考性。" data-s="指數：TWSE 每日收盤行情／Yahoo Finance；指標：TWSE 信用交易、TAIFEX（免費）" aria-label="K 線說明">?</button><span class="demo-t" id="kDemoTag">載入中</span></div>
+    <div class="demo-ban">資料載入中…（不使用隨機或示範序列）</div><div class="kctl"><div class="rkchips" id="kSel"></div><div class="seg2" id="kRange" role="group" aria-label="期間"><button type="button" data-r="60" aria-pressed="false">3 月</button><button type="button" data-r="120" aria-pressed="true">6 月</button><button type="button" data-r="250" aria-pressed="false">1 年</button></div></div>
     <div class="fig kfig"><svg id="kChart"></svg><div class="tip ktip" id="kTip" hidden></div></div>
     <div class="kstat" id="kStat"></div></div></div>
   <div class="mgrid stag" id="retailGrid"></div>
@@ -1448,7 +1448,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
    <div class="sigf"><div class="sigrow"><span>性質</span><div class="rkchips" id="sfK"></div></div><div class="sigrow"><span>類別</span><div class="rkchips" id="sfC"></div></div><div class="sigrow"><span>類型</span><div class="rkchips" id="sfT"></div></div><div class="sigrow"><span>族群</span><div class="rkchips" id="sfS"></div></div><div class="sigrow"><span>搜尋</span><input type="search" id="sfQ" class="sigq" placeholder="關鍵字，例如 台積電、CoreWeave、出口管制"></div></div>
    <ol class="siglist" id="sigList"></ol></div>
   <div class="panel sheet" id="crPanel" style="margin-bottom:16px"></div>
-  <div class="panel sheet" style="margin-bottom:16px"><div class="ph"><h2>當前風險指標燈號</h2></div><p class="n" id="rlSum"></p><div class="rlgrid stag" id="rlGrid"></div><p class="n" style="margin-top:10px">示範數值；全部可由免費來源取得</p></div>
+  <div class="panel sheet" style="margin-bottom:16px"><div class="ph"><h2>當前風險指標燈號</h2></div><p class="n" id="rlSum"></p><div class="rlgrid stag" id="rlGrid"></div><p class="n" style="margin-top:10px">資料載入中</p></div>
   <div class="kpis k2 stag" id="riskScore"></div>
   <div class="panel sheet" id="anPanel" style="margin-top:16px"></div>
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>系統性風險雷達</h2></div><p class="n">分數越高風險越大（0–100）</p><svg id="radar" class="radarsvg" viewBox="0 0 340 300" role="img" aria-label="系統性風險雷達"></svg><ul class="syslist" id="sysList"></ul></div>
@@ -1461,19 +1461,19 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>關稅與協議追蹤</h2></div><p class="n">依公開報導整理，點來源可查看原文；政策變動快，請以最新官方公告為準</p><div class="scroll"><table id="trTariff"></table></div></div>
    <div class="panel sheet"><div class="ph"><h2>政策時間軸</h2></div><p class="n">本月與近 45 天的重要節點（可上下捲動），下方可依年月查詢</p><ul class="timeline tl2" id="trTl"></ul><div id="tlQ"></div></div></div>
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>產業影響矩陣</h2></div><p class="n">政策方向對各產業的可能影響（分析框架，非預測）</p><ul class="impl" id="trImp"></ul></div>
-   <div class="panel sheet"><div class="ph"><h2>發言關鍵字熱度</h2></div><p class="n">近 30 日社群貼文提及次數（示範數字，可用 Truth Social 公開貼文自行統計）</p><div id="trKw"></div>
+   <div class="panel sheet"><div class="ph"><h2>發言關鍵字熱度</h2></div><p class="n">資料載入中</p><div id="trKw"></div>
     <div class="note" style="margin-top:14px"><p><b class="lbl">免費追蹤來源</b>白宮與美國商務部公告、Federal Register（行政命令）、USTR、policyuncertainty.com（EPU 指數）</p></div></div></div>
 </section>
 <section data-view="bt" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>回測與比較</h1><p class="sub">把總經指標和指數放在同一張圖，檢查誰領先誰、條件出現後的報酬與勝率。</p>
-  <div class="demo-ban">⚠ 目前為示範歷史序列（尚未串接 FRED／TWSE 真實資料），相關係數、位移與勝率只示範計算流程，<b>禁止作為投資依據</b>。事件平均報酬不等於可交易策略績效。</div>
+  <div class="demo-ban">資料載入中…（不使用示範序列）</div>
   <div class="panel sheet"><div class="bt-ctl"><div class="rkchips" id="btSel"></div><div class="seg2" id="btMode" role="group" aria-label="圖表模式"><button type="button" data-m="yoy" aria-pressed="true">年增圖</button><button type="button" data-m="cmp" aria-pressed="false">比較圖</button></div></div>
    <div class="fig btfig"><svg id="btChart"></svg><div class="tip" id="btTip" hidden></div></div><div class="legend btleg" id="btLeg"></div>
    <div class="bt-lag"><label for="btLag">指標位移</label><input type="range" id="btLag" min="-6" max="6" step="1" value="0"><b id="btLagV">0 個月</b><div class="lagbars" id="btLagBars" title="點選柱子套用位移"></div></div>
-   <p class="n">示範歷史序列（2016–2026 月資料），接上 FinMind／FRED 後即為真實回測｜位移為正代表指標領先指數</p></div>
+   <p class="n">月底資料｜位移為正代表指標領先指數</p></div>
   <div class="kpis k3 stag" id="btStats" style="margin-top:16px"></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>條件回測</h2></div><p class="n">當指標首次突破門檻後，持有指數的平均報酬與勝率，並與全期間平均比較</p>
-   <div class="bt-cond"><span>當指標</span><b id="btDir">≥</b><input type="number" id="btThr" step="0.1" aria-label="門檻值"><span id="btThrU"></span><span class="dimc">（按 Enter 套用）</span></div>
+   <div class="bt-cond"><span>當指標</span><b id="btDir" role="button" tabindex="0" title="點擊切換 ≥ / ≤" style="cursor:pointer;text-decoration:underline dotted">≥</b><input type="number" id="btThr" step="0.1" aria-label="門檻值"><span id="btThrU"></span><span class="dimc">（按 Enter 套用）</span></div>
    <div class="scroll"><table id="btTable"></table></div></div>
 </section>
 <section data-view="report" class="band" hidden>
@@ -1508,7 +1508,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 </script>
 <script>
 {
-const SITE_VERSION='v32';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v33';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2476,14 +2476,24 @@ function btLiveUS(){if(MKT!=='us'||!LIVE.long||!lr('NASDAQCOM'))return null;if(B
   const get=code=>{const [k,t]=code.split(':');let o=lr(k);if(!o)return dates.map(()=>null);if(t==='yoy')o=yoy(o);const m={};o.forEach(x=>m[x[0].slice(0,7)]=t==='k'?x[1]/1000:x[1]);let lastv=null;return dates.map(d=>{if(m[d]!=null)lastv=m[d];return lastv!=null?+(+lastv).toFixed(2):null})};
   const ind=BTDEF_US.map(d=>get(d[1])),yo=level.map((v,i)=>i>=12?+((v/level[i-12]-1)*100).toFixed(1):null);
   return BT.series.usLive={ind,level,yoy:yo,idx:'那斯達克',dates,defs:BTDEF_US}}
-function btData(){const LV=btLiveUS();if(LV){if(!BT.sel||!LV.defs.find(d=>d[0]===BT.sel))BT.sel=LV.defs[0][0];return {...LV}}const key=MKT,defs=BTDEF[key],idx=MKT==='tw'?'加權指數':'S&P 500';
+/* 台股真實月資料：加權指數月底收盤（1990 起）× 國發會／證交所指標；國發會資料晚 1 個月公布，故整體往後移 1 個月才可用 */
+const BTDEF_TW=[['景氣對策信號分數','ndc:景氣對策信號綜合分數','分',38,'≥',1],['領先指標（不含趨勢）','ndc:領先指標不含趨勢指數','',102,'≤',1],['出口年增率','ndc:海關出口值:yoy','%',20,'≥',1],['M1B 年增率','ndc:貨幣總計數M1B:yoy','%',8,'≥',1],['失業率','ndc:失業率','%',4,'≥',1],['放款與投資年增率','ndc:全體金融機構放款與投資:yoy','%',8,'≥',1],['融資餘額 12 個月變化','tw:margin:yoy','%',30,'≥',0],['個股本益比中位數','tw:pe_med','倍',16,'≥',0],['市場廣度（3 個月淨上漲比）','br:q','',-0.1,'≤',0]];
+function btLiveTW(){if(MKT!=='tw')return null;const D=tcData();if(!D||!LIVE.ndc)return null;if(BT.series.twLive)return BT.series.twLive;
+  const me={};D.d.forEach((d,i)=>me[d.slice(0,7)]=i);const dates=Object.keys(me).sort(),level=dates.map(m=>D.c[me[m]]);
+  const yo=a=>a.map((x,i)=>{const j=a.findIndex(y=>y[0]===String(+x[0].slice(0,4)-1)+x[0].slice(4,7));return j>=0&&a[j][1]?[x[0],(x[1]/a[j][1]-1)*100]:null}).filter(Boolean);
+  const brQ=()=>{const R=brDays();if(!R)return [];const mE={};R.forEach((r,i)=>mE[r[0].slice(0,7)]=i);return Object.keys(mE).sort().map(m=>{const i=mE[m];if(i<62)return null;let u=0,d=0;for(let j=i-62;j<=i;j++){u+=R[j][1];d+=R[j][2]}return [m,(u-d)/(u+d)]}).filter(Boolean)};
+  const src=code=>{const p=code.split(':');let a=p[0]==='ndc'?ndcS(p[1]):p[0]==='tw'?twM(p[1],1):p[0]==='br'?brQ():[];if(p[2]==='yoy'||p[1]==='margin'&&p[2]==='yoy')a=yo(a);return a.map(x=>[x[0].slice(0,7),x[1]])};
+  const ind=BTDEF_TW.map(d=>{const m=Object.fromEntries(src(d[1]));const lagM=d[5]||0;return dates.map((dt,i)=>{const k=dates[i-lagM];const v=k?m[k]:null;return v==null?null:+(+v).toFixed(3)})});
+  const yoy2=level.map((v,i)=>i>=12?+((v/level[i-12]-1)*100).toFixed(1):null);
+  return BT.series.twLive={ind,level,yoy:yoy2,idx:'加權指數',dates,defs:BTDEF_TW,tw:true}}
+function btData(){const LV=btLiveUS()||btLiveTW();if(LV){if(!BT.sel||!LV.defs.find(d=>d[0]===BT.sel))BT.sel=LV.defs[0][0];return {...LV}}if(!window.BT_DEMO)return null;const key=MKT,defs=BTDEF[key],idx=MKT==='tw'?'加權指數':'S&P 500';
   if(!BT.series[key]){const base=genSeries(key+'idx');const ind=defs.map(([k,f])=>{const g=genSeries(key+k);return base.map((v,i)=>+f(.55*(base[i+3]??base[i])+.45*g[i]).toFixed(2))});
     let lv=MKT==='tw'?11800:3400;const level=base.map((v,i)=>lv=lv*(1+(.008+(base[i+1]??v)*.012-(base[i]??v)*.009+((hsh(key)+i)%7-3)*.004)));
     const yoy=level.map((v,i)=>i>=12?+((v/level[i-12]-1)*100).toFixed(1):null);BT.series[key]={ind,level,yoy,idx}}
   if(!BT.sel||!defs.find(d=>d[0]===BT.sel))BT.sel=defs[0][0];return {defs,...BT.series[key]}}
 /* 樣本不足（<24 組）或任一序列變異數為 0 → null（資料不足），不回傳 0 */
 function corr(a,b){const p=a.map((v,i)=>[v,b[i]]).filter(([x,y])=>x!=null&&y!=null&&!isNaN(x)&&!isNaN(y)),n=p.length;if(n<24)return null;const mx=p.reduce((s,q)=>s+q[0],0)/n,my=p.reduce((s,q)=>s+q[1],0)/n;let sxy=0,sx=0,sy=0;p.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sx+=(x-mx)**2;sy+=(y-my)**2});return sx>0&&sy>0?sxy/Math.sqrt(sx*sy):null}
-function renderBT(){const B=btData(),di=B.defs.findIndex(d=>d[0]===BT.sel),def=B.defs[di],ind=B.ind[di],n=ind.length;
+function renderBT(){const B0=btData();if(!B0){BT.cur=null;$('btSel').innerHTML='';$('btStats').innerHTML='<div class="insuf" style="grid-column:1/-1"><b>真實資料載入中</b>指數與指標歷史載入後自動計算；不使用示範序列。</div>';$('btTable').innerHTML='';const e=$('btEvents');if(e)e.innerHTML='';$('btChart').innerHTML='';return}const B=B0,di=B.defs.findIndex(d=>d[0]===BT.sel),def=B.defs[di],ind=B.ind[di],n=ind.length;
   $('btSel').innerHTML=B.defs.map(d=>`<button type="button" class="rkc" aria-pressed="${d[0]===BT.sel}" data-k="${esc(d[0])}">${esc(d[0])}</button>`).join('');
   if(BT.thr===null||BT.thrKey!==BT.sel){const so=[...ind].filter(v=>v!=null).sort((a,b)=>a-b);BT.thr=+so[Math.floor(so.length*(def[4]==='≥'?.8:.2))].toFixed(1);BT.thrKey=BT.sel}
   $('btThr').value=BT.thr;$('btThrU').textContent=def[2];$('btDir').textContent=def[4];$('btLagV').textContent=(BT.lag>0?'領先 ':BT.lag<0?'落後 ':'')+Math.abs(BT.lag)+' 個月';
@@ -2494,11 +2504,23 @@ function renderBT(){const B=btData(),di=B.defs.findIndex(d=>d[0]===BT.sel),def=B
   const av=sv.length?sv.map(x=>Math.abs(x[1])):[0],amn=Math.min(...av),amx=Math.max(...av);$('btLagBars').innerHTML=scan.map(([L,v])=>`<span class="lagb ${L===BT.lag?'on':''} ${L===best[0]?'best':''}" data-l="${L}" title="${L>0?'領先':L<0?'落後':'同步'} ${Math.abs(L)} 月：相關 ${v==null?'資料不足':v.toFixed(2)}"><i style="height:${v==null?4:(15+(Math.abs(v)-amn)/((amx-amn)||1)*75).toFixed(0)}%;background:${v==null?'#55507a':v>=0?'#f2b6c9':'#b6cff6'}"></i><small>${L}</small><em>${v==null?'—':v.toFixed(2)}</em></span>`).join('');
   // condition backtest
   const hit=[];ind.forEach((v,i)=>{const ok=def[4]==='≥'?v>=BT.thr:v<=BT.thr,prev=ind[i-1],okp=prev!=null&&(def[4]==='≥'?prev>=BT.thr:prev<=BT.thr);if(ok&&!okp)hit.push(i)});
-  const fw=h=>{const r=hit.filter(i=>i+h<n).map(i=>(B.level[i+h]/B.level[i]-1)*100);return r.length?[r.reduce((a,b)=>a+b,0)/r.length,r.filter(x=>x>0).length/r.length*100,r.length]:[0,0,0]},all=h=>{const r=[];for(let i=0;i+h<n;i++)r.push((B.level[i+h]/B.level[i]-1)*100);return r.reduce((a,b)=>a+b,0)/r.length};
+  const fw=h=>{const r=hit.filter(i=>i+h<n).map(i=>(B.level[i+h]/B.level[i]-1)*100);return r.length?[r.reduce((a,b)=>a+b,0)/r.length,r.filter(x=>x>0).length/r.length*100,r.length]:[null,null,0]},all=h=>{const r=[];for(let i=0;i+h<n;i++)r.push((B.level[i+h]/B.level[i]-1)*100);return r.length?r.reduce((a,b)=>a+b,0)/r.length:null};
   $('btStats').innerHTML=`<div class="kpi sheet"><small>相關係數（同期 ${BT.lag?`，位移 ${BT.lag} 月`:''}）</small><b class="${c==null?'':c>=0?'up':'dn'}">${c==null?'資料不足':c.toFixed(2)}</b><em>${c==null?'樣本少於 24 組或序列無變化':Math.abs(c)>.6?'高度相關':Math.abs(c)>.3?'中度相關':'弱相關'}</em></div><div class="kpi sheet"><small>最佳領先期</small><b class="gold">${best[0]==null?'資料不足':(best[0]>0?'領先 ':best[0]<0?'落後 ':'')+Math.abs(best[0])+' 月'}</b><em>${best[1]==null?'—':'相關 '+best[1].toFixed(2)}｜事後掃描，非可交易訊號</em></div><div class="kpi sheet"><small>觸發次數（${esc(def[0])} ${def[4]} ${BT.thr}${def[2]}）</small><b>${hit.length} 次</b><em>${B.dates?`${B.dates[0].slice(0,4)}–${B.dates[n-1].slice(0,4)} 月資料`:'近 10 年'}，首次突破才計${BT.thrKey===BT.sel&&BT.thrAuto!==false?'；預設門檻取全歷史 80／20 百分位＝事後研究，非當時可知的門檻':''}</em></div>`;
-  $('btTable').innerHTML=`<thead><tr><th>持有期間</th><th style="text-align:right">觸發後平均報酬</th><th style="text-align:right">勝率</th><th style="text-align:right">全期間平均</th><th style="text-align:right">超額</th></tr></thead><tbody>`+[1,3,6,12].map(h=>{const [a,w,k]=fw(h),b=all(h);return `<tr><td>${h} 個月</td><td class="num ${a>=0?'up':'dn'}">${fmt(a)}%</td><td class="num">${w.toFixed(0)}%<small class="srcn">${k} 次</small></td><td class="num">${fmt(b)}%</td><td class="num ${a-b>=0?'up':'dn'}">${fmt(a-b)}%</td></tr>`}).join('')+'</tbody>';
+  {const st=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=a.reduce((x,y)=>x+y,0)/a.length,sd=a.length>1?Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1)):null;return {n:a.length,m,med:s[Math.floor((s.length-1)/2)],win:a.filter(x=>x>0).length/a.length*100,ci:sd!=null?1.96*sd/Math.sqrt(a.length):null}};
+   const mdd=(i,h)=>{let pk=B.level[i],mx=0;for(let j=i;j<=i+h&&j<n;j++){pk=Math.max(pk,B.level[j]);mx=Math.min(mx,B.level[j]/pk-1)}return mx*100};
+   const ret=(i,h)=>i+h<n?(B.level[i+h]/B.level[i]-1)*100:null,f1=x=>x==null?'—':fmt(x)+'%',mid=Math.floor(n/2);
+   const rows=[1,3,6,12].map(h=>{const r=hit.map(i=>ret(i,h)).filter(x=>x!=null),S=st(r),b=all(h),dd=hit.filter(i=>i+h<n).map(i=>mdd(i,h)),A1=st(hit.filter(i=>i<mid).map(i=>ret(i,h)).filter(x=>x!=null)),A2=st(hit.filter(i=>i>=mid).map(i=>ret(i,h)).filter(x=>x!=null));
+     return `<tr><td>${h} 個月</td><td class="num">${S?S.n:0}</td><td class="num ${S&&S.m>=0?'up':'dn'}">${S?f1(S.m):'—'}</td><td class="num">${S?f1(S.med):'—'}</td><td class="num">${S?S.win.toFixed(0)+'%':'—'}</td><td class="num">${S&&S.ci!=null?'±'+S.ci.toFixed(1):'—'}</td><td class="num">${f1(b)}</td><td class="num ${S&&b!=null&&S.m-b>=0?'up':'dn'}">${S&&b!=null?f1(S.m-b):'—'}</td><td class="num dn">${dd.length?f1(dd.reduce((x,y)=>x+y,0)/dd.length):'—'}</td><td class="num">${A1?f1(A1.m)+`<small class="srcn">${A1.n}</small>`:'—'}</td><td class="num">${A2?f1(A2.m)+`<small class="srcn">${A2.n}</small>`:'—'}</td></tr>`}).join('');
+   const D2=B.dates,lab=i=>D2?D2[i]:'第 '+(i+1)+' 月';
+   $('btTable').innerHTML=`<thead><tr><th>持有期間</th><th style="text-align:right">次數</th><th style="text-align:right">平均</th><th style="text-align:right">中位數</th><th style="text-align:right">勝率</th><th style="text-align:right">95% 區間</th><th style="text-align:right">全期間平均</th><th style="text-align:right">超額</th><th style="text-align:right">期間最大回檔</th><th style="text-align:right">前半段${D2?'（'+D2[0].slice(0,4)+'–'+D2[mid].slice(0,4)+'）':''}</th><th style="text-align:right">後半段（樣本外）</th></tr></thead><tbody>${rows}</tbody>`;
+   let ev=$('btEvents');if(!ev){ev=document.createElement('div');ev.id='btEvents';$('btTable').closest('.scroll').after(ev)}
+   const csv=['觸發月份,指標值,1個月,3個月,6個月,12個月,12個月內最大回檔'].concat(hit.map(i=>[lab(i),B.ind[di][i],...[1,3,6,12].map(h=>{const r=ret(i,h);return r==null?'':r.toFixed(2)}),i+12<n?mdd(i,12).toFixed(2):''].join(',')));
+   ev.innerHTML=hit.length?`<details class="tc-rule" open><summary>逐筆事件（${hit.length} 次）・參數：${esc(def[0])} ${def[4]} ${BT.thr}${def[2]}，首次跨越門檻當月月底進場，持有 1／3／6／12 個月，月底收盤計算，不含股利與交易成本${B.tw?'；國發會指標已延後 1 個月（公布時點）':''}</summary>
+     <div class="scroll"><table class="cht"><thead><tr><th>觸發月份</th><th class="num">指標值</th><th class="num">1 個月</th><th class="num">3 個月</th><th class="num">6 個月</th><th class="num">12 個月</th><th class="num">12 個月內最大回檔</th></tr></thead><tbody>${hit.slice().reverse().map(i=>`<tr><td>${lab(i)}</td><td class="num">${B.ind[di][i]}</td>${[1,3,6,12].map(h=>{const r=ret(i,h);return `<td class="num ${r==null?'':r>=0?'up':'dn'}">${r==null?'持有中':fmt(r)+'%'}</td>`}).join('')}<td class="num dn">${i+12<n?fmt(mdd(i,12))+'%':'—'}</td></tr>`).join('')}</tbody></table></div>
+     <button type="button" class="btn" id="btCsv">複製 CSV</button><span class="n" style="margin-left:8px">事件後報酬為歷史描述；重疊期間的事件不獨立，信賴區間偏窄。</span></details>`:'<div class="insuf"><b>沒有觸發</b>此門檻在歷史上沒有出現首次跨越，請調整門檻。</div>';
+   const cb=$('btCsv');if(cb)cb.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(csv.join('\n')).then(()=>toast('已複製 CSV')).catch(()=>toast('瀏覽器不允許複製'))}}
   BT.cur={ind:sh,raw:ind,B,def,hit};drawBT();
-   {const sec=document.querySelector('[data-view=bt]'),ban=sec.querySelector('.demo-ban,.live-ban'),pn=sec.querySelector('.bt-lag+p.n');if(ban){if(!ban.dataset.demo)ban.dataset.demo=ban.innerHTML;if(B.dates){ban.className='live-ban';ban.textContent=`✓ 美股為 FRED 真實月資料（${B.dates[0]}–${B.dates[n-1]}，那斯達克指數）。條件回測為歷史平均，不等於可交易策略績效。台股長期指標資料尚在累積，切到台股時仍為示範。`}else{ban.className='demo-ban';ban.innerHTML=ban.dataset.demo}}try{retag({'條件回測':B.dates?'C':'F'})}catch(e){}if(pn)pn.textContent=B.dates?'FRED 月資料｜季資料（GDP）以最近一季填入｜位移為正代表指標領先指數':'示範歷史序列（2016–2026 月資料）｜位移為正代表指標領先指數'}}
+   {const sec=document.querySelector('[data-view=bt]'),ban=sec.querySelector('.demo-ban,.live-ban'),pn=sec.querySelector('.bt-lag+p.n');if(ban){if(!ban.dataset.demo)ban.dataset.demo=ban.innerHTML;if(B.dates){ban.className='live-ban';ban.textContent=B.tw?`✓ 台股為官方真實月資料（${B.dates[0]}–${B.dates[n-1]}，加權指數月底收盤；指標來自國發會、證交所）。`:`✓ 美股為 FRED 真實月資料（${B.dates[0]}–${B.dates[n-1]}，那斯達克指數）。條件回測為歷史平均，不等於可交易策略績效。台股長期指標資料尚在累積，切到台股時仍為示範。`}else{ban.className='demo-ban';ban.innerHTML=ban.dataset.demo}}try{retag({'條件回測':B.dates?'C':'F'})}catch(e){}if(pn)pn.textContent=B.dates?'FRED 月資料｜季資料（GDP）以最近一季填入｜位移為正代表指標領先指數':'示範歷史序列（2016–2026 月資料）｜位移為正代表指標領先指數'}}
 const btSvg=document.getElementById('btChart'),btTip=document.getElementById('btTip');
 function drawBT(){const C=BT.cur;if(!C)return;const W=btSvg.clientWidth,H=btSvg.clientHeight;if(!W)return;const sm=W<520,pl=sm?34:48,pr=sm?36:52,pt=16,pb=28,iw=W-pl-pr,ih=H-pt-pb,n=C.raw.length,X=i=>pl+i/(n-1)*iw;
   let A,Bs,la,lb;if(BT.mode==='yoy'){A=C.ind;Bs=C.B.yoy;la=C.def[0];lb=`${C.B.idx} 年增率`}else{const base=C.B.level[0];A=C.raw.map(v=>v);Bs=C.B.level.map(v=>v/base*100);la=C.def[0];lb=`${C.B.idx}（起點=100）`}
@@ -2640,7 +2662,7 @@ function renderK(){const el=$('kChart');if(!el||el.closest('[hidden]'))return;co
   $('kStat').innerHTML=`<div class="ks"><span class="ks-t up">▼ 過熱訊號（${inv?'≤ '+loT:'≥ '+hiT}）</span><div><small>觸發</small><b>${H1.n} 次</b></div><div><small>5 日後</small>${pc(H1.a5)}</div><div><small>20 日後</small>${pc(H1.a20)}</div><div><small>20 日上漲機率</small><b>${H1.w.toFixed(0)}%</b></div></div>
    <div class="ks"><span class="ks-t dn">▲ 恐慌訊號（${inv?'≥ '+hiT:'≤ '+loT}）</span><div><small>觸發</small><b>${L1.n} 次</b></div><div><small>5 日後</small>${pc(L1.a5)}</div><div><small>20 日後</small>${pc(L1.a20)}</div><div><small>20 日上漲機率</small><b>${L1.w.toFixed(0)}%</b></div></div>
    <p class="n">對照：任意一天持有 20 日平均 ${pc(base)}｜統計期間 ${A.length} 個交易日｜淡金圓點＝指標加速度異常日</p>`;
-  KX.geo={X,bw,pl,n,O,I,st,un,RK};{const t=document.getElementById('kDemoTag');if(t)t.textContent=RK?'TWSE 真實資料':'示範資料'};{const kb=document.querySelector('#kChart')?.closest('.panel')?.querySelector('.demo-ban,.live-ban');if(kb){if(!kb.dataset.demo)kb.dataset.demo=kb.textContent;kb.className=RK?'live-ban':'demo-ban';kb.textContent=RK?'✓ 加權指數為 TWSE 真實日 K；量比、乖離、RSI 為自動計算。門檻為研究假設，過去統計不代表未來。':kb.dataset.demo}}}
+  KX.geo={X,bw,pl,n,O,I,st,un,RK};{const t=document.getElementById('kDemoTag');if(t)t.textContent=RK?'TWSE 真實資料':'資料不足'};{const kb=document.querySelector('#kChart')?.closest('.panel')?.querySelector('.demo-ban,.live-ban');if(kb){if(!kb.dataset.demo)kb.dataset.demo=kb.textContent;kb.className=RK?'live-ban':'demo-ban';kb.textContent=RK?'✓ 加權指數為 TWSE 真實日 K；量比、乖離、RSI 為自動計算。門檻為研究假設，過去統計不代表未來。':kb.dataset.demo}}}
 $('kSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;KX.sel=+b.dataset.i;renderK()});
 $('kRange').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;KX.n=+b.dataset.r;$('kRange').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderK()});
 $('kChart').addEventListener('pointermove',e=>{const G2=KX.geo;if(!G2)return;const r=$('kChart').getBoundingClientRect(),x=e.clientX-r.left,i=Math.max(0,Math.min(G2.n-1,Math.floor((x-G2.pl)/G2.bw))),o=G2.O[i],tip=$('kTip'),sc=G2.RK?1:(MKT==='tw'?270:68),d=o.d?new Date(o.d):new Date(Date.now()-(G2.n-1-i)*1.4*864e5);
@@ -3402,9 +3424,9 @@ const _rTr=renderTrump;renderTrump=function(){epuLive();_rTr();const N=LIVE.news
   const h=[...document.querySelectorAll('.panel .ph h2')].find(x=>x.textContent.includes('發言關鍵字熱度'));if(h){h.textContent='新聞關鍵字熱度';const n=h.closest('.panel').querySelector('p.n');if(n)n.textContent=`站內最新 ${items.length} 則新聞標題的提及次數（${N.generated_at.slice(5,10).replace('-','/')} 更新）｜川普個人貼文無免費官方 API，改用新聞代理`}
   try{retag({'新聞關鍵字熱度':'C'})}catch(e){}}
 const _rBT=renderBT;renderBT=function(){const sec=document.querySelector('[data-view=bt]');let box=sec.querySelector('.bt-tw');
-  if(MKT==='tw'){sec.querySelectorAll('.panel,.kpis,.demo-ban,.live-ban').forEach(x=>x.style.display='none');if(!box){box=document.createElement('div');box.className='panel sheet bt-tw';sec.appendChild(box)}box.style.display='';
-    box.innerHTML=`<div class="insuf"><b>台股回測：資料不足，暫停顯示</b>台股的景氣燈號、出口、PMI 等長期月資料尚未自動串接，加權指數也只有約 14 個月日線；為避免把示範序列的結果當成研究結論，這裡先不顯示。<br><br>美股已接上 FRED 2001 年至今的真實月資料，可切換到美股使用。<br><br><button type="button" class="btn" onclick="document.querySelector('[data-m=us]').click()">切換到美股真實回測</button></div>`;return}
-  if(!btLiveUS()){sec.querySelectorAll('.panel,.kpis,.demo-ban,.live-ban').forEach(x=>x.style.display='none');if(!box){box=document.createElement('div');box.className='panel sheet bt-tw';sec.appendChild(box)}box.style.display='';box.innerHTML='<div class="insuf"><b>回測：資料不足，暫停顯示</b>FRED 長期月資料未載入，不使用模擬序列產生任何勝率、相關係數或領先期數。</div>';return}
+  if(MKT==='tw'&&!btLiveTW()){sec.querySelectorAll('.panel,.kpis,.demo-ban,.live-ban').forEach(x=>x.style.display='none');if(!box){box=document.createElement('div');box.className='panel sheet bt-tw';sec.appendChild(box)}box.style.display='';
+    box.innerHTML='<div class="insuf"><b>台股回測：真實資料載入中</b>加權指數月底收盤（1990 起）與國發會、證交所指標載入後自動計算；不使用示範序列。</div>';return}
+  if(MKT==='us'&&!btLiveUS()){sec.querySelectorAll('.panel,.kpis,.demo-ban,.live-ban').forEach(x=>x.style.display='none');if(!box){box=document.createElement('div');box.className='panel sheet bt-tw';sec.appendChild(box)}box.style.display='';box.innerHTML='<div class="insuf"><b>回測：資料不足，暫停顯示</b>FRED 長期月資料未載入，不使用模擬序列產生任何勝率、相關係數或領先期數。</div>';return}
   sec.querySelectorAll('.panel,.kpis,.demo-ban,.live-ban').forEach(x=>x.style.display='');if(box)box.style.display='none';_rBT()};
 /* ---------- 跨資產：表現熱力表、聯準會流動性、CFTC 投機部位（全部免費官方資料） ---------- */
 function xaChg(o,days,kind){if(!o||o.length<2)return null;const L=o[o.length-1],t=new Date(L[0]);let base;
@@ -4002,6 +4024,7 @@ function frEval(t){const k=Object.keys(FS).find(x=>t.startsWith(x));if(!k)return
   if(a<=lim*1.5)return {st:'lag',txt:lbl,why:why||def};return {st:'warn',txt:lbl,why:(why?why+'；':'')+def+'，已明顯落後'}}
 let frBusy=false;const FRC=['fr-ok','fr-lag','fr-warn','fr-na'];
 function applyFresh(){if(frBusy)return;frBusy=true;try{
+  {const s=document.querySelector('[data-view=bt]');if(s&&!s.hidden&&!BT.cur){try{if(btData())renderBT()}catch(e){console.error('bt',e)}}}
   {const fb=$('trFeed');if(fb&&LIVE.tr&&LIVE.tr.items&&fb.querySelector('.insuf')&&!fb.querySelector('.tri'))try{renderTrFeed()}catch(e){}}
   document.querySelectorAll('.panel .ph h2').forEach(h=>{const p=h.closest('.panel');if(!p||!p.offsetParent)return;const t=h.textContent.trim(),r=frEval(t);
     let b=p.querySelector(':scope > .ph .fr-b'),w=p.querySelector(':scope > .fr-why');
@@ -4111,6 +4134,8 @@ function bfTW(){const T=LIVE.twh||{},a=(T.fsc_t33||[]).map(r=>[String(r['年月'
    <div class="fcc"><small>上市本益比（官方月）</small><b>${lm&&lm[2]?lm[2].toFixed(1)+' 倍':'—'}</b><em>金管會證期局 t24</em></div></div>
    <div class="mc-yr">${a.map(x=>`<div><i style="height:${(x[1]/Math.max(...all,lm?lm[1]:0)*100).toFixed(0)}%"></i><small>${x[0].slice(2)}</small><b>${x[1].toFixed(0)}</b></div>`).join('')}${lm?`<div class="cur"><i style="height:${(lm[1]/Math.max(...all,lm[1])*100).toFixed(0)}%"></i><small>${lm[0].slice(2,4)}/${lm[0].slice(4)}</small><b>${lm[1].toFixed(0)}</b></div>`:''}</div>
    <p class="n">官方數據（金管會證期局「證券暨期貨市場重要指標」t33 年資料、t24 月資料）。台灣電子權值股占比高、海外營收大，比率長期高於多數國家，宜看自身歷史變化而非與美國直接比較；年資料只有 ${a.length} 期，百分位僅供參考。</p>`}
+/* 條件方向可切換（≥ ↔ ≤），例如「景氣燈號分數 ≤ 門檻」研究轉弱 */
+document.addEventListener('click',e=>{if(!e.target.closest('#btDir'))return;const B=btData();if(!B)return;const d=B.defs.find(x=>x[0]===BT.sel);if(!d)return;d[4]=d[4]==='≥'?'≤':'≥';BT.thr=null;renderBT()});
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
