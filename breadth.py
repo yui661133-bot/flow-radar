@@ -6,8 +6,22 @@ OUT = 'data/breadth.json'; START = dt.date(2004, 2, 11)
 MAX_NEW = int(os.environ.get('BREADTH_MAX_NEW', '60'))
 
 def load():
-    try: return json.load(open(OUT, encoding='utf-8'))
-    except Exception: return {'days': {}, 'tried': {}}
+    try: o = json.load(open(OUT, encoding='utf-8'))
+    except Exception: o = {'days': {}, 'tried': {}}
+    o.setdefault('days', {}); o.setdefault('tried', {})
+    return o
+
+def merge_remote(o):
+    """與遠端最新版合併（回補與每日更新同時進行時避免互相覆蓋）"""
+    import subprocess
+    try:
+        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], timeout=60, check=False)
+        r = subprocess.run(['git', 'show', 'origin/main:' + OUT], capture_output=True, text=True, timeout=60)
+        if r.returncode == 0:
+            rem = json.loads(r.stdout)
+            for k, v in rem.get('days', {}).items(): o['days'].setdefault(k, v)
+            for k, v in rem.get('tried', {}).items(): o['tried'].setdefault(k, v)
+    except Exception as e: print('merge_remote', e)
 
 def save(o):
     d = o['days']; ks = sorted(d)
@@ -34,7 +48,7 @@ def day(d):
     return 'closed'
 
 def main():
-    o = load(); D = o['days']; T = o.setdefault('tried', {}); today = NOW.date(); new = 0
+    o = load(); merge_remote(o); D = o['days']; T = o.setdefault('tried', {}); today = NOW.date(); new = 0
     def go(d):
         nonlocal new
         k = d.isoformat()
@@ -51,6 +65,6 @@ def main():
     d = min([dt.date.fromisoformat(k) for k in D] or [today]) - dt.timedelta(days=1)
     while new < MAX_NEW and d >= START:  # 向前回補
         go(d); d -= dt.timedelta(days=1)
-    save(o); print('breadth days', len(D), 'new requests', new, 'range', o['range'])
+    merge_remote(o); save(o); print('breadth days', len(D), 'new requests', new, 'range', o['range'])
 
 if __name__ == '__main__': main()
