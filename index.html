@@ -4096,10 +4096,10 @@ function mcBacktestTW(){const D=tcData();if(!D)return null;const me={};D.d.forEa
   if(rows.length<24)return null;const B=[['偏向恐懼',-9,-.35],['略偏謹慎',-.35,-.12],['接近中間',-.12,.12],['略偏樂觀',.12,.35],['偏向貪婪',.35,9]];
   const bk=B.map(([n,lo,hi])=>{const r=rows.filter(x=>x.s>lo&&x.s<=hi&&x.f!=null);const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
     return {n,cnt:r.length,f:avg(r.map(x=>x.f)),win:r.length?r.filter(x=>x.f>0).length/r.length*100:null,dd:avg(r.map(x=>x.dd)),worst:r.length?Math.min(...r.map(x=>x.f)):null}});
-  const cur=rows[rows.length-1],cb=B.find(([,lo,hi])=>cur.s>lo&&cur.s<=hi);return {rows,bk,cur,cb:cb&&cb[0],from:rows[0].m}}
+  const cur=rows[rows.length-1];let P=null;try{P=mcPendulum(mcItems(null))}catch(e){}const cb=P&&P.avg!=null?B.find(([,lo,hi])=>P.avg>lo&&P.avg<=hi):B.find(([,lo,hi])=>cur.s>lo&&cur.s<=hi);return {rows,bk,cur,cb:cb&&cb[0],from:rows[0].m,live:P&&P.avg!=null?P.ok:null}}
 function mcBtHtml(){if(MKT!=='tw')return '';const R=mcBacktestTW();const f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
   if(!R)return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月</h3><div class="insuf"><b>回補中</b>融資與本益比月資料回補完成後計算（需要至少 4 項、各 36 個月歷史）。</div></div>`;
-  return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月加權指數</h3><p class="n">${R.from} 起 ${R.rows.length} 個月；每月只用當時以前的資料算百分位（不偷看未來）；未含股利；國發會資料為修正後數值。目前位置：<b>${R.cb||'—'}</b>（${R.cur.m}，${R.cur.n} 項）</p>
+  return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月加權指數</h3><p class="n">${R.from} 起 ${R.rows.length} 個月；每月只用當時以前的資料算百分位（不偷看未來）；未含股利；國發會資料為修正後數值。目前位置：<b>${R.cb||'—'}</b>（${R.live?`依上方鐘擺 ${R.live} 項`:`${R.cur.m}，${R.cur.n} 項`}）</p>
    <div class="tscroll"><table class="cht"><thead><tr><th>鐘擺位置</th><th class="num">月數</th><th class="num">平均報酬</th><th class="num">上漲機率</th><th class="num">平均最大回檔</th><th class="num">最差一次</th></tr></thead><tbody>
    ${R.bk.map(b=>`<tr${b.n===R.cb?' class="mc-cur"':''}><td>${b.n}${b.n===R.cb?' ◀ 目前':''}</td><td class="num">${b.cnt}</td><td class="num ${b.f>=0?'up':'dn'}">${f(b.f)}%</td><td class="num">${b.win==null?'—':b.win.toFixed(0)+'%'}</td><td class="num dn">${f(b.dd)}%</td><td class="num dn">${f(b.worst)}%</td></tr>`).join('')}</tbody></table></div>
    <p class="n">月份彼此重疊（12 個月視窗），有效獨立樣本遠少於月數；結果是歷史描述，不保證未來。</p></div>`}
