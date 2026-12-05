@@ -17,7 +17,7 @@ TPE = dt.timezone(dt.timedelta(hours=8))
 # 網頁會 fetch 的固定檔案（見 index.html：files=[...]、cycles、ndc、news、chips/index）
 CORE = ['taiex_hist', 'ndc', 'cycles', 'valuation', 'flows', 'series', 'snapshot',
         'market', 'longrun', 'news', 'chips/index', 'xasset', 'regions',
-        'breadth', 'twhist', 'bfi82u_hist', 'tdcc/index']  # v34：崩盤預警（台股）、外資事件研究、集保週資料
+        'breadth', 'twhist', 'bfi82u_hist', 'tdcc/index', 'verify', 'calendar']  # v34：崩盤預警（台股）、外資事件研究、集保週資料
 MARKER = '<script>\n/* claude.ai 版：讀不到 data/ 時，改用發佈時嵌入的資料快照 */'
 HEAD_ICONS = re.compile(r'<link rel="apple-touch-icon".*?(?=</head>)', re.S)
 
