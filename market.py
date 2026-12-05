@@ -1,6 +1,6 @@
 """資金星盤：行情與長期序列（免費官方來源）
 data/market.json：加權指數 13 個月日 K、成交值、融資融券、當沖、小台法人部位、CFTC COT、國際行情收盤
-data/longrun.json：FRED 月資料（2000 年起），供回測與歷史相似度
+data/longrun.json：FRED 月資料（1970 年起，序列最早可得日），供回測與歷史相似度
 """
 import json, os, time, datetime as dt, urllib.parse
 from fetch import get, NOW, FRED_KEY
@@ -99,6 +99,8 @@ def fred(sid, **kw):
     return [[o['date'], float(o['value'])] for o in obs if o['value'] != '.']
 
 QUOTES = {'SP500': 'S&P 500', 'NASDAQCOM': '那斯達克', 'DJIA': '道瓊', 'NIKKEI225': '日經 225', 'DEXTAUS': '美元／台幣', 'DTWEXBGS': '美元指數（廣義）', 'DCOILWTICO': 'WTI 原油', 'VIXCLS': 'VIX', 'DGS10': '美債 10 年', 'DGS2': '美債 2 年', 'USEPUINDXD': '美國經濟政策不確定性 EPU'}
+# 長期月資料從 1970 年起（各序列從 FRED 最早可得日開始），供崩盤前預警檢驗涵蓋 1987、1990、2000、2008 等多次事件
+LONG_START = '1970-01-01'
 LONG = {'NASDAQCOM': '那斯達克指數', 'SP500': 'S&P 500', 'CPIAUCSL': 'CPI 指數', 'CPILFESL': '核心 CPI 指數', 'UNRATE': '失業率', 'PAYEMS': '非農就業人數',
         'FEDFUNDS': '聯邦基金利率', 'T10Y2Y': '10Y−2Y 利差', 'T10Y3M': '10Y−3M 利差', 'BAMLH0A0HYM2': '高收益債利差', 'VIXCLS': 'VIX', 'INDPRO': '工業生產指數',
         'UMCSENT': '密大消費者信心', 'DGS10': '10 年期殖利率', 'M2SL': 'M2 貨幣供給', 'ICSA': '初領失業金', 'A191RL1Q225SBEA': '實質 GDP 年化季增率', 'PCEPILFE': '核心 PCE 指數',
@@ -160,7 +162,7 @@ def main():
                 LOG.append(f'FRED 行情 {sid} 失敗：{e}')
                 if sid in OLDQ: quotes[sid] = dict(OLDQ[sid], stale=True)  # 保留上次有效值並標示過期
         for sid, name in LONG.items():
-            try: long[sid] = {'name': name, 'obs': fred(sid, observation_start='2000-01-01', frequency='m' if sid not in ('A191RL1Q225SBEA',) else 'q', aggregation_method='avg' if sid in ('USEPUINDXD',) else 'eop')}
+            try: long[sid] = {'name': name, 'obs': fred(sid, observation_start=LONG_START, frequency='m' if sid not in ('A191RL1Q225SBEA',) else 'q', aggregation_method='avg' if sid in ('USEPUINDXD',) else 'eop')}
             except Exception as e:
                 LOG.append(f'FRED 長期 {sid} 失敗：{e}')
                 if sid in OLDL: long[sid] = dict(OLDL[sid], stale=True)

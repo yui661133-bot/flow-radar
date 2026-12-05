@@ -1245,6 +1245,36 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .mc-yr i{display:block;width:70%;background:linear-gradient(180deg,#c8b2fd,rgba(200,178,253,.25));border-radius:4px 4px 0 0}.mc-yr .cur i{background:linear-gradient(180deg,#ff8fb1,rgba(255,143,177,.3))}
 .mc-yr small{font-size:10.5px;color:#a9a6bd;margin-top:3px}.mc-yr b{position:absolute;top:-2px;font-size:10.5px;font-weight:600;color:#e9e6f2}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
+/* v34 新面板 */
+.cw-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.cw-ctl .seg2 button{min-height:36px}
+.cw-t th small,.cw-t td small{display:block;font-size:11px;color:var(--dim);font-weight:400}.cw-sm{display:block;font-size:11px;color:var(--dim)}
+.cw-t{min-width:980px}.cw-t .anc{white-space:nowrap}.cw-t .anc small{display:block;margin:0;font-size:10.5px;opacity:.8}
+.cw-t tbody th,.cw-t thead th:first-child{min-width:150px;position:sticky;left:0;z-index:1;background:rgba(20,16,50,.96)}body.mk-us .cw-t tbody th,body.mk-us .cw-t thead th:first-child{background:rgba(9,28,48,.96)}
+.cw-t tr.cw-comp th,.cw-t tr.cw-comp td{border-top:1px solid rgba(243,211,140,.35);background:rgba(243,211,140,.05)}
+.td-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 12px}.td-kc{background:rgba(255,255,255,.04);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.td-kc small{color:var(--dim);font-size:12px}.td-kc b{font-size:20px}.td-kc b+small{font-size:12px}
+.td-sp{background:rgba(255,255,255,.03);border-radius:14px;padding:10px 14px;margin-bottom:10px}.td-sp small{color:var(--dim);font-size:12px}.td-sp svg{width:100%;height:60px;display:block}
+.td-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.td-t{min-width:0}.td-t th small{display:block;font-size:11px;color:var(--dim);font-weight:400}
+.td-v summary{cursor:pointer;color:var(--dim);font-size:13px;margin-top:8px}
+@media(max-width:900px){.td-k{grid-template-columns:repeat(2,minmax(0,1fr))}.td-g{grid-template-columns:1fr}}
+/* ===== 美股主題（v34）：台股＝薔薇×香檳金的紫夜空；美股＝午夜藍×冰藍極光，金色框線保留為品牌主軸 ===== */
+body.mk-us{--bg:#061220;--pn:rgba(13,36,60,.62);--pn2:rgba(20,52,84,.5);--ln:rgba(143,227,255,.2);--ink:#eef7ff;--dim:#9db5c9;--ac:#8fe3ff;
+--holo:linear-gradient(110deg,#c4fff0,#a9e6ff 22%,#bcc9ff 44%,#fff1c9 66%,#c4fff0 88%);
+background:radial-gradient(1200px 700px at 80% -10%,#0f3d63 0,transparent 60%),radial-gradient(900px 600px at -10% 40%,#0b4a4a 0,transparent 55%),radial-gradient(700px 320px at 50% 0%,rgba(110,255,210,.10) 0,transparent 70%),linear-gradient(180deg,#061220,#0a1d33 50%,#061220);background-attachment:fixed}
+body.mk-us #bg,body.mk-us #trail,body.mk-us #globe,body.mk-us #map{filter:hue-rotate(-52deg) saturate(1.05)}
+body.mk-us header.top{background:linear-gradient(180deg,rgba(7,24,43,.88),rgba(7,24,43,.55))}
+body.mk-us .vtabs{background:rgba(6,20,36,.8)}
+body.mk-us .tape{background:rgba(5,16,30,.72)}
+body.mk-us .btn{background:rgba(18,48,78,.6)}
+body.mk-us .sheet{background:linear-gradient(160deg,rgba(17,50,82,.62),rgba(8,26,46,.74))}
+body.mk-us .panel.sheet{background:rgba(12,36,62,.45)}
+body.mk-us .panel .sheet,body.mk-us .panel .kpi.sheet{background:rgba(255,255,255,.035)}
+body.mk-us .live{background:rgba(143,227,255,.1);border-color:rgba(143,227,255,.35)}
+body.mk-us .live i{background:var(--ac)}
+body.mk-us::after{content:"";position:fixed;left:0;right:0;top:0;height:220px;pointer-events:none;z-index:0;opacity:.55;
+background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba(120,190,255,.12) 50%,rgba(170,140,255,.08) 68%,transparent 85%);filter:blur(18px);animation:usAurora 18s ease-in-out infinite alternate}
+@keyframes usAurora{from{transform:translateX(-6%) skewY(-2deg)}to{transform:translateX(6%) skewY(2deg)}}
+@media (prefers-reduced-motion:reduce){body.mk-us::after{animation:none}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1307,6 +1337,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 </section>
 
 <section data-view="flow" class="band reveal" id="bfi-sec" style="padding-top:0"><div class="panel sheet" id="bfiBox"></div></section>
+<section data-view="flow" class="band reveal" id="fxev-sec" style="padding-top:0"><div class="panel sheet" id="fxEvPanel"></div></section>
 <section data-view="flow" class="band reveal" id="map-sec" style="padding-top:0">
   <div class="panel sheet">
     <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><h2>區域資金地圖</h2></div>
@@ -1400,6 +1431,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
   <h1 class="vh"><span class="mktName">台股</span>大戶動向</h1><p class="sub">大資金在加碼還是撤出？籌碼往誰手上集中？</p>
   <div class="kpis k3 stag" id="whaleSum"></div>
   <div class="panel sheet" id="fxPanel" style="margin-top:16px"></div>
+  <div class="panel sheet" id="tdPanel" style="margin-top:16px"></div>
   <div class="panel sheet demo-whale" style="margin-top:16px"><div class="ph"><h2>鯨魚雷達</h2><button type="button" class="qi" data-k="鯨魚雷達怎麼看" data-w="參考 Coinglass 的多空比與熱力圖設計：上方長條是加碼與減碼資金的比例，左圖每顆泡泡是一檔個股（橫軸＝大戶持股變化、縱軸＝持股比、大小＝主力淨買），右圖面積＝主力淨買金額。" data-i="大戶加碼且主力同步買超，代表籌碼集中、股價較有支撐；兩者方向分歧時，常是行情轉折前的訊號。" data-e="2330 大戶週增 0.31 pp、主力淨買 +52.4 億：籌碼往大戶集中，屬於同步加碼。" data-s="集保結算所股權分散表（每週五）、TWSE 券商分點進出（免費）" aria-label="鯨魚雷達說明">?</button><div class="seg2 wseg" id="wPer" role="group" aria-label="期間"><button type="button" data-p="0" aria-pressed="false">日</button><button type="button" data-p="1" aria-pressed="true">週</button><button type="button" data-p="2" aria-pressed="false">月</button></div></div>
    <div class="ls" id="wLs"></div>
    <div class="wgrid"><div><div class="fig well wfig"><svg id="whale"></svg><div class="tip wtip" id="wTip" hidden></div></div></div><div><div class="tmh"><b>主力淨買熱力圖</b><span>面積＝金額・顏色＝方向</span></div><div class="tmap" id="wTm"></div></div></div>
@@ -1451,6 +1483,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
   <div class="panel sheet" style="margin-bottom:16px"><div class="ph"><h2>當前風險指標燈號</h2></div><p class="n" id="rlSum"></p><div class="rlgrid stag" id="rlGrid"></div><p class="n" style="margin-top:10px">資料載入中</p></div>
   <div class="kpis k2 stag" id="riskScore"></div>
   <div class="panel sheet" id="anPanel" style="margin-top:16px"></div>
+  <div class="panel sheet" id="cwPanel" style="margin-top:16px"></div>
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>系統性風險雷達</h2></div><p class="n">分數越高風險越大（0–100）</p><svg id="radar" class="radarsvg" viewBox="0 0 340 300" role="img" aria-label="系統性風險雷達"></svg><ul class="syslist" id="sysList"></ul></div>
    <div class="panel sheet"><div class="ph"><h2>結構性風險</h2></div><p class="n">慢變但影響深遠的體質問題</p><ul class="strlist" id="strList"></ul>
     <div class="note" style="margin-top:14px"><p><b class="lbl">系統性</b>像傳染病：信用、流動性、槓桿出問題時，好壞資產一起被賣。</p><p><b class="lbl">結構性</b>像體質：產業集中、人口、債務，不會一天爆發，但決定長期評價。</p></div></div></div>
@@ -1508,7 +1541,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 </script>
 <script>
 {
-const SITE_VERSION='v33';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v34';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -1610,7 +1643,7 @@ const MK={
    str:[['權值集中','七巨頭權重約 33%',82],['政府債務','聯邦債務/GDP 約 122%',78],['AI 資本支出依賴','科技巨頭 CapEx',72],['去全球化','關稅與供應鏈',60],['人口高齡','社福支出攀升',48]]},
   cmp:{rate:'3.75–4.00%',cpi:'3.7%',pmi:'48.7',phase:'放緩',fx:'DXY 104.36'}}
 };
-let MKT='tw';try{const m=localStorage.getItem('flowradar_mkt');if(m==='us')MKT='us'}catch(e){}
+let MKT='tw';try{const m=localStorage.getItem('flowradar_mkt');if(m==='us')MKT='us'}catch(e){}document.body.classList.toggle('mk-us',MKT==='us');
 let D=MK[MKT];const U=()=>D.unit;
 const TAPE=[['加權指數','23,412','▲',1.24],['櫃買指數','268.4','▲',0.86],['台積電','1,185','▲',2.16],['費城半導體','6,214','▲',1.42],['那斯達克','21,870','▲',0.58],['日經225','41,306','▼',-0.31],['韓國綜合','2,912','▲',0.44],['美元/台幣','30.12','▼',-0.27],['黃金','2,684','▲',0.72],['美10年債','4.58%','▲',0.03],['布蘭特原油','92.4','▲',1.36]];
 
@@ -2572,7 +2605,7 @@ function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='flow';
   if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='cycle')renderCycle();if(v==='trump')renderTrump();if(v==='cb')renderCB();if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
   document.querySelectorAll('[data-view="'+v+'"] .reveal').forEach(el=>el.classList.add('in'));scrollTo({top:0})}
 addEventListener('hashchange',route);
-function setMarket(m){setTimeout(()=>{if(typeof renderLive==='function')renderLive()},0);setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
+function setMarket(m){document.body.classList.toggle('mk-us',m==='us');setTimeout(()=>{if(typeof renderLive==='function')renderLive()},0);setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
   document.querySelectorAll('.mkt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   document.querySelectorAll('.unitT').forEach(e=>e.textContent=D.flowUnit);$('m20').textContent=D.main20;$('gHome').textContent='定位'+D.home;
   document.querySelectorAll('.mktName').forEach(e=>e.textContent=D.label);
@@ -2807,16 +2840,135 @@ const SER_INFO={
  DGS10:{t:'美國 10 年期公債殖利率',w:'全球資產的折現基準。'},ICSA:{t:'初領失業金人數',w:'每週新申請失業給付人數，最即時的就業指標。'},CCSA:{t:'續領失業金人數',w:'持續領取失業給付人數，上升代表找工作變難。'}};
 /* 各模組獨立載入與驗證：HTTP 狀態、JSON 解析、必要欄位、資料日期；不以單一旗標代表全站正常 */
 LIVE.mod={};
+/* ===================== v34：崩盤前預警檢驗、外資極端事件研究、集保千張大戶週變化 ===================== */
+/* ---- 共用：擴張視窗百分位（只用當時以前的資料，避免偷看未來） ---- */
+function cwPR(a,minN=36){const out=new Array(a.length).fill(null),hist=[];for(let i=0;i<a.length;i++){const v=a[i];if(v==null||isNaN(v))continue;hist.push(v);if(hist.length>=minN){let c=0;for(const h of hist)if(h<=v)c++;out[i]=Math.round(c/hist.length*100)}}return out}
+const cwD=(a,n)=>a.map((v,i)=>i>=n&&v!=null&&a[i-n]!=null?v-a[i-n]:null);
+const cwDev=(lv,n=12)=>lv.map((v,i)=>{if(i<n-1||v==null)return null;let s=0;for(let j=i-n+1;j<=i;j++){if(lv[j]==null)return null;s+=lv[j]}return (v/(s/n)-1)*100});
+let CW={x:20,pr:80,k:3};
+/* 美股：歷史訊號對照的 8 個面向＋價格過熱；總經月資料晚 1 個月公布，往後移 1 個月才使用 */
+const CW_US=[['通膨壓力','CPILFESL','yoy',1,'核心 CPI 年增率',1],['信用壓力','BAA10Y','',1,'Baa 公司債－10 年公債利差',0],['金融壓力','STLFSI4','',1,'聖路易金融壓力指數',0],['波動・去槓桿','VIXCLS','',1,'VIX（月底）',0],
+ ['景氣放緩','CFNAIMA3','',-1,'CFNAI 三個月平均（反向）',1],['貨幣緊縮','FEDFUNDS','d12',1,'聯邦基金利率 12 個月變化',0],['殖利率曲線倒掛','T10Y3M','',-1,'10Y−3M 利差（反向）',0],['就業轉弱','UNRATE','sahm',1,'失業率較 12 個月低點上升',1],['價格過熱','@lv','dev12',1,'與 12 個月均線乖離',0]];
+/* 台股：國發會／證交所月資料（btLiveTW 已處理國發會晚 1 個月公布）；[名稱, BTDEF_TW 索引或 @lv, 轉換, 方向, 說明] */
+const CW_TW=[['景氣過熱',0,'',1,'景氣對策信號分數'],['領先指標轉弱',1,'d6',-1,'領先指標 6 個月變化（反向）'],['資金動能轉弱',3,'d6',-1,'M1B 年增率 6 個月變化（反向）'],['信用擴張',5,'',1,'放款與投資年增率'],
+ ['融資槓桿',6,'',1,'融資餘額 12 個月變化'],['估值偏高',7,'',1,'個股本益比中位數'],['價格過熱','@lv','dev12',1,'與 12 個月均線乖離'],['市場廣度惡化',8,'',-1,'3 個月淨上漲比（反向）'],['就業轉弱',4,'d12',1,'失業率 12 個月變化']];
+function cwData(){
+  if(MKT==='us'){if(!LIVE.long||!lr('NASDAQCOM'))return null;const IX=lr('NASDAQCOM'),dates=IX.map(x=>x[0].slice(0,7)),level=IX.map(x=>x[1]);
+    const ind=CW_US.map(([n,k,t,dir,desc,lag])=>{let arr;if(k==='@lv')arr=cwDev(level);else{let o=lr(k);if(!o)return {n,desc,dir,a:dates.map(()=>null)};
+      if(t==='yoy')o=yoy(o);if(t==='d12')o=o.map((x,i)=>i>=12?[x[0],x[1]-o[i-12][1]]:null).filter(Boolean);
+      if(t==='sahm')o=o.map((x,i)=>{if(i<14)return null;const m3=j=>(o[j][1]+o[j-1][1]+o[j-2][1])/3;let lo=1e9;for(let j=i-12;j<i;j++)lo=Math.min(lo,m3(j));return [x[0],m3(i)-lo]}).filter(Boolean);
+      const m={};o.forEach(x=>m[x[0].slice(0,7)]=x[1]);arr=dates.map((d,i)=>{const k2=dates[i-(lag||0)];return k2&&m[k2]!=null?m[k2]:null})}
+      return {n,desc,dir,a:arr}});
+    return {dates,level,ind,idx:'那斯達克月底收盤',src:'FRED（NASDAQCOM 等）',from:dates[0]}}
+  const B=typeof btLiveTW==='function'?btLiveTW():null;if(!B)return null;const {dates,level}=B;
+  const ind=CW_TW.map(([n,k,t,dir,desc])=>{let a=k==='@lv'?level.slice():B.ind[k].slice();if(t==='d6')a=cwD(a,6);if(t==='d12')a=cwD(a,12);if(t==='dev12')a=cwDev(a);return {n,desc,dir,a}});
+  return {dates,level,ind,idx:'加權指數月底收盤',src:'證交所 FMTQIK、國發會、證交所信用交易',from:dates[0]}}
+/* 崩盤事件：月底收盤距過去 24 個月高點跌幅 ≥ X%；高點＝事件起點；回到跌幅一半以內才算結束 */
+function cwEpisodes(lv,x){const N=lv.length,E=[];let cur=null;
+  for(let i=0;i<N;i++){const lo=Math.max(0,i-24);let pk=lo;for(let j=lo;j<=i;j++)if(lv[j]>lv[pk])pk=j;const dd=(lv[i]/lv[pk]-1)*100;
+    if(!cur&&dd<=-x){let p=pk;const prev=E[E.length-1];if(prev&&p<=prev.t){p=prev.t+1;for(let j=prev.t+1;j<=i;j++)if(lv[j]>lv[p])p=j}cur={p,t:i,end:null}}
+    if(cur){if(lv[i]<lv[cur.t])cur.t=i;if(dd>-x/2&&i>cur.t){cur.end=i;E.push(cur);cur=null}}}
+  if(cur){cur.end=N-1;cur.open=true;E.push(cur)}
+  E.forEach(e=>e.dd=(lv[e.t]/lv[e.p]-1)*100);return E}
+function cwBuild(){const D=cwData();if(!D)return null;const {dates,level,ind}=D,N=dates.length,E=cwEpisodes(level,CW.x);
+  const pr=ind.map(s=>cwPR(s.a.map(v=>v==null?null:v*s.dir)));const lit=pr.map(p=>p.map(v=>v==null?null:v>=CW.pr));
+  const comp=dates.map((_,i)=>{let n=0,on=0;lit.forEach(L=>{if(L[i]!=null){n++;if(L[i])on++}});return n>=4?on>=CW.k:null});
+  const series=ind.map((s,j)=>({n:s.n,desc:s.desc,lit:lit[j],pr:pr[j]})).concat([{n:`綜合：${CW.k} 項以上同時亮`,desc:'至少 4 項有資料才計算',lit:comp,pr:null,comp:true}]);
+  const inEp=new Array(N).fill(false);E.forEach(e=>{for(let i=e.p+1;i<=e.end;i++)inEp[i]=true});
+  const peakSoon=dates.map((_,t)=>E.some(e=>e.p>=t&&e.p<=t+12));
+  const first=series.reduce((m,s)=>Math.min(m,s.lit.findIndex(v=>v!=null)),N);
+  const Ev=E.filter(e=>e.p-12>=0&&series.some(s=>s.lit.slice(Math.max(0,e.p-12),e.p+1).some(v=>v!=null)));
+  series.forEach(s=>{s.cells=Ev.map(e=>{const w=s.lit.slice(Math.max(0,e.p-24),e.p+1);if(!w.some(v=>v!=null))return {na:true};let L=null,near=null;for(let k=24;k>=0;k--){const i=e.p-k;if(i>=0&&s.lit[i]){if(L==null)L=k;near=k}}return {L,near}});
+    const ok=s.cells.filter(c=>!c.na);s.ev=ok.length;[3,6,12].forEach(h=>s['h'+h]=ok.filter(c=>c.near!=null&&c.near<=h).length);
+    let S=0,hit=0,B=0,Bh=0;for(let t=0;t<N-12;t++){if(s.lit[t]==null||inEp[t])continue;B++;if(peakSoon[t])Bh++;if(s.lit[t]){S++;if(peakSoon[t])hit++}}
+    s.sig=S;s.prec=S?hit/S*100:null;s.base=B?Bh/B*100:null;s.lift=s.prec!=null&&s.base?s.prec/s.base:null;s.now=null;s.nowPR=null;s.nowAt=null;for(let i=N-1;i>=Math.max(0,N-3);i--){if(s.lit[i]!=null){s.now=s.lit[i];s.nowPR=s.pr?s.pr[i]:null;s.nowAt=i;break}}});
+  return {D,E,Ev,series,N}}
+function renderCW(){const el=$('cwPanel');if(!el)return;const A=cwBuild();
+  const ctl=`<div class="cw-ctl"><div class="seg2" role="group" aria-label="崩盤定義">${[15,20,30].map(v=>`<button type="button" data-cwx="${v}" aria-pressed="${CW.x===v}">跌 ${v}%</button>`).join('')}</div>
+   <div class="seg2" role="group" aria-label="亮燈門檻">${[75,80,90].map(v=>`<button type="button" data-cwp="${v}" aria-pressed="${CW.pr===v}">PR ${v}</button>`).join('')}</div>
+   <div class="seg2" role="group" aria-label="綜合門檻">${[2,3,4].map(v=>`<button type="button" data-cwk="${v}" aria-pressed="${CW.k===v}">${v} 項</button>`).join('')}</div></div>`;
+  if(!A){el.innerHTML=`<div class="ph"><h2>崩盤前預警檢驗</h2></div><p class="nolive">需要長期月資料（${MKT==='us'?'FRED':'加權指數與國發會'}），此版本讀不到或仍在載入。請稍後重新整理或改用 <a href="${GH_URL}" target="_blank" rel="noopener">GitHub 版 ↗</a>。</p>`;return}
+  const {D,Ev,series,N}=A,ym=i=>D.dates[i].replace('-','/');
+  const pct=v=>v==null?'—':v.toFixed(0)+'%';
+  const cell=c=>c.na?'<td><span class="anc na" title="當時這項指標還沒有足夠歷史">—</span></td>':c.L==null?'<td><span class="anc na" title="峰前 24 個月內沒有亮燈">✕</span></td>':`<td><span class="anc ${c.near<=12?'hi':'md'}" title="高點前 24 個月內最早在第 ${c.L} 個月亮燈，最接近高點的一次是前 ${c.near} 個月${c.near>12?'（12 個月內沒有亮，不算命中）':''}">${c.L===0?'當月':'前 '+c.L+' 月'}${c.near!==c.L?`<small>最近 ${c.near===0?'當月':c.near+' 月'}</small>`:''}</span></td>`;
+  const head=`<tr><th>預警指標<small>格子＝高點前最早亮燈</small></th>${Ev.map(e=>`<th>${ym(e.p)}<small>${e.dd.toFixed(0)}%${e.open?'（進行中）':''}</small></th>`).join('')}<th>12 月內命中</th><th>誤報率</th><th>提升倍數</th><th class="anx-cur">目前</th></tr>`;
+  const body=series.map(s=>`<tr class="${s.comp?'cw-comp':''}"><th>${esc(s.n)}<small>${esc(s.desc)}</small></th>${s.cells.map(cell).join('')}
+    <td>${s.ev?`${s.h12}/${s.ev}`:'—'}<small class="cw-sm">3 月 ${s.h3}・6 月 ${s.h6}</small></td><td>${s.prec==null?'—':pct(100-s.prec)}<small class="cw-sm">亮燈 ${s.sig} 個月</small></td>
+    <td>${s.lift==null?'—':`<b class="${s.lift>=1.5?'up':s.lift<1?'dn':''}">${s.lift.toFixed(1)}×</b>`}</td>
+    <td>${s.now==null?'<span class="anc na">—</span>':s.now?`<span class="anc hi">亮${s.nowPR!=null?`<small>${s.nowPR}</small>`:''}</span>`:`<span class="anc lo">未亮${s.nowPR!=null?`<small>${s.nowPR}</small>`:''}</span>`}</td></tr>`).join('');
+  const good=series.filter(s=>!s.comp&&s.lift!=null&&s.sig>=12&&s.ev>=2).sort((a,b)=>b.lift-a.lift);
+  const nowLit=series.filter(s=>!s.comp&&s.now),C=series.find(s=>s.comp),base=series.find(s=>s.base!=null);
+  const miss=series.filter(s=>!s.comp&&s.ev>=2&&s.h12/s.ev<.34).map(s=>s.n);
+  el.innerHTML=`<div class="ph"><h2>崩盤前預警檢驗</h2>${stChip('C')}<span class="sig-asof">資料至 ${ym(N-1)}</span></div>
+   <p class="n">把每次「${D.idx}從過去 24 個月高點下跌 ≥${CW.x}%」的高點當作事件，回頭看各指標在高點<b>前 3／6／12 個月</b>有沒有亮燈（亮燈＝只用當時以前資料算的百分位 ≥ PR${CW.pr}）。同時統計<b>亮燈後 12 個月內沒有出現崩盤</b>的比例（誤報率），避免只挑成功的案例。</p>
+   ${ctl}
+   <div class="tscroll"><table class="ant cw-t"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+   <div class="an-out"><div class="an-box"><small>歷史上最有區辨力的預警</small><b>${good.length?good.slice(0,3).map(s=>`${s.n}（${s.lift.toFixed(1)}×）`).join('、'):'樣本不足'}</b><em>提升倍數＝亮燈後 12 個月內出現崩盤的機率 ÷ 任一個月的基準機率（${base?pct(base.base):'—'}）</em></div>
+    <div class="an-box"><small>目前亮燈的指標</small><b>${nowLit.length?nowLit.map(s=>s.n).join('、'):'無'}</b><em>綜合訊號（${CW.k} 項以上）：${C.now==null?'資料不足':C.now?'<b class="dn">亮燈</b>':'未亮'}${C.prec!=null?`；歷史上綜合亮燈後 12 個月內崩盤的比例 ${pct(C.prec)}，誤報率 ${pct(100-C.prec)}`:''}</em></div>
+    <div class="an-box"><small>常常來不及的指標</small><b>${miss.length?miss.join('、'):'無'}</b><em>12 個月內命中不到三分之一的事件；這類指標較適合當「確認」而不是「預警」</em></div>
+    <div class="an-box"><small>怎麼用</small><b>看「提升倍數」與「誤報率」，不要只看命中</b><em>命中率高但誤報率也高的指標（長期都亮），實際上沒有預警價值</em></div></div>
+   <p class="n">限制：月資料（低估盤中跌幅）；${MKT==='us'?'CPI、失業率、CFNAI 為修訂後數據，即使往後移 1 個月公布時點，仍不等於當時看到的數字；':'國發會指標已往後移 1 個月；融資、本益比、市場廣度歷史較短；'}崩盤次數少（${Ev.length} 次），統計誤差大；百分位需累積 36 個月才計算，最早的事件可能沒有資料。研究用途，不是崩盤機率。資料：${D.src}，起於 ${D.from.replace('-','/')}。</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cwx],[data-cwp],[data-cwk]');if(!b)return;if(b.dataset.cwx)CW.x=+b.dataset.cwx;if(b.dataset.cwp)CW.pr=+b.dataset.cwp;if(b.dataset.cwk)CW.k=+b.dataset.cwk;const y=b.getBoundingClientRect().top;renderCW();const nb=document.querySelector(`[data-cw${b.dataset.cwx?'x':b.dataset.cwp?'p':'k'}="${b.dataset.cwx||b.dataset.cwp||b.dataset.cwk}"]`);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y)});
+
+/* ---- 外資極端買賣超事件研究（BFI82U 官方金額 × 加權指數） ---- */
+let FXE={w:1,q:5};
+function fxeBuild(){const H=LIVE.bfh,T=LIVE.th;if(!H||!H.rows||!T||!T.rows)return null;
+  const tix={},tv={};T.rows.forEach((r,i)=>{if(r[4]!=null){tix[r[0]]=i;tv[r[0]]=r[5]}});const TC=T.rows.map(r=>r[4]);
+  const R=H.rows.filter(r=>r[1]!=null&&tix[r[0]]!=null&&tv[r[0]]);if(R.length<250)return {short:true,n:R.length,range:H.range};
+  /* 外資淨額 ÷ 當日大盤成交金額（%），消除 20 年來市場規模變大的影響；20 日版本為 20 日累計淨額 ÷ 20 日累計成交金額 */
+  const ratio=R.map((r,i)=>{if(i<FXE.w-1)return null;let f=0,v=0;for(let j=i-FXE.w+1;j<=i;j++){f+=R[j][1];v+=tv[R[j][0]]}return v?f/v*100:null});
+  const P=cwPR(ratio,250);const fw=(i,h)=>{const k=tix[R[i][0]];return k+h<TC.length&&TC[k+h]!=null?(TC[k+h]/TC[k]-1)*100:null};
+  const pick=cond=>{const ev=[];let last=-99;for(let i=0;i<R.length;i++){if(P[i]==null||!cond(P[i]))continue;if(i-last>=10)ev.push(i);last=i}return ev};
+  const stat=ev=>[5,20,60].map(h=>{const a=ev.map(i=>fw(i,h)).filter(v=>v!=null);return a.length?{n:a.length,avg:a.reduce((x,y)=>x+y,0)/a.length,up:a.filter(v=>v>0).length/a.length*100}:null});
+  const all=R.map((_,i)=>i).filter(i=>P[i]!=null),sell=pick(p=>p<=FXE.q),buy=pick(p=>p>=100-FXE.q);
+  const recent=sell.concat(buy).sort((a,b)=>b-a).slice(0,10).map(i=>({d:R[i][0],f:FXE.w===1?R[i][1]:R.slice(i-FXE.w+1,i+1).reduce((a,r)=>a+r[1],0),r:ratio[i],pr:P[i],s:P[i]<=FXE.q,r5:fw(i,5),r20:fw(i,20),r60:fw(i,60)}));
+  const cur=R.length-1;return {n:R.length,range:[R[0][0],R[cur][0]],sell:{ev:sell,st:stat(sell)},buy:{ev:buy,st:stat(buy)},base:stat(all),recent,now:{d:R[cur][0],r:ratio[cur],pr:P[cur]}}}
+function renderFXE(){const el=$('fxEvPanel'),sec=$('fxev-sec');if(!el)return;if(sec)sec.style.display=MKT==='tw'?'':'none';if(MKT!=='tw')return;
+  const A=fxeBuild(),title='<div class="ph"><h2>外資極端買賣超：之後大盤怎麼走</h2><span class="dst a"><b>A</b>官方</span>'+stChip('C')+'</div>';
+  if(!A){el.innerHTML=title+'<p class="n">需要證交所 BFI82U 歷史（2004 起）與加權指數日資料，回補完成後顯示。</p>';return}
+  if(A.short){el.innerHTML=title+`<div class="insuf"><b>法人歷史回補中（目前 ${A.n} 個交易日${A.range?`，${A.range[0]}～${A.range[1]}`:''}）</b>需要至少 250 個交易日才計算百分位。回補從 2004 年開始，每次資料更新會自動往前補。</div>`;return}
+  const f=v=>v==null?'—':(v>=0?'+':'')+v.toFixed(1)+'%',row=(name,o)=>`<tr><th>${name}<small>${o.ev?o.ev.length+' 次':'全部交易日'}</small></th>${(o.st||o).map(s=>s?`<td class="${s.avg>=0?'up':'dn'}">${f(s.avg)}<small class="cw-sm">上漲 ${s.up.toFixed(0)}%</small></td>`:'<td>—</td>').join('')}</tr>`;
+  const ctl=`<div class="cw-ctl"><div class="seg2" role="group" aria-label="期間">${[[1,'單日'],[20,'20 日累計']].map(([v,t])=>`<button type="button" data-fxw="${v}" aria-pressed="${FXE.w===v}">${t}</button>`).join('')}</div>
+   <div class="seg2" role="group" aria-label="極端門檻">${[1,5,10].map(v=>`<button type="button" data-fxq="${v}" aria-pressed="${FXE.q===v}">前 ${v}%</button>`).join('')}</div></div>`;
+  el.innerHTML=title+`<p class="n">外資${FXE.w===1?'單日':'近 20 日累計'}買賣超占大盤成交金額的比例，落在歷史最極端的 ${FXE.q}%（只用當時以前資料計算百分位）時，之後加權指數的表現。相近事件 10 個交易日內只算第一次。資料 ${A.range[0]}～${A.range[1]}（${A.n} 個交易日）。</p>${ctl}
+   <div class="tscroll"><table class="ant"><thead><tr><th></th><th>之後 5 日</th><th>之後 20 日</th><th>之後 60 日</th></tr></thead><tbody>${row('外資極端賣超',A.sell)}${row('外資極端買超',A.buy)}${row('基準（任一交易日）',A.base)}</tbody></table></div>
+   <p class="n">最新：${A.now.d} 外資${FXE.w===1?'':'近 20 日'}占成交金額 ${A.now.r==null?'—':(A.now.r>=0?'+':'')+A.now.r.toFixed(2)+'%'}，歷史百分位 ${A.now.pr??'—'}${A.now.pr!=null&&(A.now.pr<=FXE.q||A.now.pr>=100-FXE.q)?'｜<b class="dn">目前就在極端區</b>':''}</p>
+   <h3 class="an-h">最近 10 次事件</h3><div class="tscroll"><table class="ant"><thead><tr><th>日期</th><th>類型</th><th>外資（億）</th><th>占成交額</th><th>5 日</th><th>20 日</th><th>60 日</th></tr></thead><tbody>
+   ${A.recent.map(x=>`<tr><td>${x.d}</td><td>${x.s?'<span class="anc hi">極端賣超</span>':'<span class="anc lo">極端買超</span>'}</td><td class="${x.f>=0?'up':'dn'}">${(x.f>=0?'+':'')+x.f.toFixed(0)}</td><td>${x.r.toFixed(2)}%</td>${[x.r5,x.r20,x.r60].map(v=>`<td class="${v==null?'':v>=0?'up':'dn'}">${v==null?'未到期':f(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+   <p class="n">限制：上市官方總額（不含上櫃）；價格指數不含息；外資極端賣超常出現在已經大跌的時候，之後反彈不代表「外資賣就該買」。研究用途，非投資建議。</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fxw],[data-fxq]');if(!b)return;if(b.dataset.fxw)FXE.w=+b.dataset.fxw;if(b.dataset.fxq)FXE.q=+b.dataset.fxq;const y=b.getBoundingClientRect().top;renderFXE();const nb=document.querySelector(b.dataset.fxw?`[data-fxw="${FXE.w}"]`:`[data-fxq="${FXE.q}"]`);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y)});
+
+/* ---- 集保千張大戶：每週變化 ---- */
+function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden=true;return}el.hidden=false;
+  const I=LIVE.tdi,title='<div class="ph"><h2>千張大戶持股（集保・每週）</h2><span class="dst a"><b>A</b>官方</span><button type="button" class="qi" data-k="千張大戶怎麼看" data-w="集保結算所每週公布各股的持股分級。級距 15（100 萬股以上，也就是 1,000 張以上）的持股比例，常被稱為千張大戶持股比。" data-i="大戶比例上升、股東人數減少，代表籌碼往少數人集中；反過來代表籌碼分散到散戶手上。但大戶比例變化也可能來自增資、股權移轉或集保轉換，不等於主力買超。" data-e="某股大戶比例 +1.2 個百分點、股東人數 −3%：籌碼集中。" data-s="TDCC 集保戶股權分散表（opendata id=1-5），每週五公布前一週資料。">?</button></div>';
+  if(!I||!I.weeks){el.innerHTML=title+'<p class="n">集保週資料尚未建立，下一次資料更新後開始累積。</p>';return}
+  const W=Object.keys(I.weeks).sort(),L=I.weeks[W[W.length-1]],P=W.length>1?I.weeks[W[W.length-2]]:null,d8=s=>s.slice(0,4)+'/'+s.slice(4,6)+'/'+s.slice(6),C=L.chg,V=L.verify||{};
+  const dl=(a,b,u='pp')=>a==null||b==null?'':`<small class="${a-b>=0?'up':'dn'}">${a-b>=0?'▲':'▼'} ${Math.abs(a-b).toFixed(2)} ${u}</small>`;
+  const kp=[['千張大戶比（股數加權）',L.share_weighted!=null?L.share_weighted.toFixed(2)+'%':'—',P?dl(L.share_weighted,P.share_weighted):'<small>累積中</small>'],
+   ['千張大戶比（市值加權）',L.mcap_weighted!=null?L.mcap_weighted.toFixed(2)+'%':'—',P?dl(L.mcap_weighted,P.mcap_weighted):''],
+   ['集保股東總人數',L.ppl_total?Math.round(L.ppl_total/1e4).toLocaleString()+' 萬':'—',P&&P.ppl_total?`<small class="${L.ppl_total>=P.ppl_total?'up':'dn'}">${L.ppl_total>=P.ppl_total?'▲':'▼'} ${Math.abs((L.ppl_total/P.ppl_total-1)*100).toFixed(2)}%</small>`:''],
+   ['大戶增持／減持家數',C?`${C.big_up}／${C.big_dn}`:'累積中',C?`<small>共 ${C.n} 檔・變化超過 0.05 pp</small>`:'<small>需要 2 週資料</small>'],
+   ['級距加總驗證',V.n?`${V.ok_shares}/${V.n}`:'—',V.n?`<small>比例加總 ${V.ok_pct}/${V.n}・級距齊全 ${V.full_levels}</small>`:'']];
+  const spk=W.length>=3?spark(W.map(w=>[w,I.weeks[w].share_weighted]).filter(x=>x[1]!=null),520,60):'';
+  const tb=(rows,up)=>rows&&rows.length?`<table class="ant td-t"><thead><tr><th>個股</th><th>大戶比</th><th>週變化</th><th>股東人數</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${esc(r[0])} ${esc(r[1]||'')}<small>集保市值 ${r[5].toLocaleString()} 億</small></th><td>${r[2].toFixed(2)}%</td><td class="${r[3]>=0?'up':'dn'}">${r[3]>=0?'+':''}${r[3].toFixed(2)} pp</td><td class="${r[4]==null?'':r[4]<=0?'up':'dn'}">${r[4]==null?'—':(r[4]>=0?'+':'')+r[4].toFixed(1)+'%'}</td></tr>`).join('')}</tbody></table>`:`<p class="n">${up?'本週沒有大戶比例上升的大型股':'本週沒有大戶比例下降的大型股'}</p>`;
+  el.innerHTML=title+`<p class="n">資料週 ${d8(I.latest)}｜已累積 ${W.length} 週（官方只提供最新一週，本站從 ${d8(W[0])} 起每週存檔）｜千張大戶＝持股 1,000 張以上｜<a href="${I.url}" target="_blank" rel="noopener">TDCC 開放資料 ↗</a></p>
+   <div class="td-k">${kp.map(([a,b,c])=>`<div class="td-kc"><small>${a}</small><b>${b}</b>${c||''}</div>`).join('')}</div>
+   ${spk?`<div class="td-sp"><small>全市場千張大戶比（股數加權）週變化</small>${spk}</div>`:''}
+   ${C?`<p class="n">與 ${d8(C.prev)} 比較（集保市值 ≥ 50 億的 ${C.n_cap50} 檔）：<b class="up">籌碼集中</b>（大戶比上升＋股東人數減少）${C.concentrate} 檔、<b class="dn">籌碼分散</b>（大戶比下降＋股東人數增加）${C.disperse} 檔。</p>
+    <div class="td-g"><div><h3 class="an-h">大戶比例增加最多</h3><div class="tscroll">${tb(C.top_up,1)}</div></div><div><h3 class="an-h">大戶比例減少最多</h3><div class="tscroll">${tb(C.top_dn,0)}</div></div></div>`:'<div class="insuf"><b>週變化累積中</b>需要至少 2 週的存檔才能比較，下週五集保公布新資料後就會出現個股增減排行。</div>'}
+   ${V.bad&&V.bad.length?`<details class="td-v"><summary>驗證未通過的個股（${V.bad.length} 檔，最多列 15 檔）</summary><p class="n">${V.bad.map(b=>`${esc(b.c)}：股數差 ${b.sh_diff}、比例加總 ${b.pct_sum}%`).join('；')}</p></details>`:''}
+   <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>`}
+
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc]=res.map(x=>x[0]);LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi]=res.map(x=>x[0]);LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
   if(n&&n.generated_at){const b=document.querySelector('#updBtn b');if(b)b.textContent=n.generated_at.slice(0,10).replace(/-/g,'/')}
   {const ft=document.getElementById('siteFoot');if(ft)ft.textContent=`資料擷取 ${n&&n.generated_at?n.generated_at.slice(0,16).replace('T',' '):'未載入'}（台北）・網站 ${SITE_VERSION}・資料模型 ${n&&n.model_version||'—'}｜A 官方數據、C 計算衍生、H 資料不足；行情為收盤資料，非盤中即時。僅供研究參考，非投資建議。`}
   renderLive()}
-function renderLive(){try{renderFX()}catch(e){console.log(e)}try{renderRM()}catch(e){console.log(e)}try{renderCR()}catch(e){console.log(e)}try{renderMarketLive();liveNotes()}catch(e){console.log(e)}try{renderUSCycle()}catch(e){console.log(e)}try{epuLive()}catch(e){console.log(e)}try{renderAnalog()}catch(e){console.log(e)}if(LIVE.ok)document.body.classList.add('has-live');document.body.classList.toggle('mk-us',MKT==='us');usWhaleNote()}
+function renderLive(){try{renderFX()}catch(e){console.log(e)}try{renderRM()}catch(e){console.log(e)}try{renderCR()}catch(e){console.log(e)}try{renderMarketLive();liveNotes()}catch(e){console.log(e)}try{renderUSCycle()}catch(e){console.log(e)}try{epuLive()}catch(e){console.log(e)}try{renderAnalog()}catch(e){console.log(e)}try{renderCW()}catch(e){console.log(e)}try{renderFXE()}catch(e){console.log(e)}try{renderTD()}catch(e){console.log(e)}if(LIVE.ok)document.body.classList.add('has-live');document.body.classList.toggle('mk-us',MKT==='us');usWhaleNote()}
 function usWhaleNote(){const sec=document.querySelector('[data-view=whale]');if(!sec)return;let n=sec.querySelector('.us-wh');if(MKT!=='us'||!LIVE.ok){if(n)n.remove();return}if(!n){n=document.createElement('div');n.className='panel sheet us-wh';n.style.marginTop='16px';$('whaleSum').after(n)}n.innerHTML='<div class="insuf"><b>美股大戶資料：尚未串接</b>機構持股比、暗池成交、大額選擇權異動都需要付費資料（例如 FINRA 授權、OPRA）。可免費取得的 SEC 13F 為季資料、約延遲 45 天，規劃中；目前不顯示示範數字。期貨部位請看「機構觀點」的 CFTC COT（已串接）。</div>'}
 function noLive(el,what){el.innerHTML=`<div class="ph"><h2>${what}</h2></div><p class="nolive">這一區使用每天自動擷取的官方資料，此版本讀不到。請改用 <a href="${GH_URL}" target="_blank" rel="noopener">GitHub 版資金星盤 ↗</a>。</p>`}
 /* 歷史紀錄（? 旁的 ⟲） */

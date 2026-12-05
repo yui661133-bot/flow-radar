@@ -178,28 +178,32 @@ def qfii(codes):
     except Exception as e:
         LOG.append(f'外資持股比失敗：{e}'); return {}, None
 
-def tdcc(px=None):
+def tdcc(px=None, names=None):
     """集保股權分散表（TDCC opendata 1-5）：級距 1–15 為持股分級，15 = 1,000,001 股以上（千張大戶），
     16 = 差異數調整，17 = 合計。缺少的級距保持 null，不補 0。
     全市場千張大戶占比提供三種彙總：股數加權（Σ大戶股數 ÷ Σ集保股數）、市值加權（以最新收盤價）、個股等權（各股比例平均）。
-    大戶持股比例變化 ≠ 主力淨買超：可能來自股權移轉、增資、集保轉換或帳戶合併。"""
+    大戶持股比例變化 ≠ 主力淨買超：可能來自股權移轉、增資、集保轉換或帳戶合併。
+    另外每週存一份個股快照到 data/tdcc/（官方只提供最新一週，所以歷史從開始存檔那週起累積），並做級距加總驗證。"""
     url = 'https://opendata.tdcc.com.tw/getOD.ashx?id=1-5'
     try:
         rows = list(csv.reader(io.StringIO(get(url))))[1:]
-        per, date = {}, rows[0][0] if rows else None
+        per, date = {}, rows[0][0].strip() if rows else None
         for r in rows:
             if len(r) < 6: continue
-            code, lv, sh, pct = r[1].strip(), int(r[2]), num(r[4]), num(r[5])
-            d = per.setdefault(code, {'lv': {}, 'sh_tot': None})
-            if 1 <= lv <= 15: d['lv'][lv] = (sh, pct)
-            if lv == 17: d['sh_tot'] = sh
+            try: lv = int(r[2])
+            except Exception: continue
+            code, ppl, sh, pct = r[1].strip(), num(r[3]), num(r[4]), num(r[5])
+            d = per.setdefault(code, {'lv': {}, 'sh_tot': None, 'ppl_tot': None, 'adj': None})
+            if 1 <= lv <= 15: d['lv'][lv] = (sh, pct, ppl)
+            if lv == 16: d['adj'] = sh
+            if lv == 17: d['sh_tot'], d['ppl_tot'] = sh, ppl
         out = {}
         for c, d in per.items():
             L = d['lv']; big = L.get(15)
             small_lv = [L.get(i) for i in range(1, 9)]
             out[c] = {'big': big[1] if big else None, 'sh_big': big[0] if big else None, 'sh_tot': d['sh_tot'],
                       'small': round(sum(x[1] for x in small_lv), 2) if all(x and x[1] is not None for x in small_lv) else None,
-                      'levels': len(L)}
+                      'ppl': d['ppl_tot'], 'ppl_big': big[2] if big else None, 'levels': len(L)}
         stk = {c: d for c, d in out.items() if not c.startswith('00') and d['sh_big'] is not None and d['sh_tot']}
         tb, tt = sum(d['sh_big'] for d in stk.values()), sum(d['sh_tot'] for d in stk.values())
         px = px or {}
@@ -208,9 +212,66 @@ def tdcc(px=None):
                'mcap_weighted': round(sum(a for a, _ in mv) / sum(b for _, b in mv) * 100, 2) if mv else None,
                'equal_weighted': round(sum(d['big'] for d in stk.values() if d['big'] is not None) / len(stk), 2) if stk else None,
                'n_stocks': len(stk), 'n_priced': len(mv)}
+        try: tdcc_archive(date, per, out, stk, agg, px, names or {})
+        except Exception as e: LOG.append(f'集保存檔失敗：{e}')
         return out, date, agg
     except Exception as e:
         LOG.append(f'集保失敗：{e}'); return {}, None, None
+
+def tdcc_verify(per):
+    """級距驗證：① 級距 1–15 股數＋差異數調整 = 合計；② 級距 1–15 比例加總 ≈ 100%；③ 15 個級距是否齊全。"""
+    n = ok_sh = ok_pct = full = 0; bad = []
+    for c, d in per.items():
+        if c.startswith('00') or d['sh_tot'] is None or not d['lv']: continue
+        n += 1
+        L = d['lv']; ssum = sum(x[0] for x in L.values() if x[0] is not None) + (d['adj'] or 0)
+        psum = sum(x[1] for x in L.values() if x[1] is not None)
+        a = abs(ssum - d['sh_tot']) <= max(1, d['sh_tot'] * 1e-6); b = abs(psum - 100) <= 0.5
+        ok_sh += a; ok_pct += b; full += len(L) == 15
+        if not (a and b) and len(bad) < 15: bad.append({'c': c, 'sh_diff': ssum - d['sh_tot'], 'pct_sum': round(psum, 2)})
+    return {'n': n, 'ok_shares': ok_sh, 'ok_pct': ok_pct, 'full_levels': full, 'bad': bad,
+            'rule': '級距 1–15 股數＋差異數調整＝合計（容許 1 股或百萬分之一）；比例加總 100%±0.5；15 級距齊全'}
+
+def tdcc_archive(date, per, out, stk, agg, px, names):
+    """每週一檔 data/tdcc/YYYYMMDD.json：{代號: [千張大戶%, 小股東(≤50張)%, 股東人數, 千張大戶人數]}；
+    data/tdcc/index.json：每週全市場彙總、驗證結果、與上週比較的增減家數。"""
+    if not date: return
+    os.makedirs('data/tdcc', exist_ok=True)
+    fp = f'data/tdcc/{date}.json'
+    snap = {c: [d['big'], d['small'], d['ppl'], d['ppl_big']] for c, d in out.items() if d['big'] is not None}
+    json.dump(snap, open(fp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    try: idx = json.load(open('data/tdcc/index.json', encoding='utf-8'))
+    except Exception: idx = {'weeks': {}}
+    weeks = sorted(set(list(idx['weeks']) + [date]))
+    prev = [w for w in weeks if w < date]
+    chg = None
+    if prev:
+        try:
+            p = json.load(open(f'data/tdcc/{prev[-1]}.json', encoding='utf-8'))
+            ds = [(snap[c][0] - p[c][0]) for c in snap if c in p and c in stk and p[c][0] is not None]
+            pp = [(snap[c][2] - p[c][2]) for c in snap if c in p and c in stk and p[c][2] and snap[c][2]]
+            chg = {'prev': prev[-1], 'n': len(ds), 'big_up': sum(1 for x in ds if x > 0.05), 'big_dn': sum(1 for x in ds if x < -0.05),
+                   'ppl_up': sum(1 for x in pp if x > 0), 'ppl_dn': sum(1 for x in pp if x < 0)}
+            # 個股週變化前段班：只看有收盤價的普通股、集保市值 ≥ 50 億，避免小型股雜訊
+            mv = []
+            for c in snap:
+                if c not in stk or c not in p or not px.get(c) or p[c][0] is None: continue
+                cap = stk[c]['sh_tot'] * px[c] / 1e8
+                if cap < 50: continue
+                dppl = (snap[c][2] / p[c][2] - 1) * 100 if p[c][2] and snap[c][2] else None
+                mv.append([c, names.get(c, ''), snap[c][0], round(snap[c][0] - p[c][0], 2), None if dppl is None else round(dppl, 2), round(cap)])
+            chg['top_up'] = sorted([x for x in mv if x[3] > 0], key=lambda x: -x[3])[:15]
+            chg['top_dn'] = sorted([x for x in mv if x[3] < 0], key=lambda x: x[3])[:15]
+            chg['concentrate'] = sum(1 for x in mv if x[3] > 0.05 and x[4] is not None and x[4] < 0)
+            chg['disperse'] = sum(1 for x in mv if x[3] < -0.05 and x[4] is not None and x[4] > 0)
+            chg['n_cap50'] = len(mv)
+        except Exception as e: LOG.append(f'集保週比較失敗：{e}')
+    tot_ppl = sum(d['ppl'] for d in stk.values() if d['ppl'])
+    idx['weeks'][date] = dict(agg, ppl_total=tot_ppl, verify=tdcc_verify(per), chg=chg)
+    idx.update({'generated_at': NOW.isoformat(timespec='seconds'), 'latest': date, 'n_weeks': len(idx['weeks']),
+                'source': 'TDCC 集保戶股權分散表（opendata id=1-5）', 'url': 'https://opendata.tdcc.com.tw/getOD.ashx?id=1-5',
+                'note': '官方開放資料只提供最新一週，本站從開始存檔那週起每週累積；千張大戶＝級距 15（1,000,001 股以上）；大戶比例變化不等於主力買超。'})
+    json.dump(idx, open('data/tdcc/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 def taifex():
     out = {}
@@ -296,7 +357,12 @@ def main():
         dd = load_days(1)
         for c in dd.values():
             for m in ('twse', 'tpex'): lastpx.update({k: v[4] for k, v in (c.get(m) or {}).items() if v[4]})
-    td, tddate, agg = tdcc(lastpx)
+    names = {}
+    try:
+        for c in (dd.values() if ff else []):
+            for m in ('twse', 'tpex'): names.update({k: v[0] for k, v in (c.get(m) or {}).items() if v and v[0]})
+    except Exception: pass
+    td, tddate, agg = tdcc(lastpx, names)
     big_mkt = agg and agg['share_weighted']
     if ff:
         for s in ff['top_buy'] + ff['top_sell']:
