@@ -8,6 +8,8 @@
   V4 外資台指期淨未平倉     chips 月檔 tx_f[2]    vs 期交所三大法人（當日下載）
   V5 前十大交易人淨部位     chips 月檔 big        vs 期交所大額交易人（全部月份）
   V6 融資餘額(億元)         market.json（最新日） vs 證交所 MI_MARGN 融資金額
+  V7 外資官方總額(上市)     flows.json bfi82u     vs 證交所 BFI82U 重新抓取（v35）
+V3 為估算參考（gate=false），不影響網站是否暫停判讀。
 """
 import csv, io, json, os, time, datetime as dt, urllib.request, urllib.parse
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
@@ -48,10 +50,13 @@ def main():
     rows = {r[0]: r for r in th.get('rows', [])}
     days = sorted(rows)[-5:]
     out = []
-    def rec(item, day, site, off, tol, why=''):
+    def rec(item, day, site, off, tol, why='', gate=True):
+        # gate=False：估算值與官方的差距只是參考（例如 V3），不影響「是否暫停判讀」
         diff = None if site is None or off is None else round(site - off, 4)
         ok = None if diff is None else abs(diff) <= tol
-        out.append({'item': item, 'date': day, 'site': site, 'official': off, 'diff': diff, 'tol': tol, 'pass': ok, 'note': why})
+        out.append({'item': item, 'date': day, 'site': site, 'official': off, 'diff': diff, 'tol': tol, 'pass': ok, 'note': why, 'gate': gate})
+    fl = load('data/flows.json') or {}
+    bfi_site = {r['d']: r for r in ((fl.get('bfi82u') or {}).get('rows') or [])}
     chips = {}
     for d in days:
         m = d[:7]
@@ -90,8 +95,17 @@ def main():
             for r in j.get('data') or []:
                 if '外資及陸資' in r[0] and '不含' in r[0]: off = round(num(r[3]) / 1e8, 2)
             rec('V3 外資現貨買賣超・上市（億元）', d, est, off, max(5.0, abs(off or 0) * 0.08),
-                '網站值為「個股買賣超股數 × 當日收盤價」估算，官方為實際成交金額；差異來自成交價與收盤價不同')
-        except Exception as e: rec('V3 外資現貨買賣超・上市（億元）', d, est, None, 5, f'官方抓取失敗：{e}')
+                '估算參考：網站產業估算值為「個股買賣超股數 × 當日收盤價」，官方為實際成交金額；不影響判讀', gate=False)
+            # V7 網站顯示的官方總額（flows.json bfi82u，外資＝不含外資自營商＋外資自營商）vs 重新抓取的官方值
+            offf = None
+            for r in j.get('data') or []:
+                if r[0].strip().startswith('外資'): offf = (offf or 0) + num(r[3])
+            sv = (bfi_site.get(d) or {}).get('f')
+            rec('V7 外資買賣超官方總額・上市（億元）', d, sv, None if offf is None else round(offf / 1e8, 2), 0.01,
+                '' if sv is not None else '網站沒有這一天的官方值')
+        except Exception as e:
+            rec('V3 外資現貨買賣超・上市（億元）', d, est, None, 5, f'官方抓取失敗：{e}', gate=False)
+            rec('V7 外資買賣超官方總額・上市（億元）', d, (bfi_site.get(d) or {}).get('f'), None, 0.01, f'官方抓取失敗：{e}')
         time.sleep(3)
         # V4 V5 期交所
         cd = chips.get(d[:7], {}).get(d) or {}
@@ -128,7 +142,13 @@ def main():
             rec('V6 融資餘額（億元）', f'{md[:4]}-{md[4:6]}-{md[6:]}', mg.get('margin_amt'), off, 0.1)
         except Exception as e: rec('V6 融資餘額（億元）', md, mg.get('margin_amt'), None, 0.1, f'官方抓取失敗：{e}')
     n_ok = sum(1 for x in out if x['pass']); n_bad = sum(1 for x in out if x['pass'] is False); n_na = sum(1 for x in out if x['pass'] is None)
-    res = {'generated_at': NOW.isoformat(timespec='seconds'), 'days': days, 'pass': n_ok, 'fail': n_bad, 'unverified': n_na, 'rows': out}
+    G = [x for x in out if x.get('gate', True)]
+    g_bad = [x for x in G if x['pass'] is False]
+    res = {'generated_at': NOW.isoformat(timespec='seconds'), 'days': days, 'pass': n_ok, 'fail': n_bad, 'unverified': n_na,
+           'gate': {'checked': sum(1 for x in G if x['pass'] is not None), 'pass': sum(1 for x in G if x['pass']), 'fail': len(g_bad),
+                    'unverified': sum(1 for x in G if x['pass'] is None), 'latest_day': days[-1] if days else None,
+                    'blocked': bool(g_bad), 'failed_items': sorted({x['item'] for x in g_bad})},
+           'rule': '核對項目（gate=true）任一未通過 → 網站暫停市場結論；估算參考（gate=false）只顯示差距', 'rows': out}
     json.dump(res, open('data/verify.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     L = [f'# 官方數據抽樣核對（{NOW:%Y-%m-%d %H:%M} 台北）', '', f'最近 5 個有效交易日：{", ".join(days)}｜通過 {n_ok}、未通過 {n_bad}、無法核對 {n_na}', '',
          '| 項目 | 日期 | 網站值 | 官方值 | 差異 | 允許誤差 | 結果 | 說明 |', '|---|---|---:|---:|---:|---:|---|---|']

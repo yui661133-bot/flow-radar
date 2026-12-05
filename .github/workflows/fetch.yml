@@ -46,10 +46,17 @@ jobs:
       - run: timeout 5m python bfi82u_hist.py
         continue-on-error: true
         env: { BFI_MAX_NEW: "40" }
+      - run: python calendar_tw.py
+        continue-on-error: true
+      # v35：資料更新後自動做官方核對（結果寫入 data/verify.json，網站依此決定是否暫停判讀）
+      - run: timeout 15m python verify.py
+        continue-on-error: true
+      - run: python registry.py
+        continue-on-error: true
       - name: commit snapshot (history is append-only)
         run: |
           git config user.name "flow-radar-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data
+          git add data docs/DATA_VERIFY.md docs/DATA_REGISTRY.csv docs/REGISTRY_AUDIT.md
           git diff --cached --quiet || git commit -m "data: snapshot $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done

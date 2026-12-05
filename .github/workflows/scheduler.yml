@@ -1,7 +1,7 @@
 name: scheduler
 # 定時觸發（台北時間）。GitHub 排程常延遲或漏跑，所以：
 # 1) 資料排多個時段（收盤後 18:00–21:00、早上 06:00–08:00）；
-# 2) 每次觸發都檢查「最近一次資料擷取」時間，太舊就補跑，已是最新就略過，不會重複浪費。
+# 2) 每次觸發都檢查「最近一次成功擷取」與資料實際日期（sched_check.py），落後才補跑，已是最新就略過。
 on:
   schedule:
     - cron: "50 9 * * *"     # 台北 17:50
@@ -15,23 +15,18 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "data/taiex_hist.json\ndata/calendar.json\nsched_check.py", sparse-checkout-cone-mode: false }
       - env:
           GH_TOKEN: ${{ github.token }}
           CRON: ${{ github.event.schedule }}
         run: |
           R=${{ github.repository }}
           gh workflow run news.yml -R $R
-          LAST=$(gh run list -R $R -w fetch.yml -L 1 --json createdAt -q '.[0].createdAt' || echo "")
-          NOW=$(date -u +%s); L=$( [ -n "$LAST" ] && date -u -d "$LAST" +%s || echo 0 )
-          AGE_H=$(( (NOW - L) / 3600 ))
-          # 台北今天 18:00（UTC 10:00）之後應有當日收盤資料
-          TODAY_CLOSE=$(date -u -d "$(TZ=Asia/Taipei date +%F) 10:00" +%s)
-          [ "$(TZ=Asia/Taipei date +%H)" -lt 18 ] && TODAY_CLOSE=$(( TODAY_CLOSE - 86400 ))
-          echo "last fetch $LAST age ${AGE_H}h, need after $(date -u -d @$TODAY_CLOSE)"
-          if [ "$CRON" != "5 */2 * * *" ] && [ "$L" -lt "$TODAY_CLOSE" ]; then
-            echo "資料時段且尚未擷取收盤後資料 → 執行"; gh workflow run fetch.yml -R $R
-          elif [ "$AGE_H" -ge 8 ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            echo "距上次擷取 ${AGE_H} 小時（或手動）→ 執行"; gh workflow run fetch.yml -R $R
-          else
-            echo "資料已是最新，略過"
-          fi
+          # v35：以「最近一次成功的擷取」與「資料實際日期」判斷，不再只看最近一次觸發時間
+          export LAST_OK=$(gh run list -R $R -w fetch.yml -s success -L 1 --json createdAt -q '.[0].createdAt' || echo "")
+          export RUNNING=$(gh run list -R $R -w fetch.yml -L 1 --json status -q '.[0].status' || echo "")
+          export MANUAL=$([ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && echo 1 || echo 0)
+          OUT=$(python3 sched_check.py)
+          echo "$OUT"
+          if echo "$OUT" | grep -q '^RUN=1'; then gh workflow run fetch.yml -R $R; echo "已派送 fetch"; else echo "略過"; fi

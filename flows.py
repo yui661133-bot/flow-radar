@@ -119,8 +119,9 @@ def load_days(n=60):
     return days
 
 def ssum(a):
-    v = [x for x in a if x is not None]
-    return round(sum(v), 2) if v else None
+    """期間加總：任一天缺值就回傳 None（v35：不再把缺值當 0、不把部分天數當完整期間）"""
+    if not a or any(x is None for x in a): return None
+    return round(sum(a), 2)
 
 def foreign_flows(cmap):
     days = load_days(60)
@@ -150,9 +151,9 @@ def foreign_flows(cmap):
     KS = ('f1', 'f5', 'f20', 'f60', 't1', 't5', 't20', 't60', 'd1', 'd5', 'd20', 'd60')
     for s in stocks.values():
         g = inds.setdefault(s['ind'], dict({k: None for k in KS}, ind=s['ind'], n=0, n_otc=0,
-                                           daily=[None] * N, tdaily=[None] * N, ddaily=[None] * N))
+                                           daily=[None] * N, tdaily=[None] * N, ddaily=[None] * N, n_ok={k: 0 for k in KS}))
         for k in KS:
-            if s[k] is not None: g[k] = round((g[k] or 0) + s[k], 2)
+            if s[k] is not None: g[k] = round((g[k] or 0) + s[k], 2); g['n_ok'][k] += 1
         for arr, src in (('daily', 'f'), ('tdaily', 't'), ('ddaily', 'd')):
             g[arr] = [a if b is None else round((a or 0) + b, 2) for a, b in zip(g[arr], s[src])]
         g['n'] += 1; g['n_otc'] += s['mkt'] == '上櫃'
@@ -165,7 +166,9 @@ def foreign_flows(cmap):
     has = {m: sum(1 for d in dates if days[d].get(m)) for m in ('twse', 'tpex')}
     scope = '上市＋上櫃' if has['tpex'] >= N * 0.9 else '僅上市（上櫃資料不足）' if has['tpex'] == 0 else f'上市＋部分上櫃（{has["tpex"]}/{N} 日）'
     return {'dates': dates, 'industries': sorted(inds.values(), key=lambda g: -(g['f20'] or 0)), 'top_buy': top[-25:][::-1], 'top_sell': top[:25],
-            'scope': scope, 'coverage': {'days': N, 'twse_days': has['twse'], 'tpex_days': has['tpex'], 'need_days': 60},
+            'scope': scope, 'coverage': {'days': N, 'twse_days': has['twse'], 'tpex_days': has['tpex'], 'need_days': 60,
+                                         'stocks': len(stocks), 'complete': {w: sum(1 for s in stocks.values() if s[f'f{w}'] is not None) for w in (5, 20, 60)}},
+            'rule': '個股期間加總需每一天都有資料；缺任一天該股不列入該期間（不當 0）。產業合計＝期間完整的個股加總，n_ok 為列入檔數。',
             'estimated': True,
             'note': '金額＝各交易日買賣超股數 × 當日收盤價（估算，C 類；非實際成交金額）；當日無收盤價者不計入；ETF 另列',
             'source': 'TWSE T86、MI_INDEX、t187ap03_L；TPEx 三大法人買賣明細、上櫃收盤行情、mopsfin_t187ap03_O'}
