@@ -34,13 +34,42 @@ def parse(rows):
     return hol, trade
 
 
+RWD = 'https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?date={y}0101&response=json'
+
+
+def derived_past():
+    """v37：已過去的日子用證交所 FMTQIK 每日成交資訊反推——週一至週五卻沒有成交資料的日子就是休市日（官方資料推導）"""
+    try:
+        rows = json.load(open('data/taiex_hist.json', encoding='utf-8'))['rows']
+        have = {r[0] for r in rows}
+        last = max(have); y0 = str(NOW.year - 1)
+        d = dt.date.fromisoformat(y0 + '-01-01'); out = {}
+        while d.isoformat() <= last:
+            if d.weekday() < 5 and d.isoformat() not in have: out[d.isoformat()] = '依 FMTQIK 反推：平日無成交資料'
+            d += dt.timedelta(days=1)
+        return out, last
+    except Exception as e:
+        print('derived_past', e); return {}, None
+
+
 def main():
     try: old = json.load(open(OUT, encoding='utf-8'))
     except Exception: old = {}
+    hol, trade = {}, {}
     try:
-        hol, trade = parse(json.loads(get(URL)))
+        h, t = parse(json.loads(get(URL))); hol.update(h); trade.update(t)
     except Exception as e:
-        print('calendar fetch failed', e); hol, trade = {}, {}
+        print('openapi calendar failed', e)
+    # 證交所網站的年度查詢（OpenAPI 只給一個年度，常是明年）；格式不符就略過
+    for y in (NOW.year, NOW.year + 1):
+        try:
+            j = json.loads(get(RWD.format(y=y)))
+            h, t = parse(j.get('data') or [])
+            hol.update(h); trade.update(t); print('rwd', y, len(h))
+        except Exception as e:
+            print('rwd calendar failed', y, e)
+    past, past_last = derived_past()
+    for d in past: hol.setdefault(d, past[d])
     if not hol:
         print('calendar: 沒有解析到休市日，保留舊檔'); return
     merged = dict(old.get('holidays_detail', {})); merged.update(hol)
@@ -48,7 +77,9 @@ def main():
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'source': '證交所 開（休）市日期 OpenAPI', 'url': URL,
            'rule': '列出的日期中，說明含「開始交易」「最後交易」視為交易日，其餘為休市；週六日休市',
            'holidays': sorted(merged), 'holidays_detail': merged, 'trading_exceptions': tr,
-           'years': sorted({d[:4] for d in merged})}
+           'years': sorted({d[:4] for d in merged}), 'derived_through': past_last,
+           'coverage_note': '已過去日期由 FMTQIK 反推（官方成交資料）；未來日期需要證交所年度休市表，若某年份不在 years_official 內，代表該年未來休市日尚未取得',
+           'years_official': sorted({d[:4] for d, v in merged.items() if '反推' not in str(v)})}
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('calendar ok', len(merged), 'holidays', out['years'])
 

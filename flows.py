@@ -224,6 +224,7 @@ def tdcc(px=None, names=None):
 def tdcc_verify(per):
     """級距驗證：① 級距 1–15 股數＋差異數調整 = 合計；② 級距 1–15 比例加總 ≈ 100%；③ 15 個級距是否齊全。"""
     n = ok_sh = ok_pct = full = 0; bad = []
+    var = {'adj_add': 0, 'adj_sub': 0, 'adj_excl': 0, 'bad_with_adj': 0}
     for c, d in per.items():
         if c.startswith('00') or d['sh_tot'] is None or not d['lv']: continue
         n += 1
@@ -231,8 +232,13 @@ def tdcc_verify(per):
         psum = sum(x[1] for x in L.values() if x[1] is not None)
         a = abs(ssum - d['sh_tot']) <= max(1, d['sh_tot'] * 1e-6); b = abs(psum - 100) <= 0.5
         ok_sh += a; ok_pct += b; full += len(L) == 15
-        if not (a and b) and len(bad) < 15: bad.append({'c': c, 'sh_diff': ssum - d['sh_tot'], 'pct_sum': round(psum, 2)})
-    return {'n': n, 'ok_shares': ok_sh, 'ok_pct': ok_pct, 'full_levels': full, 'bad': bad,
+        # v37 診斷：不放寬容許誤差，只記錄「差異數調整」三種處理方式各有幾檔對得上，用來判斷那 43 檔不符的原因
+        raw = ssum - (d['adj'] or 0); tol = max(1, d['sh_tot'] * 1e-6)
+        for k, v in (('adj_add', raw + (d['adj'] or 0)), ('adj_sub', raw - (d['adj'] or 0)), ('adj_excl', raw)):
+            var[k] += abs(v - d['sh_tot']) <= tol
+        if not a and d['adj']: var['bad_with_adj'] += 1
+        if not (a and b) and len(bad) < 15: bad.append({'c': c, 'sh_diff': ssum - d['sh_tot'], 'pct_sum': round(psum, 2), 'adj': d['adj'], 'levels': len(L)})
+    return {'n': n, 'ok_shares': ok_sh, 'ok_pct': ok_pct, 'full_levels': full, 'bad': bad, 'variants': var,
             'rule': '級距 1–15 股數＋差異數調整＝合計（容許 1 股或百萬分之一）；比例加總 100%±0.5；15 級距齊全'}
 
 def tdcc_archive(date, per, out, stk, agg, px, names):
