@@ -1260,15 +1260,16 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .ix-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px}.ix-t{font-size:18px;margin:0}.ix-asof{color:var(--dim);font-size:13px}
 .must{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid rgba(243,211,140,.45);background:rgba(243,211,140,.08);color:var(--ink);text-decoration:none;font-size:14px}
 .must b{background:var(--holo);background-size:200% 100%;color:#1c153f;border-radius:99px;padding:2px 10px;font-size:12.5px}.must:hover{background:rgba(243,211,140,.16)}
-.ix-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.ix-c{scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;padding:12px 14px 10px;border-radius:16px;background:var(--pn);border:1px solid var(--ln);color:var(--ink);text-decoration:none;min-width:0;transition:transform .15s,border-color .15s}
-.ix-c:hover{transform:translateY(-2px);border-color:rgba(243,211,140,.5)}.ix-n{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ix-c b{font-size:21px;font-variant-numeric:tabular-nums}
-.ix-d{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}.ix-c svg{width:100%;height:40px;margin:4px 0 2px;color:var(--dim)}.ix-dt{font-size:11px;color:var(--dim)}
-@media(max-width:900px){.ix-row{grid-auto-columns:142px}.must{margin-left:0}}
+.ix-row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.ix-c{display:flex;flex-direction:column;gap:1px;padding:10px 12px 8px;border-radius:14px;background:var(--pn);border:1px solid var(--ln);color:var(--ink);text-decoration:none;min-width:0;transition:transform .15s,border-color .15s}
+.ix-c:hover{transform:translateY(-2px);border-color:rgba(243,211,140,.5)}.ix-n{font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ix-c b{font-size:clamp(15px,1.35vw,19px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-d{font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ix-c svg{width:100%;height:30px;margin:3px 0 1px;color:var(--dim)}.ix-dt{font-size:10.5px;color:var(--dim);white-space:nowrap}
+@media(max-width:1100px){.ix-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:700px){.ix-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(4vw,14px));padding:0 max(4vw,14px) 4px}.ix-row::-webkit-scrollbar{display:none}.ix-c{flex:0 0 138px;scroll-snap-align:start}.must{margin-left:0}}
 body[data-page="flow"] .tape{display:none}/* 首頁已有指數小卡，不重複顯示跑馬燈 */
 #globe-sec .hero{align-items:start}#globe-sec .hero>div:first-child{padding-top:clamp(0px,6vw,80px)}
 .g-src{position:absolute;left:10px;bottom:56px;max-width:62%;font-size:11.5px;line-height:1.5;color:var(--dim);pointer-events:none;background:rgba(10,8,30,.45);padding:4px 8px;border-radius:8px}
-@media(max-width:900px){.g-src{position:static;max-width:none;margin-top:6px;background:none;padding:0}}
+@media(max-width:900px){.g-src{left:8px;right:8px;bottom:52px;max-width:none;font-size:10.5px;padding:3px 6px}}
 .sec-div-w{padding-top:8px!important;padding-bottom:0!important}.sec-div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 0;font-size:15px;letter-spacing:.08em;color:#f3d38c;border-top:1px solid rgba(243,211,140,.22);padding-top:16px}
 .sec-div small{font-size:13px;letter-spacing:0;color:var(--dim);font-weight:400}
 /* v34 新面板 */
@@ -1319,10 +1320,6 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 <nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">即時新聞</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">散戶</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#bt">回測</a><a href="#report">報告</a></nav>
 
 <main>
-<section data-view="flow" class="band" id="idx-sec" style="padding-bottom:0">
-  <div class="ix-head"><h2 class="ix-t">主要指數</h2><span class="ix-asof" id="ixAsof"></span><a class="must" href="#chips" id="mustGo"><b>盤前必看</b>台指期籌碼歷史 →</a></div>
-  <div class="ix-row" id="ixRow" role="list"></div>
-</section>
 <section data-view="flow" class="band reveal" id="globe-sec">
   <div class="hero">
     <div>
@@ -1339,6 +1336,10 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
     </div>
   </div>
   <div class="kpis stag" id="kpis" style="margin-top:18px"></div>
+</section>
+<section data-view="flow" class="band" id="idx-sec" style="padding-top:6px;padding-bottom:0">
+  <div class="ix-head"><h2 class="ix-t">主要指數</h2><span class="ix-asof" id="ixAsof"></span><a class="must" href="#chips" id="mustGo"><b>盤前必看</b>台指期籌碼歷史 →</a></div>
+  <div class="ix-row" id="ixRow" role="list"></div>
 </section>
 <section data-view="flow" class="band sec-div-w"><h2 class="sec-div">判定依據<small>盤勢體檢與五條件：今天的數字代表什麼</small></h2></section>
 <section data-view="flow" class="band reveal" id="health-sec" style="padding-top:0">
@@ -3171,7 +3172,7 @@ function rlLive(){if(!LIVE.series)return null;const S=LIVE.series,L=k=>S[k]&&S[k
   add('ICSA','初領失業金',v=>nf(v/1000)+'K',250000,300000,1,'FRED');{const r=out[out.length-1];if(r&&r[0]==='初領失業金')r[2]='≥ 250K／300K'}
   const U=S.UNRATE&&S.UNRATE.obs;if(U&&U.length>=15){const a=U.map(x=>x[1]),m3=i=>(a[i]+a[i-1]+a[i-2])/3,n=a.length-1,sahm=m3(n)-Math.min(...Array.from({length:12},(_,j)=>m3(n-1-j)));out.push(['薩姆規則（自算）',sahm.toFixed(2),'≥ 0.3／0.5',sahm>=.5?2:sahm>=.3?1:0,`FRED UNRATE 計算・${mdd(U[n][0])}`])}
   const q=LIVE.mkt&&LIVE.mkt.quotes;if(q&&q.DCOILWTICO)out.push(['WTI 原油',q.DCOILWTICO.v.toFixed(1)+' 美元','≥ 90／110',q.DCOILWTICO.v>=110?2:q.DCOILWTICO.v>=90?1:0,`FRED・${mdd(q.DCOILWTICO.date)}`]);
-  const fi=LIVE.flows&&LIVE.flows.foreign&&LIVE.flows.foreign.industries;if(fi&&fi.length){const v=asum(fi,'f20');if(v!=null)out.push(['外資 20 日買賣超（估）',(v>=0?'+':'−')+nf(Math.abs(v))+' 億',`≤ −3,000／−6,000`,v<=-6000?2:v<=-3000?1:0,`TWSE T86 計算・${mdd(LIVE.flows.foreign.dates[0])}`])}
+  {const v=offSum('f',20);if(v!=null)out.push(['外資 20 日買賣超（上市官方）',(v>=0?'+':'−')+nf(Math.abs(v))+' 億',`≤ −3,000／−6,000`,v<=-6000?2:v<=-3000?1:0,`證交所 BFI82U 官方・${mdd(LIVE.flows.bfi82u.rows[0].d)}`])}
   const M=LIVE.mkt&&LIVE.mkt.margin;if(M)out.push(['上市融資餘額日變化',(M.margin_amt-M.margin_amt_prev>=0?'+':'−')+nf(Math.abs(M.margin_amt-M.margin_amt_prev),1)+' 億','≤ −100／−250',M.margin_amt-M.margin_amt_prev<=-250?2:M.margin_amt-M.margin_amt_prev<=-100?1:0,`TWSE・${mdd(M.date)}`]);
   return out.length?out:null}
 /* K 線：真實加權指數 */
@@ -3471,7 +3472,7 @@ function twHealthLive(){if(MKT!=='tw')return null;const L=typeof twLive==='funct
   const emo=mr!=null?cl(50-mr*1.2+(pc!=null?(pc-80)*.3:0)):null;
   const R=RL_LIVE?RL:null,risk=R?cl(100-R.reduce((a,x)=>a+x[3],0)/(R.length*2)*100):null;
   /* 位階：只採用自動資料項目；總經：台灣景氣燈號尚未自動串接 → 不計分（不使用人工或示範值） */
-  const S=[['資金面',fund,'flow',`今日三大法人 ${net>=0?'+':'−'}${nf(Math.abs(net),0)} 億；外資 20 日 ${f20==null?'資料不足':(f20>=0?'+':'−')+nf(Math.abs(f20),0)+' 億（估算）'}`],['總經面',null,'macro','台灣景氣燈號等月資料尚未自動串接，資料不足，暫不計分'],['位階',TWPOS_AUTO!=null?100-TWPOS_AUTO:null,'cycle',TWPOS_AUTO!=null?`自動位階項目 PR ${TWPOS_AUTO}，越貴分數越低`:'自動位階資料不足，暫不計分'],
+  const S=[['資金面',fund,'flow',`今日三大法人 ${net>=0?'+':'−'}${nf(Math.abs(net),0)} 億；外資 20 日 ${f20==null?'官方資料不足':(f20>=0?'+':'−')+nf(Math.abs(f20),0)+' 億（上市官方）'}`],['總經面',null,'macro','台灣景氣燈號等月資料尚未自動串接，資料不足，暫不計分'],['位階',TWPOS_AUTO!=null?100-TWPOS_AUTO:null,'cycle',TWPOS_AUTO!=null?`自動位階項目 PR ${TWPOS_AUTO}，越貴分數越低`:'自動位階資料不足，暫不計分'],
     ['情緒',emo,'chips',mr!=null?`小台非法人淨部位代理 ${mr}%${pc!=null?`、P/C 未平倉 ${pc}%`:''}，反向計分`:'非法人淨部位代理指標資料不足，暫不計分'],['風險',risk,'risk',R?`風險燈號：危險 ${R.filter(x=>x[3]===2).length}、警戒 ${R.filter(x=>x[3]===1).length}`:'風險燈號資料不足，暫不計分']];
   return hsPack(S)}
 function twFiveLive(){if(MKT!=='tw')return null;const T=LIVE.mkt&&LIVE.mkt.taiex,M=LIVE.mkt&&LIVE.mkt.margin;if(!T||T.length<30)return null;
