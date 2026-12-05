@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-04T23:34:34+08:00",
+ "generated_at": "2026-12-05T08:25:43+08:00",
  "model_version": "flow-radar-0.17",
  "items": [
   {
    "key": "UST10Y",
    "name": "美國 10 年期公債殖利率",
-   "value": 5.07,
-   "prev": 5.06,
+   "value": 5.08,
+   "prev": 5.07,
    "unit": "%",
-   "period": "2026-12-02",
+   "period": "2026-12-03",
    "source": "FRED／DGS10",
    "url": "https://fred.stlouisfed.org/series/DGS10",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
-   "data_date": "2026-12-02",
+   "data_date": "2026-12-03",
    "age_days": 2,
    "fresh": true
   },
@@ -22,15 +22,15 @@
    "key": "UST2Y",
    "name": "美國 2 年期公債殖利率",
    "value": 4.86,
-   "prev": 4.84,
+   "prev": 4.86,
    "unit": "%",
-   "period": "2026-12-02",
+   "period": "2026-12-03",
    "source": "FRED／DGS2",
    "url": "https://fred.stlouisfed.org/series/DGS2",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
-   "data_date": "2026-12-02",
+   "data_date": "2026-12-03",
    "age_days": 2,
    "fresh": true
   },
@@ -38,31 +38,31 @@
    "key": "T10Y2Y",
    "name": "10Y−2Y 利差",
    "value": 0.22,
-   "prev": 0.21,
+   "prev": 0.22,
    "unit": "pp",
-   "period": "2026-12-03",
+   "period": "2026-12-04",
    "source": "FRED／T10Y2Y",
    "url": "https://fred.stlouisfed.org/series/T10Y2Y",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
-   "data_date": "2026-12-03",
+   "data_date": "2026-12-04",
    "age_days": 1,
    "fresh": true
   },
   {
    "key": "T10Y3M",
    "name": "10Y−3M 利差",
-   "value": 0.74,
+   "value": 0.67,
    "prev": 0.74,
    "unit": "pp",
-   "period": "2026-12-03",
+   "period": "2026-12-04",
    "source": "FRED／T10Y3M",
    "url": "https://fred.stlouisfed.org/series/T10Y3M",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
-   "data_date": "2026-12-03",
+   "data_date": "2026-12-04",
    "age_days": 1,
    "fresh": true
   },
@@ -75,11 +75,11 @@
    "period": "2026-11-01",
    "source": "FRED／FEDFUNDS",
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "2026-11-01",
-   "age_days": 33,
+   "age_days": 34,
    "fresh": true
   },
   {
@@ -91,11 +91,11 @@
    "period": "2026-10-01",
    "source": "FRED／CPIAUCSL",
    "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "2026-10-01",
-   "age_days": 64,
+   "age_days": 65,
    "fresh": true
   },
   {
@@ -107,11 +107,11 @@
    "period": "2026-12-03",
    "source": "FRED／BAMLH0A0HYM2",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "2026-12-03",
-   "age_days": 1,
+   "age_days": 2,
    "fresh": true
   },
   {
@@ -123,11 +123,11 @@
    "period": "2026-12-03",
    "source": "FRED／VIXCLS",
    "url": "https://fred.stlouisfed.org/series/VIXCLS",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "2026-12-03",
-   "age_days": 1,
+   "age_days": 2,
    "fresh": true
   },
   {
@@ -139,11 +139,11 @@
    "period": "2026-11-27",
    "source": "FRED／STLFSI4",
    "url": "https://fred.stlouisfed.org/series/STLFSI4",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "2026-11-27",
-   "age_days": 7,
+   "age_days": 8,
    "fresh": true
   },
   {
@@ -155,11 +155,11 @@
    "period": "2026-11-28",
    "source": "FRED／ICSA",
    "url": "https://fred.stlouisfed.org/series/ICSA",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "2026-11-28",
-   "age_days": 6,
+   "age_days": 7,
    "fresh": true
   },
   {
@@ -171,11 +171,11 @@
    "period": "20261204",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "20261204",
-   "age_days": 0,
+   "age_days": 1,
    "fresh": true
   },
   {
@@ -187,7 +187,7 @@
    "period": "20261204",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "20261204"
@@ -201,11 +201,11 @@
    "period": "20261204",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "20261204",
-   "age_days": 0,
+   "age_days": 1,
    "fresh": true
   },
   {
@@ -217,11 +217,11 @@
    "period": "20261204",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "20261204",
-   "age_days": 0,
+   "age_days": 1,
    "fresh": true
   },
   {
@@ -233,7 +233,7 @@
    "period": "20261204",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "20261204"
@@ -247,11 +247,11 @@
    "period": "20261204",
    "source": "TWSE 三大法人買賣金額統計",
    "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "20261204",
-   "age_days": 0,
+   "age_days": 1,
    "fresh": true
   },
   {
@@ -263,27 +263,27 @@
    "period": "20261204",
    "source": "TWSE 信用交易統計",
    "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&selectType=MS",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "融資餘額增減 ≠ 現貨買超",
    "data_date": "20261204",
-   "age_days": 0,
+   "age_days": 1,
    "fresh": true
   },
   {
    "key": "TDCC_1-5",
    "name": "集保股權分散表（原始檔列數）",
-   "value": 70329,
+   "value": 70465,
    "prev": null,
    "unit": "列",
-   "period": "20261127",
+   "period": "20261204",
    "source": "集保結算所開放資料",
    "url": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "需再依證券代號彙總千張大戶比例",
-   "data_date": "20261127",
-   "age_days": 7,
+   "data_date": "20261204",
+   "age_days": 1,
    "fresh": true
   },
   {
@@ -295,11 +295,11 @@
    "period": "2026-11",
    "source": "Eurostat prc_hicp_minr",
    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=EA&coicop18=TOTAL&unit=RCH_A&sinceTimePeriod=2025-12&format=JSON&lang=en",
-   "fetched_at": "2026-12-04T23:34:34+08:00",
+   "fetched_at": "2026-12-05T08:25:43+08:00",
    "status": "A",
    "note": "",
    "data_date": "2026-11",
-   "age_days": 4,
+   "age_days": 5,
    "fresh": true
   }
  ],
@@ -337,91 +337,91 @@
    "key": "FEDFUNDS",
    "max_age_days": 70,
    "present": true,
-   "age_days": 33,
+   "age_days": 34,
    "ok": true
   },
   {
    "key": "CPIAUCSL",
    "max_age_days": 75,
    "present": true,
-   "age_days": 64,
+   "age_days": 65,
    "ok": true
   },
   {
    "key": "BAMLH0A0HYM2",
    "max_age_days": 5,
    "present": true,
-   "age_days": 1,
+   "age_days": 2,
    "ok": true
   },
   {
    "key": "VIXCLS",
    "max_age_days": 5,
    "present": true,
-   "age_days": 1,
+   "age_days": 2,
    "ok": true
   },
   {
    "key": "STLFSI4",
    "max_age_days": 12,
    "present": true,
-   "age_days": 7,
+   "age_days": 8,
    "ok": true
   },
   {
    "key": "ICSA",
    "max_age_days": 12,
    "present": true,
-   "age_days": 6,
+   "age_days": 7,
    "ok": true
   },
   {
    "key": "BFI82U:外資",
    "max_age_days": 5,
    "present": true,
-   "age_days": 0,
+   "age_days": 1,
    "ok": true
   },
   {
    "key": "BFI82U:投信",
    "max_age_days": 5,
    "present": true,
-   "age_days": 0,
+   "age_days": 1,
    "ok": true
   },
   {
    "key": "BFI82U:自營商",
    "max_age_days": 5,
    "present": true,
-   "age_days": 0,
+   "age_days": 1,
    "ok": true
   },
   {
    "key": "BFI82U:合計",
    "max_age_days": 5,
    "present": true,
-   "age_days": 0,
+   "age_days": 1,
    "ok": true
   },
   {
    "key": "MARGIN_BAL",
    "max_age_days": 5,
    "present": true,
-   "age_days": 0,
+   "age_days": 1,
    "ok": true
   },
   {
    "key": "TDCC_1-5",
    "max_age_days": 12,
    "present": true,
-   "age_days": 7,
+   "age_days": 1,
    "ok": true
   },
   {
    "key": "EA_HICP",
    "max_age_days": 100,
    "present": true,
-   "age_days": 4,
+   "age_days": 5,
    "ok": true
   }
  ],
