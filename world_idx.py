@@ -12,7 +12,8 @@ M = [  # 名稱（對應地圖節點）, 指數名稱, Yahoo 代碼, Stooq 代�
     ('印度', 'Sensex', '^BSESN', '^sens', 19, 72.8, 'b'), ('新加坡', '海峽時報指數', '^STI', '^sti', 1.3, 103.8, 'r'),
     ('澳洲', 'S&P/ASX 200', '^AXJO', '^aor', -33.9, 151.2, 'b'),
     ('印尼', '雅加達綜合指數', '^JKSE', '^jci', -6.2, 106.8, 'b'), ('越南', '越南 ETF（VNM，美國掛牌；越南指數無免費來源）', 'VNM', 'vnm.us', 10.8, 106.7, 'r'),
-    ('新興市場', 'MSCI 新興市場 ETF（EEM）', 'EEM', 'eem.us', None, None, '')]
+    ('新興市場', 'MSCI 新興市場 ETF（EEM）', 'EEM', 'eem.us', None, None, ''),
+    ('小那斯達克', '微型那斯達克 100 期貨（CME MNQ，連續近月；備援 NQ）', ['MNQ=F', 'NQ=F'], 'nq.f', None, None, '')]
 LOG = []
 
 def yahoo(code):

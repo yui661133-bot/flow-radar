@@ -37,6 +37,8 @@ jobs:
       - run: python taiex_hist.py
         continue-on-error: true
         env: { TAIEX_MAX_NEW: "6" }
+      - run: python twx.py
+        continue-on-error: true
       - run: timeout 6m python twhist.py
         continue-on-error: true
         env: { TWH_MAX: "30" }
