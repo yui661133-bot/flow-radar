@@ -1250,6 +1250,9 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .mc-pend.go .mc-bob{animation:mcGlow 1.6s ease-in-out 2.6s 3 alternate}
 @keyframes mcSwing{0%{transform:rotate(62deg)}22%{transform:rotate(-50deg)}42%{transform:rotate(calc(var(--t) + 30deg))}60%{transform:rotate(calc(var(--t) - 14deg))}76%{transform:rotate(calc(var(--t) + 6deg))}89%{transform:rotate(calc(var(--t) - 2deg))}100%{transform:rotate(var(--t))}}
 @keyframes mcGlow{from{filter:drop-shadow(0 0 6px #f3d38c)}to{filter:drop-shadow(0 0 22px #fff1c4) drop-shadow(0 0 40px #f3d38c)}}
+.ver-chip{max-width:1320px;margin:6px auto 0;padding:0 18px;font-size:12px;color:var(--dim)}.ver-chip b{color:#f3d38c;font-weight:600;font-variant-numeric:tabular-nums}
+.ver-bar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-radius:99px;background:rgba(20,18,48,.95);border:1px solid rgba(243,211,140,.55);box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:13.5px;color:#f1eefb}
+.ver-bar button,.ver-bar a{min-height:30px;padding:0 12px;border-radius:99px;border:0;background:#f3d38c;color:#1c153f;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.ver-bar .x{background:transparent;color:#bdb6dd;padding:0 6px;font-size:18px}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
@@ -1590,7 +1593,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v37';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v37.2';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -4493,6 +4496,19 @@ document.addEventListener('click',e=>{if(!e.target.closest('#btDir'))return;cons
     const br=box.getBoundingClientRect(),ox=r.left-br.left,oy=r.top-br.top,px=ox+i/(D.a.length-1)*r.width;vl.style.left=px+'px';vl.style.top=oy+'px';vl.style.height=r.height+'px';
     tip.style.left=Math.max(70,Math.min(box.clientWidth-70,px))+'px';tip.style.top=(oy-6)+'px';tip.innerHTML=`${lab(p[0],D.a)}　<b>${(+p[1]).toFixed(2)}</b>${rec?'<br><span style="color:#b9d2ff">NBER 衰退期</span>':''}`};
   document.addEventListener('mousemove',move);document.addEventListener('touchstart',move,{passive:true});document.addEventListener('touchmove',move,{passive:true})})();
+/* 版本檢查：網頁本身的更新時間（GitHub Pages 的 Last-Modified）；之後每 10 分鐘和回到分頁時重新檢查，有新版就提示重新整理。
+   Claude 版（artifact）顯示發佈快照時間，並嘗試比對 GitHub 版。 */
+(()=>{const GH='https://yui661133-bot.github.io/flow-radar/index.html';const isArt=!!window.__EMB_AT;let base=null,tag0=null;
+  const fmt=d=>{const x=new Date(d.getTime()+8*3600e3);return x.toISOString().slice(0,16).replace('T',' ').replace(/-/g,'/')};
+  const head=async u=>{try{const r=await fetch(u+(u.includes('?')?'&':'?')+'v='+Date.now(),{method:'HEAD',cache:'no-store'});const lm=r.headers.get('last-modified');return r.ok&&lm?{d:new Date(lm),tag:r.headers.get('etag')||lm}:null}catch(e){return null}};
+  const show=()=>{let el=document.getElementById('verChip');const ft=document.getElementById('siteFoot');if(!ft)return;if(!el){el=document.createElement('p');el.id='verChip';el.className='ver-chip';ft.after(el)}
+    el.innerHTML=isArt?`Claude 版快照 <b>${window.__EMB_AT}</b>（台北）・網站 ${SITE_VERSION}${base?`｜GitHub 最新版 ${fmt(base)}`:''}`:`網頁發佈於 <b>${base?fmt(base):'—'}</b>（台北）・網站 ${SITE_VERSION}｜每 10 分鐘自動檢查新版`};
+  const bar=when=>{if(document.getElementById('verBar'))return;const b=document.createElement('div');b.id='verBar';b.className='ver-bar';b.setAttribute('role','status');
+    b.innerHTML=`<span>有新版本（${fmt(when)} 更新）</span>${isArt?'<a href="https://yui661133-bot.github.io/flow-radar/" target="_blank" rel="noopener">開啟最新版</a>':'<button type="button">重新整理</button>'}<button type="button" class="x" aria-label="關閉">×</button>`;
+    document.body.appendChild(b);b.addEventListener('click',e=>{if(e.target.closest('.x'))b.remove();else if(e.target.closest('button'))location.reload()})};
+  const check=async()=>{const h=await head(isArt?GH:location.href.split('#')[0]);if(!h)return show();const d=h.d;
+    if(isArt){base=d;try{const k='fr_gh_tag',o=localStorage.getItem(k);if(o&&o!==h.tag)bar(d);localStorage.setItem(k,h.tag)}catch(e){}}else if(!tag0){tag0=h.tag;base=d}else if(h.tag!==tag0)bar(d);show()};
+  setTimeout(check,1500);setInterval(check,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})})();
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
