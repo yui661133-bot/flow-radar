@@ -1270,6 +1270,15 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .log.f-b li.lg-s,.log.f-s li.lg-b{display:none}
 .lg-tag{font-style:normal;font-weight:700;padding:1px 8px;border-radius:99px;font-size:.92em}.lg-tag.up{background:rgba(255,143,177,.16)}.lg-tag.dn{background:rgba(134,182,255,.16)}
 .log li:not(:has(.ic)){grid-template-columns:minmax(0,1fr)}
+.ck{margin:14px 0 18px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(200,178,253,.14)}
+.ck h4{margin:0 0 8px;font-size:15px}.ck h4 small{font-weight:400;color:var(--dim);font-size:12px;margin-left:6px}
+.ck-s{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}.ck-ok{color:#4ade80}.ck-warn{color:#facc15}.ck-fail{color:#f87171}
+.ck-r{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;padding:7px 2px;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
+.ck-r>b{font-size:13px}.ck-ok>b,.ck-ok>span{color:#4ade80}.ck-warn>b,.ck-warn>span{color:#facc15}.ck-fail>b,.ck-fail>span{color:#f87171}.ck-skip>b,.ck-skip>span{color:#8b8fa3}
+.ck-r>span{font-size:12px;white-space:nowrap}.ck-n em{font-style:normal;font-size:11px;color:var(--dim);border:1px solid rgba(200,178,253,.25);border-radius:99px;padding:0 6px;margin-right:6px}
+.ck-v{color:#e9e6f2;margin-top:2px}.ck-v small{display:block;color:var(--dim);font-size:11.5px}.ck-w{color:#fde68a;font-size:12px;margin-top:2px}
+#ckChip a{margin-left:6px;color:#f3d38c}
+@media(max-width:700px){#ckChip{padding-bottom:64px}}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
@@ -1610,7 +1619,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v37.4';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v37.5';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3034,8 +3043,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi]=res.map(x=>x[0]);LIVE.wi=wi;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck]=res.map(x=>x[0]);LIVE.wi=wi;LIVE.ck=ck;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -4167,6 +4176,7 @@ async function openHC(){await healthChips();const M=LIVE.mod,ks=Object.keys(HEAL
   const ico={正常:'●',延遲:'▲',失敗:'✕',歷史不足:'◐',日期無法解析:'?'};
   dr.innerHTML=`<div class="tc-dr hc"><button type="button" class="tc-x" aria-label="關閉">✕</button><small>資料健康中心</small><h3>各模組獨立檢查</h3>
    <div class="hc-k">${['正常','延遲','失敗','歷史不足'].map(s=>`<div class="hc-${s}"><b>${cnt(s)}</b><small>${ico[s]} ${s}</small></div>`).join('')}<div><b>${ks.length}</b><small>應有模組</small></div></div>
+   ${ckHtml()}
    ${(()=>{try{return q3Html()}catch(e){return ''}})()}
    <p class="n">「正常」只代表檔案可讀、日期在預期更新頻率內，不代表數值已通過人工核對。來源等級（A–H）與健康狀態分開判定。</p>
    ${ks.map(k=>{const m=M[k]||{},d=HEALTH_DEF[k];return `<div class="hc-r hc-${m.state||'未載入'}"><div class="hc-h"><b>${ico[m.state]||'○'} ${d[0]}</b><span>${m.state||'未載入'}</span></div>
@@ -4541,6 +4551,17 @@ function globeIdx(){const W=LIVE.wi&&LIVE.wi.markets;if(!W)return null;if(GI&&GI
    <div class="gc-r"><span>收盤（${m.date.slice(5).replace('-','/')}）</span><b>${f(m.close)}</b></div><div class="gc-r"><span>前一交易日（${m.prev_date.slice(5).replace('-','/')}）</span><b>${f(m.prev)}</b></div>
    <div class="gc-r"><span>來源</span><b>${esc(m.src)}${m.cls==='A'?'（官方）':'（第三方）'}</b></div><button class="gc-x" type="button" aria-label="關閉">×</button>`;gCard.hidden=false;gCard.querySelector('.gc-x').onclick=()=>selectRegion(null);return r}}
 document.addEventListener('click',e=>{const b=e.target.closest('#logFil button');if(!b)return;const f=b.dataset.f,L=document.getElementById('log');b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));L.classList.remove('f-b','f-s');if(f!=='all')L.classList.add('f-'+f);L.scrollTop=0});
+/* ===== 數據規則檢查（data/checks.json）：健康中心一區＋首頁小提示 ===== */
+function ckHtml(){const C=LIVE.ck;if(!C)return '<div class="ck"><h4>數據規則檢查</h4><p class="n">檢查結果尚未產生（下次資料更新後出現）。</p></div>';const s=C.summary,I={ok:'✓',warn:'▲',fail:'✕',skip:'○'},L={ok:'通過',warn:'警示',fail:'失敗',skip:'無法檢查'};
+  const items=[...C.items].sort((a,b)=>['fail','warn','skip','ok'].indexOf(a.st)-['fail','warn','skip','ok'].indexOf(b.st));
+  return `<div class="ck" id="ckSec"><h4>數據規則檢查 <small>${String(C.generated_at).slice(5,16).replace('T',' ').replace('-','/')} 檢查・應有台股資料日 ${C.expect_tw.slice(5).replace('-','/')}</small></h4>
+   <div class="ck-s"><span class="ck-ok">✓ 通過 ${s.ok}</span><span class="ck-warn">▲ 警示 ${s.warn}</span><span class="ck-fail">✕ 失敗 ${s.fail}</span>${s.skip?`<span>○ 無法檢查 ${s.skip}</span>`:''}</div>
+   <div class="ck-l">${items.map(x=>`<div class="ck-r ck-${x.st}"><b>${I[x.st]}</b><div><div class="ck-n"><em>${esc(x.cat)}</em>${esc(x.name)}</div><div class="ck-v">${esc(String(x.val))}<small>規則：${esc(x.rule)}</small></div>${x.why?`<div class="ck-w">${esc(x.why)}</div>`:''}</div><span>${L[x.st]}</span></div>`).join('')}</div>
+   <p class="n">通過＝符合規則，不代表數字一定正確；警示＝可能是正常延遲或口徑差異；失敗＝數字可能有錯，請以官方網站為準。</p></div>`}
+function ckChip(){const C=LIVE.ck;if(!C)return;let el=document.getElementById('ckChip');const s=C.summary;
+  if(!el){const ft=document.getElementById('verChip')||document.getElementById('siteFoot');if(!ft)return;el=document.createElement('p');el.id='ckChip';el.className='ver-chip';ft.after(el)}
+  const html=`數據規則檢查：<b class="${s.fail?'dn':''}">✓ ${s.ok} 通過${s.warn?`・▲ ${s.warn} 警示`:''}${s.fail?`・✕ ${s.fail} 失敗`:''}</b>（${String(C.generated_at).slice(5,16).replace('T',' ').replace('-','/')}）<a href="#" class="hc-open">看明細</a>`;if(el.innerHTML!==html)el.innerHTML=html}
+setInterval(ckChip,3000);
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
