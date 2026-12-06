@@ -1,0 +1,759 @@
+{
+ "generated_at": "2026-12-06T17:00:00+08:00",
+ "as_of": "2026-12-05",
+ "grade": "B",
+ "title": "人工智慧導入：誰真的靠 AI 賺到錢",
+ "source": "美股：Belfort 財報電話會議逐字稿（公司公告稿、YouTube 字幕、自動聽寫）＋財報新聞稿；台股：法說會當日財經媒體整理與公司公告",
+ "method": "「已靠 AI 獲利」需同時有公司揭露的 AI 相關營收（或占比）以及該季獲利或利潤率成長；只有使用案例、沒有數字者不列為獲利。中文為轉述，非原文引用。",
+ "roles": {
+  "R": "研發／賣基礎設施",
+  "P": "AI 產品收費",
+  "C": "導入降本"
+ },
+ "verdicts": {
+  "1": "已靠 AI 獲利",
+  "2": "有營收、獲利待證",
+  "3": "降本增效",
+  "4": "投入期"
+ },
+ "chain": [
+  {
+   "t": "① 晶片與代工",
+   "v": 1,
+   "vt": "已大賺",
+   "li": [
+    "輝達毛利率 74.8%",
+    "台積電毛利率 66.4%、淨利年增 69%",
+    "聯發科 ASIC 第四季約 25 億美元"
+   ]
+  },
+  {
+   "t": "② 電源／散熱／互連",
+   "v": 1,
+   "vt": "已賺錢",
+   "li": [
+    "台達電 AI 相關約占營收五成",
+    "Astera Scorpio 年化 10 億美元",
+    "但缺料、電力會讓出貨不平順"
+   ]
+  },
+  {
+   "t": "③ 伺服器組裝",
+   "v": 2,
+   "vt": "賺量不賺率",
+   "li": [
+    "鴻海營收首破 3 兆",
+    "廣達 AI 占比 60–65%",
+    "毛利率被高價零組件稀釋"
+   ]
+  },
+  {
+   "t": "④ 雲端平台",
+   "v": 2,
+   "vt": "營收快、現金流緊",
+   "li": [
+    "Azure 年增 48%、AWS 年增 39%",
+    "待履約訂單數千億美元",
+    "資本支出吃掉自由現金流"
+   ]
+  },
+  {
+   "t": "⑤ 應用與導入企業",
+   "v": 3,
+   "vt": "剛起步",
+   "li": [
+    "Salesforce Agentforce ARR 15 億",
+    "多數用在內部降本",
+    "代理式 AI 多在試點"
+   ]
+  }
+ ],
+ "share": [
+  {
+   "n": "輝達",
+   "k": "資料中心",
+   "pct": 93,
+   "est": false,
+   "label": null
+  },
+  {
+   "n": "AMD",
+   "k": "資料中心（2027 預期）",
+   "pct": 80,
+   "est": true,
+   "label": null
+  },
+  {
+   "n": "台達電",
+   "k": "AI 相關業務",
+   "pct": 50,
+   "est": true,
+   "label": null
+  },
+  {
+   "n": "廣達",
+   "k": "AI 伺服器（2026 預估）",
+   "pct": 62.5,
+   "est": true,
+   "label": "60–65%"
+  },
+  {
+   "n": "鴻海",
+   "k": "雲端網路（含非 AI）",
+   "pct": 50,
+   "est": true,
+   "label": ">50%"
+  },
+  {
+   "n": "聯發科",
+   "k": "雲端 ASIC（Q4 預估）",
+   "pct": 30,
+   "est": true,
+   "label": "~30%"
+  },
+  {
+   "n": "微軟",
+   "k": "Azure",
+   "pct": 36,
+   "est": false,
+   "label": null
+  }
+ ],
+ "companies": [
+  {
+   "code": "NVDA",
+   "name": "輝達",
+   "mkt": "US",
+   "role": "R",
+   "v": 1,
+   "date": "2026-11-17",
+   "nums": "FY27 Q3 營收 1,158 億美元（年增 103%），資料中心 1,076 億（年增 110%），毛利率 74.8%；第四季財測 1,300 億美元，不含中國資料中心算力營收。",
+   "ev": "資料中心占營收約九成三；AI 雲端、工業與企業客戶年增約 195%，成長比超大型雲端業者（71%）更快。",
+   "risk": "由代理執行長 Kress 發表，黃仁勳已辭任；中國營收歸零。",
+   "tags": [
+    "GPU",
+    "賣鏟子"
+   ],
+   "src": [
+    {
+     "t": "NVIDIA 財報新聞稿",
+     "u": "https://www.streetinsider.com/dr/news.php?gfv=1&id=27363954"
+    },
+    {
+     "t": "xenospectrum 分析",
+     "u": "https://xenospectrum.com/en/nvidia-fy2027-q3-data-center-growth/"
+    }
+   ]
+  },
+  {
+   "code": "AMD",
+   "name": "超微",
+   "mkt": "US",
+   "role": "R",
+   "v": 1,
+   "date": "2026-11-03",
+   "nums": "Q3 資料中心 AI 營收創新高；7 月時已說資料中心 AI 營收年增一倍以上。",
+   "ev": "管理層預期 2027 年伺服器營收倍增，資料中心 AI 成長比 90 天前預估更快，2027 年資料中心將占總營收八成以上。",
+   "risk": "目標多為「標記」而非正式財測。",
+   "tags": [
+    "GPU",
+    "伺服器 CPU"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議（YouTube 字幕）",
+     "u": "https://www.youtube.com/watch?v=-GN-CTmCpo4"
+    },
+    {
+     "t": "Q2 電話會議",
+     "u": "https://www.youtube.com/watch?v=g1PySCf5GnE"
+    }
+   ]
+  },
+  {
+   "code": "ALAB",
+   "name": "Astera Labs",
+   "mkt": "US",
+   "role": "R",
+   "v": 1,
+   "date": "2026-11-03",
+   "nums": "Scorpio 交換晶片家族在 Q3 達到年化營收 10 億美元以上。",
+   "ev": "AI 機櫃互連需求帶動，管理層看好下一代產品。",
+   "risk": "客戶集中在少數雲端業者。",
+   "tags": [
+    "互連晶片"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議",
+     "u": "https://www.youtube.com/watch?v=IOnjnHqPmVU"
+    }
+   ]
+  },
+  {
+   "code": "MSFT",
+   "name": "微軟",
+   "mkt": "US",
+   "role": "R",
+   "v": 2,
+   "date": "2026-10-28",
+   "nums": "FY27 Q1 營收 923 億美元（年增 19%），Azure 332 億（年增 48%，首度揭露金額），淨利 366 億（年增 32%）；商用待履約 6,770 億（年增 73%）。",
+   "ev": "Copilot 席位 5 萬以上的客戶數一年增加八倍以上；Azure 需求仍大於供給，下季預估成長 49–50%。",
+   "risk": "單季資本支出 394 億美元，比一年前翻倍以上；AI 價值最後落在雲端還是應用層仍有爭論。",
+   "tags": [
+    "雲端",
+    "Copilot"
+   ],
+   "src": [
+    {
+     "t": "SiliconANGLE",
+     "u": "https://siliconangle.com/2026/10/28/microsofts-stock-rises-on-solid-earnings-and-revenue-beat-with-azure-growing-48/"
+    },
+    {
+     "t": "24/7 Wall St.",
+     "u": "https://247wallst.com/cards/microsoft-q1-2027-earnings-msft-01m6223bcjxyqzvby9cw8yzzqb"
+    },
+    {
+     "t": "Redmond",
+     "u": "https://redmondmag.com/articles/2026/10/30/microsoft-revenue-jumps-as-azure-and-ai-demand--fuel-growth.aspx"
+    }
+   ]
+  },
+  {
+   "code": "GOOG",
+   "name": "Alphabet",
+   "mkt": "US",
+   "role": "R",
+   "v": 1,
+   "date": "2026-10-28",
+   "nums": "Google Cloud 今年以來 AI 營收達數百億美元等級（公司口述）。",
+   "ev": "搜尋的 AI 投資帶來五年來最高的查詢成長；Google One 因 AI 方案需求成為成長最快的訂閱產品。舉例客戶 Tata Steel 九個月部署 300 多個 AI 代理。",
+   "risk": "未拆出 AI 獲利；資本支出持續擴大。",
+   "tags": [
+    "雲端",
+    "TPU",
+    "搜尋"
+   ],
+   "src": [
+    {
+     "t": "Q3 逐字稿（公司 PDF）",
+     "u": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf"
+    }
+   ]
+  },
+  {
+   "code": "AMZN",
+   "name": "亞馬遜",
+   "mkt": "US",
+   "role": "R",
+   "v": 2,
+   "date": "2026-10-29",
+   "nums": "AWS 營收 460 億美元（年增 39%，近五年最快），營業利益 178 億（利潤率約 38.7%），待履約訂單 5,780 億。",
+   "ev": "管理層預估 AWS 2027、2028 年都成長 40% 以上；Bedrock 的財星 500 大客戶支出約增加七倍。",
+   "risk": "近 12 個月自由現金流 −424 億美元（一年前 +148 億）；2026 年資本支出約 2,200 億。",
+   "tags": [
+    "雲端",
+    "Bedrock"
+   ],
+   "src": [
+    {
+     "t": "Constellation Research",
+     "u": "https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow"
+    },
+    {
+     "t": "GeekWire",
+     "u": "https://geekwire.com/2026/aws-growth-hits-39-its-fastest-in-nearly-five-years-as-amazon-misses-on-earnings/"
+    },
+    {
+     "t": "About Amazon",
+     "u": "https://www.aboutamazon.com/md/news/company-news/aws-growth-ai-demand-q3-2026-earnings"
+    }
+   ]
+  },
+  {
+   "code": "META",
+   "name": "Meta",
+   "mkt": "US",
+   "role": "P",
+   "v": 2,
+   "date": "2026-10-21",
+   "nums": "營收 646 億美元（年增 26%），廣告價格年增 14%；營業利益率 20%（去年 40%），含 98.9 億美元和解費用；資本支出 349 億。",
+   "ev": "公司說 AI 推薦系統已帶來實質廣告增量；Muse 個人 AI 代理上線後美加帳號突破 1,000 萬。",
+   "risk": "自由現金流轉負；超級智慧實驗室的投資回收會比本業更久。",
+   "tags": [
+    "廣告",
+    "AI 推薦"
+   ],
+   "src": [
+    {
+     "t": "Meta 財報新聞稿",
+     "u": "https://finviz.com/news/405782/meta-reports-third-quarter-2026-results"
+    },
+    {
+     "t": "MediaPost",
+     "u": "https://www.mediapost.com/publications/article/418930/meta-q3-boosts-ai-spend-ad-biz-users.html"
+    },
+    {
+     "t": "Adweek",
+     "u": "https://www.adweek.com/media/meta-beats-q3-expectations-with-strong-earnings/"
+    }
+   ]
+  },
+  {
+   "code": "CRM",
+   "name": "Salesforce",
+   "mkt": "US",
+   "role": "P",
+   "v": 1,
+   "date": "2026-08-26",
+   "nums": "Agentforce ARR 達 15 億美元，AI 與資料 ARR 即將突破 40 億；自由現金流 11 億美元（年增 81%）。",
+   "ev": "少數已公布 AI 代理產品經常性收入的軟體公司。",
+   "risk": "占總營收比重仍小。",
+   "tags": [
+    "AI 代理",
+    "SaaS"
+   ],
+   "src": [
+    {
+     "t": "Q2 FY27 逐字稿（公司 PDF）",
+     "u": "https://s205.q4cdn.com/626266368/files/doc_financials/2027/q2/Salesforce-Q2-FY27-Earnings-Transcript.pdf"
+    }
+   ]
+  },
+  {
+   "code": "NOW",
+   "name": "ServiceNow",
+   "mkt": "US",
+   "role": "P",
+   "v": 2,
+   "date": "2026-10-28",
+   "nums": "目標 2030 年 AI 業務占年度合約價值（ACV）30%，公司說進度符合甚至超前。",
+   "ev": "推出代理治理工具，讓企業能統一監控、管理甚至關閉第三方與自建 AI 代理。",
+   "risk": "目前占比未揭露。",
+   "tags": [
+    "AI 代理",
+    "治理"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議（聽寫稿）",
+     "u": "https://events.q4inc.com/attendee/657715831"
+    }
+   ]
+  },
+  {
+   "code": "KVYO",
+   "name": "Klaviyo",
+   "mkt": "US",
+   "role": "P",
+   "v": 2,
+   "date": "2026-11-04",
+   "nums": "Q3 營收 3.87 億美元（年增 25%），年化營收突破 15 億。",
+   "ev": "把代理式 AI「Composer」放進主產品與新 App；大客戶因代理路線圖而簽約。",
+   "risk": "AI 貢獻未拆分。",
+   "tags": [
+    "行銷 SaaS"
+   ],
+   "src": [
+    {
+     "t": "Q3 逐字稿（公司 PDF）",
+     "u": "https://s25.q4cdn.com/801988311/files/content_files/Klaviyo-Q3-2026-Earnings-Transcript.pdf"
+    }
+   ]
+  },
+  {
+   "code": "DDOG",
+   "name": "Datadog",
+   "mkt": "US",
+   "role": "P",
+   "v": 2,
+   "date": "2026-11-04",
+   "nums": "一家軟體客戶把 AI 代理推上線，年承諾金額翻倍以上（七位數美元擴約）。",
+   "ev": "「AI 代理監控」成為新產品線；非 AI 原生客戶也在加速。",
+   "risk": "AI 營收占比未揭露。",
+   "tags": [
+    "可觀測性"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議",
+     "u": "https://www.youtube.com/watch?v=2hTxs4BfDKI"
+    }
+   ]
+  },
+  {
+   "code": "PANW",
+   "name": "Palo Alto Networks",
+   "mkt": "US",
+   "role": "P",
+   "v": 2,
+   "date": "2026-11-18",
+   "nums": "SASE 上的代理流量年增約九倍。",
+   "ev": "把「AI 代理的身分安全」做成產品；但管理層也說，多數代理式 AI 應用仍在實驗、試點、開發階段，卡在安全與準確度。",
+   "risk": "這段話是下游導入仍早期的直接證據。",
+   "tags": [
+    "資安"
+   ],
+   "src": [
+    {
+     "t": "Q1 FY27 電話會議",
+     "u": "https://www.youtube.com/watch?v=cCb4qFQk-uA"
+    }
+   ]
+  },
+  {
+   "code": "ADSK",
+   "name": "Autodesk",
+   "mkt": "US",
+   "role": "P",
+   "v": 4,
+   "date": "2026-11-24",
+   "nums": "尚無 AI 營收數字。",
+   "ev": "推出代理式工作流程與 Autodesk Assistant；管理層坦言還沒開始向代理式自動化收費。",
+   "risk": "AI 收費模式未定。",
+   "tags": [
+    "設計軟體"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議",
+     "u": "https://www.youtube.com/watch?v=CNO_-aUzYgM"
+    }
+   ]
+  },
+  {
+   "code": "INTU",
+   "name": "Intuit",
+   "mkt": "US",
+   "role": "P",
+   "v": 2,
+   "date": "2026-11-19",
+   "nums": "QuickBooks 連接器的開票功能，6 月上線後年化支付金額（TPV）超過 10 億美元。",
+   "ev": "建立領域專用模型的代理協作層，搭配真人專家。",
+   "risk": "TPV 是交易金額，不是 Intuit 營收。",
+   "tags": [
+    "財稅軟體"
+   ],
+   "src": [
+    {
+     "t": "Q1 FY27 電話會議",
+     "u": "https://www.youtube.com/watch?v=gSADenUqdxo"
+    }
+   ]
+  },
+  {
+   "code": "WAT",
+   "name": "Waters",
+   "mkt": "US",
+   "role": "C",
+   "v": 3,
+   "date": "2026-11-03",
+   "nums": "2 億美元年化成本節省提前兩年以上達成。",
+   "ev": "AI 加速採購節省（談判輔助工具）；推出讓 AI 代理直接連上儀器的介面。",
+   "risk": "AI 只是節省來源之一，未拆分。",
+   "tags": [
+    "降本",
+    "實驗室"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議",
+     "u": "https://www.youtube.com/watch?v=zymVJrBOros"
+    }
+   ]
+  },
+  {
+   "code": "SYY",
+   "name": "Sysco",
+   "mkt": "US",
+   "role": "C",
+   "v": 3,
+   "date": "2026-08-04",
+   "nums": "本業動能加上「AI 業務轉型」，公司預估調整後 EPS 成長約 9–11%。",
+   "ev": "把 AI 轉型直接寫進獲利指引，是少數把導入效益量化進財測的傳統企業。",
+   "risk": "轉型效益與本業混在一起。",
+   "tags": [
+    "降本",
+    "食品通路"
+   ],
+   "src": [
+    {
+     "t": "FY26 Q4 電話會議",
+     "u": "https://www.youtube.com/watch?v=E1wuuZuDfY0"
+    }
+   ]
+  },
+  {
+   "code": "BIO",
+   "name": "Bio-Rad",
+   "mkt": "US",
+   "role": "C",
+   "v": 3,
+   "date": "2026-11-04",
+   "nums": "沒有數字。",
+   "ev": "AI 兩個目標：改善公司內部運作、強化產品；先用在能提升生產力的流程。",
+   "risk": "效益未量化。",
+   "tags": [
+    "降本",
+    "生技設備"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議（聽寫稿）",
+     "u": "https://events.q4inc.com/attendee/332454424"
+    }
+   ]
+  },
+  {
+   "code": "TOST",
+   "name": "Toast",
+   "mkt": "US",
+   "role": "P",
+   "v": 2,
+   "date": "2026-11-03",
+   "nums": "研發費用年增 15%（投入代理平台與內部 AI 工具），調整後 EBITDA 年增 36% 至 2.4 億美元。",
+   "ev": "把產品從軟體升級成能替餐廳處理工作的代理平台。",
+   "risk": "AI 營收未拆分。",
+   "tags": [
+    "餐飲 SaaS"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議（聽寫稿）",
+     "u": "https://events.q4inc.com/attendee/358892147"
+    }
+   ]
+  },
+  {
+   "code": "ALL",
+   "name": "Allstate",
+   "mkt": "US",
+   "role": "C",
+   "v": 4,
+   "date": "2026-11-05",
+   "nums": "沒有數字。",
+   "ev": "建置可快速運用 AI 的協作層；準備推出以保障為主的個人代理助理。",
+   "risk": "仍在建置。",
+   "tags": [
+    "保險"
+   ],
+   "src": [
+    {
+     "t": "Q3 電話會議",
+     "u": "https://www.youtube.com/watch?v=RX2OvcURdjw"
+    }
+   ]
+  },
+  {
+   "code": "2330",
+   "name": "台積電",
+   "mkt": "TW",
+   "role": "R",
+   "v": 1,
+   "date": "2026-10-15",
+   "nums": "Q3 營收 1 兆 4,942 億元（年增 50.9%），稅後純益 7,631 億（年增 68.7%），EPS 29.43 元，毛利率 66.4%；高效能運算占營收 68%。",
+   "ev": "原估 2024–2029 年 AI 加速器營收年複合成長 50% 中高段，魏哲家說可能更高；全年美元營收成長上修到約 44%。",
+   "risk": "2 奈米初期與海外廠稀釋毛利；對消費性終端與 2027 年規劃保持審慎。",
+   "tags": [
+    "晶圓代工",
+    "賣鏟子"
+   ],
+   "src": [
+    {
+     "t": "優分析 法說摘要",
+     "u": "https://uanalyze.com.tw/articles/1564957177"
+    },
+    {
+     "t": "財報狗 法說重點",
+     "u": "https://statementdog.com/analysis/2330/earnings-calls/235"
+    },
+    {
+     "t": "優分析 十大重點",
+     "u": "https://uanalyze.com.tw/articles/8646057175"
+    }
+   ]
+  },
+  {
+   "code": "2454",
+   "name": "聯發科",
+   "mkt": "TW",
+   "role": "R",
+   "v": 1,
+   "date": "2026-10-30",
+   "nums": "首款 AI ASIC 9 月出貨，第四季貢獻約 25 億美元（原估 20 億）；2027 年資料中心業務目標約 160 億美元。",
+   "ev": "雲端 ASIC 從第四季起營業利益率高於公司平均；2027 年整體營業利益率目標 20% 以上；已拿下第二家 ASIC 客戶，2028 年開始貢獻。",
+   "risk": "毛利率會被稀釋；第二代時程（2028 Q1 量產）是關鍵。",
+   "tags": [
+    "ASIC"
+   ],
+   "src": [
+    {
+     "t": "科技新報",
+     "u": "https://finance.technews.tw/2026/10/30/mediateks-asic-revenue-will-reach-2-5-billion-in-2026/"
+    },
+    {
+     "t": "今周刊",
+     "u": "https://www.businesstoday.com.tw/article/category/183008/post/202610300038/"
+    },
+    {
+     "t": "自由財經",
+     "u": "https://ec.ltn.com.tw/article/paper/1776664"
+    }
+   ]
+  },
+  {
+   "code": "2308",
+   "name": "台達電",
+   "mkt": "TW",
+   "role": "R",
+   "v": 1,
+   "date": "2026-10-29",
+   "nums": "Q3 營收 1,971 億元（年增 31%），EPS 9.04 元；AI 相關業務約占營收一半，液冷約 250 億元、占 13%。",
+   "ev": "董事長說第四季營收一定高於第三季；觀察大型 AI 公司的營收與現金流，認為雲端業者明年資本支出有支撐。",
+   "risk": "毛利率 34.1% 季減 1.5 個百分點，含存貨跌價損失約營收 1.7%；缺料、電力、技術工人不足會讓出貨不平順。",
+   "tags": [
+    "電源",
+    "液冷"
+   ],
+   "src": [
+    {
+     "t": "自由財經",
+     "u": "https://ec.ltn.com.tw/article/breakingnews/5622904"
+    },
+    {
+     "t": "股感 法說重點",
+     "u": "https://www.stockfeel.com.tw/?p=278472"
+    },
+    {
+     "t": "優分析",
+     "u": "https://uanalyze.com.tw/articles/2844157986"
+    }
+   ]
+  },
+  {
+   "code": "2317",
+   "name": "鴻海",
+   "mkt": "TW",
+   "role": "R",
+   "v": 2,
+   "date": "2026-11-12",
+   "nums": "Q3 營收 3 兆 156 億元（首破 3 兆），歸屬母公司淨利 775 億（年增 34%），EPS 5.51 元；雲端網路占營收過半。",
+   "ev": "Q3 ASIC 伺服器出貨年增約 1.5 倍、GPU 伺服器年增約 70%；預估 2027 年 AI 機櫃出貨高雙位數成長。",
+   "risk": "客戶自購晶片比重提高，營收成長會慢於出貨；零組件吃緊；現金流轉為淨流出。",
+   "tags": [
+    "AI 伺服器",
+    "組裝"
+   ],
+   "src": [
+    {
+     "t": "財報狗",
+     "u": "https://statementdog.com/news/18049"
+    },
+    {
+     "t": "數位時代",
+     "u": "https://www.bnext.com.tw/article/93040/2026-foxconn--earnings-call-"
+    },
+    {
+     "t": "財報狗（風險）",
+     "u": "https://statementdog.com/news/18053"
+    }
+   ]
+  },
+  {
+   "code": "2382",
+   "name": "廣達",
+   "mkt": "TW",
+   "role": "R",
+   "v": 2,
+   "date": "2026-11-11",
+   "nums": "2026 年 AI 伺服器約占總營收 60–65%；2027 年伺服器占 85–90%，其中 AI 占八成以上。",
+   "ev": "美國期中選舉後未見客戶調整訂單；新平台大量出貨在 2027 年第一季。非輝達方案 2027 年占比升至雙位數。",
+   "risk": "機櫃單價愈高，毛利率連續下滑，正與客戶洽談改為客供料；擴廠前先要求 12–24 個月產能承諾。",
+   "tags": [
+    "AI 伺服器",
+    "組裝"
+   ],
+   "src": [
+    {
+     "t": "財報狗",
+     "u": "https://statementdog.com/news/18042"
+    },
+    {
+     "t": "優分析",
+     "u": "https://uanalyze.com.tw/articles/2061659022"
+    }
+   ]
+  },
+  {
+   "code": "2412",
+   "name": "中華電信",
+   "mkt": "TW",
+   "role": "P",
+   "v": 2,
+   "date": "2026-11-04",
+   "nums": "Q3 營收 675.9 億元（年增 16.7%），EPS 1.57 元；ICT 營收年增 19%，ICT 簽約金額年增 84%。",
+   "ev": "成立中華創智（生成式 AI 治理、AgentHub）與中華曜智（影像辨識），深化與 Google 的 AI 合作。",
+   "risk": "本季含子公司資產活化的一次性收益，公司說近期不會再有；AI 子公司尚未獲利。",
+   "tags": [
+    "電信",
+    "企業 AI"
+   ],
+   "src": [
+    {
+     "t": "股感 法說重點",
+     "u": "https://www.stockfeel.com.tw/?p=278904"
+    },
+    {
+     "t": "優分析",
+     "u": "https://uanalyze.com.tw/articles/2692558364"
+    }
+   ]
+  },
+  {
+   "code": "383家",
+   "name": "台灣金融業（金管會調查）",
+   "mkt": "TW",
+   "role": "C",
+   "v": 3,
+   "date": "2026-10-15",
+   "nums": "383 家受訪機構中 43% 已導入 AI（2024 年 29%）；使用者中 76% 用生成式 AI；33 家用代理式 AI。",
+   "ev": "前兩大目的是提升作業效率、節省人力；第三大目的從「客戶體驗」轉為「分析與決策」。本國銀行導入率 87% 最高。",
+   "risk": "代理式 AI 只用在資料蒐集、研究報告、程式碼檢核等內部作業，仍屬初期；模型風險與資安是主要障礙。",
+   "tags": [
+    "降本",
+    "金融"
+   ],
+   "src": [
+    {
+     "t": "工商時報",
+     "u": "https://ctee.com.tw/news/20261016700947-430301"
+    },
+    {
+     "t": "聯合新聞網",
+     "u": "https://udn.com/news/story/7239/9817114"
+    }
+   ]
+  },
+  {
+   "code": "2881",
+   "name": "富邦金",
+   "mkt": "TW",
+   "role": "C",
+   "v": 3,
+   "date": "2025-11",
+   "nums": "北富銀 AI 語音系統每月處理約 56 萬通電話，相當於約 145 人的服務團隊；富邦人壽核保單件時間 50 分鐘縮短為 25 分鐘。",
+   "ev": "少數有揭露「省多少人力或時間」的台灣企業案例。",
+   "risk": "資料為 2025 年報導，非本季法說會；未換算成費用。",
+   "tags": [
+    "降本",
+    "金融"
+   ],
+   "src": [
+    {
+     "t": "旺得富",
+     "u": "https://wantrich.chinatimes.com/news/20251107900391-420101"
+    }
+   ]
+  }
+ ]
+}
