@@ -1327,6 +1327,14 @@ body:has(section[data-view=ind]:not([hidden])) #bg,body:has(section[data-view=in
 #timeline li.tl-closed{display:block!important;grid-template-columns:none!important;width:auto!important}#timeline li.tl-closed::before,#timeline li.tl-closed::after{display:none!important}
 .tl-closed{list-style:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#2c2541;position:relative;z-index:2;box-shadow:inset 0 0 0 1px rgba(250,204,21,.35);color:#fde68a;font-size:13.5px;line-height:1.55}.tl-closed b{color:#facc15}
 #timeline li.off{opacity:.42}#timeline li.off em{color:#fde68a}
+/* 鐘擺殘影＋停下時的星點 */
+.mc-gh line{stroke-opacity:.0}.mc-gh .mc-bob{filter:none}.mc-gh.g1 .mc-bob{opacity:.28}.mc-gh.g2 .mc-bob{opacity:.13}.mc-gh{opacity:0}
+.mc-pend.go .mc-gh{opacity:1;animation:mcSwing 2.6s cubic-bezier(.45,.05,.35,1) both,mcFade 2.8s linear both}.mc-pend.go .mc-gh.g1{animation-delay:.07s,.07s}.mc-pend.go .mc-gh.g2{animation-delay:.14s,.14s}
+@keyframes mcFade{0%,85%{opacity:1}100%{opacity:0}}
+.mc-spk circle{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 4px #fff1c4)}
+.mc-pend.go .mc-spk circle{animation:mcSpk 1.3s ease-out 2.45s both}
+@keyframes mcSpk{0%{opacity:0;transform:translate(0,0) scale(.2)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+@media(prefers-reduced-motion:reduce){.mc-pend.go .mc-gh,.mc-pend.go .mc-spk circle{animation:none;opacity:0}}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
@@ -1732,7 +1740,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v38.4';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v38.5';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -4348,8 +4356,10 @@ function mcPendulum(items){const ok=items.filter(x=>!x.na),avg=ok.length>=4?ok.r
    <path d="M${l1},${l2} A${R},${R} 0 0 0 ${r1},${r2}" fill="none" stroke="url(#mcG)" stroke-width="6" stroke-linecap="round" opacity=".55"/>
    ${[-55,-27.5,0,27.5,55].map(a=>{const [x,y]=arc(a),[x2,y2]=[cx+(R+10)*Math.sin(a*Math.PI/180),cy0+(R+10)*Math.cos(a*Math.PI/180)];return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="rgba(246,242,255,.35)"/>`}).join('')}
    <text x="${l1-6}" y="${l2+22}" text-anchor="middle" font-size="13" fill="#b9d2ff">恐懼・保守</text><text x="${r1+6}" y="${r2+22}" text-anchor="middle" font-size="13" fill="#ffc0d3">貪婪・積極</text><text x="${cx}" y="${cy0+R+30}" text-anchor="middle" font-size="12" fill="#bdb6dd">中間點</text>
-   <g class="mc-sw" style="--t:${-ang}deg;transform-origin:${cx}px ${cy0}px;transform:rotate(${-ang}deg)"><line x1="${cx}" y1="${cy0}" x2="${cx}" y2="${cy0+R}" stroke="#f3d38c" stroke-width="1.6"/>
-   ${avg==null?'':`<circle class="mc-bob" cx="${cx}" cy="${cy0+R}" r="13" fill="#f3d38c"/>`}</g><circle cx="${cx}" cy="${cy0}" r="4" fill="#f3d38c"/></svg>`}}
+   <g class="mc-sw mc-gh g2" style="--t:${-ang}deg;transform-origin:${cx}px ${cy0}px;transform:rotate(${-ang}deg)"><line x1="${cx}" y1="${cy0}" x2="${cx}" y2="${cy0+R}" stroke="#f3d38c" stroke-width="1.6"/>
+   ${avg==null?'':`<circle class="mc-bob" cx="${cx}" cy="${cy0+R}" r="13" fill="#f3d38c"/>`}</g>   <g class="mc-sw mc-gh g1" style="--t:${-ang}deg;transform-origin:${cx}px ${cy0}px;transform:rotate(${-ang}deg)"><line x1="${cx}" y1="${cy0}" x2="${cx}" y2="${cy0+R}" stroke="#f3d38c" stroke-width="1.6"/>
+   ${avg==null?'':`<circle class="mc-bob" cx="${cx}" cy="${cy0+R}" r="13" fill="#f3d38c"/>`}</g>   <g class="mc-sw" style="--t:${-ang}deg;transform-origin:${cx}px ${cy0}px;transform:rotate(${-ang}deg)"><line x1="${cx}" y1="${cy0}" x2="${cx}" y2="${cy0+R}" stroke="#f3d38c" stroke-width="1.6"/>
+   ${avg==null?'':`<circle class="mc-bob" cx="${cx}" cy="${cy0+R}" r="13" fill="#f3d38c"/>`}</g><circle cx="${cx}" cy="${cy0}" r="4" fill="#f3d38c"/>${avg==null?'':(()=>{const fx=cx+R*Math.sin(ang*Math.PI/180),fy=cy0+R*Math.cos(ang*Math.PI/180);return `<g class="mc-spk">${[0,45,90,135,180,225,270,315].map((d,k)=>`<circle cx="${(fx+Math.cos(d*Math.PI/180)*20).toFixed(1)}" cy="${(fy+Math.sin(d*Math.PI/180)*20).toFixed(1)}" r="${k%2?2.6:3.8}" fill="${k%2?'#fff1c4':'#ffb3c9'}" style="--dx:${(Math.cos(d*Math.PI/180)*(k%2?20:30)).toFixed(1)}px;--dy:${(Math.sin(d*Math.PI/180)*(k%2?20:30)).toFixed(1)}px"/>`).join('')}</g>`})()}</svg>`}}
 function mcCycleProxy(arr,win){/* 水準相對中位數 × 近 win 期方向 → 四階段（研究假設） */if(!arr||arr.length<win+20)return null;const v=arr.map(x=>x[1]),n=v.length-1,s=[...v].sort((a,b)=>a-b),med=s[Math.floor(s.length/2)],d=v[n]-v[n-win];
   const ph=d>=0?(v[n]<med?'擴張（復甦）':'爆發（繁榮）'):(v[n]>=med?'衰退（高檔回落）':'蕭條（低檔）');return {ph,cur:v[n],med,d,date:arr[n][0],pr:tcStats(v,v[n]).pr}}
 /* 帶座標軸的折線圖：左側刻度、底部年份、格線、最新值標籤、衰退期色塊；滑過顯示月份（見 mc-tip） */
