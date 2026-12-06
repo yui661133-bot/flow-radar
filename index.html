@@ -1324,6 +1324,9 @@ body:has(section[data-view=ind]:not([hidden])) #bg,body:has(section[data-view=in
 .nkeys{gap:14px 22px!important}
 .nr .nr-img,.nr .nr-img img{width:64px!important;height:44px!important}
 @media(max-width:700px){.nlead{grid-template-columns:96px minmax(0,1fr)!important}.nlead .nl-img,.nlead .nl-img img{width:96px!important;height:64px!important}.nl-t{font-size:17px!important}}
+#timeline li.tl-closed{display:block!important;grid-template-columns:none!important;width:auto!important}#timeline li.tl-closed::before,#timeline li.tl-closed::after{display:none!important}
+.tl-closed{list-style:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#2c2541;position:relative;z-index:2;box-shadow:inset 0 0 0 1px rgba(250,204,21,.35);color:#fde68a;font-size:13.5px;line-height:1.55}.tl-closed b{color:#facc15}
+#timeline li.off{opacity:.42}#timeline li.off em{color:#fde68a}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
@@ -1729,7 +1732,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v38.3';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v38.4';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2211,9 +2214,21 @@ function renderToday(){
    {tag:'輪動',dir:-1,title:`${b2[0].name}、${b2[1].name}資金撤出`,body:`兩族群合計 ${fmt(secTot(b2[0])+secTot(b2[1]))} ${U()}，資金由防禦與景氣循環類股轉向成長權值。`,conf:68},
    {tag:'風險',dir:0,title:m>0?'融資升溫，留意追高':'融資降溫，籌碼轉穩',body:`今日${D.sources[3]} ${fmt(m)} ${U()}；${m>15?`散戶槓桿明顯增加，若${D.sources[0]}轉賣易引發多殺多。`:'槓桿水位尚屬溫和。'}`,conf:m>15?61:44}];
   document.getElementById('trends').innerHTML=T.map(x=>`<article class="trend"><div class="tr-h"><span class="tr-tag ${x.dir>0?'t-up':x.dir<0?'t-dn':'t-n'}">${x.tag}</span><span class="tr-c">依當日資料・非機率</span></div><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></article>`).join('')}
+/* 台股交易日：週一到週五，且不在證交所休市表（calendar.json）；回傳 {open, why, next} */
+function twDay(d){const C=LIVE.cal||{};let hol=C.holidays,det=C.holidays_detail||{},ex=C.trading_exceptions||{};try{if(typeof hol==='string')hol=JSON.parse(hol.replace(/'/g,'"'))}catch(e){hol=[]}hol=new Set(hol||[]);
+  const iso=x=>new Date(x.getTime()+8*3600e3).toISOString().slice(0,10),wdN=['日','一','二','三','四','五','六'],tw=x=>new Date(x.getTime()+8*3600e3).getUTCDay();
+  const isOpen=x=>{const k=iso(x),w=tw(x);return w>=1&&w<=5&&!hol.has(k)};
+  const k=iso(d),w=tw(d);let why='';if(w===0||w===6)why=`週${wdN[w]}休市`;else if(hol.has(k)){const s=typeof det==='object'&&det[k]?String(det[k]).replace(k,'').trim().split(/\s/)[0]:'';why=`休市${s?'（'+s+'）':''}`}
+  let n=new Date(d.getTime()+864e5),g=0;while(!isOpen(n)&&g++<20)n=new Date(n.getTime()+864e5);const nk=iso(n);
+  return {open:!why,why,next:`${nk.slice(5).replace('-','/')}（${wdN[tw(n)]}）`}}
 function renderTimeline(){if(typeof MKT!=='undefined'&&MKT==='us'&&$('timeline')&&$('timeline').querySelector('.pend-li'))return;const now=new Date(),mins=now.getHours()*60+now.getMinutes();let nextDone=false;
-  document.getElementById('timeline').innerHTML=D.events.map(([t,txt,tag,off])=>{const [h,m]=t.split(':').map(Number),em=h*60+m+(off?1440:0);let st='past',note='已發生';
-    if(em>mins){if(!nextDone){nextDone=true;st='next';const d=em-mins;note=`倒數 ${Math.floor(d/60)} 時 ${d%60} 分`}else{st='todo';note='待發生'}}
+  const tw=MKT!=='us'?twDay(now):null,closed=tw&&!tw.open,usOpen=x=>{const d=new Date(now.getTime());const [h,m]=x[0].split(':').map(Number);d.setHours(h,m,0,0);if(x[3])d.setDate(d.getDate()+1);const et=new Date(d.getTime()-13*3600e3).getDay();return et>=1&&et<=5};
+  const isTWev=x=>/台|期交所|證交所|融資|台指/.test(x[1]),isUSev=x=>/美|聯準會|PCE|CPI|ISM|公債|初領|輝達|ADR/.test(x[1]);
+  const head=closed?`<li class="tl-closed"><b>今天${tw.why}</b>　台股與台指期日盤不交易，下列台股排程不會發生；下個交易日 ${tw.next}</li>`:'';
+  document.getElementById('timeline').innerHTML=head+D.events.map(x=>{const [t,txt,tag,off]=x,[h,m]=t.split(':').map(Number),em=h*60+m+(off?1440:0);let st='past',note='已發生';
+    const off2=(closed&&isTWev(x))||(MKT==='us'&&isUSev(x)&&!usOpen(x))||(MKT!=='us'&&isUSev(x)&&!usOpen(x));
+    if(off2){st='off';note=isTWev(x)?'休市・不發生':'美股休市・不發生'}
+    else if(em>mins){if(!nextDone){nextDone=true;st='next';const d=em-mins;note=`倒數 ${Math.floor(d/60)} 時 ${d%60} 分`}else{st='todo';note='待發生'}}
     return `<li class="${st}"><time>${off?'+1 ':''}${t}</time><span class="dot"></span><div><span class="tl-tag">${esc(tag)}</span>${esc(txt)}<em>${note}</em></div></li>`}).join('')}
 
 /* ---------- game: 資金獵人 ---------- */
