@@ -10,11 +10,13 @@ M = [  # 名稱（對應地圖節點）, 指數名稱, Yahoo 代碼, Stooq 代�
     ('日本', '日經 225', '^N225', '^nkx', 35.7, 139.7, 'r'), ('韓國', 'KOSPI', '^KS11', '^kospi', 37.5, 127, 't'),
     ('中國', '上證綜指', '000001.SS', '^shc', 39.9, 116.4, 'l'), ('香港', '恒生指數', '^HSI', '^hsi', 22.3, 114.2, 'l'),
     ('印度', 'Sensex', '^BSESN', '^sens', 19, 72.8, 'b'), ('新加坡', '海峽時報指數', '^STI', '^sti', 1.3, 103.8, 'r'),
-    ('澳洲', 'S&P/ASX 200', '^AXJO', '^aor', -33.9, 151.2, 'b')]
+    ('澳洲', 'S&P/ASX 200', '^AXJO', '^aor', -33.9, 151.2, 'b'),
+    ('印尼', '雅加達綜合指數', '^JKSE', '^jci', -6.2, 106.8, 'b'), ('越南', '胡志明 VN-Index', ['^VNINDEX.VN', 'VNINDEX.VN', '^VNINDEX'], '^vnindex', 10.8, 106.7, 'r'),
+    ('新興市場', 'MSCI 新興市場 ETF（EEM）', 'EEM', 'eem.us', None, None, '')]
 LOG = []
 
 def yahoo(code):
-    j = json.loads(get('https://query1.finance.yahoo.com/v8/finance/chart/' + urllib.parse.quote(code) + '?range=1mo&interval=1d', timeout=20))
+    j = json.loads(get('https://query1.finance.yahoo.com/v8/finance/chart/' + urllib.parse.quote(code) + '?range=6mo&interval=1d', timeout=20))
     r = j['chart']['result'][0]; off = r['meta'].get('gmtoffset', 0); q = r['indicators']['quote'][0]['close']
     rows = [(dt.datetime.utcfromtimestamp(ts + off).date().isoformat(), c) for ts, c in zip(r['timestamp'], q) if c is not None]
     # 盤中未收盤的當天不採用：最後一筆若是今天且市場狀態為交易中則剔除
@@ -25,13 +27,14 @@ def yahoo(code):
 def stooq(code):
     txt = get(f'https://stooq.com/q/d/l/?s={urllib.parse.quote(code)}&i=d', timeout=20)
     rows = [(r['Date'], float(r['Close'])) for r in csv.DictReader(io.StringIO(txt)) if r.get('Close') not in (None, '', 'N/D')]
-    return rows[-25:], 'Stooq'
+    return rows[-130:], 'Stooq'
 
 def main():
     out = {}
     for name, idx, y, s, lat, lon, a in M:
         rows, src = None, None
-        for fn, code in ((yahoo, y), (stooq, s)):
+        ys = y if isinstance(y, list) else [y]
+        for fn, code in [(yahoo, c) for c in ys] + [(stooq, s)]:
             try:
                 rows, src = fn(code)
                 if len(rows) >= 2: break
@@ -40,13 +43,13 @@ def main():
         if not rows: continue
         (d0, c0), (d1, c1) = rows[-2], rows[-1]
         out[name] = {'idx': idx, 'close': round(c1, 2), 'prev': round(c0, 2), 'pct': round((c1 / c0 - 1) * 100, 2), 'date': d1, 'prev_date': d0,
-                     'src': src, 'cls': 'B', 'lat': lat, 'lon': lon, 'a': a, 'spark': [round(x[1], 2) for x in rows[-20:]]}
+                     'src': src, 'cls': 'B', 'lat': lat, 'lon': lon, 'a': a, 'obs': [[x[0], round(x[1], 2)] for x in rows[-60:]]}
         time.sleep(0.5)
     try:  # 台灣：證交所官方
-        H = json.load(open('data/taiex_hist.json', encoding='utf-8')); R = [r for r in H['rows'] if r[4] is not None][-21:]
+        H = json.load(open('data/taiex_hist.json', encoding='utf-8')); R = [r for r in H['rows'] if r[4] is not None][-61:]
         (d0, *_, c0, _v0), (d1, *_, c1, _v1) = R[-2], R[-1]
         out['台灣'] = {'idx': '加權指數', 'close': c1, 'prev': c0, 'pct': round((c1 / c0 - 1) * 100, 2), 'date': d1, 'prev_date': d0,
-                      'src': '證交所', 'cls': 'A', 'lat': 25.03, 'lon': 121.5, 'a': 'b', 'spark': [r[4] for r in R[-20:]]}
+                      'src': '證交所', 'cls': 'A', 'lat': 25.03, 'lon': 121.5, 'a': 'b', 'obs': [[r[0], r[4]] for r in R[-60:]]}
     except Exception as e: LOG.append(f'台灣失敗：{e}')
     json.dump({'generated_at': NOW.isoformat(timespec='seconds'), 'markets': out, 'log': LOG,
                'note': '各市場最近一個已收盤交易日；台灣為證交所官方，其他為 Yahoo Finance／Stooq 公開資料（第三方）。漲跌幅＝收盤相對前一交易日收盤，價格指數不含股利。'},
