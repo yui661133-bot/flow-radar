@@ -1287,6 +1287,29 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .siglist .sig .sig-st{order:4;grid-column:auto;grid-row:auto;font-size:11.5px}.siglist{gap:5px}
 .sig-more{list-style:none;text-align:center;padding:4px}.sig-more button{min-height:32px;padding:0 16px;border-radius:99px;border:1px solid var(--ln);background:none;color:#f3d38c;cursor:pointer}
 @media(max-width:800px){.siglist .sig .sig-h{grid-template-columns:3em minmax(0,1fr)}.siglist .sig .sig-tags,.siglist .sig .sig-st{display:none}}
+/* 產業決策：內容優先——背景裝飾淡化、面板改不透明、字級與對比提高 */
+body:has(section[data-view=ind]:not([hidden])) #bg,body:has(section[data-view=ind]:not([hidden])) #trail{opacity:.25;transition:opacity .4s}
+[data-view=ind] .panel{background:#17133a;backdrop-filter:none}
+[data-view=ind] .panel::before,[data-view=ind] .panel::after{display:none}
+[data-view=ind] .sub,[data-view=ind] p.n{color:#cfcae6;font-size:14px;line-height:1.6}
+[data-view=ind] .ind-tile{background:#1d1844;flex-basis:128px}[data-view=ind] .ind-tile small{color:#b9b4d4}
+[data-view=ind] .ind-leg{color:#cfcae6;font-size:13px}
+[data-view=ind] .ind-lay{background:#1d1844;font-size:14px;line-height:1.6}[data-view=ind] .ind-lay li{margin:4px 0}
+/* 營收占比橫條：預估改成淡色實心＋虛線外框，不用斜紋；名稱與數值不換行 */
+[data-view=ind] .ind-bar{grid-template-columns:15em minmax(0,1fr) 5.5em;font-size:14px}
+[data-view=ind] .ind-bar small{color:#b9b4d4;font-size:12px}
+[data-view=ind] .ind-bar .fl{background:#f3d38c}[data-view=ind] .ind-bar .fl.est{background:rgba(243,211,140,.42);box-shadow:inset 0 0 0 1.5px #f3d38c}
+[data-view=ind] .ind-bar .val{white-space:nowrap;font-size:14px}
+/* 證據卡：兩欄、較大字、標籤淡化 */
+[data-view=ind] .ind-g{grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:12px}
+[data-view=ind] .ind-co{background:#1d1844;border-left-width:3px;padding:14px 16px;font-size:14.5px;line-height:1.7;color:#ece9f8}
+[data-view=ind] .ind-co .hd b{font-size:16px}[data-view=ind] .ind-co .hd small{color:#b9b4d4}
+[data-view=ind] .ind-tags span{font-size:11.5px;color:#aaa5c8;border-color:rgba(200,178,253,.18)}
+[data-view=ind] .ind-co .nums{background:#262056;padding:8px 10px;color:#fff;font-weight:500}
+[data-view=ind] .ind-co .rk{font-size:13.5px}[data-view=ind] .ind-co .sr{font-size:12.5px;color:#b9b4d4}
+[data-view=ind] .ind-co a{color:#c9b8ff}
+[data-view=ind] .ind-sig{background:#1d1844;font-size:14.5px;line-height:1.65;padding:10px 14px}
+@media(max-width:600px){[data-view=ind] .ind-g{grid-template-columns:minmax(0,1fr)}[data-view=ind] .ind-bar{grid-template-columns:8.5em minmax(0,1fr) 4.2em;font-size:13px}[data-view=ind] .ind-co{font-size:14px;padding:12px}}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
@@ -1692,7 +1715,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v38';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v38.1';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -4575,7 +4598,7 @@ async function renderPicks(){const el=$('pkBody');if(!el)return;
  q.oninput=look;look();
 }
 /* v37.7 產業決策（AI 導入）：資料 data/industry_ai.json，人工整理 B 級 */
-const IND={d:null,sel:'ai',m:'all',r:'all',v:'all',q:''};
+const IND={d:null,sel:'ai',m:(typeof MKT!=='undefined'&&MKT==='us')?'US':'TW',r:'all',v:'all',q:''};
 const IND_T=[['ai','人工智慧導入','<path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8zM18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/>'],
  ['semi','半導體','<circle cx="12" cy="12" r="4"/><path d="M11 2h2v4h-2zM11 18h2v4h-2zM2 11h4v2H2zM18 11h4v2h-4z"/>'],
  ['def','國防／軍工','<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/>'],
@@ -4597,7 +4620,7 @@ async function renderInd(){
   <div class="ind-leg">${[1,2,3,4].map(v=>`<span><i class="ind-dot ind-v${v}" style="background:var(--vc)"></i>${esc(VN[v])}</span>`).join('')}</div></div>
  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>AI 價值鏈：錢流到哪一層？</h2></div><p class="n">愈上游，獲利證據愈清楚；愈下游，愈多停在「說得多、數字少」</p>
   <div class="ind-chain">${D.chain.map(x=>`<div class="ind-lay ind-v${x.v}"><b>${esc(x.t)}</b><br>${pill(x.v,x.vt)}<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div></div>
- <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>AI 相關營收占比（公司自述）</h2></div><p class="n">各家定義不同，只能看量級；斜紋＝公司給的是區間或預估</p>
+ <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>AI 相關營收占比（公司自述）</h2></div><p class="n">各家定義不同，只能看量級；淡色有框＝公司給的是區間或預估</p>
   <div class="ind-bars">${D.share.map(b=>`<div class="ind-bar"><div>${esc(b.n)} <small>${esc(b.k)}</small></div><div class="tr"><div class="fl ${b.est?'est':''}" style="width:${b.pct}%"></div></div><div class="val">${esc(b.label||((b.est?'~':'')+b.pct+'%'))}</div></div>`).join('')}</div></div>
  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>公司證據卡</h2></div><p class="n">中文為轉述，點來源可看逐字稿或報導原文</p>
   <div class="ind-f"><div class="rkchips" id="indM"></div><div class="rkchips" id="indR"></div></div>
@@ -4620,7 +4643,7 @@ async function renderInd(){
 }
 function renderIndCards(){const D=IND.d;if(!D||!$('indCards'))return;const VN=D.verdicts,RO=D.roles,q=IND.q.trim().toLowerCase();
  [['indM','m'],['indR','r'],['indV','v']].forEach(([id,k])=>$(id).querySelectorAll('.rkc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==IND[k])));
- const L=D.companies.filter(c=>(IND.m==='all'||c.mkt===IND.m)&&(IND.r==='all'||c.role===IND.r)&&(IND.v==='all'||c.v==IND.v)&&(!q||(c.code+c.name+c.nums+c.ev+c.tags.join('')).toLowerCase().includes(q))).sort((a,b)=>a.v-b.v);
+ const L=D.companies.filter(c=>(IND.m==='all'||c.mkt===IND.m)&&(IND.r==='all'||c.role===IND.r)&&(IND.v==='all'||c.v==IND.v)&&(!q||(c.code+c.name+c.nums+c.ev+c.tags.join('')).toLowerCase().includes(q))).sort((a,b)=>(IND.m==='all'?(a.mkt==='TW'?0:1)-(b.mkt==='TW'?0:1):0)||a.v-b.v);
  $('indCards').innerHTML=L.length?L.map(c=>`<div class="ind-co ind-v${c.v}"><div class="hd"><div><b>${esc(c.name)}</b><small>${esc(c.code)}・${c.mkt==='US'?'美股':'台股'}</small></div><span class="ind-pill">${esc(VN[c.v])}</span></div>
   <div class="ind-tags"><span>${esc(RO[c.role])}</span>${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}<span>會議 ${esc(c.date)}</span></div>
   <div class="nums">${esc(c.nums)}</div><div>${esc(c.ev)}</div><div class="rk">⚠ ${esc(c.risk)}</div>
