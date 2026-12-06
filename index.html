@@ -1593,7 +1593,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v37.2';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v37.3';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -1808,7 +1808,7 @@ function drawGlobe(dt,t){const {c,W,H}=gl;if(!c||W<20)return;c.clearRect(0,0,W,H
     if(r.name===gl.sel){c.strokeStyle='rgba(246,242,255,.7)';c.lineWidth=.8;c.beginPath();c.moveTo(p[0]-14,p[1]);c.lineTo(p[0]-8,p[1]);c.moveTo(p[0]+8,p[1]);c.lineTo(p[0]+14,p[1]);c.moveTo(p[0],p[1]-14);c.lineTo(p[0],p[1]-8);c.moveTo(p[0],p[1]+8);c.lineTo(p[0],p[1]+14);c.stroke()}
     if(p[2]>.4){c.globalAlpha=Math.min(1,p[2]*1.3)*(dim?.35:1);const o=14;let x=p[0]+o,y=p[1],al='left';
       if(r.a==='l'){x=p[0]-o;al='right'}else if(r.a==='t'){x=p[0];y=p[1]-26;al='center'}else if(r.a==='b'){x=p[0];y=p[1]+26;al='center'}
-      tag(c,x,y,al,r.name,fmt(r.v),col,fs)}c.globalAlpha=1}
+      tag(c,x,y,al,r.name,r.lab||fmt(r.v),col,fs)}c.globalAlpha=1}
   // hover crosshair
   if(gl.hover&&!gl.drag){const [hx,hy]=gl.hover;c.strokeStyle='rgba(246,242,255,.3)';c.setLineDash([2,3]);c.lineWidth=.7;c.beginPath();c.arc(hx,hy,9,0,7);c.stroke();c.setLineDash([])}
   const ll=gl.hoverLL||[gl.tilt,nlon(gl.lon)];gRead.textContent=(gl.hoverLL?'游標 ':'中心 ')+fmtLL(ll[0],ll[1]);
@@ -3017,8 +3017,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal]=res.map(x=>x[0]);LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi]=res.map(x=>x[0]);LIVE.wi=wi;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -4509,6 +4509,19 @@ document.addEventListener('click',e=>{if(!e.target.closest('#btDir'))return;cons
   const check=async()=>{const h=await head(isArt?GH:location.href.split('#')[0]);if(!h)return show();const d=h.d;
     if(isArt){base=d;try{const k='fr_gh_tag',o=localStorage.getItem(k);if(o&&o!==h.tag)bar(d);localStorage.setItem(k,h.tag)}catch(e){}}else if(!tag0){tag0=h.tag;base=d}else if(h.tag!==tag0)bar(d);show()};
   setTimeout(check,1500);setInterval(check,600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})})();
+/* ===== 首頁地球：各國主要指數當天收盤漲跌（每日更新）；資金流向月資料只留在下方區域資金地圖 ===== */
+let GI=null;
+function globeIdx(){const W=LIVE.wi&&LIVE.wi.markets;if(!W)return null;if(GI&&GI.at===LIVE.wi.generated_at)return GI;
+  const regs=Object.entries(W).map(([n,m])=>({name:n,lat:m.lat,lon:m.lon,a:m.a,v:m.pct,lab:(m.pct>=0?'+':'')+m.pct.toFixed(2)+'%',idx:m}));
+  GI={at:LIVE.wi.generated_at,regs};const g=document.getElementById('gSrc');
+  if(g){const tw=W['台灣'],ds=[...new Set(Object.values(W).map(m=>m.date))].sort(),fd=d=>d.slice(5).replace('-','/');
+    g.textContent=`各國指數收盤漲跌・${ds.length?fd(ds[ds.length-1]):''}｜台灣證交所、其他 Yahoo Finance｜資金流向見下方地圖`;g.title='各市場收盤日可能不同，點光點看日期與收盤價；漲跌幅＝收盤相對前一交易日，不含股利'}
+  return GI}
+{const _dg=drawGlobe;drawGlobe=function(){const G=globeIdx();if(!G)return _dg.apply(this,arguments);const r0=D.regions,a0=D.arcs;D.regions=G.regs;D.arcs=[];try{return _dg.apply(this,arguments)}finally{D.regions=r0;D.arcs=a0}}}
+{const _rc=regionCard;regionCard=function(name){const G=globeIdx(),r=G&&G.regs.find(x=>x.name===name);if(!r)return _rc.apply(this,arguments);const m=r.idx,f=x=>(+x).toLocaleString('en-US',{maximumFractionDigits:2});
+  gCard.innerHTML=`<div class="gc-h"><b>${esc(name)}</b><span class="${m.pct>=0?'up':'dn'}">${r.lab}</span></div><div class="gc-ll">${esc(m.idx)}</div>
+   <div class="gc-r"><span>收盤（${m.date.slice(5).replace('-','/')}）</span><b>${f(m.close)}</b></div><div class="gc-r"><span>前一交易日（${m.prev_date.slice(5).replace('-','/')}）</span><b>${f(m.prev)}</b></div>
+   <div class="gc-r"><span>來源</span><b>${esc(m.src)}${m.cls==='A'?'（官方）':'（第三方）'}</b></div><button class="gc-x" type="button" aria-label="關閉">×</button>`;gCard.hidden=false;gCard.querySelector('.gc-x').onclick=()=>selectRegion(null);return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
