@@ -12,7 +12,7 @@
    PICTURE: 全息地球＋族群資金天秤＋星圖地圖
    COLOUR and TYPE: 深靛夜空、薔薇粉流入、長春花藍流出、香檳金框線與全息虹彩；Noto Serif TC 標題 + Inter Tight 數字
    LAYOUT: 跑馬燈、分頁、首屏結論與地球、KPI 一列，下方天秤、地圖、資產、排行與今日 */
-:root{color-scheme:dark;--bg:#0b0a1f;--pn:rgba(31,25,71,.62);--pn2:rgba(47,39,102,.5);--ln:rgba(200,178,253,.2);--ink:#f6f2ff;--dim:#aba5cf;--up:#ff8fb1;--dn:#86b6ff;--ac:#c8b2fd;--gold:#f3d38c;--paper:#f3d38c;
+:root{color-scheme:dark;--bg:#0b0a1f;--pn:rgba(31,25,71,.62);--pn2:rgba(47,39,102,.5);--ln:rgba(200,178,253,.2);--ink:#f6f2ff;--dim:#c2bddf;--up:#ff8fb1;--dn:#86b6ff;--ac:#c8b2fd;--gold:#f3d38c;--paper:#f3d38c;
 --holo:linear-gradient(110deg,#ffd6ea,#d5c5fe 22%,#a9e6ff 44%,#fff1c9 66%,#ffd6ea 88%);
 --star:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M6 0L7 5 12 6 7 7 6 12 5 7 0 6 5 5Z' fill='%23f3d38c'/></svg>");
 --sheet:0 0 0 1px rgba(243,211,140,.16) inset,0 12px 30px -10px rgba(7,4,29,.9)}
@@ -1310,6 +1310,12 @@ body:has(section[data-view=ind]:not([hidden])) #bg,body:has(section[data-view=in
 [data-view=ind] .ind-co a{color:#c9b8ff}
 [data-view=ind] .ind-sig{background:#1d1844;font-size:14.5px;line-height:1.65;padding:10px 14px}
 @media(max-width:600px){[data-view=ind] .ind-g{grid-template-columns:minmax(0,1fr)}[data-view=ind] .ind-bar{grid-template-columns:8.5em minmax(0,1fr) 4.2em;font-size:13px}[data-view=ind] .ind-co{font-size:14px;padding:12px}}
+/* 座標軸折線圖 */
+@media(max-width:600px){.xc-x.o{display:none}.xc{padding-right:58px}.xc-end{right:-56px;font-size:11.5px}}
+.xc{padding:8px 66px 24px 46px}.xc-p{position:relative}.xc-p svg{display:block;width:100%}
+.xc-y{position:absolute;left:-46px;width:40px;text-align:right;transform:translateY(-50%);font-size:11.5px;color:#bdb8d8;font-variant-numeric:tabular-nums}
+.xc-x{position:absolute;bottom:-20px;transform:translateX(-50%);font-size:11.5px;color:#bdb8d8;font-variant-numeric:tabular-nums}
+.xc-end{position:absolute;right:-64px;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:#1c153f!important;-webkit-text-fill-color:#1c153f;background:#c8b2fd;border-radius:99px;padding:1px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
@@ -1715,7 +1721,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v38.1';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v38.2';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -4323,10 +4329,18 @@ function mcPendulum(items){const ok=items.filter(x=>!x.na),avg=ok.length>=4?ok.r
    ${avg==null?'':`<circle class="mc-bob" cx="${cx}" cy="${cy0+R}" r="13" fill="#f3d38c"/>`}</g><circle cx="${cx}" cy="${cy0}" r="4" fill="#f3d38c"/></svg>`}}
 function mcCycleProxy(arr,win){/* 水準相對中位數 × 近 win 期方向 → 四階段（研究假設） */if(!arr||arr.length<win+20)return null;const v=arr.map(x=>x[1]),n=v.length-1,s=[...v].sort((a,b)=>a-b),med=s[Math.floor(s.length/2)],d=v[n]-v[n-win];
   const ph=d>=0?(v[n]<med?'擴張（復甦）':'爆發（繁榮）'):(v[n]>=med?'衰退（高檔回落）':'蕭條（低檔）');return {ph,cur:v[n],med,d,date:arr[n][0],pr:tcStats(v,v[n]).pr}}
-function mcSpark(arr,rec,h=70){if(!arr||arr.length<3)return '';const W=300,v=arr.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),X=i=>i*(W-4)/(arr.length-1)+2,Y=x=>4+(hi-x)/((hi-lo)||1)*(h-8);
-  let sh='';if(rec){const t0=arr[0][0],t1=arr[arr.length-1][0],XT=d=>2+(new Date(d)-new Date(t0))/(new Date(t1)-new Date(t0))*(W-4);rec.filter(s=>s.phase==='收縮'&&s.end>=t0.slice(0,7)).forEach(s=>{const a=XT(s.start+'-01'),b=XT(s.end+'-28');sh+=`<rect x="${Math.max(2,a)}" y="0" width="${Math.max(1.5,b-a)}" height="${h}" fill="rgba(134,182,255,.18)"/>`})}
+/* 帶座標軸的折線圖：左側刻度、底部年份、格線、最新值標籤、衰退期色塊；滑過顯示月份（見 mc-tip） */
+function niceStep(r,n){const s=r/n,m=Math.pow(10,Math.floor(Math.log10(s))),f=s/m;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*m}
+function mcSpark(arr,rec,h=70,unit=''){if(!arr||arr.length<3)return '';const W=600,v=arr.map(x=>x[1]),lo0=Math.min(...v),hi0=Math.max(...v),st=niceStep((hi0-lo0)||1,h>=100?4:2),lo=Math.floor(lo0/st)*st,hi=Math.ceil(hi0/st)*st,
+  X=i=>i*W/(arr.length-1),Y=x=>(hi-x)/((hi-lo)||1)*h,dec=st<1?(st<.1?2:1):0,fm=x=>(+x).toFixed(dec)+(unit==='%'?'%':'');
+  let sh='';if(rec){const t0=arr[0][0],t1=arr[arr.length-1][0],XT=d=>(new Date(d)-new Date(t0))/(new Date(t1)-new Date(t0))*W;rec.filter(s=>s.phase==='收縮'&&s.end>=t0.slice(0,7)).forEach(s=>{const a=XT(s.start+'-01'),b=XT(s.end+'-28');sh+=`<rect x="${Math.max(0,a)}" y="0" width="${Math.max(1.5,b-a)}" height="${h}" fill="rgba(134,182,255,.16)"/>`})}
   const MC_D=(window.MC_D=window.MC_D||[]);MC_D.push({a:arr,rec:rec?rec.filter(s=>s.phase==='收縮').map(s=>[s.start,s.end]):[]});
-  return `<svg viewBox="0 0 ${W} ${h}" class="mc-sp" data-mc="${MC_D.length-1}" preserveAspectRatio="none">${sh}<path d="${arr.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(x[1]).toFixed(1)).join('')}" fill="none" stroke="#c8b2fd" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>`}
+  let grid='',yl='';for(let y=lo;y<=hi+st/2;y+=st){const py=Y(y);grid+=`<line x1="0" x2="${W}" y1="${py}" y2="${py}" stroke="${Math.abs(y)<st/2&&lo<0?'rgba(246,242,255,.38)':'rgba(200,178,253,.12)'}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;yl+=`<span class="xc-y" style="top:${(py/h*100).toFixed(2)}%">${fm(y)}</span>`}
+  const y0=+arr[0][0].slice(0,4),y1=+arr[arr.length-1][0].slice(0,4),span=y1-y0,ys=span<=8?1:span<=16?2:span<=40?5:span<=80?10:20;let xl='';
+  let xk=0;for(let y=Math.ceil(y0/ys)*ys;y<=y1;y+=ys){const i=arr.findIndex(x=>+x[0].slice(0,4)>=y);if(i<0)continue;xl+=`<span class="xc-x${xk++%2?' o':''}" style="left:${(i/(arr.length-1)*100).toFixed(2)}%">${y}</span>`}
+  const last=arr[arr.length-1],ly=Y(last[1])/h*100;
+  return `<div class="xc" style="--h:${h}px"><div class="xc-p">${yl}${xl}<svg viewBox="0 0 ${W} ${h}" class="mc-sp" data-mc="${MC_D.length-1}" preserveAspectRatio="none" style="height:${h}px">${sh}${grid}<path d="${arr.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(x[1]).toFixed(1)).join('')}" fill="none" stroke="#c8b2fd" stroke-width="${h>=100?1.8:1.4}" vector-effect="non-scaling-stroke"/></svg>
+   <span class="xc-end" style="top:${ly.toFixed(2)}%">${(+last[1]).toFixed(dec+1)}${unit==='%'?'%':''}</span></div></div>`}
 async function renderMcCyc(){const host=$('mcCyc');if(!host)return;const cy=await mcLoad(),items=mcItems(cy),P=mcPendulum(items),sp=cy&&cy.nber?cy.nber.spans:null,f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
   const iRow=x=>x.na?`<tr class="na"><td>${esc(x.name)}</td><td colspan="4">— <small>${esc(x.why)}</small></td></tr>`:`<tr><td>${esc(x.name)}</td><td class="num">${x.unit==='%'?f(x.val)+'%':x.unit==='%L'?x.val.toFixed(0)+'%':x.val.toFixed(2)+(x.unit?' '+x.unit:'')}</td><td class="num">PR ${x.pr}</td><td><span class="mc-tag ${x.score>.2?'g':x.score<-.2?'f':''}">${x.score>.2?'▲ 偏貪婪':x.score<-.2?'▼ 偏恐懼':'● 中性'}</span></td><td><small>${String(x.date||'').slice(0,10)}・${esc(x.src)}・${nf(x.n)} 筆</small></td></tr>`;
   const B=cy&&cy.buffett,bl=mcLast(B),bS=bl?tcStats(B.map(x=>x[1]),bl[1]):{};
@@ -4341,13 +4355,13 @@ async function renderMcCyc(){const host=$('mcCyc');if(!host)return;const cy=awai
    <details class="tc-rule"><summary>馬克斯怎麼用鐘擺（研究筆記）</summary><p>他強調的不是預測高點，而是「知道我們現在在哪裡」：當多數指標同時偏向貪婪（估值高、信貸寬鬆、利差窄、波動低、近期報酬亮眼），應提高謹慎、降低風險部位；偏向恐懼時則反之。他也提醒時機無法精準掌握，鐘擺可能在極端停留很久。</p></details></div>
   <div class="panel sheet"><div class="ph"><h2>巴菲特指標（股市總市值 ÷ GDP）</h2><span class="dst ${(bl&&MKT==='us')||MKT==='tw'?'a':'h'}"><b>${(bl&&MKT==='us')||MKT==='tw'?'A':'H'}</b>${(bl&&MKT==='us')||MKT==='tw'?'官方數據':'資料不足'}</span></div>
    ${MKT==='us'&&bl?`<div class="mc-bf"><div class="fcc"><small>美國巴菲特指標</small><b>${bl[1].toFixed(0)}%</b><em>${bl[0].slice(0,7)}（季資料）</em></div><div class="fcc"><small>歷史百分位（${B[0][0].slice(0,4)} 起，${nf(bS.n)} 季）</small><b>PR ${bS.pr}</b><em>中位數 ${bS.med.toFixed(0)}%・平均 ${bS.mean.toFixed(0)}%</em></div><div class="fcc"><small>Z 分數</small><b>${bS.z==null?'—':bS.z.toFixed(2)}</b><em>（目前 − 平均）÷ 標準差</em></div></div>
-     <div class="mc-big">${mcSpark(B,sp,120)}</div><p class="n">${esc((cy.notes||{}).buffett||'')}｜藍色區塊為 NBER 衰退期｜巴菲特指標偏高代表股價相對經濟規模昂貴，但可以長時間維持高檔，不能單獨作為進出場時點。</p>`
+     <div class="mc-big">${mcSpark(B,sp,150,'%')}</div><p class="n">${esc((cy.notes||{}).buffett||'')}｜藍色區塊為 NBER 衰退期｜巴菲特指標偏高代表股價相對經濟規模昂貴，但可以長時間維持高檔，不能單獨作為進出場時點。</p>`
    :MKT==='tw'?bfTW():`<div class="insuf"><b>${MKT==='tw'?'台股：資料不足':'資料不足'}</b>${MKT==='tw'?'台股版需要「上市總市值」歷史與主計總處名目 GDP。總市值目前從今天起每日累積（大盤估值檔），GDP 尚未串接；歷史足夠後再計算，不以估算值代替。美股版請切到美股查看。':'cycles.json 尚未產生（每日排程更新）。'}</div>`}</div>
   <div class="panel sheet"><div class="ph"><h2>景氣循環理論 × 真實資料</h2><span class="dst c"><b>C</b>計算衍生</span></div>
    <p class="n">不同學派觀察不同長度的循環；同一時間可能處在不同循環的不同階段，所以不合併成單一結論。資料為美國（FRED），台灣對應資料串接後再補。</p>
    ${NB?`<div class="mc-nb"><div class="fcc"><small>收縮（衰退）月數占比</small><b>${NB.share_all}%</b><em>${NB.range[0].slice(0,4)}–${NB.range[1].slice(0,4)} 全期</em></div><div class="fcc"><small>1945 年後</small><b>${NB.share_post1945}%</b><em>收縮平均 ${NB.avg_con_post1945} 個月・擴張平均 ${NB.avg_exp_post1945} 個月</em></div><div class="fcc"><small>目前</small><b>${(mcLast(NB.spans)||{}).phase||'—'}</b><em>自 ${(mcLast(NB.spans)||{}).start||'—'} 起 ${(mcLast(NB.spans)||{}).months||'—'} 個月</em></div></div>
     <p class="n">常見說法是「衰退約占景氣循環的 1/4」。以 NBER 紀錄計算，1854 年以來收縮約占 ${NB.share_all}%，二戰後明顯縮短到約 ${NB.share_post1945}%，擴張平均長達 ${NB.avg_exp_post1945} 個月。景氣大部分時間在擴張，所以「太早退場」的機會成本很高。</p>`:''}
-   ${G?`<h3 class="tc-eh">美國實質 GDP 年增率<small>${gl[0].slice(0,7)}：${f(gl[1])}%｜藍色＝NBER 衰退期</small></h3><div class="mc-big">${mcSpark(G,sp,110)}</div>`:''}
+   ${G?`<h3 class="tc-eh">美國實質 GDP 年增率<small>${gl[0].slice(0,7)}：${f(gl[1])}%｜藍色＝NBER 衰退期</small></h3><div class="mc-big">${mcSpark(G,sp,150,'%')}</div>`:''}
    <div class="mc-th">
     <div class="tcg"><h3>西斯蒙第：二分法</h3><p class="tcg-n">最早指出經濟會週期性發生危機，把循環分成「復甦（擴張）」與「衰退（收縮）」兩段，中間的轉折就是峰頂與谷底。</p><p><b>對應數據</b>：NBER 擴張／收縮紀錄（上方統計）。目前：${NB?(mcLast(NB.spans)||{}).phase:'—'}</p></div>
     <div class="tcg"><h3>基欽週期（3–4 年・庫存）</h3><p class="tcg-n">企業庫存調整帶動的短週期。</p><p><b>代理</b>：存貨銷售比 ${KI?KI.cur.toFixed(2)+'（'+KI.date.slice(0,7)+'，12 個月 '+f(KI.d,2)+'）':'—'}</p><p class="mc-ph">${KI?KI.ph:'資料不足'}</p></div>
