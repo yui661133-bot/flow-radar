@@ -1334,6 +1334,12 @@ body:has(section[data-view=ind]:not([hidden])) #bg,body:has(section[data-view=in
 .mc-spk circle{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 4px #fff1c4)}
 .mc-pend.go .mc-spk circle{animation:mcSpk 1.3s ease-out 2.45s both}
 @keyframes mcSpk{0%{opacity:0;transform:translate(0,0) scale(.2)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+.xc-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#d9d4ee;margin:6px 0 0}.xc-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ip-p{margin-top:18px}.ip-yt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ip-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;margin-top:6px}
+.ip-curve{width:100%;height:auto;display:block}
+.ip-bars{display:flex;align-items:flex-end;gap:4px;height:150px;margin:12px 0 4px;padding-top:16px}.ip-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;min-width:0}
+.ip-bars i{display:block;width:70%;border-radius:3px 3px 0 0;background:#ff8fb1}.ip-bars i.dn{background:#86b6ff}.ip-bars b{order:-1;margin-bottom:3px;font-size:10px;color:#e9e6f2;font-weight:600}.ip-bars small{font-size:10.5px;color:#bdb8d8;margin-top:3px}
+@media(max-width:800px){.ip-yt{grid-template-columns:repeat(2,minmax(0,1fr))}.ip-two{grid-template-columns:minmax(0,1fr)}.ip-bars b{display:none}}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-gh,.mc-pend.go .mc-spk circle{animation:none;opacity:0}}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
@@ -1740,7 +1746,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v38.5';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v38.6';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3181,8 +3187,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck]=res.map(x=>x[0]);LIVE.wi=wi;LIVE.ck=ck;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip]=res.map(x=>x[0]);LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -4768,7 +4774,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#btDir'))return;cons
     const r=s.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left,i=Math.max(0,Math.min(D.a.length-1,Math.round(x/r.width*(D.a.length-1)))),p=D.a[i],ym=p[0].slice(0,7),rec=D.rec.some(([a,b])=>ym>=a&&ym<=b);
     let tip=box.querySelector('.mc-tip'),vl=box.querySelector('.mc-vl');if(!tip){tip=document.createElement('div');tip.className='mc-tip';box.appendChild(tip);vl=document.createElement('div');vl.className='mc-vl';box.appendChild(vl)}
     const br=box.getBoundingClientRect(),ox=r.left-br.left,oy=r.top-br.top,px=ox+i/(D.a.length-1)*r.width;vl.style.left=px+'px';vl.style.top=oy+'px';vl.style.height=r.height+'px';
-    tip.style.left=Math.max(70,Math.min(box.clientWidth-70,px))+'px';tip.style.top=(oy-6)+'px';tip.innerHTML=`${lab(p[0],D.a)}　<b>${(+p[1]).toFixed(2)}</b>${rec?'<br><span style="color:#b9d2ff">NBER 衰退期</span>':''}`};
+    tip.style.left=Math.max(70,Math.min(box.clientWidth-70,px))+'px';tip.style.top=(oy-6)+'px';tip.innerHTML=D.multi?`${lab(p[0],D.a)}`+D.multi.map(m=>{const v=m.map[p[0]];return `<br><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${m.c};margin-right:5px"></i>${m.n}　<b>${v==null?'—':(+v).toFixed(2)+(D.u||'')}</b>`}).join(''):`${lab(p[0],D.a)}　<b>${(+p[1]).toFixed(2)}</b>${rec?'<br><span style="color:#b9d2ff">NBER 衰退期</span>':''}`};
   document.addEventListener('mousemove',move);document.addEventListener('touchstart',move,{passive:true});document.addEventListener('touchmove',move,{passive:true})})();
 /* 版本檢查：網頁本身的更新時間（GitHub Pages 的 Last-Modified）；之後每 10 分鐘和回到分頁時重新檢查，有新版就提示重新整理。
    Claude 版（artifact）顯示發佈快照時間，並嘗試比對 GitHub 版。 */
@@ -4808,6 +4814,44 @@ function ckChip(){const C=LIVE.ck;if(!C)return;let el=document.getElementById('c
   if(!el){const ft=document.getElementById('verChip')||document.getElementById('siteFoot');if(!ft)return;el=document.createElement('p');el.id='ckChip';el.className='ver-chip';ft.after(el)}
   const html=`數據規則檢查：<b class="${s.fail?'dn':''}">✓ ${s.ok} 通過${s.warn?`・▲ ${s.warn} 警示`:''}${s.fail?`・✕ ${s.fail} 失敗`:''}</b>（${String(C.generated_at).slice(5,16).replace('T',' ').replace('-','/')}）<a href="#" class="hc-open">看明細</a>`;if(el.innerHTML!==html)el.innerHTML=html}
 setInterval(ckChip,3000);
+/* ===== 多條線座標圖（同一日期軸）：圖例、刻度、年份、各線最新值標籤 ===== */
+function mcMulti(S,h=170,unit='%',zero=true){S=S.filter(s=>s.a&&s.a.length>2);if(!S.length)return '<div class="insuf"><b>資料讀取中</b></div>';
+  const base=S[0].a,dates=base.map(x=>x[0]),W=600,maps=S.map(s=>Object.fromEntries(s.a)),all=S.flatMap(s=>s.a.map(x=>x[1])),lo0=Math.min(...all,zero?0:Infinity),hi0=Math.max(...all,zero?0:-Infinity),
+   st=niceStep((hi0-lo0)||1,4),lo=Math.floor(lo0/st)*st,hi=Math.ceil(hi0/st)*st,X=i=>i*W/(dates.length-1),Y=v=>(hi-v)/((hi-lo)||1)*h,dec=st<1?(st<.1?2:1):0;
+  let grid='',yl='';for(let y=lo;y<=hi+st/2;y+=st){const py=Y(y);grid+=`<line x1="0" x2="${W}" y1="${py}" y2="${py}" stroke="${Math.abs(y)<st/2?'rgba(246,242,255,.4)':'rgba(200,178,253,.12)'}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;yl+=`<span class="xc-y" style="top:${(py/h*100).toFixed(2)}%">${y.toFixed(dec)}${unit}</span>`}
+  const y0=+dates[0].slice(0,4),y1=+dates[dates.length-1].slice(0,4),span=y1-y0,ys=span<=8?1:span<=16?2:span<=40?5:10;let xl='',xk=0;
+  for(let y=Math.ceil(y0/ys)*ys;y<=y1;y+=ys){const i=dates.findIndex(d=>+d.slice(0,4)>=y);if(i<0)continue;xl+=`<span class="xc-x${xk++%2?' o':''}" style="left:${(i/(dates.length-1)*100).toFixed(2)}%">${y}</span>`}
+  const paths=S.map((s,k)=>{let d='',pen=false;dates.forEach((dt,i)=>{const v=maps[k][dt];if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true});return `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${k?1.5:2}" ${s.dash?'stroke-dasharray="5 4"':''} vector-effect="non-scaling-stroke"/>`}).join('');
+  const ends=S.map((s,k)=>{const l=s.a[s.a.length-1];return {top:Y(l[1])/h*100,txt:(+l[1]).toFixed(dec+1)+unit,c:s.c}}).sort((a,b)=>a.top-b.top);for(let i=1;i<ends.length;i++)if(ends[i].top-ends[i-1].top<9)ends[i].top=ends[i-1].top+9;
+  const MC_D=(window.MC_D=window.MC_D||[]);MC_D.push({a:base,rec:[],u:unit,multi:S.map((s,k)=>({n:s.n,c:s.c,map:maps[k]}))});
+  return `<div class="xc-leg">${S.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div><div class="xc" style="--h:${h}px"><div class="xc-p">${yl}${xl}<svg viewBox="0 0 ${W} ${h}" class="mc-sp" data-mc="${MC_D.length-1}" preserveAspectRatio="none" style="height:${h}px">${grid}${paths}</svg>${ends.map(e=>`<span class="xc-end" style="top:${e.top.toFixed(2)}%;background:${e.c}">${e.txt}</span>`).join('')}</div></div>`}
+/* ===== 通膨與生產力、美債殖利率比較（總經頁） ===== */
+function renderIP(){const host=$('mcCyc');if(!host)return;let box=$('ipBox');if(!box){box=document.createElement('div');box.id='ipBox';host.after(box)}
+  const M=LIVE.mip;if(!M){box.innerHTML='';return}const TW=M.tw||{},US=M.us||{},since=(a,y)=>(a||[]).filter(x=>x[0]>=y),L=a=>a&&a.length?a[a.length-1]:null,f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+(+x).toFixed(d),md=d=>d?d.slice(0,7).replace('-','/'):'';
+  const tile=(n,x,u,sub)=>`<div class="fcc"><small>${n}</small><b>${x?f(x[1],u==='%'?2:2)+u:'—'}</b><em>${x?md(x[0]):'尚未取得'}${sub?'・'+sub:''}</em></div>`;
+  const tw=MKT!=='us';
+  const inf=tw?`<div class="mc-bf">${tile('台灣 CPI 年增率',L(TW.cpi),'%','主計總處')}${tile('台灣核心 CPI（不含蔬果、能源）',L(TW.core),'%','主計總處')}${tile('美國 CPI 年增率',L(US.cpi),'%','對照')}</div>
+     ${mcMulti([{n:'台灣 CPI',c:'#ff8fb1',a:since(TW.cpi,'2005')},{n:'台灣核心 CPI',c:'#f3d38c',a:since(TW.core,'2005')},{n:'美國 CPI',c:'#86b6ff',a:since(US.cpi,'2005'),dash:1}],170,'%')}`
+   :`<div class="mc-bf">${tile('CPI',L(US.cpi),'%')}${tile('核心 CPI',L(US.core),'%')}${tile('PCE',L(US.pce),'%')}${tile('核心 PCE（聯準會目標 2%）',L(US.core_pce),'%')}</div>
+     ${mcMulti([{n:'CPI',c:'#86b6ff',a:since(US.cpi,'2005')},{n:'核心 CPI',c:'#c8b2fd',a:since(US.core,'2005')},{n:'核心 PCE',c:'#f3d38c',a:since(US.core_pce,'2005')}],170,'%')}`;
+  const pr=tw?`<div class="mc-bf">${tile('台灣勞動生產力年增率（年）',L(TW.prod),'%','實質 GDP ÷ 就業人數')}${tile('美國非農勞動生產力（季，年增）',L(US.prod),'%','BLS')}${tile('美國單位勞動成本（季，年增）',L(US.ulc),'%','BLS')}</div>
+     ${TW.prod&&TW.prod.length?`<div class="ip-bars">${TW.prod.slice(-20).map(x=>`<div><i class="${x[1]>=0?'up':'dn'}" style="height:${Math.min(100,Math.abs(x[1])/Math.max(...TW.prod.slice(-20).map(y=>Math.abs(y[1])))*80).toFixed(0)}%"></i><b>${f(x[1],1)}</b><small>${x[0].slice(2)}</small></div>`).join('')}</div><p class="n">台灣：近 20 年勞動生產力年增率（計算衍生：主計總處實質 GDP 四季合計 ÷ 人力資源調查就業人數年平均）</p>`:''}`
+   :`<div class="mc-bf">${tile('非農勞動生產力（年增）',L(US.prod),'%','BLS')}${tile('單位勞動成本（年增）',L(US.ulc),'%','BLS')}</div>${mcMulti([{n:'勞動生產力',c:'#4ade80',a:since(US.prod,'2005')},{n:'單位勞動成本',c:'#ff8fb1',a:since(US.ulc,'2005')}],150,'%')}`;
+  const Yd=US.yields||{},ks=[['3m','3 個月'],['2y','2 年'],['10y','10 年'],['30y','30 年']],ago=(a,d)=>{if(!a||!a.length)return null;const t=new Date(new Date(L(a)[0]).getTime()-d*864e5).toISOString().slice(0,10);let r=null;for(const x of a){if(x[0]<=t)r=x;else break}return r};
+  const cur=ks.map(([k])=>L(Yd[k])),yr=ks.map(([k])=>ago(Yd[k],365)),W=600,H=150,all=[...cur,...yr].filter(Boolean).map(x=>x[1]),lo=Math.floor(Math.min(...all)*2)/2-.25,hi=Math.ceil(Math.max(...all)*2)/2+.25,X=i=>60+i*(W-120)/3,Y=v=>(hi-v)/(hi-lo)*H;
+  const curve=all.length?`<svg viewBox="0 0 ${W} ${H+26}" class="ip-curve" role="img" aria-label="殖利率曲線">${[0,1,2,3].map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H}" stroke="rgba(200,178,253,.12)"/><text x="${X(i)}" y="${H+18}" text-anchor="middle" fill="#bdb8d8" font-size="13">${ks[i][1]}</text>`).join('')}
+     ${[[yr,'#86b6ff','6 4'],[cur,'#f3d38c','']].map(([a,c,ds])=>a.every(Boolean)?`<polyline points="${a.map((x,i)=>X(i)+','+Y(x[1]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" ${ds?`stroke-dasharray="${ds}"`:''}/>${a.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[1]).toFixed(1)}" r="4" fill="${c}"/><text x="${X(i)+8}" y="${Y(x[1])-8}" fill="${c}" font-size="13" font-weight="700">${x[1].toFixed(2)}</text>`).join('')}`:'').join('')}</svg>
+     <div class="xc-leg"><span><i style="background:#f3d38c"></i>最新（${cur[2]?cur[2][0].slice(5).replace('-','/'):''}）</span><span><i style="background:#86b6ff"></i>一年前</span></div>`:'';
+  const spread=(a,b)=>{if(!a||!b)return [];const m=Object.fromEntries(b);return a.filter(x=>m[x[0]]!=null).map(x=>[x[0],+(x[1]-m[x[0]]).toFixed(2)])};
+  const yl=`<div class="ip-yt">${ks.map(([k,n],i)=>`<div class="fcc"><small>${n}期公債</small><b>${cur[i]?cur[i][1].toFixed(2)+'%':'—'}</b><em>${cur[i]&&yr[i]?`一年前 ${yr[i][1].toFixed(2)}%（${f((cur[i][1]-yr[i][1])*100,0)} 基點）`:''}</em></div>`).join('')}</div>`;
+  box.innerHTML=`<div class="panel sheet ip-p"><div class="ph"><h2>通膨與生產力</h2><span class="dst a"><b>A</b>官方數據</span></div>
+     <p class="n">${tw?'台灣通膨（主計總處）與美國對照；':'美國 CPI、PCE（BLS、BEA）；'}年增率＝與去年同月比較。生產力上升可抵銷薪資上漲，讓通膨不必跟著升高。</p>
+     <h3 class="tc-eh">通膨（年增率）</h3>${inf}<h3 class="tc-eh">生產力</h3>${pr}<p class="n">來源：${esc(M.src&&M.src.tw_cpi||'')}；${esc(M.src&&M.src.us||'')}｜滑過圖表看月份數值</p></div>
+   <div class="panel sheet ip-p"><div class="ph"><h2>美債殖利率比較</h2><span class="dst a"><b>A</b>官方數據</span></div>
+     <p class="n">美國財政部公債殖利率（FRED 日資料）。殖利率曲線＝不同年期的利率連成一條線；短天期高於長天期（倒掛）常出現在景氣轉弱之前。</p>
+     ${yl}<div class="ip-two"><div><h3 class="tc-eh">殖利率曲線：最新 vs 一年前</h3>${curve}</div><div><h3 class="tc-eh">利差（長天期 − 短天期）</h3>${mcMulti([{n:'10 年 − 3 個月',c:'#f3d38c',a:spread(Yd['10y'],Yd['3m'])},{n:'10 年 − 2 年',c:'#c8b2fd',a:spread(Yd['10y'],Yd['2y'])}],150,'%')}</div></div>
+     <h3 class="tc-eh">各年期走勢</h3>${mcMulti([{n:'3 個月',c:'#86b6ff',a:Yd['3m']},{n:'2 年',c:'#c8b2fd',a:Yd['2y']},{n:'10 年',c:'#f3d38c',a:Yd['10y']},{n:'30 年',c:'#ff8fb1',a:Yd['30y']}],170,'%',false)}</div>`}
+{const _rmc=renderMcCyc;renderMcCyc=async function(){const r=await _rmc.apply(this,arguments);try{renderIP()}catch(e){console.error('IP',e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
