@@ -1466,6 +1466,22 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 .pk-q{display:flex;gap:8px;align-items:center;margin:6px 0 10px}.pk-q input{flex:1;max-width:260px;font:inherit;font-size:13px;color:var(--ink);background:rgba(46,37,104,.45);border:1px solid var(--ln);border-radius:99px;padding:6px 12px}
 .pk-bf{font-size:10.5px;color:var(--dim);border:1px dashed var(--ln);border-radius:99px;padding:0 6px;margin-left:4px}
 .pk-pos{color:var(--up)}.pk-neg{color:var(--dn)}
+.rv-h{font-size:15px;margin:16px 0 8px;color:#f1eefb}
+.rv-seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px}
+.rv-sg{all:unset;cursor:pointer;display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.6em;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;font-size:13.5px;color:#ece9f8}
+.rv-sg:hover,.rv-sg[aria-pressed=true]{background:#2a2360}.rv-sg small{color:#b9b4d4;font-size:11.5px}.rv-sg>span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.rv-sg .tr{height:8px;background:#221c4d;border-radius:4px;overflow:hidden}.rv-sg .tr i{display:block;height:100%;border-radius:4px;background:#ff8fb1}.rv-sg .tr i.dn{background:#86b6ff}
+.rv-tw{overflow-x:auto;margin-top:8px}.rv-t{width:100%;border-collapse:collapse;font-size:14px;color:#ece9f8}
+.rv-t th{text-align:right;font-size:12px;color:#c2bddf;font-weight:500;padding:6px 8px;border-bottom:1px solid #3a3370}.rv-t th:first-child{text-align:left}
+.rv-t td{padding:7px 8px;border-bottom:1px solid #2a2458;vertical-align:middle}.rv-t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rv-t td b{font-weight:600}.rv-t td small{display:block;font-size:11.5px;color:#b9b4d4}
+.rv-t tr.rv-g td{background:#211b4e;color:#ffd27a;font-size:12.5px;font-weight:600;padding:5px 8px}
+.rv-t tr.rv-g td{text-align:left!important}.rv-t tr.rv-stale td{opacity:.6}.rv-t td:last-child{text-align:right}
+.rv-sp{width:120px;height:28px;display:inline-block;vertical-align:middle}
+.rv-up{color:#ff8fb1}.rv-dn{color:#86b6ff}.rv-na{color:#8f89b3}
+.rv-ln{font-size:13.5px;padding:6px 10px;margin:6px 0;border-radius:8px;background:rgba(255,210,122,.08);border:1px solid rgba(255,210,122,.25)}.rv-ln b{color:#ffd27a;margin-right:8px}.rv-ln small{float:right;font-size:11px;color:#b9b4d4}
+.ind-co.ind-old{opacity:.62;filter:grayscale(.5)}.ind-oldt{font-size:12px;color:#c2bddf;background:#2a2458;border-radius:6px;padding:3px 8px;margin-bottom:6px;display:inline-block}
+@media(max-width:600px){#rvBox .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#rvBox .kpi b{font-size:20px}.rv-m{display:none}.rv-t{font-size:13.5px}.rv-sg{grid-template-columns:7.5em minmax(0,1fr) 4.4em}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1746,7 +1762,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v38.6';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v38.7';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -4661,6 +4677,7 @@ const IND_T=[['ai','人工智慧導入','<path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10
 async function renderInd(){
  const tl=$('indTiles'),bd=$('indBody');if(!tl||!bd)return;
  if(!IND.d){try{const r=await fetch('data/industry_ai.json',{cache:'no-cache'});IND.d=r.ok?await r.json():null}catch(e){IND.d=null}}
+ if(IND.rv===undefined){try{const r=await fetch('data/revenue.json',{cache:'no-cache'});IND.rv=r.ok?await r.json():null}catch(e){IND.rv=null}}
  const D=IND.d;
  tl.innerHTML=IND_T.map(([k,n,ic],i)=>`<button type="button" class="ind-tile" data-k="${k}" aria-pressed="${k===IND.sel}" ${i?'disabled':''}>${i?'':'<span class="bd">新</span>'}<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${n}</b><small>${i?'規劃中':(D?D.companies.length+' 條證據':'—')}</small></button>`).join('');
  if(!D){bd.innerHTML='<div class="insuf"><b>讀不到產業資料</b>data/industry_ai.json 載入失敗。</div>';return}
@@ -4671,6 +4688,7 @@ async function renderInd(){
   <p class="n">資料截至 ${esc(D.as_of)}｜B 級：公開報導與逐字稿人工整理｜三種角色：${Object.values(RO).map(esc).join('、')}</p>
   <div class="kpis ind-k">${kp.map(([n,l,v])=>`<div class="kpi sheet ${v?'ind-v'+v:''}"><small>${esc(l)}</small><b style="${v?'color:var(--vc)':''}">${n}</b></div>`).join('')}</div>
   <div class="ind-leg">${[1,2,3,4].map(v=>`<span><i class="ind-dot ind-v${v}" style="background:var(--vc)"></i>${esc(VN[v])}</span>`).join('')}</div></div>
+ ${IND.m!=='US'?'<div class="panel sheet" style="margin-top:16px" id="rvBox"></div>':''}
  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>AI 價值鏈：錢流到哪一層？</h2></div><p class="n">愈上游，獲利證據愈清楚；愈下游，愈多停在「說得多、數字少」</p>
   <div class="ind-chain">${D.chain.map(x=>`<div class="ind-lay ind-v${x.v}"><b>${esc(x.t)}</b><br>${pill(x.v,x.vt)}<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div></div>
  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>AI 相關營收占比（公司自述）</h2></div><p class="n">各家定義不同，只能看量級；淡色有框＝公司給的是區間或預估</p>
@@ -4688,18 +4706,19 @@ async function renderInd(){
   <div class="ind-sig" style="--vc:var(--up)"><b>組裝廠賺量不賺率</b>廣達毛利率連續下滑、洽談改客供料；鴻海說客戶自購晶片比重提高，營收成長會慢於出貨。</div>
   <div class="ind-sig" style="--vc:var(--up)"><b>下游導入還在試點</b>Palo Alto 說多數代理式 AI 仍在實驗與試點；Autodesk 還沒對代理式自動化收費；金管會調查的 33 家代理式 AI 用戶只用在內部作業。</div></div></div>
  <div class="note" style="margin-top:16px"><p><b class="lbl">方法</b>${esc(D.method)}</p><p><b class="lbl">來源</b>${esc(D.source)}。樣本為有召開會議且被收錄的公司，不是全市場；YouTube 字幕可能有聽寫錯誤。僅供研究參考，非投資建議。</p></div>`;
- const ch=(id,opts,key)=>{$(id).innerHTML=opts.map(([k,l])=>`<button type="button" class="rkc" data-k="${k}" aria-pressed="${IND[key]==k}">${esc(l)}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('.rkc');if(!b)return;IND[key]=b.dataset.k;renderIndCards()}};
+ const ch=(id,opts,key)=>{$(id).innerHTML=opts.map(([k,l])=>`<button type="button" class="rkc" data-k="${k}" aria-pressed="${IND[key]==k}">${esc(l)}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('.rkc');if(!b)return;IND[key]=b.dataset.k;if(key==='m'){const y=scrollY;renderInd().then(()=>scrollTo(0,y))}else renderIndCards()}};
  ch('indM',[['all','全部市場'],['US','美股'],['TW','台股']],'m');ch('indR',[['all','全部角色'],...Object.entries(RO)],'r');ch('indV',[['all','全部判定'],...Object.entries(VN)],'v');
  $('indQ').oninput=e=>{IND.q=e.target.value;renderIndCards()};
  tl.onclick=e=>{const b=e.target.closest('.ind-tile');if(b&&!b.disabled){IND.sel=b.dataset.k;renderInd()}};
- renderIndCards();
+ renderIndCards();renderRev();
 }
 function renderIndCards(){const D=IND.d;if(!D||!$('indCards'))return;const VN=D.verdicts,RO=D.roles,q=IND.q.trim().toLowerCase();
  [['indM','m'],['indR','r'],['indV','v']].forEach(([id,k])=>$(id).querySelectorAll('.rkc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==IND[k])));
  const L=D.companies.filter(c=>(IND.m==='all'||c.mkt===IND.m)&&(IND.r==='all'||c.role===IND.r)&&(IND.v==='all'||c.v==IND.v)&&(!q||(c.code+c.name+c.nums+c.ev+c.tags.join('')).toLowerCase().includes(q))).sort((a,b)=>(IND.m==='all'?(a.mkt==='TW'?0:1)-(b.mkt==='TW'?0:1):0)||a.v-b.v);
- $('indCards').innerHTML=L.length?L.map(c=>`<div class="ind-co ind-v${c.v}"><div class="hd"><div><b>${esc(c.name)}</b><small>${esc(c.code)}・${c.mkt==='US'?'美股':'台股'}</small></div><span class="ind-pill">${esc(VN[c.v])}</span></div>
+ const old=d=>d&&(Date.now()-new Date(d))/864e5>92;
+ $('indCards').innerHTML=L.length?L.map(c=>`<div class="ind-co ind-v${c.v} ${old(c.date)?'ind-old':''}">${old(c.date)?'<div class="ind-oldt">超過一季未更新・證據可能過時</div>':''}<div class="hd"><div><b>${esc(c.name)}</b><small>${esc(c.code)}・${c.mkt==='US'?'美股':'台股'}</small></div><span class="ind-pill">${esc(VN[c.v])}</span></div>
   <div class="ind-tags"><span>${esc(RO[c.role])}</span>${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}<span>會議 ${esc(c.date)}</span></div>
-  <div class="nums">${esc(c.nums)}</div><div>${esc(c.ev)}</div><div class="rk">⚠ ${esc(c.risk)}</div>
+  <div class="nums">${esc(c.nums)}</div>${rvLine(c.code)}<div>${esc(c.ev)}</div><div class="rk">⚠ ${esc(c.risk)}</div>
   <div class="sr">來源：${c.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)} ↗</a>`).join('、')}</div></div>`).join(''):'<p class="n">沒有符合的公司。</p>';
 }
 function renderTrFeed(){const sec=document.querySelector('[data-view=trump]');if(!sec)return;let box=$('trFeed');
@@ -4852,6 +4871,38 @@ function renderIP(){const host=$('mcCyc');if(!host)return;let box=$('ipBox');if(
      ${yl}<div class="ip-two"><div><h3 class="tc-eh">殖利率曲線：最新 vs 一年前</h3>${curve}</div><div><h3 class="tc-eh">利差（長天期 − 短天期）</h3>${mcMulti([{n:'10 年 − 3 個月',c:'#f3d38c',a:spread(Yd['10y'],Yd['3m'])},{n:'10 年 − 2 年',c:'#c8b2fd',a:spread(Yd['10y'],Yd['2y'])}],150,'%')}</div></div>
      <h3 class="tc-eh">各年期走勢</h3>${mcMulti([{n:'3 個月',c:'#86b6ff',a:Yd['3m']},{n:'2 年',c:'#c8b2fd',a:Yd['2y']},{n:'10 年',c:'#f3d38c',a:Yd['10y']},{n:'30 年',c:'#ff8fb1',a:Yd['30y']}],170,'%',false)}</div>`}
 {const _rmc=renderMcCyc;renderMcCyc=async function(){const r=await _rmc.apply(this,arguments);try{renderIP()}catch(e){console.error('IP',e)}return r}}
+
+/* v38.7 台灣 AI 供應鏈月營收（data/revenue.json，A 級官方，GitHub Actions 自動更新） */
+const RV={sort:'seg',seg:'all'};
+const rvYi=v=>v==null?'—':(v/1e5>=100?Math.round(v/1e5).toLocaleString():(v/1e5).toFixed(1));
+const rvPct=v=>v==null?'<span class="rv-na">—</span>':`<span class="${v>=0?'rv-up':'rv-dn'}">${v>=0?'+':''}${Math.abs(v)>=1000?Math.round(v):v.toFixed(1)}%</span>`;
+function rvLine(code){const R=IND.rv;if(!R||!R.rows)return'';const r=R.rows.find(x=>x.code===code);if(!r||r.rev==null)return'';
+ return `<div class="rv-ln"><b>月營收 ${esc(r.ym)}</b>${rvYi(r.rev)} 億・年增 ${rvPct(r.yoy)}・累計年增 ${rvPct(r.cum)}<small>官方自動</small></div>`}
+function rvSpark(h){const v=(h||[]).map(x=>x[1]).filter(x=>x!=null);if(v.length<3)return'<span class="rv-na">累積中</span>';
+ const W=120,H=28,mx=Math.max(...v),mn=Math.min(...v),sx=i=>i/(v.length-1)*(W-6)+3,sy=x=>H-3-(mx===mn?.5:(x-mn)/(mx-mn))*(H-6);
+ const pts=v.map((x,i)=>sx(i).toFixed(1)+','+sy(x).toFixed(1)).join(' ');
+ return `<svg class="rv-sp" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 ${v.length} 個月營收走勢"><polyline points="${pts}" fill="none" stroke="#ff8fb1" stroke-width="1.6"/><circle cx="${sx(v.length-1)}" cy="${sy(v[v.length-1])}" r="2.6" fill="#ffd27a"/></svg>`}
+function renderRev(){const box=$('rvBox');if(!box)return;const R=IND.rv;
+ const head=`<div class="ph"><h2>台灣 AI 供應鏈月營收</h2><span class="dst a"><b>A</b>官方</span></div>`;
+ if(!R||!R.rows){box.innerHTML=head+'<div class="insuf"><b>尚未產生</b>data/revenue.json 讀不到；月營收排程每月 1～15 日每天執行。</div>';return}
+ const ok=R.rows.filter(r=>r.yoy!=null),up=ok.filter(r=>r.yoy>0).length,med=ok.length?ok.map(r=>r.yoy).sort((a,b)=>a-b)[Math.floor(ok.length/2)]:null;
+ const segs=R.segs.filter(s=>R.rows.some(r=>r.seg===s));
+ let L=R.rows.filter(r=>RV.seg==='all'||r.seg===RV.seg);
+ if(RV.sort==='yoy')L=[...L].sort((a,b)=>(b.yoy??-1e9)-(a.yoy??-1e9));else L=[...L].sort((a,b)=>segs.indexOf(a.seg)-segs.indexOf(b.seg));
+ const segAvg=segs.map(s=>{const a=R.rows.filter(r=>r.seg===s&&r.yoy!=null);return[s,a.length?a.reduce((t,r)=>t+r.yoy,0)/a.length:null,a.length]});
+ const mxA=Math.max(...segAvg.map(x=>Math.abs(x[1]||0)),1);
+ let last='';
+ box.innerHTML=head+`<p class="n">資料月份 <b>${esc(R.as_of||'—')}</b>｜公司依法在次月 10 日前公告，排程自動抓取｜單位：新台幣億元｜來源：證交所、櫃買中心 OpenAPI，公開資訊觀測站歷史表</p>
+  <div class="kpis ind-k"><div class="kpi sheet"><small>追蹤公司</small><b>${R.rows.length}</b></div><div class="kpi sheet"><small>年增為正</small><b class="rv-up">${up}／${ok.length}</b></div><div class="kpi sheet"><small>年增中位數</small><b>${rvPct(med)}</b></div><div class="kpi sheet"><small>最後檢查</small><b style="font-size:16px">${esc((R.checked_at||'').slice(5,16).replace('T',' '))}</b></div></div>
+  <h3 class="rv-h">各環節平均年增 <small class="n">點一下只看該環節</small></h3>
+  <div class="rv-seg">${segAvg.map(([s,a,n])=>`<button type="button" class="rv-sg" data-s="${esc(s)}" aria-pressed="${RV.seg===s}"><span>${esc(s)} <small>${n} 家</small></span><span class="tr"><i class="${a>=0?'up':'dn'}" style="width:${a==null?0:Math.max(2,Math.abs(a)/mxA*100)}%"></i></span>${rvPct(a)}</button>`).join('')}</div>
+  <div class="ind-f"><div class="rkchips" id="rvSort"><button type="button" class="rkc" data-k="seg" aria-pressed="${RV.sort==='seg'}">依供應鏈</button><button type="button" class="rkc" data-k="yoy" aria-pressed="${RV.sort==='yoy'}">依年增排序</button>${RV.seg!=='all'?`<button type="button" class="rkc" data-k="all" aria-pressed="false">顯示全部環節 ✕</button>`:''}</div></div>
+  <div class="rv-tw"><table class="rv-t"><thead><tr><th>公司</th><th>月營收（億）</th><th>年增</th><th>月增</th><th class="rv-m">累計年增</th><th class="rv-m">近 24 月</th></tr></thead><tbody>${L.map(r=>{const g=RV.sort==='seg'&&r.seg!==last?`<tr class="rv-g"><td colspan="6">${esc(r.seg)}</td></tr>`:'';last=r.seg;
+   return g+`<tr${r.ym&&R.as_of&&r.ym<R.as_of?' class="rv-stale" title="這家公司的最新月份比其他公司舊"':''}><td><b>${esc(r.name)}</b><small>${esc(r.code)}${r.ym&&r.ym!==R.as_of?'・'+esc(r.ym):''}</small></td><td class="num">${rvYi(r.rev)}</td><td class="num">${rvPct(r.yoy)}</td><td class="num">${rvPct(r.mom)}</td><td class="num rv-m">${rvPct(r.cum)}</td><td class="rv-m">${rvSpark((R.hist||{})[r.code])}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="n">年增＝與去年同月比較；月增受工作天數與出貨時點影響，波動大，看年增和累計年增較準。月營收只代表出貨，不等於獲利。</p>`;
+ box.querySelectorAll('.rv-sg').forEach(b=>b.onclick=()=>{RV.seg=RV.seg===b.dataset.s?'all':b.dataset.s;renderRev()});
+ $('rvSort').onclick=e=>{const b=e.target.closest('.rkc');if(!b)return;if(b.dataset.k==='all')RV.seg='all';else RV.sort=b.dataset.k;renderRev()};
+}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
