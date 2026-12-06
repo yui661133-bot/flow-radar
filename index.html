@@ -1244,6 +1244,15 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .mc-yr{display:flex;align-items:flex-end;gap:6px;height:150px;margin:14px 0 6px;padding-top:18px}.mc-yr div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;min-width:0}
 .mc-yr i{display:block;width:70%;background:linear-gradient(180deg,#c8b2fd,rgba(200,178,253,.25));border-radius:4px 4px 0 0}.mc-yr .cur i{background:linear-gradient(180deg,#ff8fb1,rgba(255,143,177,.3))}
 .mc-yr small{font-size:10.5px;color:#a9a6bd;margin-top:3px}.mc-yr b{position:absolute;top:-2px;font-size:10.5px;font-weight:600;color:#e9e6f2}
+.trn-why{font-size:12.5px;line-height:1.5;color:#d9d4ee;min-width:220px}
+.mc-sw{transform-box:view-box}.mc-bob{filter:drop-shadow(0 0 6px #f3d38c)}
+.mc-pend.go .mc-sw{animation:mcSwing 2.6s cubic-bezier(.45,.05,.35,1) both}
+.mc-pend.go .mc-bob{animation:mcGlow 1.6s ease-in-out 2.6s 3 alternate}
+@keyframes mcSwing{0%{transform:rotate(62deg)}22%{transform:rotate(-50deg)}42%{transform:rotate(calc(var(--t) + 30deg))}60%{transform:rotate(calc(var(--t) - 14deg))}76%{transform:rotate(calc(var(--t) + 6deg))}89%{transform:rotate(calc(var(--t) - 2deg))}100%{transform:rotate(var(--t))}}
+@keyframes mcGlow{from{filter:drop-shadow(0 0 6px #f3d38c)}to{filter:drop-shadow(0 0 22px #fff1c4) drop-shadow(0 0 40px #f3d38c)}}
+@media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
+.mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
+.mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.wclip{transform:none!important;animation:none!important}*{animation:none!important;transition:none!important}}
 .vban{max-width:1320px;margin:12px auto 0;padding:12px 18px;border-radius:14px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;line-height:1.6;position:relative;z-index:2}
 .vban.bad{background:rgba(255,92,120,.14);border:1px solid rgba(255,92,120,.5)}.vban.bad b{color:#ff9db0}.vban.warn{background:rgba(243,211,140,.1);border:1px solid rgba(243,211,140,.4)}.vban.warn b{color:#f3d38c}.vban span{color:var(--dim)}
@@ -4178,13 +4187,14 @@ function mcPendulum(items){const ok=items.filter(x=>!x.na),avg=ok.length>=4?ok.r
    <path d="M${l1},${l2} A${R},${R} 0 0 0 ${r1},${r2}" fill="none" stroke="url(#mcG)" stroke-width="6" stroke-linecap="round" opacity=".55"/>
    ${[-55,-27.5,0,27.5,55].map(a=>{const [x,y]=arc(a),[x2,y2]=[cx+(R+10)*Math.sin(a*Math.PI/180),cy0+(R+10)*Math.cos(a*Math.PI/180)];return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="rgba(246,242,255,.35)"/>`}).join('')}
    <text x="${l1-6}" y="${l2+22}" text-anchor="middle" font-size="13" fill="#b9d2ff">恐懼・保守</text><text x="${r1+6}" y="${r2+22}" text-anchor="middle" font-size="13" fill="#ffc0d3">貪婪・積極</text><text x="${cx}" y="${cy0+R+30}" text-anchor="middle" font-size="12" fill="#bdb6dd">中間點</text>
-   <line x1="${cx}" y1="${cy0}" x2="${bx}" y2="${by}" stroke="#f3d38c" stroke-width="1.6" class="mc-rod" style="--a:${ang}deg"/><circle cx="${cx}" cy="${cy0}" r="4" fill="#f3d38c"/>
-   ${avg==null?'':`<circle cx="${bx}" cy="${by}" r="13" fill="#f3d38c" style="filter:drop-shadow(0 0 8px #f3d38c)"/>`}</svg>`}}
+   <g class="mc-sw" style="--t:${-ang}deg;transform-origin:${cx}px ${cy0}px;transform:rotate(${-ang}deg)"><line x1="${cx}" y1="${cy0}" x2="${cx}" y2="${cy0+R}" stroke="#f3d38c" stroke-width="1.6"/>
+   ${avg==null?'':`<circle class="mc-bob" cx="${cx}" cy="${cy0+R}" r="13" fill="#f3d38c"/>`}</g><circle cx="${cx}" cy="${cy0}" r="4" fill="#f3d38c"/></svg>`}}
 function mcCycleProxy(arr,win){/* 水準相對中位數 × 近 win 期方向 → 四階段（研究假設） */if(!arr||arr.length<win+20)return null;const v=arr.map(x=>x[1]),n=v.length-1,s=[...v].sort((a,b)=>a-b),med=s[Math.floor(s.length/2)],d=v[n]-v[n-win];
   const ph=d>=0?(v[n]<med?'擴張（復甦）':'爆發（繁榮）'):(v[n]>=med?'衰退（高檔回落）':'蕭條（低檔）');return {ph,cur:v[n],med,d,date:arr[n][0],pr:tcStats(v,v[n]).pr}}
 function mcSpark(arr,rec,h=70){if(!arr||arr.length<3)return '';const W=300,v=arr.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),X=i=>i*(W-4)/(arr.length-1)+2,Y=x=>4+(hi-x)/((hi-lo)||1)*(h-8);
   let sh='';if(rec){const t0=arr[0][0],t1=arr[arr.length-1][0],XT=d=>2+(new Date(d)-new Date(t0))/(new Date(t1)-new Date(t0))*(W-4);rec.filter(s=>s.phase==='收縮'&&s.end>=t0.slice(0,7)).forEach(s=>{const a=XT(s.start+'-01'),b=XT(s.end+'-28');sh+=`<rect x="${Math.max(2,a)}" y="0" width="${Math.max(1.5,b-a)}" height="${h}" fill="rgba(134,182,255,.18)"/>`})}
-  return `<svg viewBox="0 0 ${W} ${h}" class="mc-sp" preserveAspectRatio="none">${sh}<path d="${arr.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(x[1]).toFixed(1)).join('')}" fill="none" stroke="#c8b2fd" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>`}
+  const MC_D=(window.MC_D=window.MC_D||[]);MC_D.push({a:arr,rec:rec?rec.filter(s=>s.phase==='收縮').map(s=>[s.start,s.end]):[]});
+  return `<svg viewBox="0 0 ${W} ${h}" class="mc-sp" data-mc="${MC_D.length-1}" preserveAspectRatio="none">${sh}<path d="${arr.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(x[1]).toFixed(1)).join('')}" fill="none" stroke="#c8b2fd" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>`}
 async function renderMcCyc(){const host=$('mcCyc');if(!host)return;const cy=await mcLoad(),items=mcItems(cy),P=mcPendulum(items),sp=cy&&cy.nber?cy.nber.spans:null,f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
   const iRow=x=>x.na?`<tr class="na"><td>${esc(x.name)}</td><td colspan="4">— <small>${esc(x.why)}</small></td></tr>`:`<tr><td>${esc(x.name)}</td><td class="num">${x.unit==='%'?f(x.val)+'%':x.unit==='%L'?x.val.toFixed(0)+'%':x.val.toFixed(2)+(x.unit?' '+x.unit:'')}</td><td class="num">PR ${x.pr}</td><td><span class="mc-tag ${x.score>.2?'g':x.score<-.2?'f':''}">${x.score>.2?'▲ 偏貪婪':x.score<-.2?'▼ 偏恐懼':'● 中性'}</span></td><td><small>${String(x.date||'').slice(0,10)}・${esc(x.src)}・${nf(x.n)} 筆</small></td></tr>`;
   const B=cy&&cy.buffett,bl=mcLast(B),bS=bl?tcStats(B.map(x=>x[1]),bl[1]):{};
@@ -4254,21 +4264,21 @@ async function renderSix(){const host=$('sxBox');if(!host)return;const {C,nd}=aw
 async function renderTurn(){const host=$('trnBox');if(!host)return;if(MKT!=='tw'){host.innerHTML='';host.hidden=true;return}host.hidden=false;const {C,nd}=await sxBuild(),f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
   const score=sxSer(nd,'綜合分數'),lead=sxSer(nd,'領先指標不含趨勢'),exo=sxSer(nd,'外銷訂單動向'),m1b=sxYoY(sxSer(nd,'M1B'));const L=LIVE.long||{},o=k=>(L[k]||{}).obs||[];
   const last=a=>a&&a.length?a[a.length-1]:null,chg=(a,k)=>a&&a.length>k?a[a.length-1][1]-a[a.length-1-k][1]:null;
-  const R=[];const add=(name,cond,val,date,src,rule)=>R.push({name,cond,val,date,src,rule});
-  {const s=last(score),mx=score?Math.max(...score.slice(-6).map(x=>x[1])):null;add('景氣對策信號自偏熱區回落',s&&mx!=null?(mx>=32&&s[1]<mx-2):null,s?`${s[1]} 分（近 6 月高點 ${mx}）`:'—',s&&s[0],'國發會','近 6 個月曾 ≥32 分且目前比高點低 2 分以上')}
-  {const c=chg(lead,6),s=last(lead);add('領先指標 6 個月變化轉負',c==null?null:c<0,s?`${s[1].toFixed(2)}（6 個月 ${f(c,2)}）`:'—',s&&s[0],'國發會','不含趨勢指數 6 個月變化 < 0')}
-  {const s=last(exo),c=chg(exo,3);add('外銷訂單動向指數走弱',s?(s[1]<50||c<-3):null,s?`${s[1].toFixed(1)}（3 個月 ${f(c,1)}）`:'—',s&&s[0],'國發會','< 50 或 3 個月下降超過 3 點')}
-  {const s=last(m1b),c=chg(m1b,6);add('M1B 年增率由高檔下滑',s?(c<-2):null,s?`${s[1].toFixed(1)}%（6 個月 ${f(c,1)} 個百分點）`:'—',s&&s[0],'國發會','6 個月下降超過 2 個百分點')}
-  {const a=o('T10Y3M'),s=last(a),mn=a.length?Math.min(...a.slice(-24).map(x=>x[1])):null;add('美國殖利率曲線倒掛後轉正',s&&mn!=null?(mn<0&&s[1]>0):null,s?`${s[1]}（近 2 年低點 ${mn}）`:'—',s&&s[0],'FRED','10Y−3M 近 24 個月曾 < 0 且目前 > 0')}
-  {const a=o('SAHMREALTIME'),s=last(a);add('薩姆規則觸發',s?s[1]>=0.5:null,s?`${s[1]} 個百分點`:'—',s&&s[0],'FRED','≥ 0.5 個百分點')}
-  {const a=o('BAA10Y'),s=last(a),c=chg(a,6);add('信用利差自低點擴大',s?c>0.4:null,s?`${s[1]}（6 個月 ${f(c,2)}）`:'—',s&&s[0],'FRED','Baa 利差 6 個月擴大 > 0.4 個百分點')}
-  {const a=o('ICSA'),s=last(a),c=a.length>6?(s[1]/a[a.length-7][1]-1)*100:null;add('初領失業金趨勢上升',s?c>15:null,s?`${nf(s[1],0)}（6 個月 ${f(c,0)}%）`:'—',s&&s[0],'FRED','6 個月增加 > 15%')}
+  const R=[];const add=(name,cond,val,date,src,rule,why)=>R.push({name,cond,val,date,src,rule,why});const g=(x,d=2)=>Math.abs(x).toFixed(d);
+  {const s=last(score),mx=score?Math.max(...score.slice(-6).map(x=>x[1])):null;add('景氣對策信號自偏熱區回落',s&&mx!=null?(mx>=32&&s[1]<mx-2):null,s?`${s[1]} 分（近 6 月高點 ${mx}）`:'—',s&&s[0],'國發會','近 6 個月曾 ≥32 分且目前比高點低 2 分以上',s&&mx!=null?(mx<32?`近 6 個月高點 ${mx} 分，未曾進入偏熱區（≥32）`:s[1]<mx-2?`已從高點 ${mx} 回落 ${mx-s[1]} 分`:`已在偏熱區，但只比高點低 ${mx-s[1]} 分；要降到 ${mx-2} 分以下（再降 ${s[1]-(mx-2)+1} 分以上）才觸發`):'')}
+  {const c=chg(lead,6),s=last(lead);add('領先指標 6 個月變化轉負',c==null?null:c<0,s?`${s[1].toFixed(2)}（6 個月 ${f(c,2)}）`:'—',s&&s[0],'國發會','不含趨勢指數 6 個月變化 < 0',c==null?'':c<0?`6 個月下降 ${g(c)}`:`仍在上升（+${g(c)}）；要跌破 6 個月前的 ${lead[lead.length-7][1].toFixed(2)} 才觸發`)}
+  {const s=last(exo),c=chg(exo,3);add('外銷訂單動向指數走弱',s?(s[1]<50||c<-3):null,s?`${s[1].toFixed(1)}（3 個月 ${f(c,1)}）`:'—',s&&s[0],'國發會','< 50 或 3 個月下降超過 3 點',s?(s[1]<50?`${s[1].toFixed(1)} 低於 50（擴張／收縮分界）`:c<-3?`3 個月下降 ${g(c,1)} 點`:`${s[1].toFixed(1)} ≥ 50，3 個月變化 ${f(c,1)}；要跌破 50 或 3 個月降超過 3 點`):'')}
+  {const s=last(m1b),c=chg(m1b,6);add('M1B 年增率由高檔下滑',s?(c<-2):null,s?`${s[1].toFixed(1)}%（6 個月 ${f(c,1)} 個百分點）`:'—',s&&s[0],'國發會','6 個月下降超過 2 個百分點',s?(c<-2?`6 個月下降 ${g(c,1)} 個百分點`:`6 個月只降 ${g(c,1)} 個百分點，還差 ${(2+c).toFixed(1)} 個百分點`):'')}
+  {const a=o('T10Y3M'),s=last(a),mn=a.length?Math.min(...a.slice(-24).map(x=>x[1])):null;add('美國殖利率曲線倒掛後轉正',s&&mn!=null?(mn<0&&s[1]>0):null,s?`${s[1]}（近 2 年低點 ${mn}）`:'—',s&&s[0],'FRED','10Y−3M 近 24 個月曾 < 0 且目前 > 0',s&&mn!=null?(mn<0&&s[1]>0?`近 2 年曾倒掛到 ${mn}，目前已轉正 ${s[1]}；歷史上衰退常發生在轉正之後`:mn>=0?'近 2 年沒有倒掛':`仍倒掛（${s[1]}），要回到 0 以上`):'')}
+  {const a=o('SAHMREALTIME'),s=last(a);add('薩姆規則觸發',s?s[1]>=0.5:null,s?`${s[1]} 個百分點`:'—',s&&s[0],'FRED','≥ 0.5 個百分點',s?(s[1]>=0.5?`已達 ${s[1]}`:`距門檻還差 ${(0.5-s[1]).toFixed(2)} 個百分點（失業率 3 個月均值相對近 12 個月低點的升幅）`):'')}
+  {const a=o('BAA10Y'),s=last(a),c=chg(a,6);add('信用利差自低點擴大',s?c>0.4:null,s?`${s[1]}（6 個月 ${f(c,2)}）`:'—',s&&s[0],'FRED','Baa 利差 6 個月擴大 > 0.4 個百分點',s?(c>0.4?`6 個月擴大 ${g(c)}`:`6 個月只變化 ${f(c,2)}，還差 ${(0.4-c).toFixed(2)} 個百分點`):'')}
+  {const a=o('ICSA'),s=last(a),c=a.length>6?(s[1]/a[a.length-7][1]-1)*100:null;add('初領失業金趨勢上升',s?c>15:null,s?`${nf(s[1],0)}（6 個月 ${f(c,0)}%）`:'—',s&&s[0],'FRED','6 個月增加 > 15%',s?(c>15?`6 個月增加 ${c.toFixed(0)}%`:`6 個月 ${f(c,0)}%，要增加超過 15%（還差 ${(15-c).toFixed(0)} 個百分點）`):'')}
   const v=R.filter(x=>x.cond!=null),hit=v.filter(x=>x.cond).length,lvl=v.length<5?'資料不足':hit>=6?'多數領先指標轉弱':hit>=4?'半數轉弱':hit>=2?'少數轉弱，持續觀察':'領先指標大致正常';
   host.innerHTML=`<div class="ph"><h2>景氣轉折監測</h2><span class="dst d"><b>D</b>研究判讀</span></div>
    <p class="n">目的：在景氣高峰附近提高警覺、分批調整。台股高點常比景氣高峰早 3–6 個月，因此只看領先類指標。計數門檻為研究假設，尚未回測，不是買賣指令。</p>
    <div class="trn-k"><b>${hit}／${v.length}</b><span>${lvl}</span></div>
-   <div class="tscroll"><table class="cht mc-t"><thead><tr><th>領先訊號</th><th>目前</th><th>狀態</th><th>規則</th><th>日期・來源</th></tr></thead><tbody>
-   ${R.map(x=>`<tr${x.cond==null?' class="na"':''}><td>${x.name}</td><td class="num">${x.val}</td><td>${x.cond==null?'— 資料不足':x.cond?'<span class="mc-tag f">▼ 轉弱</span>':'<span class="mc-tag">● 未觸發</span>'}</td><td><small>${x.rule}</small></td><td><small>${x.date||'—'}・${x.src}</small></td></tr>`).join('')}</tbody></table></div>
+   <div class="tscroll"><table class="cht mc-t"><thead><tr><th>領先訊號</th><th>目前</th><th>狀態</th><th>觸發／未觸發原因</th><th>規則</th><th>日期・來源</th></tr></thead><tbody>
+   ${R.map(x=>`<tr${x.cond==null?' class="na"':''}><td>${x.name}</td><td class="num">${x.val}</td><td>${x.cond==null?'— 資料不足':x.cond?'<span class="mc-tag f">▼ 轉弱</span>':'<span class="mc-tag">● 未觸發</span>'}</td><td class="trn-why">${esc(x.why||'')}</td><td><small>${x.rule}</small></td><td><small>${String(x.date||'—').slice(0,7)}・${x.src}</small></td></tr>`).join('')}</tbody></table></div>
    <p class="n">參考分批調整（研究假設）：2 項轉弱開始觀察；4 項以上檢視部位；6 項以上大幅降低風險。實際操作請依自身資金需求。</p>`}
 {const _rCyS=renderTwCycle;renderTwCycle=async function(){await _rCyS.apply(this,arguments);let b=$('sxBox');const host=$('twCyc');if(host&&!b){b=document.createElement('div');b.id='sxBox';b.className='panel sheet';const hz=host.querySelector('.tc-hz');if(hz)hz.after(b);else host.appendChild(b)}try{await renderSix()}catch(e){console.log(e)}}}
 {const _rMcT=renderMcCyc;renderMcCyc=async function(){await _rMcT.apply(this,arguments);const host=$('mcCyc');if(!host)return;let b=$('trnBox');if(!b){b=document.createElement('div');b.id='trnBox';b.className='panel sheet';host.prepend(b)}try{await renderTurn()}catch(e){console.log(e)}}}
@@ -4472,6 +4482,17 @@ function bfTW(){const T=LIVE.twh||{},a=(T.fsc_t33||[]).map(r=>[String(r['年月'
    <p class="n">官方數據（金管會證期局「證券暨期貨市場重要指標」t33 年資料、t24 月資料）。台灣電子權值股占比高、海外營收大，比率長期高於多數國家，宜看自身歷史變化而非與美國直接比較；年資料只有 ${a.length} 期，百分位僅供參考。</p>`}
 /* 條件方向可切換（≥ ↔ ≤），例如「景氣燈號分數 ≤ 門檻」研究轉弱 */
 document.addEventListener('click',e=>{if(!e.target.closest('#btDir'))return;const B=btData();if(!B)return;const d=B.defs.find(x=>x[0]===BT.sel);if(!d)return;d[4]=d[4]==='≥'?'≤':'≥';BT.thr=null;renderBT()});
+/* 鐘擺進入畫面才擺動；總經小圖滑過顯示月份與數值 */
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.4});
+  new MutationObserver(()=>document.querySelectorAll('.mc-pend:not([data-io])').forEach(s=>{s.dataset.io=1;io.observe(s)})).observe(document.body,{childList:true,subtree:true});
+  const lab=(d,arr)=>{const q=arr.length>8&&arr.slice(-8).every(x=>/-(01|04|07|10)/.test(x[0].slice(4,7)));const y=d.slice(0,4),m=+d.slice(5,7);return q?`${y} 年 Q${Math.ceil(m/3)}`:d.length>=10&&arr.length>400&&/-\d\d-\d\d/.test(arr[1][0])&&arr[1][0].slice(0,7)===arr[0][0].slice(0,7)?d.slice(0,10):`${y} 年 ${m} 月`};
+  const move=e=>{const s=e.target.closest('svg.mc-sp[data-mc]');document.querySelectorAll('.mc-tip,.mc-vl').forEach(x=>{if(!s||!s.parentElement.contains(x))x.remove()});if(!s)return;
+    const D=(window.MC_D||[])[+s.dataset.mc];if(!D)return;const box=s.parentElement;if(getComputedStyle(box).position==='static')box.style.position='relative';
+    const r=s.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left,i=Math.max(0,Math.min(D.a.length-1,Math.round(x/r.width*(D.a.length-1)))),p=D.a[i],ym=p[0].slice(0,7),rec=D.rec.some(([a,b])=>ym>=a&&ym<=b);
+    let tip=box.querySelector('.mc-tip'),vl=box.querySelector('.mc-vl');if(!tip){tip=document.createElement('div');tip.className='mc-tip';box.appendChild(tip);vl=document.createElement('div');vl.className='mc-vl';box.appendChild(vl)}
+    const br=box.getBoundingClientRect(),ox=r.left-br.left,oy=r.top-br.top,px=ox+i/(D.a.length-1)*r.width;vl.style.left=px+'px';vl.style.top=oy+'px';vl.style.height=r.height+'px';
+    tip.style.left=Math.max(70,Math.min(box.clientWidth-70,px))+'px';tip.style.top=(oy-6)+'px';tip.innerHTML=`${lab(p[0],D.a)}　<b>${(+p[1]).toFixed(2)}</b>${rec?'<br><span style="color:#b9d2ff">NBER 衰退期</span>':''}`};
+  document.addEventListener('mousemove',move);document.addEventListener('touchstart',move,{passive:true});document.addEventListener('touchmove',move,{passive:true})})();
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
