@@ -46,6 +46,9 @@ jobs:
       - run: timeout 5m python bfi82u_hist.py
         continue-on-error: true
         env: { BFI_MAX_NEW: "40" }
+      # v38：量化精選股（讀 data/t86、tdcc、taiex_hist；放在 taiex_hist 之後）
+      - run: python picks.py
+        continue-on-error: true
       - run: python calendar_tw.py
         continue-on-error: true
       # v35：資料更新後自動做官方核對（結果寫入 data/verify.json，網站依此決定是否暫停判讀）
