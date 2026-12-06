@@ -1316,6 +1316,14 @@ body:has(section[data-view=ind]:not([hidden])) #bg,body:has(section[data-view=in
 .xc-y{position:absolute;left:-46px;width:40px;text-align:right;transform:translateY(-50%);font-size:11.5px;color:#bdb8d8;font-variant-numeric:tabular-nums}
 .xc-x{position:absolute;bottom:-20px;transform:translateX(-50%);font-size:11.5px;color:#bdb8d8;font-variant-numeric:tabular-nums}
 .xc-end{position:absolute;right:-64px;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:#1c153f!important;-webkit-text-fill-color:#1c153f;background:#c8b2fd;border-radius:99px;padding:1px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 新聞：圖片縮小；英文標題下方附中文 */
+.n-tz{display:block;margin-top:3px;font-size:.82em;font-weight:500;line-height:1.45;color:#c9c3e6;font-family:inherit}
+.nlead{grid-template-columns:200px minmax(0,1fr)!important;gap:16px!important;align-items:start}.nlead .nl-img,.nlead .nl-img img{width:200px!important;height:125px!important;aspect-ratio:auto!important}
+.nl-t{font-size:21px!important;line-height:1.4!important}
+.nkey{display:grid!important;grid-template-columns:112px minmax(0,1fr);gap:4px 12px;align-items:start}.nkey .nk-img{grid-row:span 2;margin:0!important}.nkey .nk-img,.nkey .nk-img img{width:112px!important;height:72px!important;aspect-ratio:auto!important}
+.nkeys{gap:14px 22px!important}
+.nr .nr-img,.nr .nr-img img{width:64px!important;height:44px!important}
+@media(max-width:700px){.nlead{grid-template-columns:96px minmax(0,1fr)!important}.nlead .nl-img,.nlead .nl-img img{width:96px!important;height:64px!important}.nl-t{font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
@@ -1721,7 +1729,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v38.2';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v38.3';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3260,7 +3268,7 @@ const NW_TAGS=['全部','系統','結構','台股','產業','總經','政策','�
 function relT(iso){const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'}
 async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}trApply();renderNews();try{renderSig()}catch(e){}}
 function renderNewsMini(){const el=$('newsMini'),N=LIVE.news;if(!el)return;if(!N){noLive(el,'最新新聞');return}
-  el.innerHTML=`<div class="ph"><h2>最新新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><a class="btn nm-all" href="#news">看全部新聞 →</a></div><ul class="nm">${N.items.slice(0,6).map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:thumbFallback(x,'nm-ph')}<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${relT(x.time)}・${esc(x.src)}${x.k!=='一般'?`・<b class="${x.k==='系統'?'sys':'str'}">${x.k}性</b>`:''}</span></div></li>`).join('')}</ul>`}
+  el.innerHTML=`<div class="ph"><h2>最新新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><a class="btn nm-all" href="#news">看全部新聞 →</a></div><ul class="nm">${N.items.slice(0,6).map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:thumbFallback(x,'nm-ph')}<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${nT(x)}</a><span>${relT(x.time)}・${esc(x.src)}${x.k!=='一般'?`・<b class="${x.k==='系統'?'sys':'str'}">${x.k}性</b>`:''}</span></div></li>`).join('')}</ul>`}
 function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;const N=LIVE.news;
   if(!N){noLive(el,'即時新聞');el.classList.add('is-auto');return}
   const L=N.items.filter(x=>!/^(鉅亨速報\s*-\s*Factset|盤中速報\s*-)/i.test(x.t)).filter(x=>NWC==='全部'||(x.cat||'其他')===NWC).filter(x=>(NWF==='全部'||x.k===NWF||x.topic===NWF||x.type===NWF)&&(!NWQ||(x.t+x.src).toLowerCase().includes(NWQ)));
@@ -3268,14 +3276,14 @@ function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;con
    <p class="n">頭條與重點依「系統性／結構性 > 有原文配圖 > 台股 > 越新」自動排序｜配圖取自原文｜<b class="hyp">分類為關鍵字自動判斷・未經人工確認</b></p>
    <div class="rkchips nwc"><span class="nwc-l">主題</span>${['全部',...INTEL_CATS,'其他'].map(c=>`<button type="button" class="rkc" data-c="${c}" aria-pressed="${NWC===c}">${c}<em>${c==='全部'?N.items.length:N.items.filter(x=>(x.cat||'其他')===c).length}</em></button>`).join('')}</div>
    <div class="nwf"><div class="rkchips">${NW_TAGS.map(t=>`<button type="button" class="rkc" data-f="${t}" aria-pressed="${NWF===t}">${t==='系統'?'◆ 系統性':t==='結構'?'▲ 結構性':t}</button>`).join('')}</div><input type="search" class="sigq nwq" placeholder="搜尋標題或來源" value="${esc(NWQ)}"></div>
-   ${(()=>{const now=Date.now(),sc=x=>(x.k!=='一般'?3:0)+(x.img?2:0)+(x.topic==='台股'?1:0)-(now-Date.parse(x.time))/432e5,
+   ${(()=>{const now=Date.now(),sc=x=>(x.k!=='一般'?3:0)+(x.img?2:0)+(x.topic==='台股'?1:0)-(/Federal Register/.test(x.src)?4:0)-(now-Date.parse(x.time))/432e5,
      pool=L.filter(x=>now-Date.parse(x.time)<36*36e5).sort((a,b)=>sc(b)-sc(a)),lead=pool.find(x=>x.img)||pool[0],keys=pool.filter(x=>x!==lead).sort((a,b)=>(!!b.img-!!a.img)||sc(b)-sc(a)).slice(0,6),used=new Set([lead,...keys]),rest=L.filter(x=>!used.has(x));
      const meta=x=>`<div class="nmeta"><time title="${esc(x.time)}">${relT(x.time)}</time><span>${esc(x.src)}</span>${x.k!=='一般'?`<span class="nk-${x.k==='系統'?'sys':'str'}">${x.k}性</span>`:''}<span class="ncat">${x.cat&&x.cat!=='其他'?`<i class="cdot c${catIdx(x.cat)}"></i>`+esc(x.cat):esc(x.topic||x.type)}</span></div>`,
        img=(x,c)=>x.img?`<a class="${c}" href="${esc(x.url)}" target="_blank" rel="noopener" tabindex="-1"><img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></a>`:'',
        hm=x=>{const d=new Date(x.time);return `<span class="nr-time"><b>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b>${d.getMonth()+1}/${d.getDate()}</span>`};
-     let h='';if(lead)h+=`<h3 class="nsec">頭條</h3><article class="nlead">${lead.img?img(lead,'nl-img'):thumbFallback(lead,'nl-img')}<div class="nl-b"><a class="nl-t" href="${esc(lead.url)}" target="_blank" rel="noopener">${esc(lead.t)}</a>${meta(lead)}${lead.sum?`<p class="nl-s">${esc(lead.sum)}</p>`:''}</div></article>`;
-     if(keys.length)h+=`<h3 class="nsec">重點</h3><div class="nkeys">${keys.map(x=>`<article class="nkey">${x.img?img(x,'nk-img'):thumbFallback(x,'nk-img')}<a class="nk-t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${meta(x)}</article>`).join('')}</div>`;
-     let last='';h+=`<h3 class="nsec">其他新聞</h3><ol class="nrows">`+rest.slice(0,NWN).map(x=>{const dl=dayLabel(x.time),hd=dl!==last?`<li class="nr-day">${dl}</li>`:'';last=dl;return hd+`<li class="nr">${x.img?img(x,'nr-img'):thumbFallback(x,'nr-img')}<div><a class="nr-t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${meta(x)}</div></li>`}).join('')+'</ol>';
+     let h='';if(lead)h+=`<h3 class="nsec">頭條</h3><article class="nlead">${lead.img?img(lead,'nl-img'):thumbFallback(lead,'nl-img')}<div class="nl-b"><a class="nl-t" href="${esc(lead.url)}" target="_blank" rel="noopener">${nT(lead)}</a>${meta(lead)}${lead.sum?`<p class="nl-s">${esc(lead.sum)}</p>`:''}</div></article>`;
+     if(keys.length)h+=`<h3 class="nsec">重點</h3><div class="nkeys">${keys.map(x=>`<article class="nkey">${x.img?img(x,'nk-img'):thumbFallback(x,'nk-img')}<a class="nk-t" href="${esc(x.url)}" target="_blank" rel="noopener">${nT(x)}</a>${meta(x)}</article>`).join('')}</div>`;
+     let last='';h+=`<h3 class="nsec">其他新聞</h3><ol class="nrows">`+rest.slice(0,NWN).map(x=>{const dl=dayLabel(x.time),hd=dl!==last?`<li class="nr-day">${dl}</li>`:'';last=dl;return hd+`<li class="nr">${x.img?img(x,'nr-img'):thumbFallback(x,'nr-img')}<div><a class="nr-t" href="${esc(x.url)}" target="_blank" rel="noopener">${nT(x)}</a>${meta(x)}</div></li>`}).join('')+'</ol>';
      return h+(rest.length>NWN?`<button type="button" class="btn nw-more">再顯示 25 則（還有 ${rest.length-NWN} 則）</button>`:'')})()}`;
   el.classList.add('is-auto');
   el.querySelectorAll('.nwf .rkc').forEach(b=>b.onclick=()=>{NWF=b.dataset.f;NWN=25;renderNews()});el.querySelectorAll('.nwc .rkc').forEach(b=>b.onclick=()=>{NWC=b.dataset.c;NWN=25;renderNews()});
@@ -4684,7 +4692,8 @@ function renderTrFeed(){const sec=document.querySelector('[data-view=trump]');if
 {const _rT2=renderTrump;renderTrump=function(){_rT2();try{renderTrFeed()}catch(e){console.log(e)}}}
 /* ========== 英文新聞機器翻譯：預設顯示中文，可切回原文 ========== */
 var LANG;LANG=LANG||'zh';try{if(localStorage.getItem('flowradar_lang')==='en')LANG='en'}catch(e){}
-function trApply(){const N=LIVE.news;if(!N||!N.items)return;const sw=x=>{if(!x||!x.tz)return;if(x.t_en==null)x.t_en=x.t;x.t=LANG!=='en'?x.tz:x.t_en};N.items.forEach(x=>{sw(x);(x.rel||[]).forEach(sw)})}
+function trApply(){const N=LIVE.news;if(!N||!N.items)return;N.items.forEach(x=>{if(x.t_en!=null)x.t=x.t_en;if(x.img&&/federalregister\.gov\/assets\//.test(x.img))x.img=null;(x.rel||[]).forEach(r=>{if(r.t_en!=null)r.t=r.t_en})})}
+function nT(x){return esc(x.t)+(LANG!=='en'&&x.tz&&x.tz!==x.t?`<small class="n-tz">${esc(x.tz)}</small>`:'')}
 function langBtn(){return `<span class="seg2 lang-t" role="group" aria-label="新聞語言"><button type="button" data-l="zh" aria-pressed="${LANG!=='en'}">中文</button><button type="button" data-l="en" aria-pressed="${LANG==='en'}">原文</button></span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.lang-t button');if(!b||b.dataset.l===LANG)return;LANG=b.dataset.l;try{localStorage.setItem('flowradar_lang',LANG)}catch(_){}
   trApply();try{renderNews()}catch(_){}try{renderTrFeed()}catch(_){}});
