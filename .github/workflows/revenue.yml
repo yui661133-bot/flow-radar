@@ -1,0 +1,26 @@
+name: revenue
+# 台灣 AI 供應鏈月營收：每月 1～15 日每天抓一次（公司依法在每月 10 日前公告），其他日子每週一次
+on:
+  schedule:
+    - cron: "17 2 1-15 * *"   # 台北 10:17
+    - cron: "17 2 * * 1"      # 台北週一 10:17
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  revenue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python revenue.py
+      - name: commit revenue
+        run: |
+          git config user.name "flow-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/revenue.json
+          git diff --cached --quiet || git commit -m "revenue: $(date -u +%FT%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
