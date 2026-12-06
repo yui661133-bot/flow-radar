@@ -105,20 +105,21 @@ def from_mops(y, m, kind):
     """kind: sii 上市 / otc 上櫃。回傳 {code: (rev, yoy, mom, cum)}；失敗丟例外。"""
     roc = y - 1911
     last = None
+    # _0＝國內公司、_1＝外國企業（KY 股，例如世芯-KY）
     for host in ('https://mopsov.twse.com.tw', 'https://mops.twse.com.tw'):
-        for suf in ('_0', ''):
+        out = {}
+        for suf in ('_0', '_1'):
             url = f'{host}/nas/t21/{kind}/t21sc03_{roc}_{m}{suf}.html'
             try:
                 html = get(url, 'cp950', tries=2)
             except Exception as e:
                 last = e; continue
-            out = {}
             for tr in TR.findall(html):
                 cells = [TAG.sub('', c).replace('&nbsp;', '').strip() for c in TD.findall(tr)]
                 if len(cells) >= 10 and cells[0] in WATCH:
                     out[cells[0]] = (num(cells[2]), num(cells[6]), num(cells[5]), num(cells[9]))
-            if out: return out
-            last = RuntimeError(f'{url} 無追蹤公司資料')
+        if out: return out
+        last = last or RuntimeError(f'{host} 無追蹤公司資料')
     raise last or RuntimeError('MOPS 無回應')
 
 
@@ -129,7 +130,7 @@ def main():
         try: old = json.load(open(OUT, encoding='utf-8'))
         except Exception: old = {}
     hist = {c: {r[0]: r for r in v} for c, v in (old.get('hist') or {}).items()}
-    tried = set(old.get('mops_tried') or [])
+    tried = set(old.get('mops_tried') or []) if old.get('mops_v') == 2 else set()
     status = []
 
     latest = {}
@@ -149,7 +150,7 @@ def main():
     for (yy, mm) in months:
         ym = f'{yy:04d}-{mm:02d}'
         have = sum(1 for c in WATCH if ym in hist.get(c, {}))
-        if have >= len(WATCH) - 2 or ym in tried: continue
+        if have >= len(WATCH) or ym in tried: continue
         got = 0
         for kind in ('sii', 'otc'):
             try:
@@ -185,7 +186,7 @@ def main():
         generated_at=now.isoformat(timespec='minutes'), checked_at=now.isoformat(timespec='minutes'),
         as_of=max(yms) if yms else None, grade='A', unit='千元',
         source='證交所 OpenAPI t187ap05_L、櫃買中心 OpenAPI mopsfin_t187ap05_O、公開資訊觀測站 t21sc03',
-        segs=SEG, rows=rows, status=status, mops_tried=sorted(tried),
+        segs=SEG, rows=rows, status=status, mops_tried=sorted(tried), mops_v=2,
         hist={c: [v[k] for k in sorted(v)][-BACK_MONTHS - 2:] for c, v in hist.items() if c in WATCH})
     os.makedirs('data', exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

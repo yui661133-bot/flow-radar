@@ -1,0 +1,77 @@
+# AGENTS.md — 資金星盤（Flow Radar）共用規則
+
+所有協作者都要先讀這份：Claude、Codex、Copilot、Gemini、其他 AI 或人類。
+**這份規則優先於各聊天室自己的習慣**，有衝突時以這裡為準。
+
+網站：https://yui661133-bot.github.io/flow-radar/　｜　Repo：yui661133-bot/flow-radar
+
+---
+
+## 1. 資料鐵律（不可違反）
+
+- **免費官方來源優先**（證交所、櫃買、公開資訊觀測站、主計總處、國發會、央行、金管會、FRED、BLS）。第三方來源要標 B 級並寫出處。
+- **不得以隨機數值、假資料、估算值冒充真實數據。**
+- **不得將資料缺失填入 0。** 缺值一律 `null`，畫面顯示「—」或灰色，並寫出原因。
+- **不得用舊資料冒充最新資料。** 每份 JSON 要有 `as_of`（資料日期）和 `generated_at`（產生時間）；抓取失敗時保留舊檔，在 `status` 寫明失敗原因。
+- 衍生計算（例：生產力＝實質 GDP ÷ 就業人數）要標「計算衍生」並寫公式。
+- 公司自述、新聞轉述屬 B 級，要附原始連結。
+
+## 2. 金鑰與安全
+
+- **API 金鑰只能放 GitHub Secrets**（目前：`FRED_API_KEY`）。
+- **不得讓 API 金鑰出現在前端、公開 JSON、Git commit 或瀏覽器請求。**
+- **禁止公開憑證、Token 或含敏感資訊的請求紀錄**（log 印出網址前要去掉 key）。
+
+## 3. 改動流程（避免互相覆蓋）
+
+1. 動手前一定先同步：`git pull --rebase -X theirs`。
+2. **只改自己負責的區塊**（見第 5 節）。要改別人的區塊，開 Issue 或 PR 說明。
+3. `index.html` 是唯一網站本體，直接改它。不要用任何舊模板整份覆蓋。
+4. 改版要更新 `const SITE_VERSION='v38.x'`，並在 `docs/CHANGELOG.md` 補一行。
+5. 提交前檢查：
+   - JS 語法：抽出 `<script>` 後 `node --check`
+   - Python：`python -c "import ast;ast.parse(open('檔名').read())"`
+   - 新資料檔要加進 `build_artifact.py` 的 CORE 清單，Claude 版網站才會帶到
+6. 外部 AI（Codex、Gemini 等）一律開 PR，不直接推 main。資料機器人（GitHub Actions）可以直接提交 `data/`。
+7. Commit 訊息寫清楚改了什麼；AI 提交要附自己的署名行。
+
+## 4. 視覺與文字
+
+- 品牌風格：星空、紫色、金色。**粉紅＝上漲，藍色＝下跌**（台股慣例），不要反過來。
+- 數據清楚優先：圖表要有座標軸、刻度、單位和線尾數值，裝飾不能搶過內容。
+- 新鮮度燈號：綠＝今日已更新、黃＝停在前一交易日、紅＝警示、灰＝找不到資料（要寫原因）。
+- 介面文字用繁體中文；英文新聞保留原標題，下方附中文翻譯。
+- 「總經學院」不在本站範圍。
+- 手機寬度 390px 也要能讀。
+
+## 5. 分工表（誰負責哪一塊）
+
+| 區塊 | 負責 | 主要檔案 |
+|---|---|---|
+| 每日盤後資料（法人、市場、籌碼、估值） | GitHub Actions | `fetch.py` `flows.py` `market.py` `chips.py` `valuation.py` |
+| 歷史回補 | GitHub Actions | `taiex_hist.py` `twhist.py` `breadth.py` `bfi82u_hist.py` |
+| 新聞、川普、全球指數、總經（通膨、生產力、美債） | GitHub Actions | `news.py` `trump.py` `world_idx.py` `macro_ip.py` |
+| 台灣 AI 供應鏈月營收 | GitHub Actions | `revenue.py` → `data/revenue.json` |
+| 產業決策證據卡（公司 AI 營收證據） | Claude 研究員（每週） | `data/industry_ai.json` |
+| 資料規則檢查 | GitHub Actions | `checks.py` → `data/checks.json` |
+| 交叉審查（第二意見） | 其他 AI（規劃中） | 只在 PR 留言，不改檔 |
+| 網站畫面 | 目前的 Claude 主聊天室 | `index.html` `build_artifact.py` |
+
+新增區塊時，先在這張表登記負責人再開工。
+
+## 6. 資料檔格式約定
+
+```json
+{
+  "generated_at": "2026-12-07T10:17+08:00",
+  "as_of": "2026-11",
+  "grade": "A",
+  "source": "來源名稱與網址",
+  "status": ["每個來源的成功或失敗原因"],
+  "...": "資料本體，缺值用 null"
+}
+```
+
+## 7. 不確定時
+
+先在 Issue 問，或在 PR 描述寫「待確認」。寧可顯示「資料不足」，也不要猜。
