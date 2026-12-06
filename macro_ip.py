@@ -49,13 +49,11 @@ def yoy(a, lag):
 def main():
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'tw': {}, 'us': {}, 'src': {}}
     # ---- 台灣 CPI ----
-    for url in ('https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230544/pr0103a1m.xml', 'https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230544/pr0101a1m.xml'):
+    for url, key, pat in (('https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230555/pr0101a1m.xml', 'cpi', r'^總指數[（(]指數基期'), ('https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230544/pr0103a1m.xml', 'core', r'【即核心物價】')):
         try:
             R = obs_xml(url); items = sorted({r['Item'] for r in R}); LOG.append(f'{url.rsplit("/",1)[1]}：{len(R)} 筆，項目 {items[:12]}')
-            for key, pat in (('cpi', r'^總指數[（(]指數基期'), ('core', r'不含蔬菜.*水果.*能源|核心')):
-                if key in out['tw']: continue
-                a = pick(R, pat, '年增率(%)')
-                if a: out['tw'][key] = a
+            a = pick(R, pat, '年增率(%)')
+            if a: out['tw'][key] = a
         except Exception as e: LOG.append(f'CPI {url} 失敗：{e}')
     out['src']['tw_cpi'] = '行政院主計總處 消費者物價指數（年增率）'
     # ---- 台灣 勞動生產力（年）＝ 實質 GDP ÷ 就業人數 ----
