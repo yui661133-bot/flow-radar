@@ -14,6 +14,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: python news.py
       - run: python trump.py || true
+      - run: python world_idx.py || true
       - name: commit news
         run: |
           git config user.name "flow-radar-bot"
