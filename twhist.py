@@ -21,6 +21,9 @@ def merge_remote(o):
             for k in ('margin', 'pe_med'):
                 for kk, v in (rem.get(k) or {}).items(): o.setdefault(k, {}).setdefault(kk, v)
                 o[k + '_miss'] = sorted(set(o.get(k + '_miss', [])) | set(rem.get(k + '_miss', [])))
+            A = {r['年月']: r for r in rem.get('fsc_t24_arch') or []}
+            for r in o.get('fsc_t24_arch') or []: A[r['年月']] = r
+            if A: o['fsc_t24_arch'] = [A[k] for k in sorted(A)]
     except Exception as e: LOG.append(f'merge {e}')
 
 def save(o):
@@ -92,7 +95,12 @@ def fsc(o):
         try:
             txt = get(f'https://stat.fsc.gov.tw/api/v1/public/datasets/{ds}/export', timeout=30)
             rows = list(csv.DictReader(io.StringIO(txt)))
-            if rows: o[key] = rows; LOG.append(f'金管會 {ds}：{len(rows)} 列')
+            if rows:
+                o[key] = rows; LOG.append(f'金管會 {ds}：{len(rows)} 列')
+                if key == 'fsc_t24':  # 月資料只公開最近幾期：累積存檔，舊月份不覆蓋、新公告覆蓋同月
+                    A = {r['年月']: r for r in o.get('fsc_t24_arch') or []}
+                    for r in rows: A[r['年月']] = r
+                    o['fsc_t24_arch'] = [A[k] for k in sorted(A)]
         except Exception as e: LOG.append(f'金管會 {ds} 失敗：{e}')
 
 def main():
