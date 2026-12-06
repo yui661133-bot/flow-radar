@@ -1279,6 +1279,14 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .ck-v{color:#e9e6f2;margin-top:2px}.ck-v small{display:block;color:var(--dim);font-size:11.5px}.ck-w{color:#fde68a;font-size:12px;margin-top:2px}
 #ckChip a{margin-left:6px;color:#f3d38c}
 @media(max-width:700px){#ckChip{padding-bottom:64px}}
+/* 風險訊號：精簡成一行一則 */
+.siglist .sig .sig-h{grid-template-columns:3.4em minmax(0,1fr) auto auto;padding:6px 10px;gap:2px 10px}
+.siglist .sig .sig-d{grid-row:auto;font-size:12px}.siglist .sig .sig-tags{order:3;flex-wrap:nowrap}
+.siglist .sig .sig-tags .sg.tt,.siglist .sig .sig-tags .sglv{display:none}
+.siglist .sig .sig-t{order:2;grid-column:auto;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.siglist .sig.open .sig-t{white-space:normal}
+.siglist .sig .sig-st{order:4;grid-column:auto;grid-row:auto;font-size:11.5px}.siglist{gap:5px}
+.sig-more{list-style:none;text-align:center;padding:4px}.sig-more button{min-height:32px;padding:0 16px;border-radius:99px;border:1px solid var(--ln);background:none;color:#f3d38c;cursor:pointer}
+@media(max-width:800px){.siglist .sig .sig-h{grid-template-columns:3em minmax(0,1fr)}.siglist .sig .sig-tags,.siglist .sig .sig-st{display:none}}
 @media(prefers-reduced-motion:reduce){.mc-pend.go .mc-sw,.mc-pend.go .mc-bob{animation:none}}
 .mc-big,.mc-spw{position:relative}.mc-tip{position:absolute;top:0;pointer-events:none;background:rgba(20,18,48,.95);border:1px solid rgba(232,196,128,.45);border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.45;color:#f1eefb;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .mc-tip b{color:#f3d38c;font-variant-numeric:tabular-nums}.mc-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,242,255,.45);pointer-events:none}
@@ -1619,7 +1627,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v37.5';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v37.6';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2820,16 +2828,21 @@ const SIGS=[
 const SK={'系統':['系統性','sys'],'結構':['結構性','str']},ST_ORDER=['尚未出現','初步出現','多項確認','持續惡化','改善中'];
 const SF={k:'全部',c:'全部',t:'全部',s:'全部',q:''};
 function sigChips(id,key,vals){$(id).innerHTML=['全部',...vals].map(v=>`<button type="button" class="rkc" data-v="${esc(v)}" aria-pressed="${SF[key]===v}">${esc(key==='k'&&v!=='全部'?SK[v][0]:v)}</button>`).join('')}
-function renderSig(){const uniq=f=>[...new Set(SIGS.flatMap(f))];
+const SIG_RISK=/管制|制裁|禁令|禁止|暫停|停止|限制|下修|裁員|違約|破產|倒閉|關稅|衰退|升息|殖利率|擠兌|虧損|調查|罰款|求償|短缺|斷鏈|泡沫|減產|警告|tariff|ban|sanction|halt|suspend|default|bankrupt|layoff|probe|recession|downgrade|warning|shortage/i;
+let SIG_N=10,SIGS_BASE=null;
+function sigAuto(){const N=LIVE.news&&LIVE.news.items;if(!N)return [];const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10),seen=new Set(SIGS_BASE.map(x=>x.t));
+  return N.filter(x=>(x.k==='系統'||x.k==='結構')&&x.time&&x.time.slice(0,10)>=lim&&SIG_RISK.test((x.tz||'')+' '+x.t)).map(x=>({d:x.time.slice(0,10),t:x.tz||x.t,sum:x.sum||(x.tz&&x.tz!==x.t?'原文：'+x.t:''),k:x.k,c:x.cat&&x.cat!=='其他'?x.cat:x.k==='系統'?'總經數據':'其他',ty:'新聞（自動）',lv:1,st:'自動・待確認',sec:[],src:x.src,url:x.url,auto:1,
+    why:`新聞分類為「${x.k}性」，且標題含風險關鍵字（自動判斷，未經人工判讀）`,w:'等待官方數據或多家來源確認；單一報導不代表趨勢'})).filter(x=>!seen.has(x.t)&&seen.add(x.t)).slice(0,30)}
+function renderSig(){if(!SIGS_BASE)SIGS_BASE=SIGS.slice();SIGS.length=0;SIGS.push(...SIGS_BASE,...sigAuto());const uniq=f=>[...new Set(SIGS.flatMap(f))];
   sigChips('sfK','k',['系統','結構']);sigChips('sfC','c',uniq(x=>[x.c]));sigChips('sfT','t',uniq(x=>[x.ty]));sigChips('sfS','s',uniq(x=>x.sec));
-  $('sigAsof').textContent='更新 '+SIG_ASOF;
+  {const na=SIGS.filter(x=>x.auto).length,ld=SIGS.reduce((m,x)=>x.d>m?x.d:m,'');$('sigAsof').textContent=`最新 ${ld.slice(5).replace('-','/')}｜人工整理 ${SIGS_BASE.length} 則（至 ${SIG_ASOF}）＋新聞自動 ${na} 則（每 2 小時）`}
   const L=SIGS.filter(x=>(SF.k==='全部'||x.k===SF.k)&&(SF.c==='全部'||x.c===SF.c)&&(SF.t==='全部'||x.ty===SF.t)&&(SF.s==='全部'||x.sec.includes(SF.s))&&(!SF.q||(x.t+x.sum+x.src+x.sec.join()+x.c).toLowerCase().includes(SF.q))).sort((a,b)=>b.d.localeCompare(a.d));
   const ns=SIGS.filter(x=>x.k==='系統').length,nt=SIGS.length-ns,cats={};SIGS.forEach(x=>{cats[x.c]=cats[x.c]||{系統:0,結構:0};cats[x.c][x.k]++});
   $('sigSum').innerHTML=`<div class="ss-k"><button type="button" class="ss-b sys" data-k="系統"><b>${ns}</b><span>系統性訊號</span><em>信用・流動性・利率・槓桿</em></button><button type="button" class="ss-b str" data-k="結構"><b>${nt}</b><span>結構性訊號</span><em>政策・供應鏈・集中度・獲利</em></button></div>
    <div class="ss-m">${Object.entries(cats).sort((a,b)=>(b[1].系統+b[1].結構)-(a[1].系統+a[1].結構)).map(([c,v])=>`<button type="button" class="ss-c" data-c="${esc(c)}"><span>${esc(c)}</span><i class="sys" style="width:${v.系統*22}px"></i><i class="str" style="width:${v.結構*22}px"></i><b>${v.系統+v.結構}</b></button>`).join('')}</div>`;
-  $('sigList').innerHTML=L.length?L.map((x,i)=>{const [kn,kc]=SK[x.k];return `<li class="sig ${kc}"><button type="button" class="sig-h" aria-expanded="false"><span class="sig-d">${x.d.slice(5).replace('-','/')}</span><span class="sig-tags"><span class="sg kt ${kc}">${kc==='sys'?'◆':'▲'} ${kn}</span><span class="sg ct">${esc(x.c)}</span><span class="sg tt">${esc(x.ty)}</span><span class="sg sglv" title="嚴重度（研究判讀）">嚴重度 ${'●'.repeat(x.lv)}${'○'.repeat(3-x.lv)}</span></span><b class="sig-t">${esc(x.t)}</b><span class="sig-st">${esc(x.st)}</span></button>
-    <div class="sig-b"><p>${esc(x.sum)}</p><dl><dt>為何歸為${kn}</dt><dd>${esc(x.why)}</dd><dt>接下來觀察</dt><dd>${esc(x.w)}</dd><dt>受影響族群</dt><dd>${x.sec.map(z=>`<span class="secp">${esc(z)}</span>`).join('')}</dd><dt>傳導階段</dt><dd><span class="stbar">${ST_ORDER.slice(0,4).map(z=>`<i class="${z===x.st?'on':''}">${z}</i>`).join('')}</span></dd><dt>來源</dt><dd><a href="${x.url}" target="_blank" rel="noopener">${esc(x.src)} ↗</a></dd></dl></div></li>`}).join(''):'<li class="sig-empty">沒有符合條件的訊號</li>'}
-$('sigPanel').addEventListener('click',e=>{const c=e.target.closest('.rkc');if(c){const key={sfK:'k',sfC:'c',sfT:'t',sfS:'s'}[c.parentElement.id];SF[key]=c.dataset.v;renderSig();return}
+  $('sigList').innerHTML=L.length?L.slice(0,SIG_N).map((x,i)=>{const [kn,kc]=SK[x.k];return `<li class="sig ${kc}"><button type="button" class="sig-h" aria-expanded="false"><span class="sig-d">${x.d.slice(5).replace('-','/')}</span><span class="sig-tags"><span class="sg kt ${kc}">${kc==='sys'?'◆':'▲'} ${kn}</span><span class="sg ct">${esc(x.c)}</span><span class="sg tt">${esc(x.ty)}</span><span class="sg sglv" title="嚴重度（研究判讀）">嚴重度 ${'●'.repeat(x.lv)}${'○'.repeat(3-x.lv)}</span></span><b class="sig-t">${esc(x.t)}</b><span class="sig-st">${esc(x.st)}</span></button>
+    <div class="sig-b"><p>${esc(x.sum)}</p><dl><dt>為何歸為${kn}</dt><dd>${esc(x.why)}</dd><dt>接下來觀察</dt><dd>${esc(x.w)}</dd><dt>受影響族群</dt><dd>${x.sec.map(z=>`<span class="secp">${esc(z)}</span>`).join('')}</dd><dt>傳導階段</dt><dd><span class="stbar">${ST_ORDER.slice(0,4).map(z=>`<i class="${z===x.st?'on':''}">${z}</i>`).join('')}</span></dd><dt>來源</dt><dd><a href="${x.url}" target="_blank" rel="noopener">${esc(x.src)} ↗</a></dd></dl></div></li>`}).join('')+(L.length>SIG_N?`<li class="sig-more"><button type="button" id="sigMore">顯示全部 ${L.length} 則</button></li>`:''):'<li class="sig-empty">沒有符合條件的訊號</li>'}
+$('sigPanel').addEventListener('click',e=>{if(e.target.closest('#sigMore')){SIG_N=999;renderSig();return}const c=e.target.closest('.rkc');if(c){const key={sfK:'k',sfC:'c',sfT:'t',sfS:'s'}[c.parentElement.id];SF[key]=c.dataset.v;renderSig();return}
   const b=e.target.closest('.ss-b');if(b){SF.k=SF.k===b.dataset.k?'全部':b.dataset.k;renderSig();return}
   const m=e.target.closest('.ss-c');if(m){SF.c=SF.c===m.dataset.c?'全部':m.dataset.c;renderSig();return}
   const h=e.target.closest('.sig-h');if(h){const li=h.parentElement,o=!li.classList.contains('open');li.classList.toggle('open',o);h.setAttribute('aria-expanded',o)}});
@@ -3151,7 +3164,7 @@ function renderTl(){const all=[...TR.tl.filter(x=>x[1]!=='美國期中選舉'),.
 let NWF='全部',NWQ='',NWN=25,NWC='全部';
 const NW_TAGS=['全部','系統','結構','台股','產業','總經','政策','公司公告','正式政策'];
 function relT(iso){const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'}
-async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}trApply();renderNews()}
+async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}trApply();renderNews();try{renderSig()}catch(e){}}
 function renderNewsMini(){const el=$('newsMini'),N=LIVE.news;if(!el)return;if(!N){noLive(el,'最新新聞');return}
   el.innerHTML=`<div class="ph"><h2>最新新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><a class="btn nm-all" href="#news">看全部新聞 →</a></div><ul class="nm">${N.items.slice(0,6).map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:thumbFallback(x,'nm-ph')}<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${relT(x.time)}・${esc(x.src)}${x.k!=='一般'?`・<b class="${x.k==='系統'?'sys':'str'}">${x.k}性</b>`:''}</span></div></li>`).join('')}</ul>`}
 function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;const N=LIVE.news;
