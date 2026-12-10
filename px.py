@@ -48,15 +48,39 @@ def yahoo(sym):
     return name, out
 
 
+def zh_names(st):
+    N = {}
+    for url, kc, kn in (('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL', 'Code', 'Name'),
+                        ('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes', 'SecuritiesCompanyCode', 'CompanyName')):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60, context=ssl.create_default_context()) as r:
+                for x in json.loads(r.read()): N[str(x.get(kc, '')).strip()] = str(x.get(kn, '')).strip()
+        except Exception as e: st.append(f'中文名稱失敗：{e}')
+    return N
+
+
+def fix_splits(code, m, st):
+    """台股單日漲跌幅上限 10%，單日變動超過 40% 視為分割或合併未還原：把之前的價格乘上比例。"""
+    ds = sorted(m); fac = 1.0; adj = {}
+    for i in range(len(ds) - 1, -1, -1):
+        d = ds[i]; a, c = m[d]
+        adj[d] = (round(a * fac, 4), c)
+        if i > 0:
+            prev = m[ds[i - 1]][0]
+            if prev and abs(a / prev - 1) > .4:
+                fac *= a / prev; st.append(f'{code} {d} 偵測到分割（{prev}→{a}），之前價格乘 {a / prev:.4f}')
+    return adj
+
+
 def main():
-    st = []; S = {}
+    st = []; S = {}; ZH = zh_names(st)
     old = {}
     if os.path.exists(OUT):
         try: old = json.load(open(OUT, encoding='utf-8'))
         except Exception: old = {}
     for code, sym, cat in U:
         try:
-            name, m = yahoo(sym); S[code] = (name, cat, m); st.append(f'{code} {len(m)} 日')
+            name, m = yahoo(sym); m = fix_splits(code, m, st); S[code] = (ZH.get(code) or name, cat, m); st.append(f'{code} {len(m)} 日')
         except Exception as e:
             st.append(f'{code} 失敗：{e}')
             o = (old.get('s') or {}).get(code)
