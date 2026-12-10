@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-06T10:57:53+08:00",
+"generated_at": "2026-12-10T18:47:13+08:00",
 "source": "證交所 開（休）市日期 OpenAPI",
 "url": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule",
 "rule": "列出的日期中，說明含「開始交易」「最後交易」視為交易日，其餘為休市；週六日休市",
@@ -160,7 +160,7 @@
 "2026",
 "2027"
 ],
-"derived_through": "2026-12-04",
+"derived_through": "2026-12-10",
 "coverage_note": "已過去日期由 FMTQIK 反推（官方成交資料）；未來日期需要證交所年度休市表，若某年份不在 years_official 內，代表該年未來休市日尚未取得",
 "years_official": [
 "2026",

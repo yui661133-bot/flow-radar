@@ -1,6 +1,6 @@
 ﻿indicator_id,name,file,frequency,type,source_name,source_url,first_obs,last_obs,count,stale,note
 NASDAQCOM,那斯達克指數,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/NASDAQCOM,1971-03-01,2026-11-01,669,否,修訂後資料（非當時版本）
-SP500,S&P 500,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/SP500,2016-12-01,2026-11-01,120,否,修訂後資料（非當時版本）
+SP500,S&P 500,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/SP500,2017-01-01,2026-11-01,119,否,修訂後資料（非當時版本）
 CPIAUCSL,CPI 指數,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/CPIAUCSL,1970-01-01,2026-10-01,681,否,修訂後資料（非當時版本）
 CPILFESL,核心 CPI 指數,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/CPILFESL,1970-01-01,2026-10-01,681,否,修訂後資料（非當時版本）
 UNRATE,失業率,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/UNRATE,1970-01-01,2026-11-01,682,否,修訂後資料（非當時版本）
@@ -8,7 +8,7 @@ PAYEMS,非農就業人數,data/longrun.json,月,直接觀測,FRED,https://fred.s
 FEDFUNDS,聯邦基金利率,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/FEDFUNDS,1970-01-01,2026-11-01,683,否,修訂後資料（非當時版本）
 T10Y2Y,10Y−2Y 利差,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/T10Y2Y,1976-06-01,2026-11-01,606,否,修訂後資料（非當時版本）
 T10Y3M,10Y−3M 利差,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/T10Y3M,1982-01-01,2026-11-01,539,否,修訂後資料（非當時版本）
-BAMLH0A0HYM2,高收益債利差,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,2023-12-01,2026-11-01,36,否,修訂後資料（非當時版本）
+BAMLH0A0HYM2,高收益債利差,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,2024-01-01,2026-11-01,35,否,修訂後資料（非當時版本）
 VIXCLS,VIX,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/VIXCLS,1990-01-01,2026-11-01,443,否,修訂後資料（非當時版本）
 INDPRO,工業生產指數,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/INDPRO,1970-01-01,2026-10-01,682,否,修訂後資料（非當時版本）
 UMCSENT,密大消費者信心,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/UMCSENT,1970-02-01,2026-10-01,618,否,修訂後資料（非當時版本）
@@ -29,51 +29,51 @@ STLFSI4,聖路易金融壓力指數,data/longrun.json,月,直接觀測,FRED,http
 NFCI,芝加哥金融狀況指數,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/NFCI,1971-01-01,2026-11-01,671,否,修訂後資料（非當時版本）
 WALCL,聯準會資產負債表,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/WALCL,2003-01-01,2026-11-01,287,否,修訂後資料（非當時版本）
 SAHMREALTIME,薩姆規則（即時）,data/longrun.json,月,直接觀測,FRED,https://fred.stlouisfed.org/series/SAHMREALTIME,1970-01-01,2026-11-01,682,否,修訂後資料（非當時版本）
-HIST:DGS10,美國 10 年期公債殖利率,data/series.json,日,直接觀測,FRED／DGS10,https://fred.stlouisfed.org/series/DGS10,2015-01-02,2026-12-03,2981,否,修訂後資料
-HIST:DGS2,美國 2 年期公債殖利率,data/series.json,日,直接觀測,FRED／DGS2,https://fred.stlouisfed.org/series/DGS2,2015-01-02,2026-12-03,2981,否,修訂後資料
-HIST:T10Y3M,10Y−3M 利差,data/series.json,日,直接觀測,FRED／T10Y3M,https://fred.stlouisfed.org/series/T10Y3M,2015-01-02,2026-12-04,2982,否,修訂後資料
-HIST:BAMLH0A0HYM2,高收益債利差,data/series.json,日,直接觀測,FRED／BAMLH0A0HYM2,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,2023-12-05,2026-12-03,786,否,修訂後資料
-HIST:BAMLH0A3HYC,CCC 級債利差（最弱企業融資成本）,data/series.json,日,直接觀測,FRED／BAMLH0A3HYC,https://fred.stlouisfed.org/series/BAMLH0A3HYC,2023-12-05,2026-12-03,786,否,修訂後資料
-HIST:BAMLC0A4CBBB,BBB 投資級利差,data/series.json,日,直接觀測,FRED／BAMLC0A4CBBB,https://fred.stlouisfed.org/series/BAMLC0A4CBBB,2023-12-05,2026-12-03,786,否,修訂後資料
-HIST:VIXCLS,VIX,data/series.json,日,直接觀測,FRED／VIXCLS,https://fred.stlouisfed.org/series/VIXCLS,2015-01-02,2026-12-03,3032,否,修訂後資料
-HIST:STLFSI4,聖路易金融壓力指數,data/series.json,週,直接觀測,FRED／STLFSI4,https://fred.stlouisfed.org/series/STLFSI4,2005-01-07,2026-11-27,1143,否,修訂後資料
-HIST:NFCI,芝加哥金融條件指數,data/series.json,週,直接觀測,FRED／NFCI,https://fred.stlouisfed.org/series/NFCI,2005-01-07,2026-11-27,1143,否,修訂後資料
+HIST:DGS10,美國 10 年期公債殖利率,data/series.json,日,直接觀測,FRED／DGS10,https://fred.stlouisfed.org/series/DGS10,2015-01-02,2026-12-08,2984,否,修訂後資料
+HIST:DGS2,美國 2 年期公債殖利率,data/series.json,日,直接觀測,FRED／DGS2,https://fred.stlouisfed.org/series/DGS2,2015-01-02,2026-12-08,2984,否,修訂後資料
+HIST:T10Y3M,10Y−3M 利差,data/series.json,日,直接觀測,FRED／T10Y3M,https://fred.stlouisfed.org/series/T10Y3M,2015-01-02,2026-12-09,2985,否,修訂後資料
+HIST:BAMLH0A0HYM2,高收益債利差,data/series.json,日,直接觀測,FRED／BAMLH0A0HYM2,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,2023-12-11,2026-12-08,785,否,修訂後資料
+HIST:BAMLH0A3HYC,CCC 級債利差（最弱企業融資成本）,data/series.json,日,直接觀測,FRED／BAMLH0A3HYC,https://fred.stlouisfed.org/series/BAMLH0A3HYC,2023-12-11,2026-12-08,785,否,修訂後資料
+HIST:BAMLC0A4CBBB,BBB 投資級利差,data/series.json,日,直接觀測,FRED／BAMLC0A4CBBB,https://fred.stlouisfed.org/series/BAMLC0A4CBBB,2023-12-11,2026-12-08,785,否,修訂後資料
+HIST:VIXCLS,VIX,data/series.json,日,直接觀測,FRED／VIXCLS,https://fred.stlouisfed.org/series/VIXCLS,2015-01-02,2026-12-08,3035,否,修訂後資料
+HIST:STLFSI4,聖路易金融壓力指數,data/series.json,週,直接觀測,FRED／STLFSI4,https://fred.stlouisfed.org/series/STLFSI4,2005-01-07,2026-12-04,1144,否,修訂後資料
+HIST:NFCI,芝加哥金融條件指數,data/series.json,週,直接觀測,FRED／NFCI,https://fred.stlouisfed.org/series/NFCI,2005-01-07,2026-12-04,1144,否,修訂後資料
 HIST:ICSA,初領失業金,data/series.json,週,直接觀測,FRED／ICSA,https://fred.stlouisfed.org/series/ICSA,2005-01-01,2026-11-28,1144,否,修訂後資料
-HIST:CCSA,續領失業金,data/series.json,週,直接觀測,FRED／CCSA,https://fred.stlouisfed.org/series/CCSA,2005-01-01,2026-11-21,1143,否,修訂後資料
+HIST:CCSA,續領失業金,data/series.json,週,直接觀測,FRED／CCSA,https://fred.stlouisfed.org/series/CCSA,2005-01-01,2026-11-21,1143,是,修訂後資料
 HIST:UNRATE,失業率,data/series.json,月,直接觀測,FRED／UNRATE,https://fred.stlouisfed.org/series/UNRATE,1990-01-01,2026-11-01,442,否,修訂後資料
 HIST:DRTSCILM,銀行收緊企業放款標準比例（大中型）,data/series.json,季,直接觀測,FRED／DRTSCILM,https://fred.stlouisfed.org/series/DRTSCILM,1990-04-01,2026-10-01,147,否,修訂後資料
 HIST:DRTSCLCC,銀行收緊信用卡放款標準比例,data/series.json,季,直接觀測,FRED／DRTSCLCC,https://fred.stlouisfed.org/series/DRTSCLCC,1996-01-01,2026-10-01,124,否,修訂後資料
 HIST:WRMFNS,散戶貨幣基金規模,data/series.json,週,直接觀測,FRED／WRMFNS,https://fred.stlouisfed.org/series/WRMFNS,2005-01-03,2026-11-02,1140,是,修訂後資料
 HIST:FEDFUNDS,聯邦基金有效利率,data/series.json,月,直接觀測,FRED／FEDFUNDS,https://fred.stlouisfed.org/series/FEDFUNDS,1990-01-01,2026-11-01,443,否,修訂後資料
 HIST:TOTCI,銀行工商業放款餘額,data/series.json,週,直接觀測,FRED／TOTCI,https://fred.stlouisfed.org/series/TOTCI,2005-01-05,2026-11-25,1143,否,修訂後資料
-HIST:REVOLSL,循環信用（信用卡）餘額,data/series.json,月,直接觀測,FRED／REVOLSL,https://fred.stlouisfed.org/series/REVOLSL,1990-01-01,2026-09-01,441,是,修訂後資料
-XA:SP500,S&P 500,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/SP500,2025-10-02,2026-12-03,295,否,
-XA:NASDAQCOM,那斯達克,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NASDAQCOM,2025-10-02,2026-12-04,296,否,
-XA:DJIA,道瓊,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DJIA,2025-10-02,2026-12-04,296,否,
-XA:NIKKEI225,日經 225,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NIKKEI225,2025-10-02,2026-12-04,285,否,
-XA:DGS10,美債 10 年殖利率,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DGS10,2025-10-02,2026-12-03,292,否,
-XA:DGS2,美債 2 年殖利率,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DGS2,2025-10-02,2026-12-03,292,否,
-XA:DTWEXBGS,美元指數（廣義）,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DTWEXBGS,2025-10-02,2026-11-27,288,否,
-XA:DEXTAUS,美元／台幣,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DEXTAUS,2025-10-02,2026-11-23,285,是,
-XA:DCOILWTICO,WTI 原油,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DCOILWTICO,2025-10-02,2026-12-01,291,否,
-XA:CBBTCUSD,比特幣,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/CBBTCUSD,2025-10-02,2026-12-05,430,否,
-XA:CBETHUSD,以太幣,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/CBETHUSD,2025-10-02,2026-12-05,430,否,
-XA:VIXCLS,VIX,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/VIXCLS,2025-10-02,2026-12-03,303,否,
-XA:BAMLC0A0CM,投資級債利差,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/BAMLC0A0CM,2025-10-02,2026-12-03,308,否,
-XA:BAMLH0A0HYM2,高收益債利差,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,2025-10-02,2026-12-03,308,否,
-XA:WALCL,聯準會總資產,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WALCL,2023-11-08,2026-12-02,161,否,
-XA:WRESBAL,銀行準備金,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WRESBAL,2023-11-08,2026-12-02,161,否,
-XA:WTREGEN,財政部 TGA 帳戶,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WTREGEN,2023-11-08,2026-12-02,161,否,
-XA:RRPONTSYD,隔夜逆回購,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/RRPONTSYD,2023-11-10,2026-12-04,161,否,
+HIST:REVOLSL,循環信用（信用卡）餘額,data/series.json,月,直接觀測,FRED／REVOLSL,https://fred.stlouisfed.org/series/REVOLSL,1990-01-01,2026-10-01,442,否,修訂後資料
+XA:SP500,S&P 500,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/SP500,2025-10-06,2026-12-08,296,否,
+XA:NASDAQCOM,那斯達克,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NASDAQCOM,2025-10-06,2026-12-09,297,否,
+XA:DJIA,道瓊,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DJIA,2025-10-06,2026-12-09,297,否,
+XA:NIKKEI225,日經 225,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NIKKEI225,2025-10-06,2026-12-09,286,否,
+XA:DGS10,美債 10 年殖利率,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DGS10,2025-10-06,2026-12-08,293,否,
+XA:DGS2,美債 2 年殖利率,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DGS2,2025-10-06,2026-12-08,293,否,
+XA:DTWEXBGS,美元指數（廣義）,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DTWEXBGS,2025-10-06,2026-12-04,291,否,
+XA:DEXTAUS,美元／台幣,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DEXTAUS,2025-10-06,2026-12-04,291,否,
+XA:DCOILWTICO,WTI 原油,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DCOILWTICO,2025-10-06,2026-12-08,294,否,
+XA:CBBTCUSD,比特幣,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/CBBTCUSD,2025-10-06,2026-12-09,430,否,
+XA:CBETHUSD,以太幣,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/CBETHUSD,2025-10-06,2026-12-09,430,否,
+XA:VIXCLS,VIX,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/VIXCLS,2025-10-06,2026-12-08,304,否,
+XA:BAMLC0A0CM,投資級債利差,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/BAMLC0A0CM,2025-10-06,2026-12-08,309,否,
+XA:BAMLH0A0HYM2,高收益債利差,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,2025-10-06,2026-12-08,309,否,
+XA:WALCL,聯準會總資產,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WALCL,2023-11-15,2026-12-02,160,否,
+XA:WRESBAL,銀行準備金,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WRESBAL,2023-11-15,2026-12-02,160,否,
+XA:WTREGEN,財政部 TGA 帳戶,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WTREGEN,2023-11-15,2026-12-02,160,否,
+XA:RRPONTSYD,隔夜逆回購,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/RRPONTSYD,2023-11-17,2026-12-04,160,否,
 XA:WRMFNS,零售貨幣市場基金,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WRMFNS,2023-11-13,2026-11-02,156,是,
-TAIEX,加權指數收盤／成交金額,data/taiex_hist.json,日,直接觀測,證交所 FMTQIK、MI_5MINS_HIST,https://www.twse.com.tw/zh/trading/historical/fmtqik.html,1990-01-04,2026-12-04,9475,否,價格指數不含息
-BFI82U_HIST,三大法人買賣金額（上市，長期）,data/bfi82u_hist.json,日,直接觀測,證交所 BFI82U,https://www.twse.com.tw/zh/trading/foreign/bfi82u.html,2026-07-09,2026-12-04,101,否,2004 起回補中
-T86_EST,外資／投信產業與個股金額（估算）,data/flows.json,日,估算值,證交所 T86、櫃買中心三大法人,https://www.twse.com.tw/zh/trading/foreign/t86.html,2026-09-07,2026-12-04,60,否,股數 × 當日收盤價；期間加總需每天有資料
-BFI82U,三大法人買賣金額（上市，近 60 日）,data/flows.json,日,直接觀測,證交所 BFI82U,https://www.twse.com.tw/zh/trading/foreign/bfi82u.html,2026-09-07,2026-12-04,60,否,
+TAIEX,加權指數收盤／成交金額,data/taiex_hist.json,日,直接觀測,證交所 FMTQIK、MI_5MINS_HIST,https://www.twse.com.tw/zh/trading/historical/fmtqik.html,1990-01-04,2026-12-10,9479,否,價格指數不含息
+BFI82U_HIST,三大法人買賣金額（上市，長期）,data/bfi82u_hist.json,日,直接觀測,證交所 BFI82U,https://www.twse.com.tw/zh/trading/foreign/bfi82u.html,2026-07-09,2026-12-10,105,否,2004 起回補中
+T86_EST,外資／投信產業與個股金額（估算）,data/flows.json,日,估算值,證交所 T86、櫃買中心三大法人,https://www.twse.com.tw/zh/trading/foreign/t86.html,2026-09-11,2026-12-10,60,否,股數 × 當日收盤價；期間加總需每天有資料
+BFI82U,三大法人買賣金額（上市，近 60 日）,data/flows.json,日,直接觀測,證交所 BFI82U,https://www.twse.com.tw/zh/trading/foreign/bfi82u.html,2026-09-11,2026-12-10,60,否,
 TDCC_BIG,千張大戶持股比（全市場）,data/flows.json,週,計算值,TDCC 集保戶股權分散表,https://opendata.tdcc.com.tw/getOD.ashx?id=1-5,20261204,20261204,1,未知,Σ大戶股數 ÷ Σ集保股數
 TDCC_WEEKS,集保週存檔（個股大戶比、股東人數）,data/tdcc/,週,直接觀測,TDCC 集保戶股權分散表,https://opendata.tdcc.com.tw/getOD.ashx?id=1-5,20261204,20261204,1,未知,官方只給最新一週，自存檔週起累積
-BREADTH,上市漲跌家數,data/breadth.json,日,直接觀測,證交所 MI_INDEX,https://www.twse.com.tw/zh/trading/historical/mi-index.html,2004-02-11,2026-12-04,4950,否,
-TW_VAL,大盤本益比／淨值比／殖利率（市值加權）,data/valuation.json,日,計算值,證交所 BWIBBU、MI_INDEX,https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html,2026-12-02,2026-12-04,3,否,自行彙總，每日累積
+BREADTH,上市漲跌家數,data/breadth.json,日,直接觀測,證交所 MI_INDEX,https://www.twse.com.tw/zh/trading/historical/mi-index.html,2004-02-11,2026-12-10,4954,否,
+TW_VAL,大盤本益比／淨值比／殖利率（市值加權）,data/valuation.json,日,計算值,證交所 BWIBBU、MI_INDEX,https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html,2026-12-02,2026-12-09,4,否,自行彙總，每日累積
 TWH_MARGIN,上市融資餘額（月底）,data/twhist.json,月,直接觀測,證交所,https://www.twse.com.tw/zh/trading/margin/mi-margn.html,2001-01,2026-12,310,否,
 TWH_PE_MED,上市個股本益比中位數（月）,data/twhist.json,月,計算值,證交所,https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html,2005-09,2026-12,254,否,
 NDC:電力(企業)總用電量(十億度),電力(企業)總用電量(十億度),data/ndc.json,月（國發會）,直接觀測,國發會 景氣指標及燈號,https://data.gov.tw/dataset/6099,1982-01,2026-09,537,否,晚 1 個月公布
@@ -108,5 +108,5 @@ COT_043602,美債 10 年期 投機淨部位,data/market.json,週,直接觀測,CF
 COT_098662,美元指數 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
 COT_088691,黃金 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
 COT_067651,WTI 原油 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
-NEWS,新聞（多來源 RSS／官方公告）,data/news.json,日,人工整理,多來源（每則附原始連結）,https://news.google.com/,12/5國際晚報｜川,2026-12-06,200,否,分類為關鍵字自動判斷；每則新聞連到原文
-TAIFEX_CHIPS,期貨法人／大額交易人留倉,data/chips/,日,直接觀測,期交所,https://www.taifex.com.tw/cht/3/futContractsDate,2026-10-01,2026-12-04,44,否,
+NEWS,新聞（多來源 RSS／官方公告）,data/news.json,日,人工整理,多來源（每則附原始連結）,https://news.google.com/,12／6本周國內外財,2026-12-06,200,否,分類為關鍵字自動判斷；每則新聞連到原文
+TAIFEX_CHIPS,期貨法人／大額交易人留倉,data/chips/,日,直接觀測,期交所,https://www.taifex.com.tw/cht/3/futContractsDate,2026-10-01,2026-12-10,48,否,
