@@ -1,5 +1,5 @@
 name: assist
-# 研究助理資料：全市場基本面快照（fund.py）＋ ETF／資產價格歷史（px.py）；台北 18:53
+# 研究助理資料：全市場基本面快照（fund.py）＋ ETF／資產價格歷史（px.py）＋盤勢體檢歷史驗證（health_hist.py）；台北 18:53
 on:
   schedule:
     - cron: "53 10 * * 1-5"
@@ -10,7 +10,7 @@ concurrency: { group: data-commit, cancel-in-progress: false }
 jobs:
   assist:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,10 +19,12 @@ jobs:
         continue-on-error: true
       - run: python px.py
         continue-on-error: true
+      - run: python health_hist.py
+        continue-on-error: true
       - name: commit
         run: |
           git config user.name "flow-radar-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/fund.json data/px.json
+          git add data/fund.json data/px.json data/health.json data/bfi82u_month.json
           git diff --cached --quiet || git commit -m "assist: $(date -u +%FT%H:%M)"
           for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
