@@ -26,7 +26,7 @@ def test_count():
     r = C.build(rows, names)
     S = {x[0]: x for x in r['series']}
     assert r['banks']['US']['freq'] == 'D' and r['banks']['GB']['freq'] == 'M'
-    assert S['2026-01'][1] == 2          # US +GB 各一次升息
+    assert S['2026-01'][1] == 2          # US +GB 各一次升息（月底對月底）
     assert S['2026-03'][1] == 1
     assert S['2026-05'][2] == 1          # US 降息
     assert S['2026-02'][5] == 1          # 2 月只有 GB 有資料（US 日資料 2 月無觀察值）
@@ -34,5 +34,12 @@ def test_count():
     assert S['2026-04'][3] is None       # 不足 6 個月不算滾動
     assert r['recent_moves'][0]['d'] == '2026-05-01'
 
+def test_noisy():
+    C.START = '2025-12'
+    rows = [('D', 'AR', f'2026-01-{d:02d}', 30 + (d % 2)) for d in range(1, 20)] + [('D', 'AR', '2025-12-31', 29.0), ('D', 'AR', '2026-02-02', 35.0)]
+    r = C.build(rows, {'AR': 'Argentina'})
+    S = {x[0]: x for x in r['series']}
+    assert S['2026-01'][1] == 0 and S['2026-02'][1] == 1   # 1 月日跳動不計；2 月月底對 1 月月底升
+
 if __name__ == '__main__':
-    test_count(); print('ok')
+    test_count(); test_noisy(); print('ok')

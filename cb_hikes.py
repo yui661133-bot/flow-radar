@@ -3,8 +3,9 @@
 
 來源：國際清算銀行 BIS 央行政策利率資料集 WS_CBPOL（免費官方，約 40 家央行）。
 方法（計算衍生，C 級）：
-  1. 優先用日資料（FREQ=D）：同一央行政策利率比前一個觀察值高 → 記 1 次升息，低 → 記 1 次降息。
-     沒有日資料的央行改用月資料（FREQ=M）：月底利率比上月高 → 記 1 次。
+  1. 每家央行取月底政策利率（優先日資料的當月最後一個值，沒有日資料用月資料）：
+     月底比上月底高 → 該月記 1 次升息，低 → 記 1 次降息（每家每月最多 1 次，避免同月來回調整重複計算）。
+     單月日變動超過 4 次的月份（序列像市場利率一樣每天跳動）不計入，並寫在 status。
   2. 每月加總所有央行的升息次數與降息次數，再取最近 6 個月滾動加總。
   3. 某央行在某月沒有資料就不計入，不補 0；每月另記「有資料的央行數」。
 概念對應美銀「Global central bank rate hikes, 6mo rolling」圖，但美銀的央行名單與計次規則未公開，
@@ -114,6 +115,7 @@ def build(rows, names):
     hikes, cuts = defaultdict(int), defaultdict(int)
     cover = defaultdict(set)  # 月份 -> 有資料的央行
     moves, used = [], {}
+    noisy = {}
     for a, fr in by.items():
         if fr.get('D'):
             s, kind = sorted(fr['D']), 'D'
@@ -122,23 +124,39 @@ def build(rows, names):
         else:
             continue
         used[a] = kind
-        prev = None
+        # 月底值：同月最後一個觀察值；並記錄每月日變動次數（偵測像市場利率一樣每天跳動的序列）
+        me, chg, prev = {}, defaultdict(int), None
         for t, v in s:
             mo = t[:7]
-            if mo < START:
-                prev = v
-                continue
-            cover[mo].add(a)
             if prev is not None and abs(v - prev) > EPS:
-                if v > prev:
-                    hikes[mo] += 1
-                else:
-                    cuts[mo] += 1
-                moves.append({'d': t[:10], 'a': a, 'n': names.get(a, a), 'from': round(prev, 4), 'to': round(v, 4)})
+                chg[mo] += 1
+                if mo >= START:
+                    moves.append({'d': t[:10], 'a': a, 'n': names.get(a, a), 'from': round(prev, 4), 'to': round(v, 4)})
+            me[mo] = v
             prev = v
+        bad = sorted(m for m, c in chg.items() if c > 4 and m >= START)
+        if bad:
+            noisy[a] = len(bad)
+        pm = None
+        for mo in sorted(me):
+            if mo >= START:
+                cover[mo].add(a)
+                if pm is not None and mo not in bad:
+                    d = me[mo] - me[pm]
+                    if d > EPS:
+                        hikes[mo] += 1
+                    elif d < -EPS:
+                        cuts[mo] += 1
+            pm = mo
+    if noisy:
+        LOG.append('單月變動超過 4 次、該月不計入的央行（月數）：' + '、'.join(f'{names.get(a, a)} {n}' for a, n in sorted(noisy.items(), key=lambda x: -x[1])))
     if not cover:
         return None
     last = max(cover)
+    if last >= NOW.strftime('%Y-%m'):
+        LOG.append(f'{last} 尚未結束，不列入')
+        cover.pop(last)
+        last = max(cover)
     ms = months_between(START, last)
     series = []
     for i, mo in enumerate(ms):
@@ -179,8 +197,8 @@ def main():
         return 1
     out = {'generated_at': NOW.isoformat(timespec='minutes'), 'as_of': res['last_month'], 'grade': 'C',
            'source': f'國際清算銀行 BIS 央行政策利率（WS_CBPOL）{src}',
-           'method': '計算衍生：各央行政策利率較前一觀察值上升記 1 次升息、下降記 1 次降息（優先日資料，無日資料用月底值）；'
-                     '每月加總後取 6 個月滾動加總。缺資料的月份不計入、不補 0。',
+           'method': '計算衍生：各央行月底政策利率比上月底高記 1 次升息、低記 1 次降息（每家每月最多 1 次；單月日變動超過 4 次的月份不計入）；'
+                     '每月加總後取 6 個月滾動加總。缺資料的月份不計入、不補 0；尚未結束的當月不列入。',
            'note': '概念對應美銀 Global central bank rate hikes（6mo rolling）；美銀央行名單與計次規則未公開，數值不會完全一致，美銀預測不收錄。',
            'cols': ['月份', '當月升息次數', '當月降息次數', '6個月升息合計', '6個月降息合計', '有資料的央行數'],
            'status': LOG, **res}
