@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   actions: write
+  contents: read   # repo 改為私人後，checkout 需要明確的讀取權限
 jobs:
   dispatch:
     runs-on: ubuntu-latest
