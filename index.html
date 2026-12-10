@@ -1579,6 +1579,11 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 .lab-corr{display:grid;gap:2px;font-size:11px}.lab-corr span{padding:6px 2px;text-align:center;border-radius:4px;color:#fff;font-variant-numeric:tabular-nums}.lab-corr span.h{color:#c2bddf;font-weight:600;background:none}
 .ms-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 10px}.ms-tools button{all:unset;cursor:pointer;padding:8px 6px;border-radius:10px;background:rgba(243,211,140,.1);border:1px solid rgba(243,211,140,.3);text-align:center;font-size:12.5px;color:#f3d38c;font-weight:600}.ms-tools button small{display:block;font-weight:400;font-size:10.5px;color:#d6d2ec}.ms-tools button:hover{background:rgba(243,211,140,.2)}
 @media(max-width:600px){.lab-etf th:nth-child(3),.lab-etf td:nth-child(3){display:none}.lab-etf{font-size:12.5px}.lab-etf th,.lab-etf td{padding:6px 4px}}@media(min-width:601px){.lab-mc{display:none}}@media(max-width:900px){.lab-pil,.lab-st-g{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-hrp,.lab-firm-h{grid-template-columns:minmax(0,1fr)}.lab-tabs,.ms-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vsub{position:sticky;z-index:4;display:flex;align-items:center;gap:2px;overflow-x:auto;padding:4px max(4vw,14px);background:rgba(15,11,39,.66);backdrop-filter:blur(10px);border-bottom:1px solid rgba(200,178,253,.12);scrollbar-width:none}
+.vsub::-webkit-scrollbar{display:none}.vg-cur{display:none!important}.vsub-k{font-size:12px;color:#9b95c2;margin-right:10px;white-space:nowrap}
+.vsub a{flex:none;font-size:14px;color:#c9c3e6;text-decoration:none;padding:8px 14px;border-radius:8px;white-space:nowrap;position:relative}.vsub a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.vsub a[aria-current=page]{color:#f3d38c;font-weight:600}.vsub a[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:#f3d38c}
+@media(max-width:600px){.vsub{padding:2px 10px}.vsub-k{display:none}.vsub a{font-size:13.5px;padding:8px 10px}.vsub a[aria-current=page]::after{left:10px;right:10px}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1860,7 +1865,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.1';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.2';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -4131,14 +4136,19 @@ addEventListener('hashchange',()=>setTimeout(applyGate,60));setTimeout(applyGate
 tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cloneNode(true);nb.removeAttribute('title');nb.setAttribute('aria-pressed','false');nb.disabled=true;b.replaceWith(nb)}}
 /* ---------- 上方選單分組：新聞／籌碼／總經／研究工具 為下拉 ---------- */
 (function(){const nav=document.querySelector('nav.vtabs');if(!nav)return;const LK={};nav.querySelectorAll('a[href^="#"]').forEach(a=>LK[a.getAttribute('href').slice(1)]=a);const A=h=>LK[h]||null;
-  const G=[{k:'市場總覽',it:['flow','cycle']},{k:'籌碼與資金',it:['chips','inst','whale','retail']},{k:'全球總經',it:['macro','cb']},{k:'風險與事件',it:['risk','trump','news']},{k:'研究工作台',it:['lab','ind','picks','bt','report']}];
+  const G=[{k:'市場總覽',it:['flow','news','cycle']},{k:'籌碼與資金',it:['chips','inst','whale','retail']},{k:'全球總經',it:['macro','cb']},{k:'風險與事件',it:['risk','trump']},{k:'研究工作台',it:['lab','ind','picks','bt','report']}];
   const frag=document.createDocumentFragment(),grps=[];
   G.forEach(g=>{if(Array.isArray(g)){const a=A(g[0]);if(a)frag.appendChild(a);return}
     const w=document.createElement('div');w.className='vg';const b=document.createElement('button');b.type='button';b.className='vg-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','true');
     b.innerHTML=`<span class="vg-k">${g.k}</span><span class="vg-cur"></span><span class="vg-cw" title="展開選單"><svg class="vg-car" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;b.title=`前往${g.k}（按右側箭頭展開其他分頁）`;
     const m=document.createElement('div');m.className='vg-menu';m.setAttribute('role','menu');g.it.forEach(h=>{const a=A(h);if(a){a.setAttribute('role','menuitem');m.appendChild(a)}});
     w.append(b);document.body.appendChild(m);frag.appendChild(w);grps.push({w,b,m,g})});/* 選單掛在 body：避免被選單列的 backdrop-filter／橫向捲動裁切 */
-  const hb=document.getElementById('vHelp');nav.innerHTML='';nav.appendChild(frag);
+  const hb=document.getElementById('vHelp');const NM={};Object.entries(LK).forEach(([h,a])=>NM[h]=a.textContent.trim());nav.innerHTML='';nav.appendChild(frag);
+  /* v39.2：第二列子分頁：顯示目前分組的所有頁面，一鍵切換、看得到自己在哪一頁 */
+  {const sub=document.createElement('nav');sub.className='vsub';sub.setAttribute('aria-label','子分頁');nav.after(sub);
+   const upd=()=>{const cur=location.hash.slice(1)||'flow',g=G.find(x=>x.it.includes(cur));if(!g){sub.hidden=true;return}sub.hidden=false;
+     sub.innerHTML=`<span class="vsub-k">${g.k}</span>`+g.it.map(h=>`<a href="#${h}"${h===cur?' aria-current="page"':''}>${NM[h]||h}</a>`).join('');sub.style.top=nav.offsetHeight+'px'};
+   addEventListener('hashchange',upd);addEventListener('resize',()=>{sub.style.top=nav.offsetHeight+'px'});setTimeout(upd,0)}
   /* v35.1：選單列右側固定一組台股／美股切換，往下捲動、原本頁首的切換鈕看不到時出現 */
   const mm=document.createElement('div');mm.className='mkt mkt-mini';mm.setAttribute('role','group');mm.setAttribute('aria-label','市場（固定）');
   mm.innerHTML=`<button type="button" data-m="tw" aria-pressed="${MKT==='tw'}">台股</button><button type="button" data-m="us" aria-pressed="${MKT==='us'}">美股</button>`;
@@ -5169,7 +5179,7 @@ addEventListener('resize',()=>requestAnimationFrame(fxBalance));
 const RK_H={short:['短線','1～4 週'],mid:['中線','1～6 個月'],long:['長線','6～24 個月']};
 const rkLv=v=>v==null?['資料不足','na']:v>=70?['高風險','hi']:v>=50?['偏高','mh']:v>=30?['中性','md']:['低風險','lo'];
 function renderRiskHz(){let el=$('rkHz');const hs=$('health-sec');if(!hs)return;if(!el){el=document.createElement('section');el.dataset.view='flow';el.className='band';el.style.paddingTop='0';el.innerHTML='<div class="panel sheet is-auto" id="rkHz"></div>';hs.after(el);el=$('rkHz')}
-  const R=LIVE.risk;if(MKT!=='tw'){el.closest('section').hidden=true;return}el.closest('section').hidden=!document.querySelector('[data-view="flow"]:not([hidden])')&&location.hash.slice(1)!=='flow'&&location.hash!=='';
+  const R=LIVE.risk;el.hidden=MKT!=='tw';if(MKT!=='tw')return;{const sec=el.closest('section'),v=location.hash.slice(1)||'flow';sec.hidden=v!=='flow'}
   if(!R){el.innerHTML='<div class="ph"><h2>短中長期市場風險</h2></div><div class="insuf"><b>讀取中</b>data/risk.json 尚未載入。</div>';return}
   const P=R.parts,S=R.score,H=R.hist||[];
   const card=k=>{const v=S[k].v,[t,c]=rkLv(v),bt=R.backtest[k],g=bt&&bt.groups.find(x=>{const [a,b]=x.band.split('–').map(Number);return v!=null&&v>=a&&v<=b});
