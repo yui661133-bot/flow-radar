@@ -1296,6 +1296,20 @@ body:has(section[data-view=ind]:not([hidden])) #bg,body:has(section[data-view=in
 [data-view=ind] .ind-leg{color:#cfcae6;font-size:13px}
 [data-view=ind] .ind-lay{background:#1d1844;font-size:14px;line-height:1.6}[data-view=ind] .ind-lay li{margin:4px 0}
 /* 營收占比橫條：預估改成淡色實心＋虛線外框，不用斜紋；名稱與數值不換行 */
+[data-view=ind] .vf-k{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+.vf-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.vf-hb{display:grid;grid-template-columns:11em minmax(0,1fr) 7.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.vf-hb small{display:block;color:#b9b4d4;font-size:12px}.vf-hb b{text-align:right;font-variant-numeric:tabular-nums}
+.vf-tr{height:14px;border-radius:7px;background:rgba(200,178,253,.1);overflow:hidden}.vf-tr i{display:block;height:100%;border-radius:7px}
+.vf-q{display:flex;gap:8px;align-items:flex-end;height:210px;padding-top:6px}
+.vf-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.vf-st{width:72%;background:rgba(200,178,253,.28);border-radius:6px 6px 2px 2px;display:flex;align-items:flex-end;overflow:hidden}
+.vf-ai{display:block;width:100%;background:#f3d38c}.vf-ai.est{background:rgba(243,211,140,.4);box-shadow:inset 0 0 0 1.5px #f3d38c}
+.vf-g .vf-st{background:repeating-linear-gradient(135deg,rgba(200,178,253,.22) 0 5px,transparent 5px 9px);outline:1px dashed rgba(200,178,253,.5)}
+.vf-c b{font-size:12.5px;margin-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}.vf-c small{font-size:11.5px;color:#b9b4d4;white-space:nowrap}
+.vf-t{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}.vf-t th,.vf-t td{padding:6px 8px;border-bottom:1px solid rgba(200,178,253,.14);text-align:left}
+.vf-t td small{display:block;color:#b9b4d4;font-size:11.5px}.vf-t .num{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){[data-view=ind] .vf-k{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-two{grid-template-columns:1fr}.vf-hb{grid-template-columns:8.5em minmax(0,1fr) 6.5em;font-size:13px}.vf-c b{font-size:11px}.vf-c small{font-size:10.5px}}
 [data-view=ind] .ind-bar{grid-template-columns:15em minmax(0,1fr) 5.5em;font-size:14px}
 [data-view=ind] .ind-bar small{color:#b9b4d4;font-size:12px}
 [data-view=ind] .ind-bar .fl{background:#f3d38c}[data-view=ind] .ind-bar .fl.est{background:rgba(243,211,140,.42);box-shadow:inset 0 0 0 1.5px #f3d38c}
@@ -1740,6 +1754,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>政策利率階梯</h2></div><p class="n">粉色＝升息循環、金色＝按兵、藍色＝寬鬆｜依公開報導整理至 2026/11 初</p><div class="ladder stag" id="cbLadder"></div></div>
    <div class="panel sheet"><div class="ph"><h2>鷹鴿光譜</h2></div><p class="n">依最近動作與前瞻指引評估的立場位置（分析判讀）</p><div id="cbSpec"></div>
     <div class="note" style="margin-top:18px"><p><b class="lbl">對台股的意義</b>台美利差擴大時，外資匯出與台幣貶值壓力較大；日本升息則可能讓日圓套利交易平倉，造成全球風險資產短線波動。</p></div></div></div>
+  <div class="panel sheet" style="margin-top:16px" id="cbHk"></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>會議日程與市場預期</h2></div><p class="n">日期與預期請以各央行官網最新公告為準</p><div class="scroll"><table id="cbT"></table></div></div>
 </section>
 <section data-view="inst" class="band" hidden>
@@ -4834,6 +4849,7 @@ async function renderInd(){
   <div class="kpis ind-k">${kp.map(([n,l,v])=>`<div class="kpi sheet ${v?'ind-v'+v:''}"><small>${esc(l)}</small><b style="${v?'color:var(--vc)':''}">${n}</b></div>`).join('')}</div>
   <div class="ind-leg">${[1,2,3,4].map(v=>`<span><i class="ind-dot ind-v${v}" style="background:var(--vc)"></i>${esc(VN[v])}</span>`).join('')}</div></div>
  ${IND.m!=='US'?'<div class="panel sheet" style="margin-top:16px" id="rvBox"></div>':''}
+ ${IND.m!=='TW'?'<div class="panel sheet" style="margin-top:16px" id="vfBox"></div>':''}
  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>AI 價值鏈：錢流到哪一層？</h2></div><p class="n">愈上游，獲利證據愈清楚；愈下游，愈多停在「說得多、數字少」</p>
   <div class="ind-chain">${D.chain.map(x=>`<div class="ind-lay ind-v${x.v}"><b>${esc(x.t)}</b><br>${pill(x.v,x.vt)}<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div></div>
  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>AI 相關營收占比（公司自述）</h2></div><p class="n">各家定義不同，只能看量級；淡色有框＝公司給的是區間或預估</p>
@@ -4855,7 +4871,7 @@ async function renderInd(){
  ch('indM',[['all','全部市場'],['US','美股'],['TW','台股']],'m');ch('indR',[['all','全部角色'],...Object.entries(RO)],'r');ch('indV',[['all','全部判定'],...Object.entries(VN)],'v');
  $('indQ').oninput=e=>{IND.q=e.target.value;renderIndCards()};
  tl.onclick=e=>{const b=e.target.closest('.ind-tile');if(b&&!b.disabled){IND.sel=b.dataset.k;renderInd()}};
- renderIndCards();renderRev();
+ renderIndCards();renderRev();renderVF().catch(e=>console.error('VF',e));
 }
 function renderIndCards(){const D=IND.d;if(!D||!$('indCards'))return;const VN=D.verdicts,RO=D.roles,q=IND.q.trim().toLowerCase();
  [['indM','m'],['indR','r'],['indV','v']].forEach(([id,k])=>$(id).querySelectorAll('.rkc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==IND[k])));
@@ -5019,6 +5035,52 @@ function rvSpark(h){const v=(h||[]).map(x=>x[1]).filter(x=>x!=null);if(v.length<
  const W=120,H=28,mx=Math.max(...v),mn=Math.min(...v),sx=i=>i/(v.length-1)*(W-6)+3,sy=x=>H-3-(mx===mn?.5:(x-mn)/(mx-mn))*(H-6);
  const pts=v.map((x,i)=>sx(i).toFixed(1)+','+sy(x).toFixed(1)).join(' ');
  return `<svg class="rv-sp" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 ${v.length} 個月營收走勢"><polyline points="${pts}" fill="none" stroke="#ff8fb1" stroke-width="1.6"/><circle cx="${sx(v.length-1)}" cy="${sy(v[v.length-1])}" r="2.6" fill="#ffd27a"/></svg>`}
+/* v39.2 供應商融資監測（data/vendor_fin.json，SEC 官方申報人工整理）＋全球央行升息次數（data/cb_hikes.json，BIS 計算衍生） */
+const VF={d:undefined},CBH={d:undefined};
+const vfY=v=>v==null?'—':Math.round(v/100).toLocaleString()+' 億美元';
+async function renderVF(){const box=$('vfBox');if(!box)return;
+ if(VF.d===undefined){try{const r=await fetch('data/vendor_fin.json',{cache:'no-cache'});VF.d=r.ok?await r.json():null}catch(e){VF.d=null}}
+ const D=VF.d;if(!D){box.innerHTML='<div class="ph"><h2>供應商融資監測：博通</h2><span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>讀不到 data/vendor_fin.json</b>檔案載入失敗，暫不顯示。</div>';return}
+ const Q=D.quarters,L=Q[Q.length-1],mxAll=Math.max(...Q.map(q=>q.rev),D.guide.rev);
+ const bars=`<div class="vf-q">${Q.map(q=>`<div class="vf-c"><div class="vf-st" style="height:${(q.rev/mxAll*100).toFixed(1)}%"><i class="vf-ai ${q.ai_g==='C'?'est':''}" style="height:${(q.ai/q.rev*100).toFixed(1)}%"></i></div><b>${Math.round(q.ai/100).toLocaleString()}</b><small>${esc(q.q)}${q.ai_g==='C'?'＊':''}</small></div>`).join('')}
+   <div class="vf-c vf-g"><div class="vf-st" style="height:${(D.guide.rev/mxAll*100).toFixed(1)}%"><i class="vf-ai" style="height:${(D.guide.ai/D.guide.rev*100).toFixed(1)}%"></i></div><b>${Math.round(D.guide.ai/100).toLocaleString()}</b><small>${esc(D.guide.q)} 財測</small></div></div>
+   <div class="xc-leg"><span><i style="background:#f3d38c"></i>AI 半導體營收（柱下數字，億美元）</span><span><i style="background:rgba(200,178,253,.28)"></i>總營收</span><span><i style="background:rgba(243,211,140,.4);box-shadow:inset 0 0 0 1.5px #f3d38c"></i>＊反推值</span></div>`;
+ const big=Math.max(D.max_total,D.ttm_ai,L.cash),hb=(n,v,c,sub)=>`<div class="vf-hb"><span>${n}<small>${sub}</small></span><span class="vf-tr"><i style="width:${(v/big*100).toFixed(1)}%;background:${c}"></i></span><b>${vfY(v)}</b></div>`;
+ const scale=`${hb('擔保上限合計',D.max_total,'#ff8fb1',`${D.backstops.length} 期，全部機櫃部署後`)}${hb('近四季 AI 營收',D.ttm_ai,'#f3d38c',`${Q[1].q}～${L.q}`)}${hb('期末現金',L.cash,'#86b6ff',L.end)}`;
+ const kp=[['擔保上限 ÷ 近四季 AI 營收',D.ratios.max_to_ttm_ai.toFixed(2)+' 倍','1 倍以上＝擔保規模已超過一年的 AI 營收'],['擔保上限 ÷ 期末現金',D.ratios.max_to_cash.toFixed(2)+' 倍','現金不足以一次吸收最壞情況，需靠未來現金流'],['目前已生效曝險',D.exposure_now.v==null?'待揭露':vfY(D.exposure_now.v),D.exposure_now.v==null?'等 FY2026 10-K':'官方揭露'],['前五大終端客戶占營收',D.concentration.top5+'%',D.concentration.q+'・一年前約 40%']];
+ const dso=Q.map(q=>q.dso),dio=Q.map(q=>q.dio),wc=(a,k)=>{const d=a[a.length-1]-a[0];return `<b class="${d>0?'up':'dn'}">${a[a.length-1].toFixed(0)} 天</b><em>${Q[0].q} ${a[0].toFixed(0)} 天 → ${d>0?'+':''}${d.toFixed(0)} 天</em>`};
+ box.innerHTML=`<div class="ph"><h2>供應商融資監測：博通（AVGO）</h2><span class="dst a"><b>A</b>SEC 官方申報</span></div>
+  <p class="n">${esc(D.why)}</p>
+  <div class="kpis vf-k">${kp.map(([a,b,c],i)=>`<div class="kpi sheet"><small>${a}</small><b class="${i<2?'up':''}">${b}</b><em>${c}</em></div>`).join('')}</div>
+  <div class="vf-two"><div><h3 class="tc-eh">擔保規模 vs AI 營收 vs 現金</h3>${scale}
+   <div class="tscroll"><table class="vf-t"><thead><tr><th>擔保</th><th>上限</th><th>補足比例</th><th>來源</th></tr></thead><tbody>${D.backstops.map(b=>`<tr><td>${esc(b.n)}<small>${esc(b.date)}</small></td><td class="num">${vfY(b.max)}</td><td>${esc(b.cov)}</td><td><a class="src" href="${esc(b.src)}" target="_blank" rel="noopener">${esc(b.st)} ↗</a></td></tr>`).join('')}</tbody></table></div>
+   <p class="n">客戶違約時，博通補足「未償租金 × 補足比例」與機櫃賣出價之間的差額；客戶正常付租，擔保隨時間遞減。${D.backstops.filter(b=>b.fin_note).map(b=>esc(b.fin_note)).join('')}</p></div>
+  <div><h3 class="tc-eh">AI 營收逐季（總營收中的占比）</h3>${bars}</div></div>
+  <h3 class="tc-eh">2000 年警訊對照：收款與存貨天數</h3>
+  <div class="mc-bf"><div class="fcc"><small>應收帳款天數（DSO）</small>${wc(dso)}</div><div class="fcc"><small>存貨天數（DIO）</small>${wc(dio)}</div><div class="fcc"><small>期末應收帳款</small><b>${vfY(L.ar)}</b><em>一年前 ${vfY(Q[0].ar)}</em></div></div>
+  <div class="tscroll"><table class="vf-t"><thead><tr><th>季度</th><th>營收</th><th>AI 營收</th><th>DSO</th><th>DIO</th><th>現金</th></tr></thead><tbody>${Q.map(q=>`<tr><td><a href="${esc(q.src)}" target="_blank" rel="noopener">${esc(q.q)}</a></td><td class="num">${vfY(q.rev)}</td><td class="num">${vfY(q.ai)}${q.ai_g==='C'?'＊':''}</td><td class="num">${q.dso.toFixed(1)}</td><td class="num">${q.dio.toFixed(1)}</td><td class="num">${vfY(q.cash)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="n">DSO 拉長＝賣出去的貨收錢變慢（思科、北電在 2000 年出事前都先出現這個訊號）；DIO 拉長＝存貨堆積。營收高速成長期，應收帳款增加本身不一定是警訊，要看天數是否持續上升。${Q.filter(q=>q.ai_note).map(q=>`＊${esc(q.q)}：${esc(q.ai_note)}。`).join('')}</p>
+  <details class="td-v"><summary>待核對項目（${D.pending.length} 項，核對前不顯示數字）</summary><ul>${D.pending.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="n">${esc(D.exposure_now.reason)}</p></details>
+  <p class="n">方法：${esc(D.method)}｜資料截至 ${esc(D.as_of)}｜來源：${esc(D.source)}｜僅供研究參考，非投資建議。</p>`}
+
+async function renderCBH(){const box=$('cbHk');if(!box)return;
+ if(CBH.d===undefined){try{const r=await fetch('data/cb_hikes.json',{cache:'no-cache'});CBH.d=r.ok?await r.json():null}catch(e){CBH.d=null}}
+ const D=CBH.d,head='<div class="ph"><h2>全球央行升息次數（6 個月滾動）</h2>';
+ if(!D||!D.series||!D.series.length){box.innerHTML=head+'<span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>BIS 資料尚未取得</b>'+esc(D&&D.status?D.status.join('；'):'data/cb_hikes.json 載入失敗')+'</div>';return}
+ const S=D.series.filter(r=>r[0]>='2002-01'&&r[3]!=null),hk=S.map(r=>[r[0],r[3]]),ct=S.map(r=>[r[0],r[4]]),L=S[S.length-1];
+ let pk=S[0];for(const r of S)if(r[3]>pk[3])pk=r;
+ const y=S.filter(r=>r[0]>=String(+L[0].slice(0,4)-1)+L[0].slice(4)),y0=y[0];
+ const mv=(D.recent_moves||[]).slice(0,12),nb=L[5],part=(D.partial_months||[]);
+ box.innerHTML=`${head}<span class="dst c"><b>C</b>計算衍生・BIS 官方利率</span></div>
+  <p class="n">把 BIS 收錄的各國央行政策利率（最新月份有 ${nb} 家回報）逐月計數：最近 6 個月內「升息」次數加總（粉色）與「降息」次數加總（藍色）。升息次數見頂回落、降息次數開始上升，代表全球資金環境由緊轉鬆。</p>
+  <div class="mc-bf"><div class="fcc"><small>最近 6 個月升息次數</small><b class="up">${L[3]} 次</b><em>截至 ${L[0].replace('-','/')}・一年前 ${y0?y0[3]:'—'} 次</em></div><div class="fcc"><small>最近 6 個月降息次數</small><b class="dn">${L[4]} 次</b><em>一年前 ${y0?y0[4]:'—'} 次</em></div><div class="fcc"><small>2002 年以來高峰</small><b>${pk[3]} 次</b><em>${pk[0].replace('-','/')}</em></div></div>
+  ${mcMulti([{n:'6 個月升息次數',c:'#ff8fb1',a:hk},{n:'6 個月降息次數',c:'#86b6ff',a:ct}],190,'')}
+  ${part.length?`<p class="n">⚠ ${part.map(m=>m.replace('-','/')).join('、')} 回報資料的央行較少（BIS 尚未更新完），數字可能偏低。</p>`:''}
+  <div class="note"><p><b class="lbl">外部預測（不列入圖表）</b>美銀全球研究（BofA Global Investment Strategy，Chart 7）預測：本輪全球升息週期在 2027 年第二季見頂（高峰約 35 次），之後轉向降息。美銀的央行名單與計次規則未公開，與本圖數值不會完全一致；請把它當成對照的觀點，不是數據。</p>
+  <p><b class="lbl">歷史提醒</b>降息不一定是利多：2001 年與 2007–08 年都是邊降息邊跌，因為那是景氣轉壞後的「救火式」降息。要搭配景氣循環頁一起看。</p></div>
+  ${mv.length?`<details class="td-v"><summary>最近的利率變動（${mv.length} 筆）</summary><div class="tscroll"><table class="vf-t"><thead><tr><th>日期</th><th>央行</th><th>變動</th></tr></thead><tbody>${mv.map(m=>`<tr><td>${esc(m.d)}</td><td>${esc(m.n)}</td><td class="num ${m.to>m.from?'up':'dn'}">${m.from}% → ${m.to}%</td></tr>`).join('')}</tbody></table></div></details>`:''}
+  <p class="n">方法：${esc(D.method)}｜${esc(D.note)}｜<span style="word-break:break-all">來源：${esc(D.source)}</span>｜產生 ${esc((D.generated_at||'').slice(0,16).replace('T',' '))}</p>`}
+{const _rcb=renderCB;renderCB=function(){const r=_rcb.apply(this,arguments);renderCBH().catch(e=>console.error('CBH',e));return r}}
 function renderRev(){const box=$('rvBox');if(!box)return;const R=IND.rv;
  const head=`<div class="ph"><h2>台灣 AI 供應鏈月營收</h2><span class="dst a"><b>A</b>官方</span></div>`;
  if(!R||!R.rows){box.innerHTML=head+'<div class="insuf"><b>尚未產生</b>data/revenue.json 讀不到；月營收排程每月 1～15 日每天執行。</div>';return}

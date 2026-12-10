@@ -55,6 +55,8 @@
 | 族群資金輪動（由資金羅盤整合） | GitHub Actions | `rotation.py` → `data/rotation.json`（讀 `flows.json`，不另抓） |
 | 羅盤→星盤整合計畫 | Claude 團隊總控 | `docs/INTEGRATION_PLAN.md` |
 | 產業決策證據卡（公司 AI 營收證據） | Claude 研究員（每週） | `data/industry_ai.json` |
+| 供應商融資監測（博通殘值擔保 vs AI 營收） | Claude 研究員（每季財報與 10-K／10-Q 後） | `data/vendor_fin.json` |
+| 全球央行升息次數（BIS 政策利率） | GitHub Actions | `cb_hikes.py` → `data/cb_hikes.json` |
 | 資料規則檢查 | GitHub Actions | `checks.py` → `data/checks.json` |
 | 短中長期風險、社群情緒 | GitHub Actions | `risk.py`、`social.py` |
 | 每日新增數據功能、每週新功能 | Claude 排程（測試通過自動上線） | 依 AGENTS.md 規則 |
