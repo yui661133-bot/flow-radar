@@ -1,0 +1,29 @@
+name: cbhikes
+# 全球央行升息次數（BIS 政策利率）：每週二、五台北 09:23 更新；可手動執行
+on:
+  schedule:
+    - cron: "23 1 * * 2,5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["cb_hikes.py", ".github/workflows/cbhikes.yml"]
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  cbhikes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tests/test_cb_hikes.py
+      - run: python cb_hikes.py || true
+      - name: commit cb_hikes
+        run: |
+          git config user.name "flow-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/cb_hikes.json
+          git diff --cached --quiet || git commit -m "cbhikes: $(date -u +%FT%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
