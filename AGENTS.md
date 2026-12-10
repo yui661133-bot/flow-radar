@@ -58,8 +58,11 @@
 | 資料規則檢查 | GitHub Actions | `checks.py` → `data/checks.json` |
 | 交叉審查（第二意見） | 其他 AI（規劃中） | 只在 PR 留言，不改檔 |
 | 網站畫面 | 目前的 Claude 主聊天室 | `index.html` `build_artifact.py` |
+| UI／UX 設計（研究、線框與原型、Design System、可用性檢查） | UI／UX 設計師（AI 角色） | `docs/design/`（設計規格、元件庫、可用性報告） |
 
 新增區塊時，先在這張表登記負責人再開工。
+
+介面改動流程：UI／UX 設計師先交設計規格（版面、元件、狀態、手機與桌機），前端依規格實作，完成後設計師以 1366px 與 390px 截圖驗收一致性。視覺定調由產品負責人拍板。
 
 ## 6. 資料檔格式約定
 
