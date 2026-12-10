@@ -4,7 +4,7 @@
 import asyncio, subprocess, sys, time, os, re
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = ['flow', 'news', 'chips', 'cycle', 'macro', 'cb', 'inst', 'whale', 'retail', 'risk', 'trump', 'ind', 'picks', 'bt', 'report']
+V = ['flow', 'news', 'chips', 'cycle', 'macro', 'cb', 'inst', 'whale', 'retail', 'risk', 'trump', 'ind', 'picks', 'lab', 'bt', 'report']
 PORT = 8799
 
 
