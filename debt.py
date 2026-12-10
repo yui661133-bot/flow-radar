@@ -16,15 +16,20 @@ import json, ssl, sys, time, urllib.request, datetime as dt
 SRC = sys.argv[sys.argv.index('--src') + 1] if '--src' in sys.argv else None
 
 OUT = 'data/debt.json'
-R = {'美國': 'USA', '加拿大': 'CAN', '巴西': 'BRA', '英國': 'GBR', '歐洲': 'EURO', '瑞士': 'CHE', '日本': 'JPN', '韓國': 'KOR', '中國': 'CHN',
-     '香港': 'HKG', '印度': 'IND', '新加坡': 'SGP', '澳洲': 'AUS', '印尼': 'IDN', '越南': 'VNM', '台灣': 'TWN'}
+# 地球上加標籤的國家：名稱 → (ISO3, 緯度, 經度, 標籤位置)；其餘國家只上色
+R = {'美國': ('USA', 40.7, -74, 't'), '加拿大': ('CAN', 43.65, -79.4, 'l'), '巴西': ('BRA', -23.5, -46.6, 'b'), '英國': ('GBR', 51.5, -.1, 'l'),
+     '德國': ('DEU', 52.5, 13.4, 't'), '法國': ('FRA', 48.85, 2.35, 'b'), '瑞士': ('CHE', 46.9, 7.4, 'r'), '俄羅斯': ('RUS', 55.75, 37.6, 't'),
+     '土耳其': ('TUR', 39.9, 32.9, 'b'), '伊朗': ('IRN', 35.7, 51.4, 'b'), '印度': ('IND', 19, 72.8, 'b'), '尼泊爾': ('NPL', 27.7, 85.3, 't'),
+     '中國': ('CHN', 39.9, 116.4, 'l'), '韓國': ('KOR', 37.5, 127, 't'), '日本': ('JPN', 35.7, 139.7, 'r'), '台灣': ('TWN', 25.03, 121.56, 'r'),
+     '香港': ('HKG', 22.3, 114.2, 'l'), '菲律賓': ('PHL', 14.6, 121, 'r'), '越南': ('VNM', 10.8, 106.7, 'l'), '新加坡': ('SGP', 1.3, 103.8, 'r'),
+     '印尼': ('IDN', -6.2, 106.8, 'b'), '澳洲': ('AUS', -33.9, 151.2, 'b'), '紐西蘭': ('NZL', -41.3, 174.8, 'r')}
 IND = {'gov': 'GGXWDG_NGDP', 'bal': 'GGXCNL_NGDP', 'pvt': 'PVD_LS'}
 
 
 def get(ind):
     if SRC:  # 本機已下載的 IMF 原始 JSON（GitHub Actions 連 IMF 會被擋，改為手動更新）
         return json.load(open(f'{SRC}/{ind}.json'))['values'].get(ind, {})
-    url = f'https://www.imf.org/external/datamapper/api/v1/{ind}/' + '/'.join(sorted(set(R.values())))
+    url = f'https://www.imf.org/external/datamapper/api/v1/{ind}'
     for i in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60, context=ssl.create_default_context()) as r:
@@ -45,9 +50,10 @@ def main():
         except Exception as e: V[k] = {}; st.append(f'{ind} 失敗：{e}')
     if not any(V.values()):
         print('\n'.join(st)); raise SystemExit('IMF 全部失敗：保留舊檔，不寫入空值')
+    geo = set(json.load(open('data/geo.json'))['c'])  # 只輸出地圖上有形狀的國家（排除 IMF 的區域加總）
     out = {}
-    for name, code in R.items():
-        row = {'code': code}
+    for code in sorted(geo):
+        row = {}
         for k in IND:
             ser = V[k].get(code) or {}
             ys = sorted(int(y) for y, v in ser.items() if v is not None and int(y) <= target)
@@ -56,17 +62,20 @@ def main():
                 if k == 'gov':
                     p5 = [int(x) for x in ser if ser[x] is not None and int(x) <= target - 5]
                     if p5: row['gov_5y'] = round(float(ser[str(max(p5))]), 1)
+        if row.get('gov') is None: continue
         parts = [(lin(row.get('gov'), 40, 160), .5), (lin(-row['bal'], 0, 8) if row.get('bal') is not None else None, .2), (lin(row.get('pvt'), 80, 250), .3)]
-        ok = [(s, w) for s, w in parts if s is not None]
-        row['score'] = round(sum(s * w for s, w in ok) / sum(w for _, w in ok)) if ok and row.get('gov') is not None else None
-        row['partial'] = row.get('pvt') is None
-        out[name] = row
+        ok = [(sc, w) for sc, w in parts if sc is not None]
+        row['score'] = round(sum(sc * w for sc, w in ok) / sum(w for _, w in ok))
+        if row.get('pvt') is None: row['partial'] = True
+        out[code] = row
+    labels = {n: {'code': c, 'lat': la, 'lon': lo, 'a': an} for n, (c, la, lo, an) in R.items()}
     json.dump({'generated_at': now.isoformat(timespec='minutes'), 'grade': 'A', 'source': 'IMF DataMapper（WEO 政府債務、財政收支；Global Debt Database 民間債務）',
                'url': 'https://www.imf.org/external/datamapper/', 'method': '政府債務 50%（40%→0、160%→100）＋財政赤字 20%（0→0、8%→100）＋民間債務 30%（80%→0、250%→100）',
-               'note': f'取 {target} 年以前最新一年；IMF 當年度數字可能為估計值', 'status': st, 'regions': out},
+               'note': f'取 {target} 年以前最新一年；IMF 當年度數字可能為估計值', 'status': st, 'countries': out, 'labels': labels},
               open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('\n'.join(st))
-    for n, r in out.items(): print(n, r)
+    print(len(out), '國有分數')
+    for n, l in labels.items(): print(n, out.get(l['code']))
 
 
 if __name__ == '__main__':

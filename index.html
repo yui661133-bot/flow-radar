@@ -1890,7 +1890,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.4';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.5';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2084,6 +2084,7 @@ function drawGlobe(dt,t){const {c,W,H}=gl;if(!c||W<20)return;c.clearRect(0,0,W,H
   const ds=Math.max(1.2,R/160),bins=[[],[],[],[]];
   for(const v of LV){const p=gproj(v,L,T,cx,cy,R);if(p[2]>0)bins[Math.min(3,p[2]*4|0)].push(p)}
   bins.forEach((b,i)=>{const a=.3+i*.2;for(const p of b){c.fillStyle=`hsla(${200+((p[0]-cx)/R+1)*70},85%,${72+i*5}%,${a})`;c.fillRect(p[0]-ds/2,p[1]-ds/2,ds,ds)}});
+  if(typeof gChoro==='function')gChoro(c,L,T,cx,cy,R);
   c.strokeStyle='rgba(255,255,255,.1)';c.lineWidth=1;c.beginPath();c.arc(cx,cy,R-.5,Math.PI*1.05,Math.PI*1.7);c.stroke();
   // center crosshair
   c.strokeStyle='rgba(246,242,255,.35)';c.lineWidth=.8;c.beginPath();c.moveTo(cx-7,cy);c.lineTo(cx-3,cy);c.moveTo(cx+3,cy);c.lineTo(cx+7,cy);c.moveTo(cx,cy-7);c.lineTo(cx,cy-3);c.moveTo(cx,cy+3);c.lineTo(cx,cy+7);c.stroke();
@@ -3331,8 +3332,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt]=res.map(x=>x[0]);LIVE.debt=dbt;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo]=res.map(x=>x[0]);LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -5425,21 +5426,33 @@ async function labEtf(){const el=$('labBody');el.innerHTML='<div class="insuf"><
    <p class="n">限制：只用歷史波動與相關性，危機時相關性常會突然升高；未計交易成本與稅；類別是研究分類。這是研究工具，不是投資建議。資料：${esc(P.source)}。</p>`}</div>`;
   el.querySelectorAll('[data-sel]').forEach(b=>b.onchange=()=>{const c=b.dataset.sel;LAB.sel=b.checked?[...new Set(LAB.sel.concat(c))]:LAB.sel.filter(x=>x!==c);labEtf()});
   el.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>{LAB.lb=+b.dataset.lb;labEtf()})}
-/* ===== 首頁地球：債務風險模式（data/debt.json，IMF；分數越高越紅） ===== */
+/* ===== 首頁地球：債務風險模式（data/debt.json，IMF；國家形狀 data/geo.json，Natural Earth；分數越高越紅） ===== */
 let GM='idx';try{GM=localStorage.getItem('gMode')==='debt'?'debt':'idx'}catch(e){}
 function debtCol(sc){const S=[[0,[95,208,165]],[50,[242,201,76]],[100,[255,77,94]]];sc=Math.max(0,Math.min(100,sc));const j=sc<=50?0:1,[a,ca]=S[j],[b,cb]=S[j+1],t=(sc-a)/(b-a);return 'rgb('+ca.map((v,k)=>Math.round(v+(cb[k]-v)*t)).join(',')+')'}
-let GMS='';function debtOK(){const R=LIVE.debt&&LIVE.debt.regions;return !!R&&Object.values(R).some(d=>d.score!=null)}function gModeUI(){const gm=document.querySelector('.g-mode');if(gm)gm.hidden=!debtOK();if(!debtOK())GM='idx';const bx=document.getElementById('globeBox');if(bx)bx.classList.toggle('gm-debt',GM==='debt');document.querySelectorAll('.g-mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===GM));const L=document.getElementById('gLeg');if(L)L.hidden=GM!=='debt';
-  const g=document.getElementById('gSrc'),D2=LIVE.debt;if(!g)return;if(GM==='debt'){g.textContent=D2?`債務風險分數（0～100）・IMF 政府債務、財政收支、民間債務｜${D2.note||''}`:'債務資料尚未產生（下次資料更新後出現）';g.title=D2?D2.method:''}else if(GI){GI=null;globeIdx()}}
-document.addEventListener('click',e=>{const b=e.target.closest('.g-mode button');if(!b)return;GM=b.dataset.gm;try{localStorage.setItem('gMode',GM)}catch(x){}gModeUI();if(gl.pin)regionCard(gl.pin)});
-{const _gi=globeIdx;globeIdx=function(){const G=_gi();const k=GM+(!!LIVE.debt)+(G&&G.at);if(G&&k!==GMS){GMS=k;gModeUI()}if(!G||GM!=='debt')return G;const R=LIVE.debt&&LIVE.debt.regions;if(!R)return G;
-  if(!G.dregs){G.dregs=G.regs.filter(r=>R[r.name]&&R[r.name].score!=null).map(r=>{const d=R[r.name];return Object.assign({},r,{v:0,col:debtCol(d.score),lab:'風險 '+d.score,debt:d})})}
-  return {at:G.at,regs:G.dregs}}}
-{const _rc=regionCard;regionCard=function(name){if(GM!=='debt')return _rc.apply(this,arguments);const G=globeIdx(),r=G&&G.regs.find(x=>x.name===name);if(!r||!r.debt)return _rc.apply(this,arguments);const d=r.debt,
-  row=(k,lab,u)=>d[k]==null?`<div class="gc-r"><span>${lab}</span><b>資料不足</b></div>`:`<div class="gc-r"><span>${lab}（${d[k+'_y']}）</span><b>${d[k]>0&&k==='bal'?'+':''}${d[k].toFixed(1)}${u}</b></div>`,
-  nt={'日本':'日本債務高但多由國內持有、以本幣計價，違約風險低於分數所示。','美國':'美元為儲備貨幣，舉債空間較大；但赤字與利息支出持續上升。','中國':'民間債務含大量地方融資平台與國企貸款，官方政府債務可能低估。','香港':'政府債務低；民間債務高主要來自企業與房貸。','新加坡':'政府債務多為發行給公積金的債券，背後有大量外匯與主權資產。','歐洲':'歐元區整體，各國差異很大（義、法高，德、荷低）。','台灣':'IMF 沒有台灣民間債務資料，分數只反映政府財政；台灣家庭與企業負債並不低，整體風險可能被低估。','瑞士':'民間債務高主要來自房貸與跨國企業，政府財政很健康。'}[name];
-  gCard.innerHTML=`<div class="gc-h"><b>${esc(name)}</b><span style="color:${r.col}">債務風險 ${d.score}／100</span></div><div class="gc-ll">IMF DataMapper・${d.code}</div>`+
-   row('gov','政府債務／GDP','%')+(d.gov_5y!=null?`<div class="gc-r"><span>五年前</span><b>${d.gov_5y.toFixed(1)}%</b></div>`:'')+row('bal','財政收支／GDP','%')+row('pvt','民間債務／GDP','%')+
-   `<div class="gc-note">${d.partial?'缺民間債務，分數只用政府債務與赤字計算。':''}${nt?esc(nt):''}分數為研究用的相對指標，不是信評。</div><button class="gc-x" type="button" aria-label="關閉">×</button>`;
+function debtOK(){return !!(LIVE.debt&&LIVE.debt.countries&&LIVE.debt.labels)}
+let GMS='',DREGS=null;
+function gModeUI(){const bx=document.getElementById('globeBox');const gm=document.querySelector('.g-mode');if(gm)gm.hidden=!debtOK();if(!debtOK())GM='idx';if(bx)bx.classList.toggle('gm-debt',GM==='debt');
+  document.querySelectorAll('.g-mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===GM));const L=document.getElementById('gLeg');if(L)L.hidden=GM!=='debt';
+  const g=document.getElementById('gSrc'),D2=LIVE.debt;if(!g)return;if(GM==='debt'){g.textContent=`債務風險分數（0～100）・IMF 政府債務、財政收支、民間債務｜${D2.note||''}｜國界 Natural Earth`;g.title=D2.method||''}else if(GI){GI=null;globeIdx()}}
+document.addEventListener('click',e=>{const b=e.target.closest('.g-mode button');if(!b)return;GM=b.dataset.gm;try{localStorage.setItem('gMode',GM)}catch(x){}gModeUI();if(gl.pin){const p=gl.pin;selectRegion(null);const G=globeIdx();if(G&&G.regs.some(r=>r.name===p))selectRegion(p)}});
+{const _gi=globeIdx;globeIdx=function(){const G=_gi();const k=GM+debtOK()+(G&&G.at);if(k!==GMS){GMS=k;gModeUI()}if(GM!=='debt'||!debtOK())return G;
+  if(!DREGS){const C=LIVE.debt.countries;DREGS={at:LIVE.debt.generated_at,regs:Object.entries(LIVE.debt.labels).map(([n,l])=>{const d=C[l.code];return {name:n,lat:l.lat,lon:l.lon,a:l.a,v:0,col:d?debtCol(d.score):'#9b95c2',lab:d?'風險 '+d.score:'資料不足',debt:d||null,code:l.code}})}}
+  return DREGS}}
+let GEOV=null;
+function gChoro(c,L,T,cx,cy,R){if(GM!=='debt'||!debtOK()||!LIVE.geo)return;const C=LIVE.debt.countries;
+  if(!GEOV)GEOV=Object.entries(LIVE.geo.c).map(([k,rs])=>({k,rs:rs.map(f=>{const o=[];for(let i=0;i<f.length;i+=2)o.push(toV(f[i+1],f[i]));return o})}));
+  c.lineJoin='round';
+  for(const g of GEOV){const d=C[g.k];c.fillStyle=d?debtCol(d.score):'rgba(255,255,255,.08)';c.globalAlpha=d?.62:1;
+    for(const ring of g.rs){let vis=false;const P=ring.map(v=>{const p=gproj(v,L,T,cx,cy,R);if(p[2]>0){vis=true;return p}const h=p[3]||1;return [cx+(p[0]-cx)/h,cy+(p[1]-cy)/h]});if(!vis)continue;
+      c.beginPath();c.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)c.lineTo(P[i][0],P[i][1]);c.closePath();c.fill();c.globalAlpha=.9;c.strokeStyle='rgba(15,11,39,.55)';c.lineWidth=.6;c.stroke();c.globalAlpha=d?.62:1}}
+  c.globalAlpha=1}
+{const _rc=regionCard;regionCard=function(name){if(GM!=='debt'||!debtOK())return _rc.apply(this,arguments);const G=globeIdx(),r=G&&G.regs.find(x=>x.name===name);if(!r)return _rc.apply(this,arguments);const d=r.debt;
+  const nt={'日本':'日本債務高但多由國內持有、以本幣計價，違約風險低於分數所示。','美國':'美元為儲備貨幣，舉債空間較大；但赤字與利息支出持續上升。','中國':'民間債務含大量地方融資平台與國企貸款，官方政府債務可能低估。','香港':'政府債務低；民間債務高主要來自企業與房貸。','新加坡':'政府債務多為發行給公積金的債券，背後有大量外匯與主權資產。','台灣':'IMF 沒有台灣民間債務資料，分數只反映政府財政；台灣家庭與企業負債並不低，整體風險可能被低估。','瑞士':'民間債務高主要來自房貸與跨國企業，政府財政很健康。','法國':'政府債務與赤字都偏高，評級機構近年多次調降。','俄羅斯':'政府債務低，但受制裁影響、資料透明度有限。','土耳其':'債務比率低，但高通膨與匯率貶值的風險不在這個分數裡。','伊朗':'受國際制裁，數字多為 IMF 估計，可靠度較低。','尼泊爾':'債務多為優惠條件的國際援助貸款。'}[name];
+  if(!d){gCard.innerHTML=`<div class="gc-h"><b>${esc(name)}</b><span>資料不足</span></div><div class="gc-note">IMF 沒有這個國家的政府債務資料。</div><button class="gc-x" type="button" aria-label="關閉">×</button>`}
+  else{const row=(k,lab)=>d[k]==null?`<div class="gc-r"><span>${lab}</span><b>資料不足</b></div>`:`<div class="gc-r"><span>${lab}（${d[k+'_y']}）</span><b>${d[k]>0&&k==='bal'?'+':''}${d[k].toFixed(1)}%</b></div>`;
+  gCard.innerHTML=`<div class="gc-h"><b>${esc(name)}</b><span style="color:${r.col}">債務風險 ${d.score}／100</span></div><div class="gc-ll">IMF DataMapper・${r.code}</div>`+
+   row('gov','政府債務／GDP')+(d.gov_5y!=null?`<div class="gc-r"><span>五年前</span><b>${d.gov_5y.toFixed(1)}%</b></div>`:'')+row('bal','財政收支／GDP')+row('pvt','民間債務／GDP')+
+   `<div class="gc-note">${d.partial?'缺民間債務，分數只用政府債務與赤字計算。':''}${nt?esc(nt):''}分數為研究用的相對指標，不是信評。</div><button class="gc-x" type="button" aria-label="關閉">×</button>`}
   gCard.hidden=false;gCard.querySelector('.gc-x').onclick=()=>selectRegion(null);return r}}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(gModeUI,0));
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
