@@ -70,13 +70,42 @@ def series(R, ci, period_col=0):
     out.sort(); return out[-KEEP:]
 
 
+def segs(tok, n):
+    """央行劃撥 CSV 的千分位逗號沒有加引號（41,963 會被拆成 41 與 963），列舉所有把 tok 切成 n 個數字的方法"""
+    out = []
+    def rec(i, acc):
+        if len(out) > 400: return
+        if len(acc) == n:
+            if i == len(tok): out.append(acc)
+            return
+        if i >= len(tok) or not re.fullmatch(r'-?\d+(\.\d+)?', tok[i]): return
+        cur = tok[i]; rec(i + 1, acc + [float(cur)])
+        j = i + 1
+        if '.' in cur or not re.fullmatch(r'-?\d{1,3}', cur): return
+        while j < len(tok) and re.fullmatch(r'\d{3}(\.\d+)?', tok[j]):
+            cur += tok[j]; j += 1; rec(j, acc + [float(cur)])
+            if '.' in cur: break
+    rec(0, []); return out
+
+
 def cbc_settle(S, log):
     R = rows('https://www.cbc.gov.tw/public/data/OpenData/經研處/證券劃撥上網資料.csv')
-    head = R[0]; log.append(f'劃撥 欄位 {head[:4]}…；{len(R)} 列；樣本 {R[-1][:4]}')
-    i = col(head, '劃撥', '月底餘額'); j = col(head, '融資', '餘額')
-    S['settle'] = {'name': '證券劃撥存款餘額', 'unit': '億元', 'freq': 'M', 'src': '中央銀行 證券劃撥存款', 'obs': series(R[1:], i)}
-    if j is not None:
-        S['margin_m'] = {'name': '股票市場融資餘額（月底）', 'unit': '億元', 'freq': 'M', 'src': '中央銀行 證券劃撥存款（附表）', 'obs': series(R[1:], j)}
+    head = [h for h in R[0] if h.strip()]; n = len(head) - 1
+    log.append(f'劃撥 欄位 {len(head)}；{len(R)} 列；樣本 {R[-1]}')
+    C = []
+    for r in R[1:]:
+        p = ym_any(r[0]) if r else None
+        tok = [t.strip() for t in r[1:] if t.strip()]
+        if p and tok: C.append((p, {(c[0], c[1]) for c in segs(tok, n)}))
+    obs, bad = [], 0
+    for i, (p, cs) in enumerate(C):
+        if i == 0: continue
+        ok = {(b, d) for b, d in cs if any(abs(b - b0 - d) < 1.5 for b0, _ in C[i - 1][1])}
+        if len(ok) == 1: b, d = ok.pop(); obs.append([p, b, d])
+        else: bad += 1  # 無法唯一判讀：寧缺勿錯
+    log.append(f'劃撥 判讀 {len(obs)} 期，無法唯一判讀 {bad} 期')
+    S['settle'] = {'name': '證券劃撥存款餘額', 'unit': '億元', 'freq': 'M', 'src': '中央銀行 證券劃撥存款', 'obs': [[p, v] for p, v, _ in obs][-KEEP:],
+                   'chg': [[p, d] for p, _, d in obs][-KEEP:]}
 
 
 def cbc_money(S, log):
@@ -109,15 +138,17 @@ def fsc_sum(url, fields, log, tag):
     agg = {}
     for r in R[1:]:
         if len(r) < len(head): continue
-        if iname is not None and re.search(r'合計|總計|小計', r[iname]): continue  # 避免重複加總
+        if any(re.search(r'合計|總計|小計|全體', c) for c in r[:4]): continue  # 避免重複加總
         y, m = num(r[iy]), num(r[im])
         if not y or not m: continue
         p = f'{int(y) + 1911 if y < 1911 else int(y)}-{int(m):02d}'
-        a = agg.setdefault(p, {})
+        a = agg.setdefault(p, {'_n': 0}); a['_n'] += 1
         for k, i in idx.items():
             v = num(r[i]) if i is not None else None
             if v is not None: a[k] = a.get(k, 0) + v
-    return sorted(agg.items())[-KEEP:]
+    A = sorted(agg.items())[-KEEP:]
+    log.append(f'{tag} 各月機構數（近 6 期）：' + '、'.join(f"{p}:{a['_n']}" for p, a in A[-6:]))
+    return A
 
 
 def fsc_card(S, log):
@@ -141,6 +172,7 @@ def jcic(S, log):
     iy, im, ip, iv, ir = col(head, '年'), col(head, '月'), col(head, '人數'), col(head, '金額'), col(head, '利率')
     agg = {}
     for r in R[1:]:
+        if len(r) < len(head): continue
         y, m, n, v, rt = num(r[iy]), num(r[im]), num(r[ip]), num(r[iv]), num(r[ir])
         if not y or not m or n is None: continue
         a = agg.setdefault(f'{int(y)}-{int(m):02d}', [0, 0, 0])
