@@ -1,0 +1,25 @@
+name: retailmoney
+# 散戶資金流向：央行、金管會、聯徵中心月／季資料（retail_money.py）；每天 09:17 台北檢查一次（官方每月中下旬更新）
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python retail_money.py
+      - name: commit
+        run: |
+          git config user.name "flow-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/retail_money.json
+          git diff --cached --quiet || git commit -m "retailmoney: $(date -u +%FT%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
