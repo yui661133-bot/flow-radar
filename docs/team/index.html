@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資金星盤・團隊工作排程</title>
+<style>
+:root{--bg:#0f0b27;--card:#1a1440;--line:rgba(200,178,253,.14);--ink:#ece8ff;--dim:#9b95c2;--gold:#f3d38c;--lav:#b9a3f5;--lav2:rgba(185,163,245,.35)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1d63 0,transparent 60%),var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:.02em}h2{font-size:17px;margin:28px 0 10px}
+.sub{color:var(--dim);font-size:13px}
+.hero{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--dim)}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:4px;background:var(--gold)}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:13px;color:var(--dim)}
+.flow em{font-style:normal;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.map{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.grp h3{font-size:13px;color:var(--gold);margin:0 0 6px;font-weight:600}
+.pg{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}.pg:first-of-type{border-top:0}
+.pg span{color:var(--dim);text-align:right}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.pc[aria-pressed=true]{border-color:var(--gold)}
+.pc h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px}.pc h3 small{color:var(--dim);font-weight:400;font-variant-numeric:tabular-nums}
+.pc .pages{font-size:12.5px;color:var(--dim);margin-top:2px}.pc .nx{font-size:13px;margin-top:8px}.pc .nx b{color:var(--gold);font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin-bottom:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sw-done{background:var(--gold)}.sw-sched{background:var(--lav2);border:1px solid var(--lav)}.sw-plan{border:1.5px dashed var(--lav)}
+.gwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative}
+#gantt{display:block}
+#tip{position:fixed;pointer-events:none;background:#241b55;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;max-width:260px;display:none;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#tip b{display:block;font-size:13px;margin-bottom:2px}
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fil button{font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
+.fil button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500;font-size:12.5px;border-top:0}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--dim)}
+.st{white-space:nowrap;font-size:12.5px}.st.done{color:var(--gold)}.st.sched{color:var(--lav)}.st.plan{color:#e7e2ff}
+.note{font-size:12.5px;color:var(--dim);margin-top:10px}
+@media(max-width:760px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}td.p{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>資金星盤・團隊工作排程</h1>
+  <div class="sub" id="asof"></div>
+  <div class="hero" id="kpis"></div>
+  <div class="flow"><em>① 負責人交分頁規劃書</em>→<em>② UI/UX 出規格</em>→<em>③ 全端工程師（主聊天室）實作</em>→<em>④ QA 驗收</em>→<em>⑤ 產品負責人拍板上線</em></div>
+
+  <h2>分頁負責人</h2>
+  <div class="map" id="map"></div>
+
+  <h2>夥伴進度</h2>
+  <div class="sub" style="margin:-4px 0 8px">進度＝已完成項目 ÷ 該夥伴列出的全部項目。點卡片可篩選下方時程與清單。</div>
+  <div class="cards" id="cards"></div>
+
+  <h2>時程表（2026/12～2027/2）</h2>
+  <div class="legend"><span><i class="sw-done"></i>已完成</span><span><i class="sw-sched"></i>排程自動執行</span><span><i class="sw-plan"></i>待規劃（負責人交規劃書）</span><span><i style="width:2px;height:12px;background:var(--gold)"></i>今天</span></div>
+  <div class="gwrap"><svg id="gantt" role="img" aria-label="各夥伴工作時程"></svg></div>
+
+  <h2>工作清單</h2>
+  <div class="fil" id="fil"></div>
+  <table><thead><tr><th>日期</th><th>工作</th><th class="p">負責</th><th>狀態</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="note">已完成項目依 docs/CHANGELOG.md 的版本紀錄；排定日期依 docs/BACKLOG.md 的順序與排程（每日數據 15:43、每週功能週三 14:23、分頁規劃書每日 10:37）推算，前一項延誤時後面順延。</p>
+</div>
+<div id="tip"></div>
+<script>
+const TODAY='2026-12-11';
+const R=[
+ {id:'lead',n:'研究主管／團隊總控',p:'全站分工、優先序、交接追蹤'},
+ {id:'ux',n:'UI/UX 設計師',p:'資金流向（首頁）、Design System'},
+ {id:'macro',n:'總經研究員',p:'週期位階、總經、各國央行'},
+ {id:'ind',n:'產業研究員',p:'產業決策、精選股、族群輪動'},
+ {id:'quant',n:'量化研究員',p:'大戶、系統風險、回測、研究助理'},
+ {id:'edit',n:'研究助理／內容編輯',p:'即時新聞、川普專區、報告'},
+ {id:'data',n:'資料工程師',p:'籌碼歷史、機構觀點、資料排程'},
+ {id:'ai',n:'AI 應用與自動化工程師',p:'散戶、排程與通知'},
+ {id:'fe',n:'全端工程師（主聊天室）',p:'依規劃書開發所有分頁功能'},
+ {id:'qa',n:'獨立稽核與 QA',p:'全站驗收、資安站長'}];
+const G=[['市場總覽',[['資金流向','ux'],['即時新聞','edit'],['週期位階','macro']]],['籌碼與資金',[['籌碼歷史','data'],['機構觀點','data'],['大戶','quant'],['散戶','ai']]],['全球總經',[['總經','macro'],['各國央行','macro']]],['風險與事件',[['系統風險','quant'],['川普專區','edit']]],['研究工作台',[['研究助理','quant'],['產業決策','ind'],['精選股','ind'],['回測','quant'],['報告','edit']]]];
+// [負責, 工作, 開始, 結束, 狀態 done|sched|plan]
+const T=[
+ ['lead','羅盤→星盤整合計畫','2026-12-10','2026-12-10','done'],
+ ['lead','團隊分工表與分頁負責人','2026-12-11','2026-12-11','done'],
+ ['lead','每週一進度檢查（更新本頁）','2026-12-14','2027-02-01','plan'],
+ ['ux','首頁地球與今日焦點版面調整','2026-12-10','2026-12-10','done'],
+ ['ux','首頁規劃書＋全站可用性檢查','2026-12-12','2026-12-12','plan'],
+ ['ux','Design System 第一版','2026-12-30','2026-12-30','sched'],
+ ['macro','通膨、生產力、美債殖利率','2026-12-06','2026-12-06','done'],
+ ['macro','台灣景氣循環面板、巴菲特指標','2026-12-10','2026-12-10','done'],
+ ['macro','全球央行升息次數','2026-12-11','2026-12-11','done'],
+ ['macro','地球債務風險（IMF）','2026-12-11','2026-12-11','done'],
+ ['macro','分頁規劃書：週期位階／總經／各國央行','2026-12-13','2026-12-13','plan'],
+ ['macro','國發會景氣燈號 9 項構成分數','2026-12-19','2026-12-19','sched'],
+ ['macro','外銷訂單與出口年增率對照','2026-12-22','2026-12-22','sched'],
+ ['ind','產業決策平台（AI 導入證據卡）','2026-12-06','2026-12-06','done'],
+ ['ind','台灣 AI 供應鏈月營收','2026-12-07','2026-12-07','done'],
+ ['ind','供應商融資監測（博通）','2026-12-11','2026-12-11','done'],
+ ['ind','分頁規劃書：產業決策／精選股','2026-12-14','2026-12-14','plan'],
+ ['ind','族群資金排行移除亂數與寫死數字','2026-12-16','2026-12-16','sched'],
+ ['ind','全市場月營收年增率分布','2026-12-18','2026-12-18','sched'],
+ ['quant','量化精選股評分引擎','2026-12-06','2026-12-06','done'],
+ ['quant','短中長期市場風險分數','2026-12-10','2026-12-10','done'],
+ ['quant','研究助理：企業體檢、隱含成長、HRP','2026-12-11','2026-12-11','done'],
+ ['quant','52 週新高、新低家數','2026-12-14','2026-12-14','sched'],
+ ['quant','分頁規劃書：大戶／系統風險／回測／研究助理','2026-12-15','2026-12-15','plan'],
+ ['quant','選擇權 P/C 比歷史走勢','2026-12-20','2026-12-20','sched'],
+ ['quant','五條件進場框架回測','2027-01-20','2027-01-20','sched'],
+ ['edit','首頁今日焦點新聞','2026-12-10','2026-12-10','done'],
+ ['edit','新聞財報分類與財報警訊','2026-12-10','2026-12-10','done'],
+ ['edit','星盤週報（每週六）','2026-12-12','2027-01-30','sched'],
+ ['edit','分頁規劃書：即時新聞／川普專區／報告','2026-12-16','2026-12-16','plan'],
+ ['edit','首頁「今日三件事」摘要卡','2027-01-06','2027-01-06','sched'],
+ ['data','排程權限修復，補齊 12/07～12/10','2026-12-10','2026-12-10','done'],
+ ['data','期貨資料備援（gapfill）','2026-12-10','2026-12-10','done'],
+ ['data','外資持股比月走勢圖','2026-12-11','2026-12-11','sched'],
+ ['data','漲停、跌停家數每日序列','2026-12-13','2026-12-13','sched'],
+ ['data','當沖比率歷史走勢','2026-12-15','2026-12-15','sched'],
+ ['data','融券、借券賣出餘額趨勢','2026-12-16','2026-12-16','sched'],
+ ['data','分頁規劃書：籌碼歷史／機構觀點','2026-12-17','2026-12-17','plan'],
+ ['data','新台幣匯率與外資買賣超對照','2026-12-21','2026-12-21','sched'],
+ ['data','籌碼歷史與週期位階圖表升級','2027-01-13','2027-01-13','sched'],
+ ['ai','PTT 社群情緒（排除網軍、詐騙）','2026-12-10','2026-12-10','done'],
+ ['ai','每日、每週、資安排程上線','2026-12-10','2026-12-10','done'],
+ ['ai','散戶成交比重月走勢圖','2026-12-12','2026-12-12','sched'],
+ ['ai','注意股、處置股數量','2026-12-17','2026-12-17','sched'],
+ ['ai','分頁規劃書：散戶','2026-12-18','2026-12-18','plan'],
+ ['ai','Dcard 股票版情緒可行性評估','2027-02-03','2027-02-03','sched'],
+ ['fe','重複圖表移除、20 日數字對齊官方','2026-12-11','2026-12-11','done'],
+ ['fe','分頁導覽重整（兩層）','2026-12-11','2026-12-11','done'],
+ ['fe','依規劃書實作各分頁','2026-12-21','2027-01-31','plan'],
+ ['fe','台股／美股切換小修','2026-12-23','2026-12-23','sched'],
+ ['fe','全站搜尋','2027-01-27','2027-01-27','sched'],
+ ['qa','整站自動測試（smoke）','2026-12-10','2026-12-10','done'],
+ ['qa','資安站長每日檢查','2026-12-11','2027-02-06','sched'],
+ ['qa','規劃書驗收清單','2026-12-19','2026-12-19','plan']];
+const ST={done:'✓ 已完成',sched:'◷ 排程自動',plan:'○ 待規劃'};
+const rn=id=>R.find(r=>r.id===id).n,md=s=>+s.slice(5,7)+'/'+ +s.slice(8);
+let sel=null;
+const $=id=>document.getElementById(id);
+$('asof').textContent='更新：2026/12/11（台灣時間）・10 位夥伴・'+T.length+' 項工作';
+const done=T.filter(t=>t[4]==='done').length,soon=T.filter(t=>t[4]!=='done'&&t[2]>=TODAY&&t[2]<='2026-12-18');
+$('kpis').innerHTML=[['整體進度',Math.round(done/T.length*100)+'%',`${done} ／ ${T.length} 項完成`,done/T.length],['本週排定',soon.length+' 項','12/11～12/18 開始'],['待交規劃書',T.filter(t=>t[4]==='plan'&&/規劃書/.test(t[1])).length+' 份','12/12～12/18，每天一份'],['下一個里程碑','12/21','依規劃書開始實作']]
+ .map(([k,v,s,p])=>`<div class="kpi"><span>${k}</span><b>${v}</b><span>${s}</span>${p!=null?`<div class="bar"><i style="width:${p*100}%"></i></div>`:''}</div>`).join('');
+$('map').innerHTML=G.map(([g,ps])=>`<div class="grp"><h3>${g}</h3>${ps.map(([p,o])=>`<div class="pg">${p}<span>${rn(o)}</span></div>`).join('')}</div>`).join('');
+function cards(){$('cards').innerHTML=R.map(r=>{const ts=T.filter(t=>t[0]===r.id),d=ts.filter(t=>t[4]==='done').length,nx=ts.filter(t=>t[4]!=='done').sort((a,b)=>a[2]<b[2]?-1:1)[0];
+ return `<div class="pc" data-r="${r.id}" role="button" tabindex="0" aria-pressed="${sel===r.id}"><h3>${r.n}<small>${d}／${ts.length}・${Math.round(d/ts.length*100)}%</small></h3><div class="pages">${r.p}</div><div class="bar"><i style="width:${d/ts.length*100}%"></i></div>${nx?`<div class="nx">下一項 <b>${md(nx[2])}</b> ${nx[1]}</div>`:''}</div>`}).join('')}
+function fil(){$('fil').innerHTML=`<button data-r="" aria-pressed="${!sel}">全部</button>`+R.map(r=>`<button data-r="${r.id}" aria-pressed="${sel===r.id}">${r.n.replace(/（.*）/,'')}</button>`).join('')}
+function rows(){const ts=T.filter(t=>!sel||t[0]===sel).slice().sort((a,b)=>a[2]<b[2]?-1:a[2]>b[2]?1:0);
+ $('rows').innerHTML=ts.map(t=>`<tr><td class="d">${md(t[2])}${t[3]!==t[2]?'～'+md(t[3]):''}</td><td>${t[1]}</td><td class="p">${rn(t[0])}</td><td class="st ${t[4]}">${ST[t[4]]}</td></tr>`).join('')}
+function gantt(){const s0=new Date('2026-12-04'),s1=new Date('2027-02-08'),days=(s1-s0)/864e5,LW=150,W=Math.max(760,$('gantt').parentElement.clientWidth),pw=W-LW-12,rh=34,top=28,
+ rs=sel?R.filter(r=>r.id===sel):R,H=top+rs.length*rh+8,x=d=>LW+(new Date(d)-s0)/864e5/days*pw;
+ let h='';
+ for(let d=new Date(s0);d<=s1;d.setDate(d.getDate()+7)){const xx=x(d.toISOString().slice(0,10));h+=`<line x1="${xx}" x2="${xx}" y1="${top-6}" y2="${H}" stroke="rgba(200,178,253,.08)"/><text x="${xx+3}" y="16" fill="#9b95c2" font-size="11">${d.getMonth()+1}/${d.getDate()}</text>`}
+ rs.forEach((r,i)=>{const y=top+i*rh;h+=`<text x="8" y="${y+rh/2+4}" fill="#ece8ff" font-size="12">${r.n.replace(/（.*）/,'')}</text><line x1="0" x2="${W}" y1="${y+rh}" y2="${y+rh}" stroke="rgba(200,178,253,.07)"/>`;
+  T.forEach((t,k)=>{if(t[0]!==r.id)return;const a=x(t[2]),b=Math.max(x(t[3])+ (t[3]===t[2]?0:0),a),w=Math.max(10,b-a+ (t[3]===t[2]?0:6)),yy=y+9,hh=rh-18;
+   const f=t[4]==='done'?'fill="#f3d38c"':t[4]==='sched'?'fill="rgba(185,163,245,.35)" stroke="#b9a3f5" stroke-width="1"':'fill="none" stroke="#b9a3f5" stroke-width="1.5" stroke-dasharray="3 2"';
+   h+=`<rect data-k="${k}" x="${a-(t[3]===t[2]?5:0)}" y="${yy}" width="${w}" height="${hh}" rx="4" ${f}/>`})});
+ const tx=x(TODAY);h+=`<line x1="${tx}" x2="${tx}" y1="${top-6}" y2="${H}" stroke="#f3d38c" stroke-width="2"/><text x="${tx+4}" y="${top-8}" fill="#f3d38c" font-size="11">今天</text>`;
+ const g=$('gantt');g.setAttribute('width',W);g.setAttribute('height',H);g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=h}
+function all(){cards();fil();rows();gantt()}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-r]');if(!c)return;const v=c.dataset.r||null;sel=(sel===v||!v)?null:v;all()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pc'))e.target.click()});
+const tip=$('tip');
+$('gantt').addEventListener('pointermove',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k==null){tip.style.display='none';return}const t=T[k];
+ tip.innerHTML=`<b>${t[1]}</b>${rn(t[0])}<br>${md(t[2])}${t[3]!==t[2]?'～'+md(t[3]):''}・${ST[t[4]]}`;tip.style.display='block';
+ tip.style.left=Math.min(e.clientX+12,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px'});
+$('gantt').addEventListener('pointerleave',()=>tip.style.display='none');
+addEventListener('resize',gantt);all();
+</script>
+</body>
+</html>
