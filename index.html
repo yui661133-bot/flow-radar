@@ -1766,10 +1766,6 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <h1 class="vh">台指期籌碼歷史</h1><p class="sub">外資、大額交易人、小台微台的非法人部位與選擇權，每天收盤後自動累積；可依年月查回過去。</p>
   <div class="panel sheet is-auto"><div class="ph"><h2>今日籌碼快照</h2><span class="auto-b">● 每日自動更新</span><span class="sig-asof" id="chipsAsof"></span></div>
    <p class="n">TAIFEX 期交所官方下載檔（三大法人、期貨每日行情、P/C 比、大額交易人）｜缺值不補 0｜僅供參考，非投資建議</p><div class="chg" id="chipsSum"></div></div>
-  <div class="panel sheet" style="margin-top:16px" id="oiPanel"><div class="ph"><h2>期貨留倉：法人與大額交易人</h2><div class="seg2" id="oiRng" role="group" aria-label="期間" style="margin-left:auto"><button type="button" data-r="20">1 月</button><button type="button" data-r="60" aria-pressed="true">3 月</button><button type="button" data-r="120">6 月</button><button type="button" data-r="250">1 年</button></div></div>
-   <p class="n">上方為加權指數；下方為臺股期貨全部月份淨未平倉（多單−空單，口），0 以上淨多單、以下淨空單｜按鈕顯示最新值與期間變化，點一下切換線條｜TAIFEX</p>
-   <div class="rkchips" id="oiSel"></div><div class="chtw"><svg id="oiCh" class="oich" role="img" aria-label="法人與大額交易人淨未平倉走勢"></svg><div class="tip chtip" id="oiTip" hidden></div></div>
-   <div class="tscroll" style="margin-top:12px"><table class="cht oit" id="oiT"></table></div>
    <p class="n" style="margin-top:8px">前五／前十大＝臺股期貨全部月份合計的前五、前十大交易人；特法＝其中的「特定法人」。小字為與前一交易日相比的變化。粉紅＝淨多、藍色＝淨空。</p></div>
   <div class="panel sheet" style="margin-top:16px" id="fcPanel"><div class="ph"><h2>外資淨部位隱含成本模型</h2><div class="seg2" id="fcRng" role="group" aria-label="期間" style="margin-left:auto"><button type="button" data-r="60" aria-pressed="true">3 月</button><button type="button" data-r="120">6 月</button><button type="button" data-r="250">1 年</button></div></div>
    <p class="n" id="fcN">以外資臺股期貨淨部位的每日變化推算的「模型成本」，不是外資真實持倉成本｜TAIFEX 自行計算（C 類估算）</p>
@@ -1864,7 +1860,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.0';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.1';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3678,14 +3674,17 @@ const _uh=updateHeadline;updateHeadline=function(){_uh();const U_=usLive();if(U_
   if(vGate().blocked){$('headline').textContent='官方核對未通過，暫停市場判讀';$('subline').textContent=`${L.date} 的資料與證交所／期交所重新抓取的數值不一致（${vGate().items.join('、')}），核對通過前不提供結論。數值請以官方網站為準。`;$('chips').innerHTML=''}
   const eb=document.querySelector('#globe-sec .eyebrow .dst');if(eb){eb.className='dst a';eb.innerHTML='<b>A</b>官方數據';eb.title='標題與 20 日累計：證交所 BFI82U 官方金額；產業排序為估算（C），另外標示'}}
 const _rr=renderRegions;renderRegions=function(){_rr();if(twLive())updateHeadline()};
-function f20Live(){const FI=LIVE.flows&&LIVE.flows.foreign;if(!FI||!FI.industries)return;const n=Math.min(20,FI.dates.length),a=[];
+function f20Live(){const BR=LIVE.flows&&LIVE.flows.bfi82u&&LIVE.flows.bfi82u.rows;
+  if(BR&&BR.length>=5){/* 優先用證交所 BFI82U 官方金額（與下方三大法人官方金額表同口徑） */const R=[...BR].filter(r=>r.f!=null).sort((x,y)=>x.d<y.d?-1:1).slice(-20),a=R.map(r=>+(+r.f).toFixed(1));
+    MK.tw.foreign20=a;if(MKT==='tw'){D.foreign20=a;try{drawBars()}catch(e){}const p=$('bars').closest('.panel'),n2=p&&p.querySelector('p.n');if(n2)n2.textContent=`證交所 BFI82U 三大法人買賣金額（官方，上市）｜${mdd(R[0].d)}–${mdd(R[R.length-1].d)}｜滑過看每日明細`}return}
+  const FI=LIVE.flows&&LIVE.flows.foreign;if(!FI||!FI.industries)return;const n=Math.min(20,FI.dates.length),a=[];
   for(let k=n-1;k>=0;k--)a.push(+FI.industries.reduce((s,x)=>s+((x.daily||[])[k]||0),0).toFixed(1));
   MK.tw.foreign20=a;if(MKT==='tw'){D.foreign20=a;try{drawBars()}catch(e){}const p=$('bars').closest('.panel'),n2=p&&p.querySelector('p.n');if(n2)n2.textContent=`TWSE T86 每日買賣超（股數×收盤價估算，C 類）｜${mdd(FI.dates[n-1])}–${mdd(FI.dates[0])}｜滑過看每日明細`}}
 /* ---------- 籌碼歷史（TAIFEX 官方下載檔，每日自動累積） ---------- */
 const CH={idx:null,cache:{},y:null,m:null,mode:'recent',sel:['tx','b10','mtx'],rng:120};
-const CH_IND=[['tx','外資台指期淨未平倉','口',d=>d.tx_f&&d.tx_f[2]],['call','外資 CALL 淨','口',d=>d.opt_f&&d.opt_f.c&&d.opt_f.c[2]],['put','外資 PUT 淨','口',d=>d.opt_f&&d.opt_f.p&&d.opt_f.p[2]],['pc','P/C 未平倉比','%',d=>d.pc&&d.pc[1]],
- ['b5','前五大淨部位','口',d=>d.big&&dif(d.big[0],d.big[1])],['b10','前十大淨部位','口',d=>d.big&&dif(d.big[2],d.big[3])],['b10s','前十特法淨部位','口',d=>d.bigs&&dif(d.bigs[2],d.bigs[3])],['mtx','小台非法人淨部位代理','%',d=>d.mtx&&d.mtx.ratio],['tmf','微台非法人淨部位代理','%',d=>d.tmf&&d.tmf.ratio]];
-const CH_COL={tx:'#ff9ec7',call:'#f3d38c',put:'#8cb9ff',pc:'#c8b2fd',b5:'#ffc59e',b10:'#ffb38a',b10s:'#7fd6e8',mtx:'#9fe7c4',tmf:'#7fd6e8'};
+const CH_IND=[['tx','外資台指期淨未平倉','口',d=>d.tx_f&&d.tx_f[2]],['txt','投信台指期淨未平倉','口',d=>d.tx_t&&d.tx_t[2]],['txd','自營商台指期淨未平倉','口',d=>d.tx_d&&d.tx_d[2]],['call','外資 CALL 淨','口',d=>d.opt_f&&d.opt_f.c&&d.opt_f.c[2]],['put','外資 PUT 淨','口',d=>d.opt_f&&d.opt_f.p&&d.opt_f.p[2]],['pc','P/C 未平倉比','%',d=>d.pc&&d.pc[1]],
+ ['b5','前五大淨部位','口',d=>d.big&&dif(d.big[0],d.big[1])],['b10','前十大淨部位','口',d=>d.big&&dif(d.big[2],d.big[3])],['b5s','前五特法淨部位','口',d=>d.bigs&&dif(d.bigs[0],d.bigs[1])],['b10s','前十特法淨部位','口',d=>d.bigs&&dif(d.bigs[2],d.bigs[3])],['mtx','小台非法人淨部位代理','%',d=>d.mtx&&d.mtx.ratio],['tmf','微台非法人淨部位代理','%',d=>d.tmf&&d.tmf.ratio]];
+const CH_COL={tx:'#ff9ec7',txt:'#f3d38c',txd:'#c8b2fd',call:'#ffe08a',put:'#8cb9ff',pc:'#d9c8ff',b5:'#ffc59e',b10:'#ffb38a',b5s:'#9fe7c4',b10s:'#7fd6e8',mtx:'#b6f0d2',tmf:'#a8e4f2'};
 async function loadChips(){try{const r=await fetch('data/chips/index.json',{cache:'no-cache'});CH.idx=r.ok?await r.json():null}catch(e){CH.idx=null}renderChips();try{renderRT()}catch(e){}}
 async function chMonth(k){if(CH.cache[k])return CH.cache[k];try{const r=await fetch(`data/chips/${k}.json`,{cache:'no-cache'});CH.cache[k]=r.ok?await r.json():{}}catch(e){CH.cache[k]={}}return CH.cache[k]}
 async function chMap(keys){const M={};(await Promise.all(keys.map(chMonth))).forEach(D=>Object.keys(D).forEach(k=>{if(k[0]!=='_')M[k]=D[k]}));if(CH.idx)Object.assign(M,CH.idx.latest);return M}
