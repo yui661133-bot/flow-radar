@@ -41,7 +41,7 @@ BULL = re.compile(r'(多單|做多|噴|起飛|漲停|上車|加碼|抄底|all\s*
 BEAR = re.compile(r'(空單|做空|崩|跌停|停損|套牢|被套|斷頭|追繳|畢業|腰斬|韭菜|逃命|出場|看空|大跌|綠油油|慘|哭啊|認賠|賠爛|恐慌|爆量長黑|翻空|股災)', re.I)
 HOT = re.compile(r'(all\s*in|歐印|發大財|借錢|房子.*(股|單)|信貸|質押|融資.*(滿|加碼)|不可能跌|穩了|躺著賺)', re.I)
 PANIC = re.compile(r'(畢業|斷頭|追繳|賠光|不玩了|砍光|全部出清|認賠殺出|心態崩|股災)', re.I)
-YEARS = {str(y) for y in range(2015, 2031)} | {f'{m:02d}{d:02d}' for m in range(1, 13) for d in range(1, 32)} | {str(k * 100) for k in range(10, 100)}
+YEARS = {str(y) for y in range(1990, 2031)} | {f'{m:02d}{d:02d}' for m in range(1, 13) for d in range(1, 32)} | {str(k * 100) for k in range(10, 100)}
 TICK = re.compile(r'(?<![\d.])(\d{4,6})(?![\d.%億萬元張口點])')
 
 
@@ -126,7 +126,7 @@ def main():
         if HOT.search(t): D['hot'] += 1
         if PANIC.search(t): D['panic'] += 1
         for c in TICK.findall(t):
-            if c not in YEARS: D['tick'][c] += 1
+            if c not in YEARS and (len(c) == 4 or c.startswith('00')): D['tick'][c] += 1
     # 最近 DEEP_DAYS 天抓推文
     deep_from = (NOW - dt.timedelta(days=DEEP_DAYS)).timestamp(); n_art = 0; deep_days = set()
     deep = [p for p in kept if p['ts'] >= deep_from][:MAX_ARTICLES]
@@ -155,7 +155,7 @@ def main():
         if HOT.search(txt): D['hot'] += 1
         if PANIC.search(txt): D['panic'] += 1
         for c in TICK.findall(txt):
-            if c not in YEARS: D['tick'][c] += 1
+            if c not in YEARS and (len(c) == 4 or c.startswith('00')): D['tick'][c] += 1
     log += DIAG
     log.append(f'推文：{n_art} 篇文章、{len(lines)} 則（每帳號每篇 1 則），洗版句型 {len(spam)} 種')
     hist = {r['date']: r for r in old.get('days') or []}
