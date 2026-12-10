@@ -1491,6 +1491,8 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 .hn-l{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(200,178,253,.18)}
 .hn-l li{padding:9px 2px;border-bottom:1px solid rgba(200,178,253,.12)}.hn-l a{color:#f1eefb;font-size:15px;line-height:1.45;text-decoration:none;display:block}.hn-l a:hover{color:#fff;text-decoration:underline}
 .hn-l span{font-size:12px;color:#b9b4d4}.hn-all{margin-top:12px;display:inline-block}
+.btn.hn-all{border:0;background:none;box-shadow:none;padding:4px 0;color:#f3d38c;font-weight:600;text-decoration:none}.btn.hn-all:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr)}#globeBox{min-height:420px;max-height:500px}}
 .ix-c .ix-calc{font-size:10px;color:#f3d38c;margin-left:4px}
 .bf-lag{font-size:13px;color:#ffd6a8;background:rgba(255,176,102,.1);border-left:3px solid #ffb066;border-radius:6px;padding:7px 10px;margin:6px 0 10px}
 .mc-bf.bf4{grid-template-columns:repeat(4,minmax(0,1fr))}.fcc.bf-est{border:1px dashed rgba(255,143,177,.55)}.fcc.bf-est b{color:#ffb3cb}
@@ -1780,7 +1782,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 </script>
 <script>
 {
-const SITE_VERSION='v38.8';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v38.9';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -1948,7 +1950,7 @@ const fmtLL=(la,lo)=>`${la>=0?'N':'S'} ${Math.abs(la).toFixed(2)}°　${lo>=0?'E
 function slerp(a,b,t){const d=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]))||1e-6,s=Math.sin(d),k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s;return [a[0]*k1+b[0]*k2,a[1]*k1+b[1]*k2,a[2]*k1+b[2]*k2,d]}
 function gproj(v,L,T,cx,cy,R){const cl=Math.cos(L),sl=Math.sin(L),ct=Math.cos(T),st=Math.sin(T);
   const x1=v[0]*cl+v[1]*sl,y1=-v[0]*sl+v[1]*cl,z1=v[2];const d=x1*ct+z1*st,up=-x1*st+z1*ct;return [cx+R*y1,cy-R*up,d,Math.hypot(y1,up)]}
-function gGeom(){const {W,H}=gl;return {cx:W/2,cy:H/2,R:Math.min(W,H)*.34*gl.zoom,L:gl.lon*Math.PI/180,T:gl.tilt*Math.PI/180}}
+function gGeom(){const {W,H}=gl;return {cx:W/2,cy:H/2,R:Math.min(W,H)*.33*gl.zoom,L:gl.lon*Math.PI/180,T:gl.tilt*Math.PI/180}}
 function gInv(x,y){const {cx,cy,R,L,T}=gGeom(),rt=(x-cx)/R,up=(cy-y)/R,r2=rt*rt+up*up;if(r2>1)return null;
   const d=Math.sqrt(1-r2),ct=Math.cos(T),st=Math.sin(T),cl=Math.cos(L),sl=Math.sin(L),x1=d*ct-up*st,z1=d*st+up*ct,y1=rt;
   const X=x1*cl-y1*sl,Y=x1*sl+y1*cl;return [Math.asin(Math.max(-1,Math.min(1,z1)))*180/Math.PI,Math.atan2(Y,X)*180/Math.PI]}
@@ -4918,7 +4920,7 @@ function renderRev(){const box=$('rvBox');if(!box)return;const R=IND.rv;
 /* ===== v38.8 首頁今日焦點＝最新新聞（取代與主要指數重複的資金摘要） ===== */
 function renderHeroNews(){const el=$('heroNews');if(!el)return;const N=LIVE.news;
   if(!N||!N.items){el.innerHTML='<div class="eyebrow">今日焦點</div><p class="sub">新聞載入中…</p>';return}
-  const seen=new Set(),L=N.items.filter(x=>{if(/Federal Register/i.test(x.src||'')&&!x.hi)return false;const k=(x.tz||x.t||'').slice(0,18);if(seen.has(k))return false;seen.add(k);return true}).slice(0,7);
+  const seen=new Set(),L=N.items.filter(x=>{if(/Federal Register/i.test(x.src||'')&&!x.hi)return false;if(/^營收速報/.test(x.t||''))return false;const k=(x.tz||x.t||'').slice(0,18);if(seen.has(k))return false;seen.add(k);return true}).slice(0,7);
   if(!L.length){el.innerHTML='<div class="eyebrow">今日焦點</div><p class="sub">目前沒有新聞。</p>';return}
   const zh=x=>LANG!=='en'&&x.tz&&x.tz!==x.t?x.tz:x.t,orig=x=>LANG!=='en'&&x.tz&&x.tz!==x.t?x.t:'';
   const tag=x=>x.k&&x.k!=='一般'?`<b class="hn-k ${x.k==='系統'?'sys':'str'}">${esc(x.k)}性</b>`:'';
