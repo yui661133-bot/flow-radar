@@ -30,6 +30,8 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - run: python chips.py
         env: { CHIPS_BACKFILL: "4" }
+      - run: python gapfill.py
+        continue-on-error: true
       - run: python ndc.py
         continue-on-error: true
       - run: python valuation.py
