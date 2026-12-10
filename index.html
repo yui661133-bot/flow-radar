@@ -1491,6 +1491,8 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 .hn-l{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(200,178,253,.18)}
 .hn-l li{padding:9px 2px;border-bottom:1px solid rgba(200,178,253,.12)}.hn-l a{color:#f1eefb;font-size:15px;line-height:1.45;text-decoration:none;display:block}.hn-l a:hover{color:#fff;text-decoration:underline}
 .hn-l span{font-size:12px;color:#b9b4d4}.hn-all{margin-top:12px;display:inline-block}
+.lgo.stk{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(135deg,rgba(243,211,140,.14),rgba(200,178,253,.1))!important;border:1px solid rgba(243,211,140,.25)}
+.lgo.stk b{font:700 19px "Inter Tight",sans-serif;color:#f3d38c;letter-spacing:.5px;font-variant-numeric:tabular-nums}.lgo.stk small{font-size:11px;color:#d6d2ec;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hn-all{padding:4px 0;color:#f3d38c;font-size:14.5px;font-weight:600;text-decoration:none}.hn-all:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:901px){.hero.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}#globeBox{min-height:560px}}
 .ix-c .ix-calc{font-size:10px;color:#f3d38c;margin-left:4px}
@@ -3331,7 +3333,7 @@ function renderTl(){const all=[...TR.tl.filter(x=>x[1]!=='美國期中選舉'),.
 let NWF='全部',NWQ='',NWN=25,NWC='全部';
 const NW_TAGS=['全部','系統','結構','台股','產業','總經','政策','公司公告','正式政策'];
 function relT(iso){const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'}
-async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}trApply();renderNews();try{renderHeroNews()}catch(e){console.log(e)}try{renderSig()}catch(e){}}
+async function loadNews(){try{const r=await fetch('data/news.json',{cache:'no-cache'});LIVE.news=r.ok?await r.json():null}catch(e){LIVE.news=null}(LIVE.news&&LIVE.news.items||[]).forEach(x=>{if(x.img&&/\/og-image\.png($|\?)|\/assets\/images\/og/i.test(x.img))delete x.img});trApply();renderNews();try{renderHeroNews()}catch(e){console.log(e)}try{renderSig()}catch(e){}}
 function renderNewsMini(){const el=$('newsMini'),N=LIVE.news;if(!el)return;if(!N){noLive(el,'最新新聞');return}
   el.innerHTML=`<div class="ph"><h2>最新新聞</h2><span class="auto-b">● 每 2 小時自動更新</span><a class="btn nm-all" href="#news">看全部新聞 →</a></div><ul class="nm">${N.items.slice(0,6).map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:thumbFallback(x,'nm-ph')}<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${nT(x)}</a><span>${relT(x.time)}・${esc(x.src)}${x.k!=='一般'?`・<b class="${x.k==='系統'?'sys':'str'}">${x.k}性</b>`:''}</span></div></li>`).join('')}</ul>`}
 function renderNews(){renderNewsMini();const el=$('newsPanel');if(!el)return;const N=LIVE.news;
@@ -3717,7 +3719,8 @@ const LOGO_K=[[/台積電|TSMC/i,'tsmc.com'],[/輝達|Nvidia|NVDA|黃仁勳|Jens
 const LOGO_S=[[/NPR/,'npr.org'],[/New York Times|紐約時報/,'nytimes.com'],[/Reuters|路透/,'reuters.com'],[/Bloomberg|彭博/,'bloomberg.com'],[/CNBC/,'cnbc.com'],[/Wall Street Journal|WSJ|華爾街日報/,'wsj.com'],[/Financial Times|金融時報/,'ft.com'],[/經濟日報/,'money.udn.com'],[/UDN|聯合/,'udn.com'],[/自由/,'ltn.com.tw'],[/鉅亨/,'cnyes.com'],[/Yahoo/i,'yahoo.com'],[/工商時報/,'ctee.com.tw'],[/中央社|CNA/,'cna.com.tw'],[/天下/,'cw.com.tw'],[/商業周刊|商周/,'businessweekly.com.tw'],[/數位時代/,'bnext.com.tw'],[/MoneyDJ/i,'moneydj.com'],[/財訊/,'wealth.com.tw'],[/Storm|風傳媒/i,'storm.mg'],[/ETtoday/i,'ettoday.net'],[/TVBS/,'tvbs.com.tw'],[/CMoney/i,'cmoney.tw'],[/工商時報|中時|中國時報/,'chinatimes.com'],[/東森/,'ebc.net.tw'],[/Federal Register/,'federalregister.gov'],[/公開資訊觀測站/,'twse.com.tw'],[/FXStreet/i,'fxstreet.com'],[/Semafor/i,'semafor.com'],[/Axios/i,'axios.com'],[/MarketWatch/i,'marketwatch.com'],[/Barron/i,'barrons.com'],[/Investing/i,'investing.com'],[/科技新報|TechNews/i,'technews.tw'],[/理財周刊/,'moneyweekly.com.tw'],[/經濟學人|Economist/i,'economist.com']];
 function logoOf(x){const k=LOGO_K.find(([r])=>r.test(x.t));if(k)return [k[1],'company'];const s=LOGO_S.find(([r])=>r.test(x.src||''));if(s)return [s[1],'media'];
   try{const h=new URL(x.url).hostname;if(!/news\.google/.test(h))return [h,'media']}catch(e){}return null}
-function thumbFallback(x,cls){const L=logoOf(x),ini=esc((x.src||'?').replace(/^(The )/,'').slice(0,2));
+function stockOf(x){const m=(x.t||'').match(/([\u4e00-\u9fffA-Za-z][\u4e00-\u9fffA-Za-z\-]{0,7})\s*[（(](\d{4,6}[A-Z]?)[)）]/);return m?[m[2],m[1]]:null}
+function thumbFallback(x,cls){const K=stockOf(x);if(K)return `<span class="${cls} lgo stk" title="${esc(K[1])} ${esc(K[0])}"><b>${esc(K[0])}</b><small>${esc(K[1])}</small></span>`;const L=logoOf(x),ini=esc((x.src||'?').replace(/^(The )/,'').slice(0,2));
   return `<span class="${cls} lgo">${L?`<img src="https://www.google.com/s2/favicons?domain=${L[0]}&sz=128" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${ini}'}))">`:`<b>${ini}</b>`}</span>`}
 /* ---------- 捲動淡入浮上 ---------- */
 const RV_SEL='.panel,.nr,.nkey,.nlead,.ic,.rp-card,.kpi,.mcard,.rmc,.chc,.rl';
