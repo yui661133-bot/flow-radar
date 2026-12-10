@@ -1,4 +1,8 @@
-"""各國債務風險（首頁地球「債務風險」模式）
+"""各國債務風險
+更新方式：IMF 會擋 GitHub Actions，改為手動，每年 4 月、10 月 WEO 發布後：
+  curl -o /tmp/imf/<指標>.json https://www.imf.org/external/datamapper/api/v1/<指標>（三個指標）
+  python3 debt.py --src /tmp/imf
+（首頁地球「債務風險」模式）
 
 來源：IMF DataMapper API（國際貨幣基金，免費公開，A 級；WEO 當年度以後為 IMF 估計／預測）
   GGXWDG_NGDP  政府總債務 ÷ GDP（%）
@@ -8,7 +12,8 @@
   政府債務 50%（40% → 0 分、160% → 100 分）＋財政赤字 20%（0 → 0、赤字 8% → 100）＋民間債務 30%（80% → 0、250% → 100）
   缺民間債務時，只用前兩項按比例計算，並標示。
 """
-import json, ssl, time, urllib.request, datetime as dt
+import json, ssl, sys, time, urllib.request, datetime as dt
+SRC = sys.argv[sys.argv.index('--src') + 1] if '--src' in sys.argv else None
 
 OUT = 'data/debt.json'
 R = {'美國': 'USA', '加拿大': 'CAN', '巴西': 'BRA', '英國': 'GBR', '歐洲': 'EURO', '瑞士': 'CHE', '日本': 'JPN', '韓國': 'KOR', '中國': 'CHN',
@@ -17,6 +22,8 @@ IND = {'gov': 'GGXWDG_NGDP', 'bal': 'GGXCNL_NGDP', 'pvt': 'PVD_LS'}
 
 
 def get(ind):
+    if SRC:  # 本機已下載的 IMF 原始 JSON（GitHub Actions 連 IMF 會被擋，改為手動更新）
+        return json.load(open(f'{SRC}/{ind}.json'))['values'].get(ind, {})
     url = f'https://www.imf.org/external/datamapper/api/v1/{ind}/' + '/'.join(sorted(set(R.values())))
     for i in range(3):
         try:

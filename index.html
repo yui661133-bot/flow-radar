@@ -1603,6 +1603,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 .g-mode button[aria-pressed="true"]{background:rgba(212,175,95,.22);color:#f3e2b5}
 .g-leg{position:absolute;left:10px;top:40px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);pointer-events:none}
 .g-leg i{width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,#5fd0a5,#f2c94c,#ff4d5e)}
+@media(max-width:900px){#globeBox:has(.g-card:not([hidden])) .g-src{display:none}}
 .gc-note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:4px}
 #globeBox .g-read{top:40px}#globeBox.gm-debt .g-read{display:none}
 </style>
@@ -5435,7 +5436,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.g-mode button')
   return {at:G.at,regs:G.dregs}}}
 {const _rc=regionCard;regionCard=function(name){if(GM!=='debt')return _rc.apply(this,arguments);const G=globeIdx(),r=G&&G.regs.find(x=>x.name===name);if(!r||!r.debt)return _rc.apply(this,arguments);const d=r.debt,
   row=(k,lab,u)=>d[k]==null?`<div class="gc-r"><span>${lab}</span><b>資料不足</b></div>`:`<div class="gc-r"><span>${lab}（${d[k+'_y']}）</span><b>${d[k]>0&&k==='bal'?'+':''}${d[k].toFixed(1)}${u}</b></div>`,
-  nt={'日本':'日本債務高但多由國內持有、以本幣計價，違約風險低於分數所示。','美國':'美元為儲備貨幣，舉債空間較大；但赤字與利息支出持續上升。','中國':'民間債務含大量地方融資平台與國企貸款，官方政府債務可能低估。','香港':'政府債務低；民間債務高主要來自企業與房貸。','新加坡':'政府債務多為發行給公積金的債券，背後有大量外匯與主權資產。','歐洲':'歐元區整體，各國差異很大（義、法高，德、荷低）。'}[name];
+  nt={'日本':'日本債務高但多由國內持有、以本幣計價，違約風險低於分數所示。','美國':'美元為儲備貨幣，舉債空間較大；但赤字與利息支出持續上升。','中國':'民間債務含大量地方融資平台與國企貸款，官方政府債務可能低估。','香港':'政府債務低；民間債務高主要來自企業與房貸。','新加坡':'政府債務多為發行給公積金的債券，背後有大量外匯與主權資產。','歐洲':'歐元區整體，各國差異很大（義、法高，德、荷低）。','台灣':'IMF 沒有台灣民間債務資料，分數只反映政府財政；台灣家庭與企業負債並不低，整體風險可能被低估。','瑞士':'民間債務高主要來自房貸與跨國企業，政府財政很健康。'}[name];
   gCard.innerHTML=`<div class="gc-h"><b>${esc(name)}</b><span style="color:${r.col}">債務風險 ${d.score}／100</span></div><div class="gc-ll">IMF DataMapper・${d.code}</div>`+
    row('gov','政府債務／GDP','%')+(d.gov_5y!=null?`<div class="gc-r"><span>五年前</span><b>${d.gov_5y.toFixed(1)}%</b></div>`:'')+row('bal','財政收支／GDP','%')+row('pvt','民間債務／GDP','%')+
    `<div class="gc-note">${d.partial?'缺民間債務，分數只用政府債務與赤字計算。':''}${nt?esc(nt):''}分數為研究用的相對指標，不是信評。</div><button class="gc-x" type="button" aria-label="關閉">×</button>`;
