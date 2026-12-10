@@ -17,10 +17,10 @@ OUT = 'data/social.json'
 BASE = 'https://www.ptt.cc'
 TPE = dt.timezone(dt.timedelta(hours=8))
 NOW = dt.datetime.now(TPE)
-DEEP_DAYS = 2          # 抓推文內容的天數
+DEEP_DAYS = 7          # 抓推文內容的天數
 SOCIAL_DAYS = 45       # 標題層級歷史天數
 MAX_PAGES = 260
-MAX_ARTICLES = 220
+MAX_ARTICLES = 750
 
 cj = http.cookiejar.CookieJar()
 op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
@@ -41,7 +41,7 @@ BULL = re.compile(r'(多單|做多|噴|起飛|漲停|上車|加碼|抄底|all\s*
 BEAR = re.compile(r'(空單|做空|崩|跌停|停損|套牢|被套|斷頭|追繳|畢業|腰斬|韭菜|逃命|出場|看空|大跌|綠油油|慘|哭啊|認賠|賠爛|恐慌|爆量長黑|翻空|股災)', re.I)
 HOT = re.compile(r'(all\s*in|歐印|發大財|借錢|房子.*(股|單)|信貸|質押|融資.*(滿|加碼)|不可能跌|穩了|躺著賺)', re.I)
 PANIC = re.compile(r'(畢業|斷頭|追繳|賠光|不玩了|砍光|全部出清|認賠殺出|心態崩|股災)', re.I)
-YEARS = {str(y) for y in range(2015, 2031)}
+YEARS = {str(y) for y in range(2015, 2031)} | {f'{m:02d}{d:02d}' for m in range(1, 13) for d in range(1, 32)} | {str(k * 100) for k in range(10, 100)}
 TICK = re.compile(r'(?<![\d.])(\d{4,6})(?![\d.%億萬元張口點])')
 
 
@@ -163,6 +163,9 @@ def main():
         b, s = len(D['bull'] - D['bear']), len(D['bear'] - D['bull'])
         tot = b + s
         idx = round(50 + 50 * (b - s) / (tot + 20), 1)  # 加 20 的平滑：樣本少時往 50 靠
+        isdeep = d in deep_days or bool(hist.get(d, {}).get('deep'))
+        if not isdeep and d not in deep_days: idx = None  # 只有標題的日子樣本太少，不給指數
+        if d not in deep_days and hist.get(d, {}).get('deep'): continue  # 已有完整推文資料的舊日子不覆蓋
         hist[d] = {'date': d, 'idx': idx, 'bull': b, 'bear': s, 'posts': D['posts'], 'hot': D['hot'], 'panic': D['panic'],
                    'push': D['push'] if d in deep_days else hist.get(d, {}).get('push'), 'boo': D['boo'] if d in deep_days else hist.get(d, {}).get('boo'),
                    'deep': d in deep_days or bool(hist.get(d, {}).get('deep')), 'top': [c for c, _ in D['tick'].most_common(8)]}
