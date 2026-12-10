@@ -36,6 +36,8 @@ def main():
     for k, ind in IND.items():
         try: V[k] = get(ind); st.append(f'{ind}：{len(V[k])} 個地區')
         except Exception as e: V[k] = {}; st.append(f'{ind} 失敗：{e}')
+    if not any(V.values()):
+        print('\n'.join(st)); raise SystemExit('IMF 全部失敗：保留舊檔，不寫入空值')
     out = {}
     for name, code in R.items():
         row = {'code': code}
