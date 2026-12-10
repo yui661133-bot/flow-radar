@@ -1,0 +1,1 @@
+{"on": false, "since": null, "reason": "", "by": "", "note": "資安站長發現可疑狀況時會把 on 改成 true；確認安全後改回 false 即可恢復。"}

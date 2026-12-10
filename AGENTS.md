@@ -28,7 +28,7 @@
 2. **只改自己負責的區塊**（見第 5 節）。要改別人的區塊，開 Issue 或 PR 說明。
 3. `index.html` 是唯一網站本體，直接改它。不要用任何舊模板整份覆蓋。
 4. 改版要更新 `const SITE_VERSION='v38.x'`，並在 `docs/CHANGELOG.md` 補一行。
-5. 提交前檢查：
+5. 提交前檢查（最簡單：`python tests/smoke.py`，會做 JS 語法、全頁面、桌機與手機、台股與美股檢查）：
    - JS 語法：抽出 `<script>` 後 `node --check`
    - Python：`python -c "import ast;ast.parse(open('檔名').read())"`
    - 新資料檔要加進 `build_artifact.py` 的 CORE 清單，Claude 版網站才會帶到
@@ -56,6 +56,9 @@
 | 羅盤→星盤整合計畫 | Claude 團隊總控 | `docs/INTEGRATION_PLAN.md` |
 | 產業決策證據卡（公司 AI 營收證據） | Claude 研究員（每週） | `data/industry_ai.json` |
 | 資料規則檢查 | GitHub Actions | `checks.py` → `data/checks.json` |
+| 短中長期風險、社群情緒 | GitHub Actions | `risk.py`、`social.py` |
+| 每日新增數據功能、每週新功能 | Claude 排程（測試通過自動上線） | 依 AGENTS.md 規則 |
+| 資安站長（每日） | Claude 排程 | 只讀檢查＋必要時維護模式 |
 | 交叉審查（第二意見） | 其他 AI（規劃中） | 只在 PR 留言，不改檔 |
 | 網站畫面 | 目前的 Claude 主聊天室 | `index.html` `build_artifact.py` |
 | UI／UX 設計（研究、線框與原型、Design System、可用性檢查） | UI／UX 設計師（AI 角色） | `docs/design/`（設計規格、元件庫、可用性報告） |
@@ -63,6 +66,11 @@
 新增區塊時，先在這張表登記負責人再開工。
 
 介面改動流程：UI／UX 設計師先交設計規格（版面、元件、狀態、手機與桌機），前端依規格實作，完成後設計師以 1366px 與 390px 截圖驗收一致性。視覺定調由產品負責人拍板。
+
+## 5.1 維護模式與資安
+
+- `data/maintenance.json` 的 `on` 改成 `true`，整站會顯示「維護中」；改回 `false` 恢復。資安站長發現可疑狀況時可自動開啟，並停用所有 workflow（`gh workflow disable`）。
+- 資安站長只回報使用者電腦上的可疑程式，不自動刪除。
 
 ## 6. 資料檔格式約定
 
