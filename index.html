@@ -1491,7 +1491,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 .hn-l{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(200,178,253,.18)}
 .hn-l li{padding:9px 2px;border-bottom:1px solid rgba(200,178,253,.12)}.hn-l a{color:#f1eefb;font-size:15px;line-height:1.45;text-decoration:none;display:block}.hn-l a:hover{color:#fff;text-decoration:underline}
 .hn-l span{font-size:12px;color:#b9b4d4}.hn-all{margin-top:12px;display:inline-block}
-.btn.hn-all{border:0;background:none;box-shadow:none;padding:4px 0;color:#f3d38c;font-weight:600;text-decoration:none}.btn.hn-all:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.hn-all{padding:4px 0;color:#f3d38c;font-size:14.5px;font-weight:600;text-decoration:none}.hn-all:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:901px){.hero.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}#globeBox{min-height:560px}}
 .ix-c .ix-calc{font-size:10px;color:#f3d38c;margin-left:4px}
 .bf-lag{font-size:13px;color:#ffd6a8;background:rgba(255,176,102,.1);border-left:3px solid #ffb066;border-radius:6px;padding:7px 10px;margin:6px 0 10px}
@@ -4929,7 +4929,7 @@ function renderHeroNews(){const el=$('heroNews');if(!el)return;const N=LIVE.news
   el.innerHTML=`<div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>今日焦點<span class="dst b" title="新聞來源為媒體與官方網站，排程每 2 小時更新"><b>B</b>新聞・每 2 小時</span>${gen?`<span class="hn-gen">更新 ${esc(gen)}</span>`:''}</div>
    <a class="hn-lead" href="${esc(a.url)}" target="_blank" rel="noopener"><h1 class="grad">${esc(zh(a))}</h1>${orig(a)?`<span class="hn-o">${esc(orig(a))}</span>`:''}<span class="hn-m">${relT(a.time)}・${esc(a.src)}${tag(a)}</span></a>
    <ul class="hn-l">${L.slice(1).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(zh(x))}</a><span>${relT(x.time)}・${esc(x.src)}${tag(x)}</span></li>`).join('')}</ul>
-   <a class="btn hn-all" href="#news">看全部新聞 →</a>`}
+   <a class="hn-all" href="#news">看全部新聞 →</a>`}
 {const _rl=renderLive;renderLive=function(){const r=_rl.apply(this,arguments);try{renderHeroNews()}catch(e){console.log(e)}return r}}
 
 /* ===== v38.8 台灣巴菲特指標（金管會官方＋推估＋長歷史本益比＋各國比較） ===== */
