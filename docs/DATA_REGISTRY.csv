@@ -50,7 +50,7 @@ HIST:REVOLSL,循環信用（信用卡）餘額,data/series.json,月,直接觀測
 XA:SP500,S&P 500,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/SP500,2025-10-06,2026-12-08,296,否,
 XA:NASDAQCOM,那斯達克,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NASDAQCOM,2025-10-06,2026-12-09,297,否,
 XA:DJIA,道瓊,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DJIA,2025-10-06,2026-12-09,297,否,
-XA:NIKKEI225,日經 225,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NIKKEI225,2025-10-06,2026-12-09,286,否,
+XA:NIKKEI225,日經 225,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NIKKEI225,2025-10-06,2026-12-10,287,否,
 XA:DGS10,美債 10 年殖利率,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DGS10,2025-10-06,2026-12-08,293,否,
 XA:DGS2,美債 2 年殖利率,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DGS2,2025-10-06,2026-12-08,293,否,
 XA:DTWEXBGS,美元指數（廣義）,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DTWEXBGS,2025-10-06,2026-12-04,291,否,
@@ -108,5 +108,5 @@ COT_043602,美債 10 年期 投機淨部位,data/market.json,週,直接觀測,CF
 COT_098662,美元指數 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
 COT_088691,黃金 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
 COT_067651,WTI 原油 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
-NEWS,新聞（多來源 RSS／官方公告）,data/news.json,日,人工整理,多來源（每則附原始連結）,https://news.google.com/,12／6本周國內外財,2026-12-06,200,否,分類為關鍵字自動判斷；每則新聞連到原文
+NEWS,新聞（多來源 RSS／官方公告）,data/news.json,日,人工整理,多來源（每則附原始連結）,https://news.google.com/,10多年來最慘！黃金,2026-12-10,200,否,分類為關鍵字自動判斷；每則新聞連到原文
 TAIFEX_CHIPS,期貨法人／大額交易人留倉,data/chips/,日,直接觀測,期交所,https://www.taifex.com.tw/cht/3/futContractsDate,2026-10-01,2026-12-10,48,否,
