@@ -1,5 +1,10 @@
 # 變更紀錄
 
+## 資料層（2026-12-10，未改畫面）資金羅盤整合第一階段
+- 新增 rotation.py → data/rotation.json：族群法人資金輪動（X 近5日、Y 5日均−20日均、面積、四象限、連續天數、集中度、廣度），公式取自資金羅盤 v138；接在 fetch.yml 的 flows.py 之後
+- 修復 flows.py 產業別：抓取失敗或不完整時沿用 data/industry_map.json 快取。12/10 18:33 上櫃產業對照逾時，899 檔上櫃股被歸為「其他」，族群資金失真
+- 新增 docs/INTEGRATION_PLAN.md、tests/test_rotation.py、tests/test_industry_map.py
+
 ## v38.8（2026-12-10）首頁新聞焦點、台灣景氣循環、巴菲特指標、補資料
 - 修復：repo 改為私人後 scheduler 缺 contents:read，12/06 起排程全數失敗；已補權限並補齊 12/07–12/10
 - 新增 gapfill.py＋backfill.yml：期交所 OpenAPI 失敗時改用期交所網站資料補三大法人期貨；補建缺漏的每日存檔

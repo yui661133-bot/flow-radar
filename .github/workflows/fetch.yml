@@ -18,6 +18,7 @@ jobs:
       - run: python flows.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - run: python rotation.py || true   # 族群輪動（讀 flows.json，不另抓資料）
       - run: python market.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}

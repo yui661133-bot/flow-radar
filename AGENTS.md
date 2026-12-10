@@ -52,6 +52,8 @@
 | 歷史回補 | GitHub Actions | `taiex_hist.py` `twhist.py` `breadth.py` `bfi82u_hist.py` |
 | 新聞、川普、全球指數、總經（通膨、生產力、美債） | GitHub Actions | `news.py` `trump.py` `world_idx.py` `macro_ip.py` |
 | 台灣 AI 供應鏈月營收 | GitHub Actions | `revenue.py` → `data/revenue.json` |
+| 族群資金輪動（由資金羅盤整合） | GitHub Actions | `rotation.py` → `data/rotation.json`（讀 `flows.json`，不另抓） |
+| 羅盤→星盤整合計畫 | Claude 團隊總控 | `docs/INTEGRATION_PLAN.md` |
 | 產業決策證據卡（公司 AI 營收證據） | Claude 研究員（每週） | `data/industry_ai.json` |
 | 資料規則檢查 | GitHub Actions | `checks.py` → `data/checks.json` |
 | 交叉審查（第二意見） | 其他 AI（規劃中） | 只在 PR 留言，不改檔 |

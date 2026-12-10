@@ -33,16 +33,33 @@ def trading_days(n):
         d -= dt.timedelta(days=1)
     return out
 
+IMAP_CACHE = 'data/industry_map.json'
+IMAP_MIN = {'twse': 500, 'tpex': 400}  # 少於此檔數視為抓取不完整
+
+
 def company_map():
-    m = {}
-    try:
-        rows = jget('https://openapi.twse.com.tw/v1/opendata/t187ap03_L')
-        m.update({r['公司代號'].strip(): IND.get(str(r.get('產業別', '')).strip().zfill(2), '其他') for r in rows})
-    except Exception as e: LOG.append(f'上市產業對照失敗：{e}')
-    try:
-        rows = jget('https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O')
-        m.update({r['SecuritiesCompanyCode'].strip(): IND.get(str(r.get('SecuritiesIndustryCode', '')).strip().zfill(2), '其他') for r in rows})
-    except Exception as e: LOG.append(f'上櫃產業對照失敗：{e}')
+    """官方產業別。v38.9：每個市場抓取成功就寫入快取；失敗或不完整時沿用上次成功的快取，
+    避免整個市場被歸到「其他」（12/10 18:33 上櫃逾時，899 檔上櫃股被歸為其他）。"""
+    try: cache = json.load(open(IMAP_CACHE, encoding='utf-8'))
+    except Exception: cache = {}
+    srcs = {'twse': ('上市', 'https://openapi.twse.com.tw/v1/opendata/t187ap03_L', '公司代號', '產業別'),
+            'tpex': ('上櫃', 'https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O', 'SecuritiesCompanyCode', 'SecuritiesIndustryCode')}
+    m, fresh = {}, False
+    for mkt, (label, url, kc, ki) in srcs.items():
+        try:
+            rows = jget(url)
+            got = {r[kc].strip(): IND.get(str(r.get(ki, '')).strip().zfill(2), '其他') for r in rows}
+            if len(got) < IMAP_MIN[mkt]: raise ValueError(f'只取得 {len(got)} 檔')
+            cache[mkt] = {'generated_at': NOW.isoformat(timespec='minutes'), 'map': got}; fresh = True
+            m.update(got)
+        except Exception as e:
+            old = cache.get(mkt) or {}
+            if old.get('map'):
+                m.update(old['map']); LOG.append(f'{label}產業對照失敗：{e}；改用快取（{old.get("generated_at")}）')
+            else: LOG.append(f'{label}產業對照失敗：{e}；無快取，該市場個股歸「其他」')
+    if fresh:
+        tmp = IMAP_CACHE + '.tmp'
+        json.dump(cache, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); os.replace(tmp, IMAP_CACHE)
     return m
 
 def tables(j):
