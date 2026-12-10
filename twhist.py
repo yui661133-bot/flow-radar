@@ -21,9 +21,10 @@ def merge_remote(o):
             for k in ('margin', 'pe_med'):
                 for kk, v in (rem.get(k) or {}).items(): o.setdefault(k, {}).setdefault(kk, v)
                 o[k + '_miss'] = sorted(set(o.get(k + '_miss', [])) | set(rem.get(k + '_miss', [])))
-            A = {r['年月']: r for r in rem.get('fsc_t24_arch') or []}
-            for r in o.get('fsc_t24_arch') or []: A[r['年月']] = r
-            if A: o['fsc_t24_arch'] = [A[k] for k in sorted(A)]
+            for ak in ('fsc_t24_arch', 'fsc_qfii_arch', 'fsc_t17_arch'):
+                A = {r['年月']: r for r in rem.get(ak) or []}
+                for r in o.get(ak) or []: A[r['年月']] = r
+                if A: o[ak] = [A[k] for k in sorted(A)]
     except Exception as e: LOG.append(f'merge {e}')
 
 def save(o):
@@ -91,22 +92,22 @@ def backfill(o, key, fn, start):
         if N % 20 == 0: save(o)
 
 def fsc(o):
-    for ds, key in (('103952', 'fsc_t33'), ('104039', 'fsc_t24')):
+    for ds, key in (('103952', 'fsc_t33'), ('104039', 'fsc_t24'), ('129360', 'fsc_qfii'), ('104026', 'fsc_t17')):
         try:
             txt = get(f'https://stat.fsc.gov.tw/api/v1/public/datasets/{ds}/export', timeout=30)
             rows = list(csv.DictReader(io.StringIO(txt)))
             if rows:
                 o[key] = rows; LOG.append(f'金管會 {ds}：{len(rows)} 列')
-                if key == 'fsc_t24':  # 月資料只公開最近幾期：累積存檔，舊月份不覆蓋、新公告覆蓋同月
-                    A = {r['年月']: r for r in o.get('fsc_t24_arch') or []}
+                if key in ('fsc_t24', 'fsc_qfii', 'fsc_t17') and rows and '年月' in rows[0]:  # 月資料只公開最近幾期：累積存檔，新公告覆蓋同月
+                    A = {r['年月']: r for r in o.get(key + '_arch') or []}
                     for r in rows: A[r['年月']] = r
-                    o['fsc_t24_arch'] = [A[k] for k in sorted(A)]
+                    o[key + '_arch'] = [A[k] for k in sorted(A)]
         except Exception as e: LOG.append(f'金管會 {ds} 失敗：{e}')
 
 def main():
     o = load(); fsc(o)
     o['src'] = {'margin': 'TWSE MI_MARGN 融資金額今日餘額（月底，億元）', 'pe_med': 'TWSE BWIBBU_d 個股本益比／股價淨值比中位數（月底）',
-                'fsc_t33': '金管會證期局 各國證券市場市值總額佔 GDP 比率表 t33（年）', 'fsc_t24': '金管會證期局 上市股票每股市值、本益比、週轉率之比較 t24（月）'}
+                'fsc_t33': '金管會證期局 各國證券市場市值總額佔 GDP 比率表 t33（年）', 'fsc_t24': '金管會證期局 上市股票每股市值、本益比、週轉率之比較 t24（月）', 'fsc_qfii': '金管會證期局 外資持有股票占總市值比重（月）', 'fsc_t17': '金管會證期局 集中交易市場成交金額投資人類別比例表 t17'}
     backfill(o, 'margin', margin_at, (2001, 1))
     backfill(o, 'pe_med', pe_at, (2005, 9))
     merge_remote(o); save(o); print('requests', N, 'margin', len(o.get('margin', {})), 'pe', len(o.get('pe_med', {})), LOG[-5:])
