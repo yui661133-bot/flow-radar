@@ -51,6 +51,8 @@ def norm(s):
 
 def parse_index(h):
     items = []
+    prev = re.search(r'href="(/bbs/Stock/index\d+\.html)"[^>]*>[^<]*上頁', h)
+    h = h.split('r-list-sep')[0]  # 置底公告之後的文章不算
     for blk in re.findall(r'<div class="r-ent">(.*?)<div class="mark">', h, re.S):
         a = re.search(r'<a href="(/bbs/Stock/M\.(\d+)\.A\.[0-9A-F]+\.html)">(.*?)</a>', blk, re.S)
         if not a: continue
@@ -60,7 +62,6 @@ def parse_index(h):
         n = 100 if n == '爆' else (-int(n[1:]) * 10 if n.startswith('X') and n[1:].isdigit() else (-10 if n == 'XX' else (int(n) if n.isdigit() else 0)))
         items.append({'url': BASE + a.group(1), 'ts': int(a.group(2)), 'title': html.unescape(re.sub('<[^>]+>', '', a.group(3))).strip(),
                       'author': (author.group(1).strip() if author else ''), 'nrec': n})
-    prev = re.search(r'href="(/bbs/Stock/index\d+\.html)"[^>]*>[^<]*上頁', h)
     return items, (BASE + prev.group(1) if prev else None)
 
 
@@ -87,7 +88,7 @@ def crawl():
         h = get(url); items, url = parse_index(h); pages += 1
         if pages == 1: DIAG.append(f'首頁 {len(h)} 字、文章 {len(items)}、上頁連結 {"有" if url else "無"}')
         posts += items
-        if items and min(i['ts'] for i in items) < oldest: break
+        if items and max(i['ts'] for i in items) < oldest: break
         time.sleep(0.4)
     seen = set(); out = []
     for p in posts:
