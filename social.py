@@ -60,7 +60,7 @@ def parse_index(h):
         n = 100 if n == '爆' else (-int(n[1:]) * 10 if n.startswith('X') and n[1:].isdigit() else (-10 if n == 'XX' else (int(n) if n.isdigit() else 0)))
         items.append({'url': BASE + a.group(1), 'ts': int(a.group(2)), 'title': html.unescape(re.sub('<[^>]+>', '', a.group(3))).strip(),
                       'author': (author.group(1).strip() if author else ''), 'nrec': n})
-    prev = re.search(r'<a class="btn wide" href="(/bbs/Stock/index\d+\.html)">&lsaquo; 上頁</a>', h)
+    prev = re.search(r'href="(/bbs/Stock/index\d+\.html)"[^>]*>[^<]*上頁', h)
     return items, (BASE + prev.group(1) if prev else None)
 
 
@@ -68,8 +68,8 @@ def parse_article(h):
     m = re.search(r'<div id="main-content"[^>]*>(.*?)<span class="f2">※ 發信站', h, re.S)
     body = html.unescape(re.sub('<[^>]+>', '', m.group(1))) if m else ''
     pushes = []
-    for tag, uid, txt in re.findall(r'<span class="[^"]*push-tag">([^<]+)</span><span class="[^"]*push-userid">([^<]+)</span><span class="[^"]*push-content">([^<]*)</span>', h):
-        pushes.append((tag.strip(), uid.strip(), html.unescape(txt).lstrip(':').strip()))
+    for tag, uid, txt in re.findall(r'push-tag">\s*([^<]+?)\s*</span>\s*<span class="[^"]*push-userid">\s*([^<]+?)\s*</span>\s*<span class="[^"]*push-content">(.*?)</span>', h, re.S):
+        pushes.append((tag.strip(), uid.strip(), html.unescape(re.sub('<[^>]+>', '', txt)).lstrip(':').strip()))
     return body, pushes
 
 
@@ -77,11 +77,15 @@ def day_of(ts):
     return dt.datetime.fromtimestamp(ts, TPE).date().isoformat()
 
 
+DIAG = []
+
+
 def crawl():
     url, posts, pages = BASE + '/bbs/Stock/index.html', [], 0
     oldest = (NOW - dt.timedelta(days=SOCIAL_DAYS)).timestamp()
     while url and pages < MAX_PAGES:
-        items, url = parse_index(get(url)); pages += 1
+        h = get(url); items, url = parse_index(h); pages += 1
+        if pages == 1: DIAG.append(f'首頁 {len(h)} 字、文章 {len(items)}、上頁連結 {"有" if url else "無"}')
         posts += items
         if items and min(i['ts'] for i in items) < oldest: break
         time.sleep(0.4)
@@ -128,7 +132,8 @@ def main():
     lines = []
     for p in deep:
         try:
-            body, pushes = parse_article(get(p['url'])); n_art += 1; time.sleep(0.35)
+            ah = get(p['url']); body, pushes = parse_article(ah); n_art += 1; time.sleep(0.35)
+            if n_art == 1: DIAG.append(f'第一篇 {len(ah)} 字、push-tag {ah.count("push-tag")} 處、解析 {len(pushes)} 則')
         except Exception as e:
             ex['文章讀取失敗'] += 1; continue
         if SCAM.search(body[:3000]): ex['詐騙／帶單特徵（內文）'] += 1; continue
@@ -150,6 +155,7 @@ def main():
         if PANIC.search(txt): D['panic'] += 1
         for c in TICK.findall(txt):
             if c not in YEARS: D['tick'][c] += 1
+    log += DIAG
     log.append(f'推文：{n_art} 篇文章、{len(lines)} 則（每帳號每篇 1 則），洗版句型 {len(spam)} 種')
     hist = {r['date']: r for r in old.get('days') or []}
     for d, D in days.items():
