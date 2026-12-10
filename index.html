@@ -1126,7 +1126,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .vhelp-pop.open{opacity:1;visibility:visible;transform:none}.vhelp-pop b{display:block;color:var(--ink);font-size:13px;margin:2px 0 6px}
 .vhelp-pop ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.vhelp-pop li{display:flex;align-items:center;gap:6px}
 .vhelp-pop .vh2 em{font-style:normal;font-weight:700;color:var(--ink);width:16px}.vhelp-pop p{margin:4px 0 0;font-size:12px;line-height:1.6}
-.oich{width:100%;display:block;touch-action:pan-y}.chtip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.oich{width:100%;display:block;touch-action:pan-y}.oi-chip{display:inline-flex;align-items:center;gap:6px}.oi-chip i{width:10px;height:10px;border-radius:50%;display:inline-block}.oi-chip b{font:600 12px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}.oi-chip em{font-style:normal;font-size:11px}.oi-chip em.up{color:#ff9ec7}.oi-chip em.dn{color:#86b6ff}.oi-chip[aria-pressed=false]{opacity:.55}@media(max-width:600px){#oiSel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#oiSel .oi-chip{font-size:12px;padding:5px 8px;justify-content:flex-start}#oiSel .oi-chip em{display:none}}.oi-chip[aria-pressed=false] i{background:transparent!important;border:1.5px solid var(--c)}.chtip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 .oit td small{display:block;font-size:11px;color:var(--dim);margin-top:2px}.oit td.num,.oit th{text-align:right}.oit td:first-child,.oit th:first-child{text-align:left}
 .fck{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 6px}.fcc{padding:10px 12px;border-radius:12px;background:rgba(8,6,26,.35)}
 .fcc small{display:block;font-size:12px;color:var(--dim)}.fcc b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}.fcc em{display:block;font-style:normal;font-size:11.5px;color:var(--dim);margin-top:2px}
@@ -1737,10 +1737,10 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <div class="panel sheet is-auto"><div class="ph"><h2>今日籌碼快照</h2><span class="auto-b">● 每日自動更新</span><span class="sig-asof" id="chipsAsof"></span></div>
    <p class="n">TAIFEX 期交所官方下載檔（三大法人、期貨每日行情、P/C 比、大額交易人）｜缺值不補 0｜僅供參考，非投資建議</p><div class="chg" id="chipsSum"></div></div>
   <div class="panel sheet" style="margin-top:16px" id="oiPanel"><div class="ph"><h2>期貨留倉：法人與大額交易人</h2><div class="seg2" id="oiRng" role="group" aria-label="期間" style="margin-left:auto"><button type="button" data-r="20">1 月</button><button type="button" data-r="60" aria-pressed="true">3 月</button><button type="button" data-r="120">6 月</button><button type="button" data-r="250">1 年</button></div></div>
-   <p class="n">臺股期貨全部月份淨未平倉（多單−空單，口），同一條縱軸疊圖比較；金色細線為加權指數收盤（右軸）｜點圖例切換｜TAIFEX</p>
+   <p class="n">上方為加權指數；下方為臺股期貨全部月份淨未平倉（多單−空單，口），0 以上淨多單、以下淨空單｜按鈕顯示最新值與期間變化，點一下切換線條｜TAIFEX</p>
    <div class="rkchips" id="oiSel"></div><div class="chtw"><svg id="oiCh" class="oich" role="img" aria-label="法人與大額交易人淨未平倉走勢"></svg><div class="tip chtip" id="oiTip" hidden></div></div>
    <div class="tscroll" style="margin-top:12px"><table class="cht oit" id="oiT"></table></div>
-   <p class="n" style="margin-top:8px">前五／前十大＝臺股期貨全部月份合計的前五、前十大交易人；特法＝其中的「特定法人」。小字為與前一交易日相比的變化。紅色＝淨多、綠色＝淨空。</p></div>
+   <p class="n" style="margin-top:8px">前五／前十大＝臺股期貨全部月份合計的前五、前十大交易人；特法＝其中的「特定法人」。小字為與前一交易日相比的變化。粉紅＝淨多、藍色＝淨空。</p></div>
   <div class="panel sheet" style="margin-top:16px" id="fcPanel"><div class="ph"><h2>外資淨部位隱含成本模型</h2><div class="seg2" id="fcRng" role="group" aria-label="期間" style="margin-left:auto"><button type="button" data-r="60" aria-pressed="true">3 月</button><button type="button" data-r="120">6 月</button><button type="button" data-r="250">1 年</button></div></div>
    <p class="n" id="fcN">以外資臺股期貨淨部位的每日變化推算的「模型成本」，不是外資真實持倉成本｜TAIFEX 自行計算（C 類估算）</p>
    <div class="fck" id="fcK"></div><div class="chtw"><svg id="fcCh" class="oich" role="img" aria-label="外資持倉成本與期貨收盤價"></svg><div class="tip chtip" id="fcTip" hidden></div></div>
@@ -4136,7 +4136,7 @@ tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cl
   b.addEventListener('click',e=>{e.stopPropagation();set(!p.classList.contains('open'))});document.addEventListener('click',e=>{if(!e.target.closest('.vhelp-pop'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>set(false));document.querySelector('nav.vtabs').addEventListener('scroll',()=>set(false),{passive:true})})();
 /* ---------- 期貨留倉：三大法人、前五／前十大、特定法人 疊圖＋明細 ---------- */
-const OI={rng:60,sel:['f','t','d','b10','b10s'],geo:null};
+const OI={rng:60,sel:['f','t','b10s'],geo:null};
 const OI_S=[['f','外資','#ff9ec7',d=>d.tx_f&&d.tx_f[2]],['t','投信','#f3d38c',d=>d.tx_t&&d.tx_t[2]],['d','自營商','#c8b2fd',d=>d.tx_d&&d.tx_d[2]],
  ['b5','前五大','#ffc59e',d=>d.big&&dif(d.big[0],d.big[1])],['b10','前十大','#ff9f6e',d=>d.big&&dif(d.big[2],d.big[3])],['b5s','前五特法','#9fe7c4',d=>d.bigs&&dif(d.bigs[0],d.bigs[1])],['b10s','前十特法','#7fd6e8',d=>d.bigs&&dif(d.bigs[2],d.bigs[3])]];
 async function renderOI(){const svg=$('oiCh');if(!svg||!CH.idx||svg.closest('[hidden]'))return;const ms=CH.idx.months||[],need=Math.ceil(OI.rng/19)+1,M=await chMap(ms.slice(-need));
@@ -4144,18 +4144,31 @@ async function renderOI(){const svg=$('oiCh');if(!svg||!CH.idx||svg.closest('[hi
   $('oiSel').innerHTML=OI_S.map(([k,l,c])=>`<button type="button" class="rkc" data-k="${k}" aria-pressed="${OI.sel.includes(k)}" style="--c:${c}"><i style="background:${c}"></i>${l}</button>`).join('');
   document.querySelectorAll('#oiRng button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===OI.rng));
   if(n<2){svg.innerHTML='';$('oiT').innerHTML='<tr><td>資料不足</td></tr>';return}
-  const W=svg.clientWidth||900,sm=W<520,H=sm?260:340,pl=sm?8:12,pr=sm?54:64,pt=14,pb=26,iw=W-pl-pr,ih=H-pt-pb,X=i=>pl+(n<2?0:i*iw/(n-1));
+  const W=svg.clientWidth||900,sm=W<520,pl=sm?44:60,pr=sm?58:104,pt=10,ph=sm?64:86,gap=sm?16:20,oh=sm?220:280,pb=26,H=pt+ph+gap+oh+pb,iw=W-pl-pr,X=i=>pl+(n<2?0:i*iw/(n-1));
   const act=OI_S.filter(s=>OI.sel.includes(s[0])),vals=[];act.forEach(s=>dates.forEach(d=>{const v=s[3](M[d]);if(v!=null)vals.push(v)}));
-  let lo=Math.min(0,...vals),hi=Math.max(0,...vals);if(lo===hi){lo-=1;hi+=1}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;const Y=v=>pt+(hi-v)/(hi-lo)*ih;
-  const kc=dates.map(d=>K[d]?K[d].c:null),kv=kc.filter(v=>v!=null),kl=Math.min(...kv),kh=Math.max(...kv),KY=v=>pt+(kh-v)/((kh-kl)||1)*ih;
-  let g='';const tk=4;for(let j=0;j<=tk;j++){const v=lo+(hi-lo)*j/tk,y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(246,242,255,.06)"/><text x="${W-pr+6}" y="${y}" font-size="10.5" fill="#bdb6dd" dominant-baseline="middle">${nf(Math.round(v/100)*100)}</text>`}
-  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(246,242,255,.35)" stroke-dasharray="3 4"/>`;
-  if(kv.length>1){let p='',on=false;kc.forEach((v,i)=>{if(v==null){on=false;return}p+=(on?'L':'M')+X(i).toFixed(1)+','+KY(v).toFixed(1);on=true});g+=`<path d="${p}" fill="none" stroke="rgba(243,211,140,.38)" stroke-width="1.2"/>`}
-  act.forEach(([k,l,c,f])=>{let p='',on=false;dates.forEach((d,i)=>{const v=f(M[d]);if(v==null){on=false;return}p+=(on?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);on=true});g+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="${sm?1.6:1.9}" stroke-linejoin="round"/>`;
-    for(let i=n-1;i>=0;i--){const v=f(M[dates[i]]);if(v!=null){g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${c}"/>`;break}}});
-  [0,Math.floor((n-1)/2),n-1].forEach(i=>{g+=`<text x="${X(i)}" y="${H-6}" font-size="10.5" fill="#bdb6dd" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${dates[i].slice(2).replace(/-/g,'/')}</text>`});
-  g+=`<line id="oiX" x1="0" x2="0" y1="${pt}" y2="${pt+ih}" stroke="rgba(246,242,255,.4)" stroke-dasharray="2 3" opacity="0"/>`;
+  const st=niceStep(Math.max(1,Math.max(0,...vals)-Math.min(0,...vals)),5),lo=Math.floor(Math.min(0,...vals)/st)*st,hi=Math.ceil(Math.max(0,...vals)/st)*st||st,oy=pt+ph+gap,Y=v=>oy+(hi-v)/((hi-lo)||1)*oh;
+  const kc=dates.map(d=>K[d]?K[d].c:null),kv=kc.filter(v=>v!=null),kl=Math.min(...kv),kh=Math.max(...kv),kpad=(kh-kl)*.08||1,KY=v=>pt+(kh+kpad-v)/((kh-kl+2*kpad)||1)*ph;
+  const fk=v=>Math.abs(v)>=1e4?(v/1e4).toFixed(Math.abs(v)>=1e5?0:1)+' 萬':nf(Math.round(v));
+  let g='';
+  /* 上：加權指數 */
+  g+=`<rect x="${pl}" y="${pt}" width="${iw}" height="${ph}" rx="6" fill="rgba(255,255,255,.025)"/><text x="${pl+8}" y="${pt+14}" font-size="11" fill="#f3d38c" font-weight="600">加權指數</text>`;
+  if(kv.length>1){let p='',a2='',on=false,f0=null;kc.forEach((v,i)=>{if(v==null){on=false;return}const xx=X(i).toFixed(1),yy=KY(v).toFixed(1);p+=(on?'L':'M')+xx+','+yy;if(f0==null)f0=xx;on=true});
+    const li=kc.map((v,i)=>v!=null?i:-1).filter(i=>i>=0),l1=li[li.length-1];g+=`<path d="${p}L${X(l1).toFixed(1)},${pt+ph}L${f0},${pt+ph}Z" fill="rgba(243,211,140,.08)"/><path d="${p}" fill="none" stroke="#f3d38c" stroke-width="1.6"/>`;
+    g+=`<text x="${pl-6}" y="${KY(kh)+4}" font-size="10" fill="#bdb6dd" text-anchor="end">${nf(kh,0)}</text><text x="${pl-6}" y="${KY(kl)+4}" font-size="10" fill="#bdb6dd" text-anchor="end">${nf(kl,0)}</text>`;
+    const lv=kc[l1],chg=kc[li[0]]?(lv/kc[li[0]]-1)*100:null;g+=`<circle cx="${X(l1)}" cy="${KY(lv)}" r="3" fill="#f3d38c"/><text x="${W-pr+8}" y="${KY(lv)+4}" font-size="11.5" fill="#f3d38c" font-weight="700">${nf(lv,0)}</text>${chg!=null?`<text x="${W-pr+8}" y="${KY(lv)+18}" font-size="10.5" fill="${chg>=0?'#ff9ec7':'#86b6ff'}">${chg>=0?'+':''}${chg.toFixed(1)}%</text>`:''}`}
+  /* 下：淨未平倉 */
+  g+=`<rect x="${pl}" y="${oy}" width="${iw}" height="${Math.max(0,Y(0)-oy)}" fill="rgba(255,158,199,.05)"/><rect x="${pl}" y="${Y(0)}" width="${iw}" height="${Math.max(0,oy+oh-Y(0))}" fill="rgba(134,182,255,.06)"/>`;
+  for(let v=lo;v<=hi+st/2;v+=st){const y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(246,242,255,${v===0?'.45':'.07'})"${v===0?'':''}/><text x="${pl-6}" y="${y+4}" font-size="10.5" fill="${v===0?'#e9e5f7':'#bdb6dd'}" text-anchor="end">${v===0?'0':fk(v)}</text>`}
+  if(Y(0)-oy>18)g+=`<text x="${pl+8}" y="${oy+14}" font-size="11" fill="#ff9ec7">▲ 淨多單</text>`;if(oy+oh-Y(0)>18)g+=`<text x="${pl+8}" y="${oy+oh-6}" font-size="11" fill="#86b6ff">▼ 淨空單</text>`;
+  const ends=[];act.forEach(([k,l,c,f])=>{let p='',on=false;dates.forEach((d,i)=>{const v=f(M[d]);if(v==null){on=false;return}p+=(on?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);on=true});g+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="${sm?1.8:2.2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for(let i=n-1;i>=0;i--){const v=f(M[dates[i]]);if(v!=null){g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3.4" fill="${c}" stroke="#1c153f" stroke-width="1.2"/>`;ends.push({y:Y(v),l,c,v});break}}});
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;const ov=ends.length?ends[ends.length-1].y-(oy+oh):0;if(ov>0)ends.forEach(e=>e.y-=ov);
+  ends.forEach(e=>{g+=`<text x="${W-pr+8}" y="${e.y+4}" font-size="${sm?10:11}" fill="${e.c}" font-weight="600">${sm?'':e.l+' '}${e.v>=0?'+':'−'}${fk(Math.abs(e.v))}</text>`});
+  const nt=sm?3:6;for(let j=0;j<nt;j++){const i=Math.round(j*(n-1)/(nt-1));g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${oy+oh}" y2="${oy+oh+4}" stroke="rgba(246,242,255,.3)"/><text x="${X(i)}" y="${H-8}" font-size="10.5" fill="#bdb6dd" text-anchor="${j===0?'start':j===nt-1?'end':'middle'}">${dates[i].slice(5).replace('-','/')}</text>`}
+  g+=`<line id="oiX" x1="0" x2="0" y1="${pt}" y2="${oy+oh}" stroke="rgba(246,242,255,.45)" stroke-dasharray="2 3" opacity="0"/>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;OI.geo={W,pl,iw,n,dates,M,K,act};
+  /* 圖例按鈕：最新值與期間變化 */
+  $('oiSel').innerHTML=OI_S.map(([k,l,c,f])=>{const li=dates.map(d=>f(M[d])).filter(v=>v!=null),lv=li[li.length-1],dv=li.length>1?lv-li[0]:null;return `<button type="button" class="rkc oi-chip" data-k="${k}" aria-pressed="${OI.sel.includes(k)}" style="--c:${c}"><i style="background:${c}"></i><span>${l}</span>${lv!=null?`<b>${lv>=0?'+':'−'}${fk(Math.abs(lv))}</b>`:''}${dv!=null?`<em class="${dv>=0?'up':'dn'}">${dv>=0?'▲':'▼'}${fk(Math.abs(dv))}</em>`:''}</button>`}).join('');
   /* 明細表：最近 15 個交易日，新到舊 */
   const rows=dates.slice(-16),hd=OI_S.map(s=>`<th style="text-align:right">${s[1]}</th>`).join('');
   $('oiT').innerHTML=`<thead><tr><th>日期</th><th style="text-align:right">加權收盤</th>${hd}</tr></thead><tbody>`+rows.slice(1).reverse().map(d=>{const i=rows.indexOf(d),p=M[rows[i-1]];
