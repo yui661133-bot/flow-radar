@@ -1890,7 +1890,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.5';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.6';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2562,9 +2562,13 @@ function gauge(v,hist){const cx=170,cy=150,R=118,pt=(a,r)=>[cx+r*Math.cos(Math.P
   labs.forEach((l,i)=>{const [tx,ty]=pt(i*20+10,R+26);s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="11.5" font-weight="${i===li?700:500}" fill="${i===li?cols[i]:i*20<=v?'#b4aed6':'#77729a'}" text-anchor="middle" dominant-baseline="middle">${l}</text>`});
   const HL=['1W','1M','3M'];(hist||[]).forEach(([n,hv],i)=>{const [x,y]=pt(hv,R+8),[tx,ty]=pt(hv,R+(i%2?20:19));s+=`<g class="ghist"><title>${n}：${hv}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#fff4d8" opacity="${.85-i*.22}"/></g>`});
   s+=`<path d="${sec(0,100,ri)}" fill="url(#gp)" stroke="rgba(243,211,140,.2)"/>`;
-  s+=`<g clip-path="url(#gclip)"><path d="${sec(0,v,ri)}" fill="url(#gsw)"/><g class="gbeam" style="transform-origin:${cx}px ${cy}px;--to:${(v*1.8).toFixed(1)}deg"><path d="${sec(0,9,ri)}" fill="url(#gbeam)" transform="rotate(-9 ${cx} ${cy})" opacity=".8"/></g></g>`;
+  s+=`<g clip-path="url(#gclip)"><path d="${sec(0,v,ri)}" fill="url(#gsw)" opacity=".55"/></g><g id="gTrail" style="mix-blend-mode:screen"></g>`;
   s+=`<path d="${arc(0,v,ri)}" stroke="${cc}" stroke-width="1.4" fill="none" opacity=".8"/>`;
-  s+=`<g class="needle g2" style="transform-origin:${cx}px ${cy}px;transform:rotate(${(-90+v*1.8).toFixed(1)}deg)"><path d="M${cx-2.2},${cy} L${cx},${cy-R+20} L${cx+2.2},${cy} Z" fill="#f3d38c"/><path d="M${cx},${cy-R+12} l5,8 l-5,8 l-5,-8z" fill="#fff4d8" stroke="#f3d38c"/></g><circle cx="${cx}" cy="${cy}" r="6" fill="#f3d38c"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="#16123a"/>`;
+  const L=R-14;s=s.replace('</defs>',`<linearGradient id="gnd" gradientUnits="userSpaceOnUse" x1="${cx}" y1="${cy+16}" x2="${cx}" y2="${cy-L}"><stop stop-color="#a8864a"/><stop offset=".45" stop-color="#f3d38c"/><stop offset="1" stop-color="#fffaf0"/></linearGradient><filter id="gnglow" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>`);
+  s+=`<g id="gNeedle" transform="rotate(${(-90+v*1.8).toFixed(2)} ${cx} ${cy})"><path d="M${cx-3.4},${cy} L${cx-.6},${cy-L} L${cx+.6},${cy-L} L${cx+3.4},${cy} L${cx+2},${cy+16} L${cx-2},${cy+16} Z" fill="${cc}" opacity=".45" filter="url(#gnglow)"/>
+   <path d="M${cx-3.2},${cy} L${cx-.5},${cy-L} L${cx+.5},${cy-L} L${cx+3.2},${cy} L${cx+1.8},${cy+16} L${cx-1.8},${cy+16} Z" fill="url(#gnd)"/><circle cx="${cx}" cy="${cy-L+2}" r="2.4" fill="#fff" opacity=".95"/></g>
+   <circle cx="${cx}" cy="${cy}" r="9.5" fill="#16123a" stroke="#f3d38c" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="4.2" fill="#f3d38c"/><circle cx="${cx-1.3}" cy="${cy-1.3}" r="1.3" fill="#fffaf0" opacity=".85"/>`;
+  setTimeout(()=>gaugeAnim(v,{cx,cy,ri,R,cc,pt}),0);
   s+=`<text x="${cx}" y="${cy+46}" text-anchor="middle" font-size="38" font-weight="700" fill="#f6f2ff" font-family="Inter Tight,sans-serif">${v}</text><text x="${cx}" y="${cy+70}" text-anchor="middle" font-size="14" font-weight="700" fill="${cc}" font-family="Noto Serif TC,serif">${labs[li]}</text>`;
   return s}
 function renderRetail(){if(MKT==='us')setTimeout(()=>{try{usPending()}catch(e){}},0);if(MKT==='us'&&!$('gauge'))return;const R=D.retail;$('gauge').innerHTML='';requestAnimationFrame(()=>{$('gauge').innerHTML=gauge(R.g,R.hist)});$('gHist').innerHTML=(R.hist||[]).map(([n,hv],i)=>`<span><i style="opacity:${.85-i*.22}"></i>${n} <b>${hv}</b></span>`).join('')+`<span class="gnow"><i></i>現在 <b>${R.g}</b></span>`;
@@ -3332,8 +3336,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo]=res.map(x=>x[0]);LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo]=res.map(x=>x[0]);LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -4692,6 +4696,7 @@ const FG={
   br:()=>LIVE.br&&LIVE.br.range&&LIVE.br.range[1],
   tr:()=>LIVE.tr&&LIVE.tr.generated_at,
   buf:()=>FR.cy&&FR.cy.buffett&&FR.cy.buffett.length?FR.cy.buffett[FR.cy.buffett.length-1][0]:null,
+  rmo:k=>()=>{const o=LIVE.rmo&&LIVE.rmo.series[k]&&LIVE.rmo.series[k].obs;return o&&o.length?o[o.length-1][0]+'-01':null},
   gdp:()=>FR.cy&&FR.cy.gdp_yoy&&FR.cy.gdp_yoy.length?FR.cy.gdp_yoy[FR.cy.gdp_yoy.length-1][0]:null};
 /* 頻率：tw 台股每日｜us 美國每日（FRED 隔日上架）｜w 週｜m 月｜q 季｜n 新聞｜man 人工整理｜h 無資料源 */
 const FLIM={us:[5,'FRED 尚未上架最新交易日（通常延遲 1 個營業日）'],w:[12,'週資料尚未公布新一期'],m:[95,'月資料尚未公布新一期（官方通常延遲 1–2 個月）'],q:[255,'季資料尚未公布新一季（官方延遲約 2–3 個月）'],n:[1,'新聞排程超過 1 天未執行']};
@@ -4704,11 +4709,11 @@ const FS={
  '今日籌碼快照':['tw','chips'],'期貨留倉':['tw','chips'],'外資淨部位隱含成本模型':['tw','chips'],'指標走勢 × 加權 K 線':['tw','chips'],'市場籌碼歷史':['tw','chips'],
  '全球基金經理人調查':['man',null,'美銀 FMS 為付費報告，只能人工整理新聞摘要，不會自動更新'],'期貨倉位 COT':['w','cot'],'台股機構倉位':['tw','chips'],'分析師共識':['h',null,'沒有免費官方來源'],
  '外資布局地圖':['tw','flows'],'產業資金流向':['tw','flows'],'外資加碼前 12':['tw','flows'],'外資減碼前 12':['tw','flows'],
- '散戶資金流向':['man',null,'官方月資料目前為人工查證後寫入，尚未自動擷取'],'證券劃撥存款餘額':['man',null,'人工查證月資料，尚未自動擷取'],'上市櫃融資餘額':['tw','margin'],'M1B／M2 年增率':['m','ndc'],'外匯存款':['man',null,'人工查證月資料，尚未自動擷取'],'信用卡簽帳':['man',null,'人工查證月資料，尚未自動擷取'],'散戶成交比重':['man',null,'人工查證，尚未自動擷取'],'散戶情緒儀表':['tw','margin'],'情緒組成':['tw','margin'],'指數 K 線 × 散戶指標':['tw','taiex'],
+ '散戶資金流向':['m',FG.rmo('settle')],'證券劃撥存款餘額':['m',FG.rmo('settle')],'解定存觀察':['m',FG.rmo('dep_time')],'信貸借款人數':['m',FG.rmo('jcic_n')],'信用卡循環與預借現金':['m',FG.rmo('card_revolve')],'上市櫃融資餘額':['tw','margin'],'M1B／M2 年增率':['m','ndc'],'外匯存款':['m',FG.rmo('dep_fx')],'信用卡簽帳':['man',null,'人工查證月資料，尚未自動擷取'],'散戶成交比重':['man',null,'人工查證，尚未自動擷取'],'散戶情緒儀表':['tw','margin'],'情緒組成':['tw','margin'],'指數 K 線 × 散戶指標':['tw','taiex'],
  '景氣轉折監測':['m','ndc'],'市場鐘擺':['m',FG.lr('CFNAIMA3')],'巴菲特指標':['q','buf','聯準會 Z.1 季報（下次約 12 月中旬）'],'景氣循環理論':['q','gdp'],'美國景氣循環':['m',FG.lr('CFNAIMA3')],'近期焦點數據':['m',FG.lr('CPIAUCSL')],'關鍵分類':['m',FG.lr('CPIAUCSL')],'市場指標觀察站':['us',FG.xa('SP500')],'景氣象限':['m',FG.lr('CPIAUCSL')],'各國總經對照':['tw','snap'],
  '政策利率階梯':['man',null,'依公開報導人工整理（至 2026/11 初），央行決議後需人工更新'],'鷹鴿光譜':['man',null,'研究判讀，人工整理'],'會議日程與市場預期':['man',null,'人工整理，以各央行官網為準'],
  '風險訊號篩選器':['n','news'],'企業融資壓力':['us',FG.ser('BAMLH0A0HYM2')],'CCC 級債利差':['us',FG.ser('BAMLH0A3HYC')],'高收益債利差':['us',FG.ser('BAMLH0A0HYM2')],'BBB 投資級利差':['us',FG.ser('BAMLC0A4CBBB')],'銀行收緊企業放款比例':['q',FG.ser('DRTSCILM'),'聯準會 SLOOS 每季調查'],'銀行工商業放款餘額':['w',FG.ser('TOTCI')],'芝加哥金融條件指數':['w',FG.ser('NFCI')],'聖路易金融壓力指數':['w',FG.ser('STLFSI4')],'VIX 恐慌指數':['us',FG.ser('VIXCLS')],
- '散戶還在把錢投入股市嗎':['man',null,'台灣月資料人工查證，尚未自動擷取'],'散戶貨幣基金規模':['w',FG.ser('WRMFNS')],'法人 20 日動向':['tw','flows'],'當前風險指標燈號':['us',FG.ser('BAMLH0A0HYM2')],'歷史市場訊號對照':['m',FG.lr('CFNAIMA3')],'系統性風險雷達':['us',FG.ser('BAMLH0A0HYM2')],'結構性風險':['man',null,'人工整理的長期議題'],
+ '散戶還在把錢投入股市嗎':['m',FG.rmo('settle')],'散戶貨幣基金規模':['w',FG.ser('WRMFNS')],'法人 20 日動向':['tw','flows'],'當前風險指標燈號':['us',FG.ser('BAMLH0A0HYM2')],'歷史市場訊號對照':['m',FG.lr('CFNAIMA3')],'系統性風險雷達':['us',FG.ser('BAMLH0A0HYM2')],'結構性風險':['man',null,'人工整理的長期議題'],
  '關稅與協議追蹤':['man',null,'依公開報導人工整理，政策變動需人工更新'],'政策時間軸':['man',null,'人工整理'],'產業影響矩陣':['man',null,'研究判讀，人工整理'],'新聞關鍵字熱度':['n','news'],
  '即時新聞':['n','news'],'圖表情報牆':['n','news']};
 const frMD=d=>{d=frISO(d);return d?d.slice(5).replace('-','/'):'—'};
@@ -5455,6 +5460,50 @@ function gChoro(c,L,T,cx,cy,R){if(GM!=='debt'||!debtOK()||!LIVE.geo)return;const
    `<div class="gc-note">${d.partial?'缺民間債務，分數只用政府債務與赤字計算。':''}${nt?esc(nt):''}分數為研究用的相對指標，不是信評。</div><button class="gc-x" type="button" aria-label="關閉">×</button>`}
   gCard.hidden=false;gCard.querySelector('.gc-x').onclick=()=>selectRegion(null);return r}}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(gModeUI,0));
+/* 散戶情緒儀表：指針由 0 掃到目前值，後方拖曳由深到淺的光尾，停下後光尾淡出 */
+function gaugeAnim(v,o){const svg=document.getElementById('gauge');if(!svg)return;const nd=svg.querySelector('#gNeedle'),tr=svg.querySelector('#gTrail');if(!nd||!tr)return;
+  const {cx,cy,ri,cc,pt}=o,rot=a=>nd.setAttribute('transform',`rotate(${(-90+a*1.8).toFixed(2)} ${cx} ${cy})`);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){rot(v);tr.innerHTML='';return}
+  const N=22,r1=o.R-19,r0=11,seg=(a0,a1,op)=>{const [x0,y0]=pt(a0,r1),[x1,y1]=pt(a1,r1),[x2,y2]=pt(a1,r0),[x3,y3]=pt(a0,r0);return `<path d="M${x3.toFixed(1)},${y3.toFixed(1)} L${x0.toFixed(1)},${y0.toFixed(1)} A${r1},${r1} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} A${r0},${r0} 0 0 0 ${x3.toFixed(1)},${y3.toFixed(1)} Z" fill="${cc}" opacity="${op.toFixed(3)}"/>`};
+  const T=window.GA_T||1700,F=700,ease=t=>1-Math.pow(1-t,4);let t0=null,prev=0,len=0;tr.style.filter='blur(.6px)';
+  const step=ts=>{if(!svg.isConnected)return;if(t0==null)t0=ts;const e=ts-t0,k=Math.min(1,e/T),a=v*ease(k),sp=Math.max(0,a-prev);prev=a;
+    len=k<1?Math.min(a,Math.max(len*.9,Math.min(34,sp*26+6))):len;const fade=k<1?1:Math.max(0,1-(e-T)/F);rot(a);
+    let h='';if(len>.3&&fade>0)for(let i=0;i<N;i++){const f0=i/N,f1=(i+1)/N,op=Math.pow(f1,1.8)*.62*fade;h+=seg(a-len*(1-f0),a-len*(1-f1)+.05,op)}tr.innerHTML=h;
+    if(e<T+F)requestAnimationFrame(step);else tr.innerHTML=''};
+  rot(0);setTimeout(()=>requestAnimationFrame(step),420)}
+/* ===== 散戶資金流向：改用 data/retail_money.json（央行、金管會、聯徵中心官方月資料，自動擷取） ===== */
+function rmoBuild(){const S=LIVE.rmo&&LIVE.rmo.series;if(!S)return null;const g=k=>S[k]&&S[k].obs&&S[k].obs.length?S[k]:null,L=o=>o[o.length-1],P=(o,n=1)=>o[o.length-1-n],
+  ym=p=>p.replace('-','/'),f0=x=>Math.round(x).toLocaleString('en-US'),fz=x=>{const a=Math.abs(x);return (x<0?'−':'')+(a>=10000?`${Math.floor(a/10000)} 兆 ${f0(a%10000)}`:f0(a))+' 億'},
+  sg=x=>(x>0?'+':x<0?'−':'')+f0(Math.abs(x)),yoy=(o)=>{const l=L(o),y=o.find(x=>x[0]===(+l[0].slice(0,4)-1)+l[0].slice(4));return y?(l[1]/y[1]-1)*100:null},nx=p=>{const [Y,M]=p.split('-').map(Number),n=new Date(Y,M+1,1);return `${n.getMonth()+1} 月下旬`},
+  h=o=>o.map(x=>[x[0]+'-01',x[1]]),out=[],V=[];
+  const st=g('settle');if(st){const l=L(st.obs),d=st.chg?L(st.chg)[1]:l[1]-P(st.obs)[1],mx=Math.max(...st.obs.map(x=>x[1])),mn=Math.min(...st.chg?st.chg.map(x=>x[1]):[0]);
+    out.push({k:'證券劃撥存款餘額',v:fz(l[1]),ch:`${sg(d)} 億${d===mn&&d<0?'（近 5 年最大月減）':''}`,c:d>=0?'up':'dn',per:ym(l[0])+' 月底',src:st.src,nx:nx(l[0]),w:'散戶放在券商交割帳戶、準備買股票的錢，俗稱「散戶風向球」。',
+      r:`近 5 年高點 ${fz(mx)}；目前為高點的 ${(l[1]/mx*100).toFixed(0)}%。央行提醒：轉帳便利，月底餘額波動大，宜搭配融資與成交量一起看。`,h:h(st.obs),u:'億'});V.push(d<0?`證券劃撥存款${ym(l[0])}${sg(d)} 億`:`證券劃撥存款${ym(l[0])}增加 ${f0(d)} 億`)}
+  const b=g('m1b_yoy'),m2=g('m2_yoy');if(b&&m2){const lb=L(b.obs),l2=m2.obs.find(x=>x[0]===lb[0])||L(m2.obs),gap=lb[1]-l2[1],pb=P(b.obs),p2=m2.obs.find(x=>x[0]===pb[0]),pg=p2?pb[1]-p2[1]:null,cross=pg!=null&&Math.sign(gap)!==Math.sign(pg);
+    const hh=b.obs.map(x=>{const y=m2.obs.find(z=>z[0]===x[0]);return y?[x[0]+'-01',+(x[1]-y[1]).toFixed(2)]:null}).filter(Boolean);
+    out.push({k:'M1B／M2 年增率',v:`${lb[1].toFixed(2)}%／${l2[1].toFixed(2)}%`,ch:`M1B ${gap>=0?'高於':'低於'} M2 ${Math.abs(gap).toFixed(2)} 個百分點${cross?(gap>=0?'（本月黃金交叉）':'（本月死亡交叉）'):''}`,c:gap>=0?'up':'dn',per:ym(lb[0])+'（日平均）',src:b.src,nx:nx(lb[0]),
+      w:'M1B 是活存等隨時可動用的錢，M2 再加上定存。M1B 增速高於 M2，代表定存轉活存、準備投資。',r:'央行提醒數位轉帳普及後，這個指標參考性下降，宜搭配證券劃撥存款一起看。',h:hh,u:'pp',hn:'M1B − M2 年增率差（百分點）'});V.push(`M1B ${gap>=0?'高於':'低於'} M2`)}
+  const dt=g('dep_time'),dd=g('dep_demand');if(dt&&dd){const l=L(dt.obs),d1=l[1]-P(dt.obs)[1],ld=dd.obs.find(x=>x[0]===l[0])||L(dd.obs),pd=dd.obs.find(x=>x[0]===P(dt.obs)[0]),d2=pd?ld[1]-pd[1]:null;
+    const un=d1<0&&d2>0;out.push({k:'解定存觀察',v:`定存 ${sg(d1)} 億`,ch:d2!=null?`活存 ${sg(d2)} 億${un?'：定存轉活存':''}`:'',c:un?'up':d1<0?'dn':'',per:ym(l[0])+' 月底',src:dt.src,nx:nx(l[0]),
+      w:'企業及個人的定期存款減少、活期存款同時增加，常代表「解定存」準備消費或投資。',r:`定期及定期儲蓄存款 ${fz(l[1])}、活期性存款 ${fz(ld[1])}。單月變動也受企業發薪、配息與季底調度影響，連續 2～3 個月同方向才有意義。`,h:h(dt.obs.map((x,i,a)=>i?[x[0],+(x[1]-a[i-1][1]).toFixed(0)]:null).filter(Boolean)),u:'億',hn:'定期存款月增減（億元）'});
+    V.push(un?'定存轉活存':d1>0?'定存仍在增加，沒看到解定存':'定存減少但活存未增')}
+  const fx=g('dep_fx');if(fx){const l=L(fx.obs),d=l[1]-P(fx.obs)[1];out.push({k:'外匯存款',v:fz(l[1]),ch:`較前月 ${sg(d)} 億`,c:d>=0?'up':'dn',per:ym(l[0]),src:fx.src,nx:nx(l[0]),w:'民眾與企業放在銀行的外幣存款。增加常代表資金想留在海外或看好美元。',r:'外匯存款大增時，台股的本土資金動能通常較弱。',h:h(fx.obs),u:'億'})}
+  const cs=g('card_spend');if(cs){const l=L(cs.obs),y=yoy(cs.obs);out.push({k:'信用卡簽帳（全體發卡機構）',v:fz(l[1]),ch:y!=null?`年增 ${y>=0?'+':''}${y.toFixed(1)}%`:'',c:y>=0?'up':'dn',per:ym(l[0]),src:cs.src,nx:'次月下旬～第 2 個月',w:'一般人刷卡消費金額，反映消費意願與股市財富效果。',r:'股市大漲後消費年增擴大，代表財富效果；若轉為負成長，常是景氣與信心轉弱的早期訊號。',h:h(cs.obs),u:'億'})}
+  const rv=g('card_revolve'),ca=g('card_cash');if(rv){const l=L(rv.obs),y=yoy(rv.obs),c2=ca?L(ca.obs):null;out.push({k:'信用卡循環與預借現金',v:fz(l[1]),ch:`循環餘額${y!=null?` 年增 ${y>=0?'+':''}${y.toFixed(1)}%`:''}${c2?`｜預借現金 ${c2[1].toFixed(1)} 億`:''}`,c:y>0?'dn':'up',per:ym(l[0]),src:rv.src,nx:'次月下旬～第 2 個月',
+    w:'循環信用是刷卡沒繳清、付高利的欠款；預借現金是用信用卡借錢。兩者增加代表家庭現金緊。',r:'循環信用年增轉正、預借現金上升，常出現在家庭財務壓力升高或借錢投資時。',h:h(rv.obs),u:'億'})}
+  const jn=g('jcic_n'),jv=g('jcic_v'),jr=g('jcic_r');if(jn){const l=L(jn.obs),y=yoy(jn.obs),v=jv?L(jv.obs):null,r=jr?L(jr.obs):null;
+    out.push({k:'信貸借款人數',v:`${(l[1]/1e4).toFixed(1)} 萬人`,ch:`${y!=null?`年增 ${y>=0?'+':''}${y.toFixed(1)}%`:''}${v?`｜總額 ${fz(v[1])}`:''}${r?`｜平均利率 ${r[1].toFixed(2)}%`:''}`,c:y>0?'dn':'up',per:ym(l[0]),src:jn.src,nx:'約晚 4 個月',
+      w:'有個人信用貸款（無擔保）的人數。信貸常被拿來投資或周轉，人數快速增加是散戶槓桿升溫的訊號之一。',r:'聯徵中心資料不含逾期、催收與呆帳帳戶；資料約晚 4 個月公布。',h:h(jn.obs),u:'人'});if(y!=null)V.push(`信貸人數年增 ${y.toFixed(1)}%`)}
+  const pv=g('loan_pl_v'),pn=g('loan_pl_n');if(pv){const l=L(pv.obs),y=yoy(pv.obs),n=pn?L(pn.obs):null;out.push({k:'銀行個人消費貸款',v:fz(l[1]),ch:`${y!=null?`年增 ${y>=0?'+':''}${y.toFixed(1)}%`:''}${n?`｜${(n[1]/1e4).toFixed(0)} 萬戶`:''}`,c:y>0?'dn':'up',per:ym(l[0]),src:pv.src,nx:'次月下旬～第 2 個月',
+    w:'銀行與信合社的「其他個人消費貸款」（不含房貸、車貸與信用卡），以信用貸款為主。',r:'與聯徵信貸人數互相印證；兩者同步上升時，借錢投資的風險較高。',h:h(pv.obs),u:'億'})}
+  const t17=RMON.find(x=>x.k==='散戶成交比重');if(t17)out.push(t17);
+  return {items:out,verdict:V}}
+{const _rm=renderRM;renderRM=function(){const r=_rm.apply(this,arguments);if(MKT==='us')return r;const B=rmoBuild(),el=$('rmPanel');if(!B||!el)return r;
+  const old=RMON.slice();RMON.length=0;B.items.forEach(x=>RMON.push(x));
+  const g=el.querySelector('.rmg');if(g)g.innerHTML=RMON.map((x,i)=>rmCard(x,'rm:'+i)).join('');
+  const v=el.querySelector('.fx-verdict');if(v)v.innerHTML=B.verdict.length?`最新官方月資料：<b>${esc(B.verdict.join('；'))}</b>。`:'';
+  const n=el.querySelector('.ph+p.n');if(n)n.textContent=`中央銀行、金管會銀行局、聯徵中心官方月資料，每天自動檢查更新（${(LIVE.rmo.generated_at||'').slice(0,10)}）｜按 ⟲ 看歷史紀錄、複製 CSV 回測`;
+  return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
