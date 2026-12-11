@@ -114,8 +114,18 @@ def build():
         return (closes[i + h] / closes[i] - 1) * 100 if i + h < len(closes) else None
 
     # ---- 各面向原始序列（key＝當月 YYYY-MM，代表「該月底已知」） ----
-    BF = bfi_month()
+    BF = dict(bfi_month())
+    # 2018 起證交所月報查不到，改用每日 BFI82U（data/bfi82u_hist.json）加總；當月交易日覆蓋 ≥ 95% 才採用
+    try:
+        DY = {}
+        for r in J('data/bfi82u_hist.json')['rows']:
+            if r[1] is not None: d = DY.setdefault(r[0][:7], [0.0, 0]); d[0] += r[1]; d[1] += 1
+        for k, (tot, n) in DY.items():
+            if k not in BF and k in M and n >= M[k]['nval'] * .95 and k < cur_ym: BF[k] = {'foreign': round(tot, 2), 'src': 'daily'}
+    except Exception as e:
+        print('每日外資加總失敗', e)
     flow = [(k, v['foreign'] / M[k]['val'] * 100) for k, v in BF.items() if k in M and M[k]['val'] > 0 and M[k]['nval'] >= 10 and v.get('foreign') is not None]
+    print('資金面月資料', len(flow), '個月', min(k for k, _ in flow), '～', max(k for k, _ in flow))
     N = J('data/ndc.json')['series']
     sc = [(ym_add(m, 2), v) for m, v in N.get('景氣對策信號綜合分數', [])]
     ld = N.get('領先指標不含趨勢指數', [])
@@ -153,7 +163,7 @@ def build():
     for i, ym in enumerate(months):
         if ym < '2005-01': continue
         sc_ = {k: facet(k, ym)[0] for k in F}
-        rows.append({'ym': ym, 'i': i, 's': sc_, 'f1': fwd(i, 1), 'f3': fwd(i, 3), 'f6': fwd(i, 6)})
+        rows.append({'ym': ym, 'i': i, 's': sc_, 'f1': fwd(i, 1), 'f3': fwd(i, 3), 'f6': fwd(i, 6), 'f12': fwd(i, 12), 'f24': fwd(i, 24), 'f36': fwd(i, 36)})
 
     # ---- 每個面向的全期檢驗（描述用） ----
     def stats(key, getter, H=('f1', 'f3', 'f6')):
@@ -171,6 +181,8 @@ def build():
         return out
 
     facets = {k: stats(k, lambda r, k=k: r['s'][k]) for k in F}
+    # 位階另做長線檢驗（12／24／36 個月；重疊樣本，次數有限，只當長線背景）
+    facets['位階_長線'] = stats('位階', lambda r: r['s']['位階'], ('f12', 'f24', 'f36'))
 
     # ---- 樣本外權重與綜合分數 ----
     H = 3
