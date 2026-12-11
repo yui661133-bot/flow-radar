@@ -1668,6 +1668,17 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#f3d38
 @keyframes rkBlink{50%{opacity:.6}}
 @media(prefers-reduced-motion:reduce){.rk-glow,.rk-hero .hring,.rk-badge{animation:none!important}}
 @media(min-width:760px){.hvm .hwrap{grid-template-columns:260px minmax(0,1fr)}}.rk-scale{flex-wrap:wrap;justify-content:center}
+.calm-ban{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,177,92,.5);border-radius:14px;padding:10px 14px;background:rgba(255,177,92,.08)}
+.calm-ban a{flex:1;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;color:var(--ink);text-decoration:none;font-size:14px}.calm-ban a b{color:#ffb15c}.calm-ban a span{color:#f3d38c;text-decoration:underline}
+#calmCard .calm{margin-bottom:16px}#calmCard:not(.calm-on) .calm{border-color:rgba(169,139,255,.35)}
+.pn{margin-bottom:16px}.pn-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pn-c{border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.035);border-top:3px solid var(--pc);display:flex;flex-direction:column;gap:6px}
+.pn-c h3{font-size:15px;margin:0;display:flex;gap:8px;align-items:center}.pn-v{display:flex;align-items:baseline;gap:10px}.pn-v b{font-size:34px;color:var(--pc);line-height:1.1}.pn-v em{font-style:normal;color:var(--pc);font-weight:700}
+.pn-bar{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#6aa8ff,#a98bff,#ff6f9c);opacity:.85}.pn-bar i{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;margin-left:-7px;border:2px solid #fff}
+.pn-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}.pn-c p{font-size:13px;color:var(--dim);margin:0;line-height:1.6}.pn-lk{font-size:13px;color:#c9b8ff}
+.pn-c.rk-hi .pn-v b,.pn-c.rk-el .pn-v b{animation:rkGlowT 2.6s ease-in-out infinite}.pn-c.rk-hi .pn-v b{animation-duration:1.3s}
+@keyframes rkGlowT{50%{text-shadow:0 0 14px var(--pc)}}
+@media(max-width:760px){.pn-g{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.pn-v b{animation:none!important}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1687,10 +1698,10 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <button class="btn icb ticon" id="cmdBtn" type="button" aria-label="搜尋（Ctrl+K）" title="搜尋（Ctrl+K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button><button class="btn ticon" id="healthBtn" type="button" aria-label="資料健檢" title="資料健檢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></button><button class="btn ticon" id="pause" type="button" aria-pressed="false" aria-label="暫停動畫" title="暫停動畫"></button>
 </header>
 <div class="tape is-demo-tape" aria-label="收盤行情跑馬燈（非即時報價）"><span class="tape-l">收盤行情・非即時</span><div id="tape"></div></div>
-<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">即時新聞</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">散戶</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#ind">產業決策</a><a href="#picks">精選股</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#report">報告</a></nav>
+<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">即時新聞</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">恐慌指數</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#ind">產業決策</a><a href="#picks">精選股</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#report">報告</a></nav>
 
 <main>
-<section data-view="flow" class="band" id="calm-sec" aria-live="polite"><div id="calmCard"></div></section>
+<section data-view="flow" class="band" id="calm-sec" aria-live="polite"><div id="calmBan"></div></section>
 <section data-view="flow" class="band reveal" id="globe-sec">
   <div class="hero">
     <div class="hn" id="heroNews"><div class="eyebrow">今日焦點</div><p class="sub">新聞載入中…</p></div>
@@ -1845,7 +1856,8 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <div class="panel sheet demo-whale" style="margin-top:16px"><div class="ph"><h2>大戶持倉明細</h2></div><p class="n">依主力淨買排序｜資料載入中</p><div class="scroll"><table id="whaleT" class="cgt"></table></div></div>
 </section>
 <section data-view="retail" class="band" hidden>
-  <h1 class="vh"><span class="mktName">台股</span>散戶溫度</h1><p class="sub">散戶情緒過熱時常是短線高點，極度恐慌時反而常是機會。</p>
+  <h1 class="vh"><span class="mktName">台股</span>恐慌指數・散戶溫度</h1><p class="sub">市場恐懼、散戶情緒與中期風險分開看；大跌時先到這頁，用冷靜卡核對自己的計畫。</p>
+  <div id="panicTop"></div><div id="calmCard"></div>
   <div class="panel sheet" id="rmPanel" style="margin-bottom:16px"></div>
   <div class="rtop"><div class="panel sheet"><div class="ph"><h2>散戶情緒儀表</h2><button type="button" class="qi" data-k="怎麼看散戶指標" data-w="散戶資金通常追漲、使用槓桿，而且反應比法人慢。儀表把融資、當沖、小台多空比等指標綜合成 0–100 分。" data-i="當融資、當沖、槓桿 ETF 同時升溫，代表市場情緒偏熱；若同時大戶在減碼，就要小心「籌碼由大戶流向散戶」。每張指標卡右上的「?」都能看說明與資料來源。" data-e="情緒分數 72、大戶同週減碼 0.3 pp：散戶在接棒追價，短線宜降低追高部位。" data-s="TWSE 信用交易、當沖統計；TAIFEX 小台未平倉；集保結算所股權分散表（皆免費）" aria-label="怎麼看散戶指標">?</button></div><p class="n">0＝極度恐慌，100＝極度貪婪｜外圈小圓點＝過去讀數</p><svg id="gauge" class="gaugesvg" viewBox="0 -4 340 234" role="img" aria-label="散戶情緒儀表"></svg><div class="ghl" id="gHist"></div><div class="gcomp" id="gComp"></div></div>
    <div class="panel sheet"><div class="ph"><h2>指數 K 線 × 散戶指標</h2><button type="button" class="qi" data-k="K 線對照回測" data-w="上方為指數日 K 線（含 5 日、20 日均線與成交量），下方疊加選定的散戶指標。指標觸發門檻時會在 K 線上標記訊號。" data-i="下方統計會計算每次訊號後 5 日、20 日的指數平均報酬與勝率，用來判斷這個指標過去是否有參考價值；「加速度」標記指標變化突然加快的日子。" data-e="情緒 ≥ 80 共觸發 6 次，之後 20 日平均 −2.4%、下跌機率 67%：代表極度貪婪對這個市場有一定的反向參考性。" data-s="指數：TWSE 每日收盤行情／Yahoo Finance；指標：TWSE 信用交易、TAIFEX（免費）" aria-label="K 線說明">?</button><span class="demo-t" id="kDemoTag">載入中</span></div>
@@ -1958,7 +1970,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.18';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.19';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3019,7 +3031,7 @@ $('btLagBars').addEventListener('click',e=>{const b=e.target.closest('.lagb');if
 $('btThr').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){BT.thr=v;renderBT()}});
 
 /* ---------- command palette ---------- */
-function cmdItems(){const v=[['flow','資金流向','族群資金天秤、地球、區域地圖'],['cycle','週期位階','短中長期週期、康波、位階溫度計'],['macro','總經','景氣象限、總經指標、各國對照'],['cb','各國央行','利率階梯、鷹鴿光譜'],['inst','機構觀點','基金倉位、COT、分析師共識'],['whale','大戶','鯨魚雷達、個股大戶'],['retail','散戶','情緒儀表、散戶指標'],['risk','系統風險','風險燈號、雷達'],['trump','川普專區','關稅追蹤、產業影響'],['ind','產業決策','AI 導入：法說會證據、誰真的靠 AI 獲利'],['picks','精選股','每月 2 檔量化精選、績效追蹤、評等警示'],['bt','回測','年增圖、比較圖、條件回測'],['report','報告','日報、週報、月報']];
+function cmdItems(){const v=[['flow','資金流向','族群資金天秤、地球、區域地圖'],['cycle','週期位階','短中長期週期、康波、位階溫度計'],['macro','總經','景氣象限、總經指標、各國對照'],['cb','各國央行','利率階梯、鷹鴿光譜'],['inst','機構觀點','基金倉位、COT、分析師共識'],['whale','大戶','鯨魚雷達、個股大戶'],['retail','恐慌指數','市場鐘擺、散戶情緒、冷靜卡、散戶指標'],['risk','系統風險','風險燈號、雷達'],['trump','川普專區','關稅追蹤、產業影響'],['ind','產業決策','AI 導入：法說會證據、誰真的靠 AI 獲利'],['picks','精選股','每月 2 檔量化精選、績效追蹤、評等警示'],['bt','回測','年增圖、比較圖、條件回測'],['report','報告','日報、週報、月報']];
   const it=v.map(([h,n,d])=>({t:n,d,go:()=>{location.hash=h}}));
   ['tw','us'].forEach(m=>MK[m].macro.ind.forEach(x=>it.push({t:`${x.k}（${MK[m].label}）`,d:`${x.v}｜${x.st}`,go:()=>{if(MKT!==m)setMarket(m);location.hash='macro'}})));
   it.push({t:'切換台股／美股',d:'目前：'+D.label,go:()=>setMarket(MKT==='tw'?'us':'tw')},{t:'資料健檢',d:'檢查哪些數據是實際、哪些是示範',go:openHealth},{t:'暫停／播放動畫',d:'',go:()=>$('pause').click()});return it}
@@ -5715,7 +5727,7 @@ const CALM_RULES=['跌深時不加槓桿、不借錢買股。','單一次加碼�
 function calmData(){if(MKT!=='tw')return null;const D=tcData();if(!D||D.n<300)return null;const c=D.c,n=D.n-1;if(c[n]==null||c[n-1]==null)return null;
   const r=(c[n]/c[n-1]-1)*100,why=[];if(r<=-3)why.push(`加權指數 ${D.d[n].slice(5).replace('-','/')} 收盤 ${r.toFixed(2)}%`);
   const R=LIVE.risk,H=R&&R.hist;let jump=null;if(H&&H.length>5){const a=H[H.length-1],b=H[H.length-5];if(a[2]!=null&&b[2]!=null&&a[2]-b[2]>=15){jump=[b[2],a[2],b[0]];why.push(`中期風險分數 ${b[2]}→${a[2]}（${b[0].slice(5).replace('-','/')} 起）`)}}
-  if(!why.length)return null;
+  if(!why.length&&!calmData.force)return null;
   /* 歷史上單日跌逾 3% 的交易日，之後 20／60 個交易日加權指數表現（只算已有完整後續的日子） */
   const ev=[];for(let j=1;j<n;j++){if(c[j]==null||c[j-1]==null)continue;if(c[j]/c[j-1]-1<=-.03)ev.push(j)}
   const st={};for(const h of [20,60]){const x=ev.filter(j=>j+h<=n).map(j=>(c[j+h]/c[j]-1)*100).sort((a,b)=>a-b);if(x.length<20){st[h]=null;continue}
@@ -5723,14 +5735,17 @@ function calmData(){if(MKT!=='tw')return null;const D=tcData();if(!D||D.n<300)re
   let ep=0,lastJ=-99;ev.filter(j=>j+20<=n).forEach(j=>{if(j-lastJ>20)ep++;lastJ=j});
   const ms=R&&R.score&&R.score.mid?R.score.mid.v:null,bt=R&&R.backtest&&R.backtest.mid,band=ms==null||!bt?null:bt.groups.find(g=>{const [lo,hi]=g.band.split('–').map(Number);return ms>=lo&&(ms<hi||hi===100)});
   return {date:D.d[n].slice(0,10),r,why,st,ev:ev.filter(j=>j+20<=n).length,ep,from:D.d[0].slice(0,4),ms,band,bt,asof:R&&R.as_of}}
-function renderCalm(){const sec=$('calm-sec'),el=$('calmCard');if(!sec||!el)return;let C=null;try{C=calmData()}catch(e){console.log(e)}
+function renderCalm(){const sec=$('calm-sec'),el=$('calmCard');let T=null,C=null;try{T=calmData();calmData.force=1;C=calmData()}catch(e){console.log(e)}finally{calmData.force=0}
   let dis=null;try{dis=localStorage.getItem('flowradar_calm_off')}catch(_){}
-  if(!C||dis===C.date){sec.classList.remove('on');el.innerHTML='';return}
+  /* 首頁只留一行提醒，冷靜卡本體放在「恐慌指數」頁（產品負責人 12/12） */
+  if(sec){const b=$('calmBan');if(T&&dis!==T.date){b.innerHTML=`<div class="calm-ban"><a href="#retail"><b>⚠ 恐慌時刻</b>${T.why.join('；')}<span>先到「恐慌指數」頁看冷靜卡 →</span></a><button type="button" class="btn calm-x" id="calmOff">今天先收起</button></div>`;sec.classList.add('on')}else{sec.classList.remove('on');b.innerHTML=''}}
+  if(!el)return;if(!C){el.innerHTML='';return}
+  if(T)C=T;
   const f=x=>x==null?'—':(x>=0?'+':'')+x.toFixed(1)+'%',cl=x=>x>=0?'up':'dn';
   const row=(k,x)=>x?`<b>${k}</b><span class="${cl(x.p90)}">${f(x.p90)}</span><span class="${cl(x.p50)}">${f(x.p50)}</span><span class="${cl(x.p10)}">${f(x.p10)}</span>`:`<b>${k}</b><span>資料不足</span><span></span><span></span>`;
   const S=C.st[20]||C.st[60];
   el.innerHTML=`<div class="calm" role="region" aria-label="恐慌時刻：冷靜卡">
-   <div class="calm-h"><h2>恐慌時刻・先停一下</h2><span class="calm-why">${C.why.join('；')}</span><button type="button" class="btn calm-x" id="calmOff">今天先收起</button></div>
+   <div class="calm-h"><h2>${T?'恐慌時刻・先停一下':'冷靜卡'}</h2><span class="calm-why">${T?T.why.join('；'):'目前沒有觸發（條件：加權指數單日跌逾 3%，或中期風險分數一個月內跳升 15 分以上）'}</span></div>
    <div class="calm-wait"><b>建議等 24 小時再決定</b>：至少等到下一個交易日收盤後，再看一次這張卡與自己的計畫。大跌當天做的決定，最容易是情緒的決定。</div>
    <div class="calm-g">
     <div class="calm-b"><h3>歷史上單日跌逾 3% 之後<span class="calm-tag">計算衍生</span></h3>
@@ -5742,7 +5757,7 @@ function renderCalm(){const sec=$('calm-sec'),el=$('calmCard');if(!sec||!el)retu
     <div class="calm-b"><h3>動手前問自己三題</h3><ol><li>這筆錢未來 6 個月內會用到嗎？</li><li>如果再跌 10%～20%，我的部位和生活受得了嗎？</li><li>我現在想做的事，是原本計畫裡就寫好的，還是因為今天的價格？</li></ol></div>
    </div>
    <p class="calm-src">資料：證交所加權指數日線（${C.date}）、本站中期風險分數（risk.json）。只描述歷史與目前位置，不是買賣建議。</p></div>`;
-  sec.classList.add('on')}
+  el.classList.toggle('calm-on',!!T)}
 document.addEventListener('click',e=>{if(e.target.id!=='calmOff')return;const C=calmData();try{if(C)localStorage.setItem('flowradar_calm_off',C.date)}catch(_){}renderCalm()});
 {const _rl3=renderLive;renderLive=function(){const r=_rl3.apply(this,arguments);try{renderCalm()}catch(e){console.log(e)}return r}}
 /* ===== R3 景氣情境卡（總經研究員；docs/research/R3.md）：國發會景氣對策信號分數＋領先指標（不含趨勢）判定四種狀態；
@@ -5779,6 +5794,23 @@ function renderR3(){const el=$('r3Wrap');if(!el)return;el.hidden=MKT!=='tw';if(M
    <div class="r3-g">${cards.slice(0,3).map(card).join('')}</div>
    <p class="n">檢驗：${R.from} 起，國發會資料延後 2 個月才算已知；${R.cut} 以前定情境順序、之後 ${R.oos} 個月樣本外檢驗，情境順序與之後 12 個月報酬的等級相關 ${R.rho.toFixed(2)}（門檻 0.05、120 個月）${R.pass?'，通過':'，未通過'}。國發會數值為修正後資料、12 個月視窗彼此重疊，有效樣本遠少於月數；未含股利。情境描述景氣位置，不是買賣訊號。來源：國發會景氣指標（data.gov.tw 6099）、證交所加權指數。<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/research/R3.md" target="_blank" rel="noopener">研究報告 ↗</a></p></div>`}
 {const _rl4=renderLive;renderLive=function(){const r=_rl4.apply(this,arguments);try{renderR3()}catch(e){console.log(e)}return r}}
+/* ===== 恐慌指數頁頂部（產品負責人 12/12）：市場鐘擺、散戶情緒、中期風險三個讀數分開呈現，不合成總分 ===== */
+async function renderPanic(){const el=$('panicTop');if(!el)return;if(MKT!=='tw'){el.innerHTML='';return}
+  let P=null;try{const cy=await mcLoad();P=mcPendulum(mcItems(cy))}catch(e){console.log(e)}
+  let L=null;try{L=retailLive()}catch(e){}
+  const H=LIVE.health,rv=H&&H.risk_now!=null?H.risk_now:null,bg=rv!=null&&H.risk_test?hvBand(H.risk_test.groups,rv):null;
+  const pv=P&&P.avg!=null?Math.round(P.avg*100):null,pc=pv==null?'#8f88b8':pv<=-35?'#6aa8ff':pv<=-12?'#9fb8ff':pv<12?'#a98bff':pv<35?'#ff9fc0':'#ff6f9c';
+  const rl=rv==null?null:rv>=70?['高風險','#ff5a6e','hi']:rv>=50?['風險偏高','#ffb15c','el']:rv>=30?['中性','#a98bff','md']:['低風險','#6aa8ff','lo'];
+  const gv=L?L.g:null,gl=gv==null?null:gv>=75?['過熱','#ff6f9c']:gv>=55?['偏熱','#ff9fc0']:gv>45?['中性','#a98bff']:gv>25?['偏冷','#9fb8ff']:['冰冷','#6aa8ff'];
+  const bar=(x,lo,hi,c)=>x==null?'':`<div class="pn-bar"><i style="left:${((x-lo)/(hi-lo)*100).toFixed(1)}%;background:${c}"></i></div>`;
+  const card=(t,tag,v,lab,c,b,note,lk,ex='')=>`<div class="pn-c ${ex}" style="--pc:${c}"><h3>${t}<span class="calm-tag">${tag}</span></h3><div class="pn-v">${v==null?'<span class="na">資料不足</span>':`<b>${v}</b><em>${lab}</em>`}</div>${b}<p>${note}</p>${lk}</div>`;
+  el.innerHTML=`<div class="panel sheet pn"><div class="ph"><h2>恐慌指數：三個讀數分開看</h2></div>
+   <div class="pn-g">
+    ${card('市場鐘擺（每日）','計算衍生',pv,P?P.lab:'',pc,bar(pv,-100,100,pc)+'<div class="pn-ax"><span>恐懼 −100</span><span>0</span><span>貪婪 +100</span></div>','波動、匯率、槓桿等每日指標在歷史中的位置，越負代表市場越恐懼。','<a class="pn-lk" href="#cycle">看鐘擺細項與歷史 →</a>')}
+    ${card('散戶情緒','尚未驗證',gv,gl?gl[0]:'',gl?gl[1]:'#8f88b8',bar(gv,0,100,gl?gl[1]:'#8f88b8')+'<div class="pn-ax"><span>冷 0</span><span>50</span><span>熱 100</span></div>','融資、當沖、小台／微台散戶多空比、P/C 比在近 60 個交易日的位階平均；門檻是研究假設。','<a class="pn-lk" href="#retailGrid">看下方散戶指標 ↓</a>')}
+    ${card('中期風險分數','已通過驗證',rv,rl?rl[0]:'',rl?rl[1]:'#8f88b8',bar(rv,0,100,rl?rl[1]:'#8f88b8')+'<div class="pn-ax"><span>低 0</span><span>50</span><span>高 100</span></div>',bg?`歷史同區間（${bg.band}，${bg.n} 次）：半年內平均最大跌幅 ${bg.avg_mdd}%、跌逾 10% 機率 ${bg.p_drop10}%。`:'越高代表之後半年大回檔機率越高。','<a class="pn-lk" href="#risk">看系統風險 →</a>',rl?'rk-'+rl[2]:'')}
+   </div><p class="calm-src">三個讀數口徑不同，不合成總分（合成方式尚未通過歷史驗證）。只描述目前位置，不是買賣建議。</p></div>`}
+{const _rl4=renderLive;renderLive=function(){const r=_rl4.apply(this,arguments);try{renderPanic()}catch(e){console.log(e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
