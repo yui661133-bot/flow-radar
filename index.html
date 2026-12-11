@@ -1130,6 +1130,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .oit td small{display:block;font-size:11px;color:var(--dim);margin-top:2px}.oit td.num,.oit th{text-align:right}.oit td:first-child,.oit th:first-child{text-align:left}
 .fck{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 6px}.fcc{padding:10px 12px;border-radius:12px;background:rgba(8,6,26,.35)}
 .fcc small{display:block;font-size:12px;color:var(--dim)}.fcc b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}.fcc em{display:block;font-style:normal;font-size:11.5px;color:var(--dim);margin-top:2px}
+.fccap{caption-side:top;text-align:left;font-size:12px;color:var(--dim);padding:0 0 6px}.fcc em b{display:inline;font-size:inherit;margin:0}
 .fcm p,.fcm li{font-size:12.5px;color:var(--dim);line-height:1.65}.fcm ul{margin:4px 0;padding-left:18px}.fcw{color:#f3d38c!important}
 .fold-btn{display:inline-flex;align-items:center;gap:7px;max-width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(46,37,104,.45);border:1px solid var(--ln);border-radius:99px;min-height:36px;padding:0 14px;margin:8px 0 6px;cursor:pointer}
 .fold-btn:hover{border-color:rgba(243,211,140,.5)}.fold-on{color:#f3d38c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52vw}.fold-car{opacity:.7;transition:transform .2s}.fold-btn[aria-expanded=true] .fold-car{transform:rotate(180deg)}
@@ -4352,27 +4353,44 @@ const FC={rng:60,geo:null};
 function renderFC(){const svg=$('fcCh'),F=CH.idx&&CH.idx.fcost;if(!svg||svg.closest('[hidden]'))return;
   document.querySelectorAll('#fcRng button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===FC.rng));
   const all=F&&F.rows?Object.keys(F.rows).sort():[];if(all.length<5){$('fcK').innerHTML='<div class="insuf"><b>資料累積中</b>需要臺股期貨近月收盤價的歷史，背景回補完成後顯示。</div>';svg.innerHTML='';$('fcT').innerHTML='';return}
-  const ds=all.slice(-FC.rng),R=ds.map(d=>F.rows[d]),L=R[R.length-1],n=ds.length,wan=v=>v==null?'—':(v>=0?'+':'−')+nf(Math.abs(v)/1e4,1)+' 億';
+  const ds=all.slice(-FC.rng),R=ds.map(d=>F.rows[d]),L=R[R.length-1],n=ds.length,K=kMap(),wan=v=>v==null?'—':(v>=0?'+':'−')+nf(Math.abs(v)/1e4,1)+' 億',md=d=>d.slice(5).replace('-','/');
+  const arw=v=>v==null?'':v>0?'▲ ':v<0?'▼ ':'',cl=v=>v>0?'up':v<0?'dn':'';
+  /* 四個關鍵數字（#4 A 版）：模型成本、價格與成本差距、淨未平倉（含日變動）、模型未實現損益 */
+  const gap=L[0]==null?null:L[1]-L[0],lose=gap!=null&&gap*L[2]<0;
   const card=(k,v,c,sub)=>`<div class="fcc"><small>${k}</small><b class="${c||''}">${v}</b>${sub?`<em>${sub}</em>`:''}</div>`;
-  $('fcK').innerHTML=card('模型隱含成本',L[0]==null?'—':nf(L[0],0),'',`${ds[n-1].slice(5).replace('-','/')}`)+card('參考價格（近月收盤）',nf(L[1],0),'',L[0]!=null?`${L[1]>=L[0]?'高於':'低於'}模型成本 ${nf(Math.abs(L[1]-L[0]),0)} 點`:'')+
-    card('淨未平倉',`${L[2]>=0?'+':'−'}${nf(Math.abs(L[2]))} 口`,L[2]>=0?'up':'dn',L[3]!=null?`日變動 ${L[3]>=0?'+':'−'}${nf(Math.abs(L[3]))}`:'')+card('模型未實現損益',wan(L[4]),L[4]>=0?'up':'dn','以參考價格計')+
-    card('模型已實現損益',wan(L[5]),L[5]>=0?'up':'dn',`模型起算日 ${(F.start||'').replace(/-/g,'/')}`)+card('模型總損益',wan(L[6]),L[6]>=0?'up':'dn','');
-  const W=svg.clientWidth||900,sm=W<520,H=sm?220:280,pl=sm?8:12,pr=sm?54:64,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb,X=i=>pl+i*iw/(n-1);
-  const v=R.flatMap(r=>[r[0],r[1]]).filter(x=>x!=null);let lo=Math.min(...v),hi=Math.max(...v);const pd=(hi-lo)*.08||10;lo-=pd;hi+=pd;const Y=x=>pt+(hi-x)/(hi-lo)*ih;
-  let g='';for(let j=0;j<=4;j++){const x=lo+(hi-lo)*j/4,y=Y(x);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(246,242,255,.06)"/><text x="${W-pr+6}" y="${y}" font-size="10.5" fill="#bdb6dd" dominant-baseline="middle">${nf(Math.round(x))}</text>`}
-  /* 收盤與成本之間上色：外資淨空且收盤高於成本＝外資帳面虧損（藍綠），反之獲利（粉） */
-  for(let i=1;i<n;i++){const a=R[i-1],b=R[i];if(a[0]==null||b[0]==null)continue;const lose=(b[1]-b[0])*b[2]<0;g+=`<path d="M${X(i-1)},${Y(a[1])}L${X(i)},${Y(b[1])}L${X(i)},${Y(b[0])}L${X(i-1)},${Y(a[0])}Z" fill="${lose?'rgba(134,182,255,.16)':'rgba(255,158,199,.16)'}"/>`}
-  const line=(k,c,w,da)=>{let p='',on=false;R.forEach((r,i)=>{if(r[k]==null){on=false;return}p+=(on?'L':'M')+X(i).toFixed(1)+','+Y(r[k]).toFixed(1);on=true});return `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" ${da?`stroke-dasharray="${da}"`:''}/>`};
-  g+=line(1,'#f6f2ff',1.6)+line(0,'#f3d38c',2,'5 4');(F.rolls||[]).forEach(d=>{const i=ds.indexOf(d);if(i>0)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${pt+ih}" stroke="rgba(200,178,253,.35)" stroke-dasharray="1 3"/><text x="${X(i)+3}" y="${pt+ih-4}" font-size="9.5" fill="#c8b2fd">換月</text>`});
+  $('fcK').innerHTML=card('模型隱含成本',L[0]==null?'—':nf(L[0],0),'',`${md(ds[n-1])}・期貨價格基準`)
+    +card('近月期貨 vs 成本',gap==null?'—':`${arw(gap)}${nf(Math.abs(gap),0)} 點`,cl(gap),gap==null?'':`收盤 ${nf(L[1],0)}，${gap>=0?'高於':'低於'}成本・外資帳面${lose?'<b class="dn">虧損</b>':'<b class="up">獲利</b>'}`)
+    +card('外資台指期淨未平倉',`${L[2]>=0?'淨多 ':'淨空 '}${nf(Math.abs(L[2]))} 口`,cl(L[2]),L[3]!=null?`<span class="${cl(L[3])}">${arw(L[3])}日變動 ${L[3]>=0?'+':'−'}${nf(Math.abs(L[3]))} 口</span>`:'')
+    +card('模型未實現損益',`${arw(L[4])}${wan(L[4])}`,cl(L[4]),`總損益 ${wan(L[6])}`);
+  const W=svg.clientWidth||900,sm=W<520;
+  {
+  /* #4 A 版（12/12 比較後採用）：上＝加權指數收盤＋模型成本線（像留倉圖），下＝外資淨未平倉柱 */
+  const pl=sm?8:12,pr=sm?56:72,pt=12,ph=sm?190:240,gp=sm?14:18,oh=sm?70:90,pb=24,H=pt+ph+gp+oh+pb,iw=W-pl-pr,X=i=>pl+i*iw/(n-1);
+  const kc=ds.map(d=>K[d]?K[d].c:null),v=kc.concat(R.map(r=>r[0])).filter(x=>x!=null);let lo=Math.min(...v),hi=Math.max(...v);const pd=(hi-lo)*.08||10;lo-=pd;hi+=pd;const Y=x=>pt+(hi-x)/(hi-lo)*ph;
+  let g=`<rect x="${pl}" y="${pt}" width="${iw}" height="${ph}" rx="6" fill="rgba(255,255,255,.02)"/>`;
+  const ey=[L[0],kc.filter(x=>x!=null).pop()].filter(x=>x!=null).map(Y);for(let j=0;j<=4;j++){const x=lo+(hi-lo)*j/4,y=Y(x);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(246,242,255,.06)"/>`+(ey.some(e=>Math.abs(e-y)<16)?'':`<text x="${W-pr+6}" y="${y}" font-size="10.5" fill="#bdb6dd" dominant-baseline="middle">${nf(Math.round(x))}</text>`)}
+  for(let i=1;i<n;i++){const a=R[i-1],b=R[i],ka=kc[i-1],kb=kc[i];if(a[0]==null||b[0]==null||ka==null||kb==null)continue;const ls=(kb-b[0])*b[2]<0;g+=`<path d="M${X(i-1)},${Y(ka)}L${X(i)},${Y(kb)}L${X(i)},${Y(b[0])}L${X(i-1)},${Y(a[0])}Z" fill="${ls?'rgba(134,182,255,.16)':'rgba(255,158,199,.16)'}"/>`}
+  const line=(arr,c,w,da)=>{let p='',on=false;arr.forEach((y,i)=>{if(y==null){on=false;return}p+=(on?'L':'M')+X(i).toFixed(1)+','+Y(y).toFixed(1);on=true});return `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" ${da?`stroke-dasharray="${da}"`:''} stroke-linejoin="round"/>`};
+  g+=line(kc,'#f6f2ff',1.7)+line(R.map(r=>r[0]),'#f3d38c',2.2,'6 4');
+  (F.rolls||[]).forEach(d=>{const i=ds.indexOf(d);if(i>0)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${pt+ph}" stroke="rgba(200,178,253,.3)" stroke-dasharray="1 3"/>`});
+  const li=kc.map((x,i)=>x!=null?i:-1).filter(i=>i>=0).pop(),ends=[];if(li!=null)ends.push({y:Y(kc[li]),t:`加權 ${nf(kc[li],0)}`,c:'#f6f2ff'});if(L[0]!=null)ends.push({y:Y(L[0]),t:`成本 ${nf(L[0],0)}`,c:'#f3d38c'});
+  ends.sort((a,b)=>a.y-b.y);if(ends.length>1&&ends[1].y-ends[0].y<26)ends[1].y=ends[0].y+26;
+  g+=`<text x="${pl+8}" y="${pt+16}" font-size="11.5" fill="#f6f2ff">— 加權指數收盤</text><text x="${pl+(sm?100:112)}" y="${pt+16}" font-size="11.5" fill="#f3d38c">- - 外資模型成本</text>`;
+  ends.forEach(e=>{g+=`<rect x="${W-pr+2}" y="${e.y-9}" width="${pr-4}" height="18" rx="4" fill="#1c153f" stroke="${e.c}" stroke-opacity=".6"/><text x="${W-pr+6}" y="${e.y+4}" font-size="${sm?9.5:10.5}" fill="${e.c}" font-weight="600">${sm?e.t.split(' ')[1]:e.t}</text>`});
+  /* 下：淨未平倉柱 */
+  const oy=pt+ph+gp,ov=R.map(r=>r[2]),om=Math.max(1,...ov.map(Math.abs)),oc=oy+oh/2,OY=x=>oc-x/om*(oh/2),bw=Math.max(1,iw/n*.7);
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${oc}" y2="${oc}" stroke="rgba(246,242,255,.3)"/><text x="${pl+4}" y="${oy+10}" font-size="10.5" fill="#bdb6dd">外資淨未平倉（口）</text>`;
+  ov.forEach((x,i)=>{if(x==null)return;const y=OY(x);g+=`<rect x="${X(i)-bw/2}" y="${Math.min(y,oc)}" width="${bw}" height="${Math.abs(y-oc)}" fill="${x>=0?'#ff9ec7':'#86b6ff'}" opacity=".75"/>`});
+  g+=`<text x="${W-pr+6}" y="${OY(L[2])+4}" font-size="10.5" fill="${L[2]>=0?'#ff9ec7':'#86b6ff'}" font-weight="600">${L[2]>=0?'+':'−'}${nf(Math.abs(L[2])/1e4,1)} 萬</text>`;
   [0,Math.floor((n-1)/2),n-1].forEach(i=>{g+=`<text x="${X(i)}" y="${H-6}" font-size="10.5" fill="#bdb6dd" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${ds[i].slice(2).replace(/-/g,'/')}</text>`});
-  g+=`<text x="${pl+4}" y="${pt+12}" font-size="11" fill="#f6f2ff">— 參考價格</text><text x="${pl+80}" y="${pt+12}" font-size="11" fill="#f3d38c">- - 模型隱含成本</text><line id="fcX" x1="0" x2="0" y1="${pt}" y2="${pt+ih}" stroke="rgba(246,242,255,.4)" stroke-dasharray="2 3" opacity="0"/>`;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;FC.geo={W,pl,iw,n,ds,R};
+  g+=`<line id="fcX" x1="0" x2="0" y1="${pt}" y2="${oy+oh}" stroke="rgba(246,242,255,.4)" stroke-dasharray="2 3" opacity="0"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;FC.geo={W,pl,iw,n,ds,R,kc};
   const cols=['日期','模型隱含成本','參考價格','淨未平倉','淨額日變動','模型未實現','模型已實現','模型總損益'];
-  $('fcT').innerHTML=`<thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+ds.slice(-15).reverse().map(d=>{const r=F.rows[d];return `<tr><td>${d.slice(5).replace('-','/')}</td><td class="num">${r[0]==null?'—':nf(r[0],2)}</td><td class="num">${nf(r[1],0)}</td><td class="num">${sgn(r[2])}</td><td class="num">${sgn(r[3])}</td><td class="num">${sgn(r[4],0)} 萬</td><td class="num">${sgn(r[5],0)} 萬</td><td class="num">${sgn(r[6],0)} 萬</td></tr>`}).join('')+'</tbody>';
-  const ga=(F.gaps||[]).filter(d=>d>=ds[0]);$('fcM').innerHTML=`<summary>估算方法與限制</summary><p>${esc(F.method||'')}</p><ul>${(F.limits||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>模型起算日 ${esc(F.start||'—')}｜期間內換月 ${(F.rolls||[]).filter(d=>d>=ds[0]).map(d=>d.slice(5).replace('-','/')).join('、')||'—'}｜資料缺口 ${ga.length?ga.map(d=>d.slice(5).replace('-','/')).join('、'):'無'}</p><p class="fcw">${esc(F.disclaimer||'')}</p>`}
+  $('fcT').innerHTML=`<caption class="fccap">近 15 個交易日明細</caption><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+ds.slice(-15).reverse().map(d=>{const r=F.rows[d];return `<tr><td>${md(d)}</td><td class="num">${r[0]==null?'—':nf(r[0],0)}</td><td class="num">${nf(r[1],0)}</td><td class="num">${sgn(r[2])}</td><td class="num">${sgn(r[3])}</td><td class="num">${wan(r[4])}</td><td class="num">${wan(r[5])}</td><td class="num">${wan(r[6])}</td></tr>`}).join('')+'</tbody>'}
+  const ga=(F.gaps||[]).filter(d=>d>=ds[0]);$('fcM').innerHTML=`<summary>估算方法與限制</summary><p>${esc(F.method||'')}</p><ul>${(F.limits||[]).map(x=>`<li>${esc(x)}</li>`).join('')}<li>模型成本以臺股期貨近月價格計算，圖中與加權指數現貨比較，兩者有正逆價差（通常數十至數百點）。</li></ul><p>模型起算日 ${esc(F.start||'—')}｜模型已實現 ${wan(L[5])}｜期間內換月 ${(F.rolls||[]).filter(d=>d>=ds[0]).map(md).join('、')||'—'}｜資料缺口 ${ga.length?ga.map(md).join('、'):'無'}</p><p class="fcw">${esc(F.disclaimer||'')}</p>`}
 function fcHover(e){const G2=FC.geo,svg=$('fcCh'),tip=$('fcTip');if(!G2)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*G2.W/r.width,i=Math.max(0,Math.min(G2.n-1,Math.round((x-G2.pl)/G2.iw*(G2.n-1)))),R=G2.R[i],xx=G2.pl+i*G2.iw/(G2.n-1);
   const l=$('fcX');if(l){l.setAttribute('x1',xx);l.setAttribute('x2',xx);l.setAttribute('opacity',1)}
-  tip.innerHTML=`<b>${G2.ds[i].replace(/-/g,'/')}</b><div>參考價格 ${nf(R[1],0)}</div><div>模型成本 ${R[0]==null?'—':nf(R[0],0)}</div><div>淨未平倉 ${sgn(R[2])} 口</div><div>未實現 ${sgn(R[4],0)} 萬</div>`;tip.hidden=false;
+  tip.innerHTML=`<b>${G2.ds[i].replace(/-/g,'/')}</b><div>加權指數 ${G2.kc[i]==null?'—':nf(G2.kc[i],0)}</div><div>近月期貨 ${nf(R[1],0)}</div><div>模型成本 ${R[0]==null?'—':nf(R[0],0)}</div><div>淨未平倉 ${sgn(R[2])} 口</div><div>未實現 ${R[4]==null?'—':(R[4]>=0?'+':'−')+nf(Math.abs(R[4])/1e4,1)+' 億'}</div>`;tip.hidden=false;
   const left=(xx/G2.W)*r.width;tip.style.left=Math.min(r.width-tip.offsetWidth-4,Math.max(4,left+(left>r.width/2?-tip.offsetWidth-14:14)))+'px';tip.style.top='10px'}
 $('fcCh')?.addEventListener('pointermove',fcHover);$('fcCh')?.addEventListener('pointerleave',()=>{$('fcTip').hidden=true;const l=$('fcX');if(l)l.setAttribute('opacity',0)});
 $('fcRng')?.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;FC.rng=+b.dataset.r;renderFC()});
