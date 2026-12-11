@@ -52,6 +52,13 @@ def role_of(text, default):
     return default
 
 
+def due(t):
+    m = re.findall(r'（(\d{1,2})/(\d{1,2})）', t)
+    if not m: return None
+    mo, d = int(m[-1][0]), int(m[-1][1]); y = NOW.year + (1 if mo < NOW.month - 3 else 0)
+    return f'{y}-{mo:02d}-{d:02d}'
+
+
 def backlog():
     try: L = open('docs/BACKLOG.md', encoding='utf-8').read().splitlines()
     except Exception: return []
@@ -93,7 +100,9 @@ def main():
         done_today = [x for x in mine if x['done'] and TODAY in x['text']]
         state = '工作中' if acts or done_today else '排隊中' if todo else '閒置'
         P.append({'role': r, 'state': state, 'todo': len(todo), 'done': len(mine) - len(todo), 'next': todo[0]['text'] if todo else None,
-                  'today': (acts + [x['text'] for x in done_today])[:3]})
+                  'today': (acts + [x['text'] for x in done_today])[:3],
+                  'list': sorted([{'t': re.sub(r'^(' + '|'.join(re.escape(z) for z in [r, r.split('／')[0], r.split('／')[-1]]) + r')[：:]\s*', '', re.sub(r'（負責：[^）]+）', '', x['text']).strip()), 'sec': x['sec'].split('（')[0].strip(), 'due': due(x['text'])} for x in todo], key=lambda y: y['due'] or '9999')[:12],
+                  'recent': [x['text'] for x in mine if x['done']][-3:][::-1]})
     J = []
     for wf, name, sched in JOBS:
         d = gh(f'repos/{REPO}/actions/workflows/{wf}/runs?per_page=1')
@@ -128,7 +137,16 @@ def main():
     Q['decide'] = Q['decide'] + [d for d in dec if not any(f"issue-{x['n']}" == d['t'] for x in Q['decide'])]
     cur = ML.get('current')
     if cur: Q['doing'] = [{'n': cur.get('issue'), 't': f"{cur.get('title', '')}（{cur.get('role', '')}）", 'labels': ['in-progress'], 'created': cur.get('since', ''), 'url': f"https://github.com/{REPO}/issues/{cur.get('issue')}" if cur.get('issue') else f'https://github.com/{REPO}/blob/main/docs/BACKLOG.md'}] + Q['doing']
-    o_master = {'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
+    # 產品負責人提出的所有需求與狀態（不含 PR）
+    allq = iss('state=all&sort=created&direction=desc')
+    cur_n = (cur or {}).get('issue')
+    def stat(x):
+        if x['closed']: return '已修改'
+        if x['n'] == cur_n or 'in-progress' in x['labels']: return '修改中'
+        if 'needs-decision' in x['labels']: return '等你拍板'
+        return '待修改'
+    REQ = [dict(x, status=stat(x)) for x in allq]
+    o_master = {'requests': REQ, 'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
     o = {'master': o_master, 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
          'commits_today': [[tpe(a) or a, s[:120]] for a, s in cms[:30]]}
     json.dump(o, open('data/ops.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
