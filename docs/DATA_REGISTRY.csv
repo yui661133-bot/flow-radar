@@ -48,7 +48,7 @@ HIST:FEDFUNDS,聯邦基金有效利率,data/series.json,月,直接觀測,FRED／
 HIST:TOTCI,銀行工商業放款餘額,data/series.json,週,直接觀測,FRED／TOTCI,https://fred.stlouisfed.org/series/TOTCI,2005-01-05,2026-11-25,1143,否,修訂後資料
 HIST:REVOLSL,循環信用（信用卡）餘額,data/series.json,月,直接觀測,FRED／REVOLSL,https://fred.stlouisfed.org/series/REVOLSL,1990-01-01,2026-10-01,442,否,修訂後資料
 XA:SP500,S&P 500,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/SP500,2025-10-07,2026-12-09,296,否,
-XA:NASDAQCOM,那斯達克,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NASDAQCOM,2025-10-07,2026-12-09,296,否,
+XA:NASDAQCOM,那斯達克,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NASDAQCOM,2025-10-07,2026-12-10,297,否,
 XA:DJIA,道瓊,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DJIA,2025-10-07,2026-12-10,297,否,
 XA:NIKKEI225,日經 225,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/NIKKEI225,2025-10-07,2026-12-10,286,否,
 XA:DGS10,美債 10 年殖利率,data/xasset.json,日（FRED）,直接觀測,FRED,https://fred.stlouisfed.org/series/DGS10,2025-10-07,2026-12-09,293,否,
@@ -66,13 +66,13 @@ XA:WRESBAL,銀行準備金,data/xasset.json,週,直接觀測,FRED,https://fred.s
 XA:WTREGEN,財政部 TGA 帳戶,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WTREGEN,2023-11-15,2026-12-09,161,否,
 XA:RRPONTSYD,隔夜逆回購,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/RRPONTSYD,2023-11-17,2026-12-11,161,否,
 XA:WRMFNS,零售貨幣市場基金,data/xasset.json,週,直接觀測,FRED,https://fred.stlouisfed.org/series/WRMFNS,2023-11-13,2026-11-02,156,是,
-TAIEX,加權指數收盤／成交金額,data/taiex_hist.json,日,直接觀測,證交所 FMTQIK、MI_5MINS_HIST,https://www.twse.com.tw/zh/trading/historical/fmtqik.html,1990-01-04,2026-12-10,9479,否,價格指數不含息
-BFI82U_HIST,三大法人買賣金額（上市，長期）,data/bfi82u_hist.json,日,直接觀測,證交所 BFI82U,https://www.twse.com.tw/zh/trading/foreign/bfi82u.html,2026-07-09,2026-12-10,105,否,2004 起回補中
-T86_EST,外資／投信產業與個股金額（估算）,data/flows.json,日,估算值,證交所 T86、櫃買中心三大法人,https://www.twse.com.tw/zh/trading/foreign/t86.html,2026-09-11,2026-12-10,60,否,股數 × 當日收盤價；期間加總需每天有資料
-BFI82U,三大法人買賣金額（上市，近 60 日）,data/flows.json,日,直接觀測,證交所 BFI82U,https://www.twse.com.tw/zh/trading/foreign/bfi82u.html,2026-09-11,2026-12-10,60,否,
+TAIEX,加權指數收盤／成交金額,data/taiex_hist.json,日,直接觀測,證交所 FMTQIK、MI_5MINS_HIST,https://www.twse.com.tw/zh/trading/historical/fmtqik.html,1990-01-04,2026-12-11,9480,否,價格指數不含息
+BFI82U_HIST,三大法人買賣金額（上市，長期）,data/bfi82u_hist.json,日,直接觀測,證交所 BFI82U,https://www.twse.com.tw/zh/trading/foreign/bfi82u.html,2026-07-09,2026-12-11,106,否,2004 起回補中
+T86_EST,外資／投信產業與個股金額（估算）,data/flows.json,日,估算值,證交所 T86、櫃買中心三大法人,https://www.twse.com.tw/zh/trading/foreign/t86.html,2026-09-14,2026-12-11,60,否,股數 × 當日收盤價；期間加總需每天有資料
+BFI82U,三大法人買賣金額（上市，近 60 日）,data/flows.json,日,直接觀測,證交所 BFI82U,https://www.twse.com.tw/zh/trading/foreign/bfi82u.html,2026-09-14,2026-12-11,60,否,
 TDCC_BIG,千張大戶持股比（全市場）,data/flows.json,週,計算值,TDCC 集保戶股權分散表,https://opendata.tdcc.com.tw/getOD.ashx?id=1-5,20261204,20261204,1,未知,Σ大戶股數 ÷ Σ集保股數
 TDCC_WEEKS,集保週存檔（個股大戶比、股東人數）,data/tdcc/,週,直接觀測,TDCC 集保戶股權分散表,https://opendata.tdcc.com.tw/getOD.ashx?id=1-5,20261204,20261204,1,未知,官方只給最新一週，自存檔週起累積
-BREADTH,上市漲跌家數,data/breadth.json,日,直接觀測,證交所 MI_INDEX,https://www.twse.com.tw/zh/trading/historical/mi-index.html,2004-02-11,2026-12-10,4954,否,
+BREADTH,上市漲跌家數,data/breadth.json,日,直接觀測,證交所 MI_INDEX,https://www.twse.com.tw/zh/trading/historical/mi-index.html,2004-02-11,2026-12-11,4955,否,
 TW_VAL,大盤本益比／淨值比／殖利率（市值加權）,data/valuation.json,日,計算值,證交所 BWIBBU、MI_INDEX,https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html,2026-12-02,2026-12-10,5,否,自行彙總，每日累積
 TWH_MARGIN,上市融資餘額（月底）,data/twhist.json,月,直接觀測,證交所,https://www.twse.com.tw/zh/trading/margin/mi-margn.html,2001-01,2026-12,310,否,
 TWH_PE_MED,上市個股本益比中位數（月）,data/twhist.json,月,計算值,證交所,https://www.twse.com.tw/zh/trading/historical/bwibbu-day.html,2005-09,2026-12,254,否,
@@ -108,5 +108,5 @@ COT_043602,美債 10 年期 投機淨部位,data/market.json,週,直接觀測,CF
 COT_098662,美元指數 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
 COT_088691,黃金 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
 COT_067651,WTI 原油 投機淨部位,data/market.json,週,直接觀測,CFTC Legacy（6dca-aqww）,https://publicreporting.cftc.gov/,2023-11-14,2026-12-01,160,否,非商業淨部位
-NEWS,新聞（多來源 RSS／官方公告）,data/news.json,日,人工整理,多來源（每則附原始連結）,https://news.google.com/,10天3次尖銳質詢　,2026-12-11,200,否,分類為關鍵字自動判斷；每則新聞連到原文
-TAIFEX_CHIPS,期貨法人／大額交易人留倉,data/chips/,日,直接觀測,期交所,https://www.taifex.com.tw/cht/3/futContractsDate,2026-10-01,2026-12-10,48,否,
+NEWS,新聞（多來源 RSS／官方公告）,data/news.json,日,人工整理,多來源（每則附原始連結）,https://news.google.com/,0050搭00982,2026-12-11,200,否,分類為關鍵字自動判斷；每則新聞連到原文
+TAIFEX_CHIPS,期貨法人／大額交易人留倉,data/chips/,日,直接觀測,期交所,https://www.taifex.com.tw/cht/3/futContractsDate,2026-10-01,2026-12-11,49,否,

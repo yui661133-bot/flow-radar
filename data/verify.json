@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-11T11:11:06+08:00",
+ "generated_at": "2026-12-11T19:23:23+08:00",
  "days": [
-  "2026-12-04",
   "2026-12-07",
   "2026-12-08",
   "2026-12-09",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-11"
  ],
  "pass": 30,
  "fail": 1,
@@ -15,78 +15,12 @@
   "pass": 26,
   "fail": 0,
   "unverified": 0,
-  "latest_day": "2026-12-10",
+  "latest_day": "2026-12-11",
   "blocked": false,
   "failed_items": []
  },
  "rule": "核對項目（gate=true）任一未通過 → 網站暫停市場結論；估算參考（gate=false）只顯示差距",
  "rows": [
-  {
-   "item": "V1 加權指數收盤（點）",
-   "date": "2026-12-04",
-   "site": 40963.46,
-   "official": 40963.46,
-   "diff": 0.0,
-   "tol": 0.01,
-   "pass": true,
-   "note": "",
-   "gate": true
-  },
-  {
-   "item": "V2 成交金額（億元）",
-   "date": "2026-12-04",
-   "site": 8833.72,
-   "official": 8833.72,
-   "diff": 0.0,
-   "tol": 0.01,
-   "pass": true,
-   "note": "",
-   "gate": true
-  },
-  {
-   "item": "V3 外資現貨買賣超・上市（億元）",
-   "date": "2026-12-04",
-   "site": -398.94,
-   "official": -412.18,
-   "diff": 13.24,
-   "tol": 32.9744,
-   "pass": true,
-   "note": "估算參考：網站產業估算值為「個股買賣超股數 × 當日收盤價」，官方為實際成交金額；不影響判讀",
-   "gate": false
-  },
-  {
-   "item": "V7 外資買賣超官方總額・上市（億元）",
-   "date": "2026-12-04",
-   "site": -412.18,
-   "official": -412.18,
-   "diff": 0.0,
-   "tol": 0.01,
-   "pass": true,
-   "note": "",
-   "gate": true
-  },
-  {
-   "item": "V4 外資台指期淨未平倉（口）",
-   "date": "2026-12-04",
-   "site": -103586.0,
-   "official": -103586.0,
-   "diff": 0.0,
-   "tol": 0,
-   "pass": true,
-   "note": "",
-   "gate": true
-  },
-  {
-   "item": "V5 前十大交易人淨部位・全部月份（口）",
-   "date": "2026-12-04",
-   "site": 16697.0,
-   "official": 16697.0,
-   "diff": 0.0,
-   "tol": 0,
-   "pass": true,
-   "note": "",
-   "gate": true
-  },
   {
    "item": "V1 加權指數收盤（點）",
    "date": "2026-12-07",
@@ -345,6 +279,72 @@
    "date": "2026-12-10",
    "site": 16264.0,
    "official": 16264.0,
+   "diff": 0.0,
+   "tol": 0,
+   "pass": true,
+   "note": "",
+   "gate": true
+  },
+  {
+   "item": "V1 加權指數收盤（點）",
+   "date": "2026-12-11",
+   "site": 36814.39,
+   "official": 36814.39,
+   "diff": 0.0,
+   "tol": 0.01,
+   "pass": true,
+   "note": "",
+   "gate": true
+  },
+  {
+   "item": "V2 成交金額（億元）",
+   "date": "2026-12-11",
+   "site": 6196.79,
+   "official": 6196.79,
+   "diff": 0.0,
+   "tol": 0.01,
+   "pass": true,
+   "note": "",
+   "gate": true
+  },
+  {
+   "item": "V3 外資現貨買賣超・上市（億元）",
+   "date": "2026-12-11",
+   "site": -497.44,
+   "official": -501.88,
+   "diff": 4.44,
+   "tol": 40.1504,
+   "pass": true,
+   "note": "估算參考：網站產業估算值為「個股買賣超股數 × 當日收盤價」，官方為實際成交金額；不影響判讀",
+   "gate": false
+  },
+  {
+   "item": "V7 外資買賣超官方總額・上市（億元）",
+   "date": "2026-12-11",
+   "site": -501.88,
+   "official": -501.88,
+   "diff": 0.0,
+   "tol": 0.01,
+   "pass": true,
+   "note": "",
+   "gate": true
+  },
+  {
+   "item": "V4 外資台指期淨未平倉（口）",
+   "date": "2026-12-11",
+   "site": -96653.0,
+   "official": -96653.0,
+   "diff": 0.0,
+   "tol": 0,
+   "pass": true,
+   "note": "",
+   "gate": true
+  },
+  {
+   "item": "V5 前十大交易人淨部位・全部月份（口）",
+   "date": "2026-12-11",
+   "site": 10185.0,
+   "official": 10185.0,
    "diff": 0.0,
    "tol": 0,
    "pass": true,
