@@ -1,0 +1,30 @@
+name: r6-dividend-fetch
+# R6 高股息與現金流：證交所官方資料抓取（TWT49U、BWIBBU_d、MI_INDEX、t187ap45_L、STOCK_DAY）。可續跑；未完成自動接續（最多 round 6）
+on:
+  workflow_dispatch:
+    inputs:
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
+concurrency: { group: r6-fetch, cancel-in-progress: false }
+jobs:
+  r6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 100m python r6_fetch.py || true
+        env: { R6_MINUTES: "95" }
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/r6; git diff --cached --quiet || git commit -m "r6: fetch round ${{ inputs.round }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未完成則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          DONE=$(python -c "import json;print(int(json.load(open('data/r6/status.json'))['complete']))" 2>/dev/null || echo 0)
+          R=${{ inputs.round }}
+          echo "complete=$DONE round=$R"
+          if [ "$DONE" != "1" ] && [ "$R" -lt 6 ]; then gh workflow run r6.yml -R ${{ github.repository }} -f round=$((R+1)); fi
