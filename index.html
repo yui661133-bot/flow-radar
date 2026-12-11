@@ -1920,7 +1920,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.10';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.11';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3366,8 +3366,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi]=res.map(x=>x[0]);LIVE.qfii=qfi;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii','five'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi,fv5]=res.map(x=>x[0]);LIVE.qfii=qfi;LIVE.five=fv5;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -3927,14 +3927,20 @@ function twHealthLive(){if(MKT!=='tw')return null;const L=typeof twLive==='funct
   const S=[['資金面',fund,'flow',`今日三大法人 ${net>=0?'+':'−'}${nf(Math.abs(net),0)} 億；外資 20 日 ${f20==null?'官方資料不足':(f20>=0?'+':'−')+nf(Math.abs(f20),0)+' 億（上市官方）'}`],['總經面',macroTW,'macro',macroTW!=null?`國發會 ${lt1[0]} ${lt1[1]}燈；領先指標 3 個月${ld3>0?'上升':'下降'} ${Math.abs(ld3).toFixed(2)} 點`:'國發會景氣指標讀取中，暫不計分'],['位階',TWPOS_AUTO!=null?100-TWPOS_AUTO:null,'cycle',TWPOS_AUTO!=null?`自動位階項目 PR ${TWPOS_AUTO}，越貴分數越低`:'自動位階資料不足，暫不計分'],
     ['情緒',emo,'chips',mr!=null?`小台非法人淨部位代理 ${mr}%${pc!=null?`、P/C 未平倉 ${pc}%`:''}，反向計分`:'非法人淨部位代理指標資料不足，暫不計分'],['風險',risk,'risk',R?`風險燈號：危險 ${R.filter(x=>x[3]===2).length}、警戒 ${R.filter(x=>x[3]===1).length}`:'風險燈號資料不足，暫不計分']];
   return hsPack(S)}
-function twFiveLive(){if(MKT!=='tw')return null;const T=LIVE.mkt&&LIVE.mkt.taiex,M=LIVE.mkt&&LIVE.mkt.margin;if(!T||T.length<30)return null;
-  const c=T.map(r=>r[4]),n=c.length-1,ma20=c.slice(-20).reduce((a,b)=>a+b,0)/20,lo20=Math.min(...c.slice(-20)),lo5=Math.min(...c.slice(-5)),loP=Math.min(...c.slice(-20,-5)),K=kMap(),k=K[T[n][0]];
-  const f5=D.foreign20.slice(-5),fb=f5.filter(v=>v>0).length,mg=M?M.margin_amt-M.margin_amt_prev:null,mgp=M?mg/M.margin_amt_prev*100:null,dd=mdd(T[n][0]);
-  return [['利空不跌',`近 5 日最低收盤 ${nf(lo5)}，${lo5>=loP?'高於':'跌破'}前 15 日低點 ${nf(loP)}`,lo5>=loP?1:0],
-   ['站上月線',`加權 ${nf(c[n])}，${c[n]>=ma20?'高於':'低於'} 20 日線 ${nf(ma20)}（${(c[n]/ma20-1)*100>=0?'+':''}${((c[n]/ma20-1)*100).toFixed(1)}%）`,c[n]>=ma20?1:0],
-   ['量價確認',`${dd} ${k&&k.chg>=0?'上漲':'下跌'} ${k?Math.abs(k.chg).toFixed(2):'—'}%，成交值為 20 日均 ${k&&k.vr?k.vr.toFixed(2):'—'} 倍`,k&&k.chg>0&&k.vr>=1?1:0],
-   ['融資乾淨',M?`上市融資 ${mg>=0?'+':'−'}${nf(Math.abs(mg),1)} 億（${mgp>=0?'+':''}${mgp.toFixed(2)}%），${mgp<0.3?'增幅溫和':'增加偏快，籌碼轉熱'}`:'資料不足',M&&mgp<0.3?1:0],
-   ['法人續買',`外資近 5 日買超 ${fb} 天（${fmt(f5.reduce((a,b)=>a+b,0))} 億，估算）`,fb>=3?1:0]]}
+function twFiveLive(){if(MKT!=='tw')return null;const T=LIVE.mkt&&LIVE.mkt.taiex,M=LIVE.mkt&&LIVE.mkt.margin;if(!T||T.length<70)return null;
+  /* 門檻由 data/five.json 歷史回測決定（前 60% 挑門檻、後 40% 樣本外檢驗通過才採用）；沒有回測檔時用原門檻 */
+  const FV=LIVE.five,P=(FV&&FV.adopted)||{'利空不跌':[5,20],'站上月線':20,'量價確認':1,'融資乾淨':.3,'法人續買':3},CI={};(FV&&FV.conditions||[]).forEach(c=>CI[c.name]=c);
+  const c=T.map(r=>r[4]),v=T.map(r=>r[5]),n=c.length-1,[s1,l1]=P['利空不跌'],nm=P['站上月線'],ma=c.slice(-nm).reduce((a,b)=>a+b,0)/nm,lo5=Math.min(...c.slice(-s1)),loP=Math.min(...c.slice(-l1,-s1));
+  const pv=v.slice(-21,-1).filter(x=>x!=null),vr=v[n]!=null&&pv.length?v[n]/(pv.reduce((a,b)=>a+b,0)/pv.length):null,chg=(c[n]/c[n-1]-1)*100;
+  const f5=D.foreign20.slice(-5),fb=f5.filter(x=>x>0).length,mg=M?M.margin_amt-M.margin_amt_prev:null,mgp=M?mg/M.margin_amt_prev*100:null,dd=mdd(T[n][0]);
+  const hx=k=>{const c=CI[k];if(!c)return '';if(c.status==='insufficient')return `｜歷史：${c.note}`;const f=c.full;if(!f)return '';
+    const tag=c.status==='pass'?(c.changed?`門檻依回測改為此值（原 ${Array.isArray(c.default)?c.default.join('／'):c.default}）`:'回測通過'):c.status==='keep'?'原門檻樣本外仍有效':'樣本外檢驗無效，僅供參考';
+    return `｜歷史 ${c.from.slice(0,4)} 起 ${f.n_true} 次成立：未來 20 日平均 ${f.avg_true>=0?'+':''}${f.avg_true}%、上漲 ${f.up_true}%（不成立時 ${f.avg_false>=0?'+':''}${f.avg_false}%、${f.up_false}%）・${tag}`};
+  return [['利空不跌',`近 ${s1} 日最低收盤 ${nf(lo5)}，${lo5>=loP?'高於':'跌破'}前 ${l1-s1} 日低點 ${nf(loP)}`+hx('利空不跌'),lo5>=loP?1:0,CI['利空不跌']],
+   [nm===20?'站上月線':nm===60?'站上季線':`站上 ${nm} 日線`,`加權 ${nf(c[n])}，${c[n]>=ma?'高於':'低於'} ${nm} 日線 ${nf(ma)}（${(c[n]/ma-1)*100>=0?'+':''}${((c[n]/ma-1)*100).toFixed(1)}%）`+hx('站上月線'),c[n]>=ma?1:0,CI['站上月線']],
+   ['量價確認',`${dd} ${chg>=0?'上漲':'下跌'} ${Math.abs(chg).toFixed(2)}%，成交值為 20 日均 ${vr?vr.toFixed(2):'—'} 倍（門檻 ${P['量價確認']} 倍）`+hx('量價確認'),chg>0&&vr!=null&&vr>=P['量價確認']?1:0,CI['量價確認']],
+   ['融資乾淨',M?`上市融資 ${mg>=0?'+':'−'}${nf(Math.abs(mg),1)} 億（${mgp>=0?'+':''}${mgp.toFixed(2)}%），門檻 ${P['融資乾淨']}%`+hx('融資乾淨'):'資料不足',M&&mgp<P['融資乾淨']?1:0,CI['融資乾淨']],
+   ['法人續買',`外資近 5 日買超 ${fb} 天（${fmt(f5.reduce((a,b)=>a+b,0))} 億），門檻 ${P['法人續買']} 天`+hx('法人續買'),fb>=P['法人續買']?1:0,CI['法人續買']]]}
 const _hs=healthScores;healthScores=function(){return twHealthLive()||usHealthLive()||{S:[],all:null,rel:0,insuf:true}};/* 無真實資料時不退回示範分數 */
 const _fc=fiveCond;fiveCond=function(){return twFiveLive()||usFiveLive()||null};
 const _rh=renderHealth;renderHealth=function(){_rh();if(!(twHealthLive()||usHealthLive())||!fiveCond())return;
@@ -5593,7 +5599,10 @@ function renderHealthV(){const H=LIVE.health;if(MKT!=='tw'||!H||!H.current)retur
 function renderFiveLive(){const F=fiveCond();if(!F||!$('fiveL'))return;const ok=F.filter(x=>x[2]).length;
   $('fiveN').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<ok?'on':''}" style="--d:${i*.12}s"></i>`).join('')+`<b>${ok} / 5</b>`;
   $('fiveL').innerHTML=F.map(([k,n,p])=>`<li class="${p?'ok':'no'}"><span class="fc">${p?'✓':'✕'}</span><div><b>${k}</b><small>${esc(n)}</small></div></li>`).join('');
-  $('fiveV').textContent=`${ok}/5 條件成立（TWSE 真實資料計算；條件門檻為研究假設、尚未回測驗證；與盤勢體檢綜合分數分開判讀）。`+(ok>=5?'條件齊備不等於保證上漲，仍需搭配風險分數。':ok>=4?`缺：${F.find(x=>!x[2])[0]}。4/5 不應直接解讀為買進訊號。`:'條件不足，以觀察為主。');
+  const FV=LIVE.five,px=F.slice(0,3).filter(x=>x[2]).length,G=FV&&FV.count_px3&&FV.count_px3.find(g=>g.k===px),G5=FV&&FV.count_all5&&FV.count_all5.find(g=>g.k===ok),bs=FV&&FV.base20;
+  $('fiveV').textContent=`${ok}/5 條件成立（TWSE 真實資料計算；門檻經 ${FV?'歷史回測檢驗，見各條件說明':'—'}；與盤勢體檢綜合分數分開判讀）。`+
+    (G5?`歷史上五條件成立 ${ok} 個的 ${G5.n} 天，未來 20 日平均 ${G5.avg20>=0?'+':''}${G5.avg20}%、上漲 ${G5.up20}%。`:G?`融資與外資歷史仍在回補，先看價量三條件：歷史上成立 ${px} 個的 ${G.n} 天（${G.from.slice(0,4)} 起），未來 20 日平均 ${G.avg20>=0?'+':''}${G.avg20}%、上漲 ${G.up20}%；60 日平均 ${G.avg60>=0?'+':''}${G.avg60}%、上漲 ${G.up60}%${bs?`（所有交易日平均 20 日 ${bs.avg>=0?'+':''}${bs.avg}%、上漲 ${bs.up}%）`:''}。`:'')+
+    (ok>=5?'條件齊備不等於保證上漲，仍需搭配風險分數。':ok>=4?`缺：${F.find(x=>!x[2])[0]}。`:'條件不足，以觀察為主。');
   try{retag({'五條件進場檢核':'C'})}catch(e){}}
 {const _rh2=renderHealth;renderHealth=function(){_rh2.apply(this,arguments);try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderHealthV()}catch(e){console.log('healthV',e)}
   try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderFiveLive()}catch(e){console.log('five',e)}
