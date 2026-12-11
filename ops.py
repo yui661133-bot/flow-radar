@@ -21,6 +21,7 @@ ALIAS = {'研究主管': '研究主管／團隊總控', '總控': '研究主管�
 
 # Claude 排程任務（雲端，Actions 看不到，固定列出；時間為台北）
 TASKS = [
+    {'name': '主控（接續處理下一個問題）', 'when': '每小時 :17', 'role': '研究主管／團隊總控'},
     {'name': '研究週會紀要', 'when': '每週一 09:37', 'role': '研究主管／團隊總控'},
     {'name': '分頁規劃報告（每日一份）', 'when': '每天 10:37', 'role': '輪值（依 BACKLOG）'},
     {'name': '每日新增數據功能', 'when': '每天 15:43', 'role': '資料工程師／AI 應用與自動化工程師'},
@@ -111,7 +112,19 @@ def main():
         {'name': '外資買賣超歷史（回補）', 'date': (bf.get('range') or [None, None])[1], 'updated': f"{bf.get('n', 0)} 個交易日，自 {(bf.get('range') or ['—'])[0]}"},
         {'name': '融資餘額歷史（回補）', 'date': (mg.get('range') or [None, None])[1], 'updated': f"{mg.get('n', 0)} 個交易日，自 {(mg.get('range') or ['—'])[0]}"},
     ]
-    o = {'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
+    # ---- 主控佇列：GitHub Issues（queue／in-progress／needs-decision）＋主控紀錄 ----
+    def iss(q):
+        d = gh(f'repos/{REPO}/issues?{q}&per_page=50') or []
+        return [{'n': x['number'], 't': x['title'], 'labels': [l['name'] for l in x.get('labels', [])], 'created': tpe(x['created_at']), 'closed': tpe(x.get('closed_at') or ''),
+                 'url': x['html_url']} for x in d if 'pull_request' not in x]
+    opn = iss('state=open'); cls = iss('state=closed&labels=queue&sort=updated')
+    pri = lambda x: (0 if 'in-progress' in x['labels'] else 1 if 'P1' in x['labels'] else 2, x['n'])
+    Q = {'doing': [x for x in opn if 'in-progress' in x['labels']], 'queue': sorted([x for x in opn if 'queue' in x['labels'] and 'in-progress' not in x['labels'] and 'needs-decision' not in x['labels']], key=pri),
+         'decide': [x for x in opn if 'needs-decision' in x['labels']], 'done': cls[:10]}
+    try: ML = json.load(open('data/master_log.json', encoding='utf-8'))
+    except Exception: ML = {'runs': []}
+    o_master = {'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
+    o = {'master': o_master, 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
          'commits_today': [[tpe(a) or a, s[:120]] for a, s in cms[:30]]}
     json.dump(o, open('data/ops.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for p in P: print(p['role'], p['state'], p['todo'], p['next'])

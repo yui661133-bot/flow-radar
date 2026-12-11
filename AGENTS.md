@@ -97,6 +97,13 @@
 - 「團隊作業狀態」來自 data/ops.json：誰今天完成什麼、誰排隊中、誰閒置、資料是否已更新到當天。
 - 只改 docs/daily/ 與 data/daily_report.json，不改網站程式。
 
+## 5.0.2 主控（每小時 :17 排程）與後台
+
+- 後台：`docs/admin/`（GitHub Pages：/flow-radar/docs/admin/），讀 data/ops.json 的 master 區塊。
+- 佇列＝GitHub Issues：`queue` 待辦、`P1` 優先、`in-progress` 處理中、`needs-decision` 等產品負責人拍板。
+- 主控順序：in-progress（上次沒做完的）→ P1 → 其他 queue（舊到新）→ BACKLOG「研究主題」區（期限最早者）。needs-decision 不做，只在產品負責人留言回覆後才移回 queue。
+- 每件做完：測試 PASS、截圖確認、commit、在 issue 留言（做了什麼、上線位置、驗收結果）、關閉 issue，寫一筆 data/master_log.json，重跑 ops.py。時間還夠就接著做下一件。
+
 ## 5.1 維護模式與資安
 
 - `data/maintenance.json` 的 `on` 改成 `true`，整站會顯示「維護中」；改回 `false` 恢復。資安站長發現可疑狀況時可自動開啟，並停用所有 workflow（`gh workflow disable`）。

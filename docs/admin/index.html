@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資金星盤・後台</title>
+<style>
+:root{--bg:#0f0b27;--card:#1a1440;--card2:#140f33;--line:rgba(200,178,253,.14);--ink:#ece8ff;--dim:#9b95c2;--gold:#f3d38c;--lav:#b9a3f5;--pink:#ff8fb8;--blue:#86b6ff;--mint:#8fe3c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,#2a1d63 0,transparent 60%),var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 48px}
+h1{font-size:21px;margin:0}h2{font-size:15px;margin:22px 0 8px;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:8px}h2 small{color:var(--dim);font-weight:400;font-size:12px}
+.sub{color:var(--dim);font-size:12.5px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.add{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1238;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.k small{display:block;color:var(--dim);font-size:12px}.k b{display:block;font-size:18px;margin-top:2px}.k span{font-size:12px;color:var(--dim)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.it:first-child{border-top:0}
+.it .no{flex:none;min-width:34px;font-variant-numeric:tabular-nums;color:var(--dim);font-size:12.5px;padding-top:2px}
+.it .tx{flex:1;min-width:0}.it .tx a{text-decoration:none}.it .tx a:hover{text-decoration:underline}.it small{display:block;color:var(--dim);font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid var(--line);color:var(--dim)}
+.tag.P1{color:var(--pink);border-color:rgba(255,143,184,.45)}.tag.doing{color:var(--lav);border-color:rgba(185,163,245,.5)}.tag.dec{color:var(--blue);border-color:rgba(134,182,255,.5)}
+.empty{color:var(--dim);font-size:13px;padding:10px 0}
+.st{flex:none;font-size:12px;padding:1px 8px;border-radius:999px}.st.w{background:rgba(243,211,140,.16);color:var(--gold)}.st.q{background:rgba(185,163,245,.16);color:var(--lav)}.st.i{background:rgba(255,255,255,.06);color:var(--dim)}
+.ok{color:var(--mint)}.bad{color:var(--pink)}
+.how{font-size:13px;color:var(--dim);background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.7}.how b{color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--dim)}.dot.on{background:var(--mint);box-shadow:0 0 8px var(--mint)}.dot.run{background:var(--gold);box-shadow:0 0 8px var(--gold);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.35}}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>資金星盤・後台</h1><div class="sub" id="at">讀取中…</div></div>
+    <a class="add" id="add" href="https://github.com/yui661133-bot/flow-radar/issues/new?labels=queue" target="_blank" rel="noopener">＋ 新增需求</a>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="how"><b>怎麼用：</b>按「＋ 新增需求」在 GitHub 寫下要做的事（標題一句話、內文寫清楚），送出就會排進佇列；加上 <b>P1</b> 標籤會優先處理。主控每小時檢查一次：做完一件、確認測試通過並上線後，自動接著做下一件；需要你決定的會移到「等你拍板」，在那則需求下留言回覆即可。</div>
+
+  <div class="cols">
+    <div>
+      <h2>處理中</h2><div class="box" id="doing"></div>
+      <h2>待辦佇列 <small>由上往下依序處理</small></h2><div class="box" id="queue"></div>
+      <h2>等你拍板</h2><div class="box" id="decide"></div>
+      <h2>最近完成</h2><div class="box" id="done"></div>
+    </div>
+    <div>
+      <h2>主控執行紀錄</h2><div class="box" id="runs"></div>
+      <h2>夥伴狀態</h2><div class="box" id="partners"></div>
+      <h2>資料更新</h2><div class="box" id="data"></div>
+      <h2>自動排程</h2><div class="box" id="jobs"></div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:18px">狀態每 2 小時自動更新，主控每次執行後也會更新。行事曆與各夥伴工作排程：<a href="../team/">團隊工作排程</a>。</p>
+</div>
+<script>
+const OPS0=/*OPS_SNAPSHOT*/null;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tags=l=>(l.includes('P1')?'<span class="tag P1">P1 優先</span>':'')+(l.includes('in-progress')?'<span class="tag doing">處理中</span>':'')+(l.includes('needs-decision')?'<span class="tag dec">等你拍板</span>':'');
+const iss=(a,emp,extra)=>a&&a.length?a.map(x=>`<div class="it"><span class="no">#${x.n}</span><div class="tx"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${tags(x.labels||[])}<small>${extra?extra(x):`建立 ${esc(x.created||'')}`}</small></div></div>`).join(''):`<div class="empty">${emp}</div>`;
+function render(o,live){const M=o.master||{queue:{doing:[],queue:[],decide:[],done:[]},runs:[]},Q=M.queue,R=M.runs||[],last=R[R.length-1];
+  if(M.new_issue)$('add').href=M.new_issue;
+  $('at').textContent=`狀態更新 ${o.generated_at.slice(5,16).replace('T',' ')}（台灣時間）${live?'':'・發布時快照'}`;
+  const now=new Date(),nx=new Date(now);nx.setMinutes(17,0,0);if(nx<=now)nx.setHours(nx.getHours()+1);
+  const busy=Q.doing.length>0;
+  $('strip').innerHTML=[
+    ['主控',`<span class="dot ${busy?'run':'on'}"></span> ${busy?'處理中':'待命'}`,busy?`#${Q.doing[0].n} ${esc(Q.doing[0].t).slice(0,18)}`:`下次檢查 ${String(nx.getHours()).padStart(2,'0')}:17`],
+    ['待辦',`${Q.queue.length} 件`,Q.queue[0]?`下一件 #${Q.queue[0].n}`:'佇列是空的'],
+    ['等你拍板',`${Q.decide.length} 件`,Q.decide.length?'在需求下留言回覆':'沒有'],
+    ['上次執行',last?esc(last.at||'').slice(5,16).replace('T',' '):'尚未執行',last?`${last.ok===false?'⚠ ':''}${esc(last.summary||'').slice(0,22)}`:'第一次執行後顯示']
+  ].map(([k,v,s])=>`<div class="k"><small>${k}</small><b>${v}</b><span>${s}</span></div>`).join('');
+  $('doing').innerHTML=iss(Q.doing,'目前沒有處理中的需求。');
+  $('queue').innerHTML=iss(Q.queue,'佇列是空的。按右上「＋ 新增需求」加一件。');
+  $('decide').innerHTML=iss(Q.decide,'沒有需要你決定的事。');
+  $('done').innerHTML=iss(Q.done,'還沒有完成的需求。',x=>`完成 ${esc(x.closed||'')}`);
+  $('runs').innerHTML=R.length?R.slice().reverse().map(r=>`<div class="it"><span class="no">${esc(r.at||'').slice(5,16).replace('T',' ')}</span><div class="tx">${r.issue?`#${r.issue} `:''}${esc(r.summary||'')}<small class="${r.ok===false?'bad':''}">${esc(r.result||'')}</small></div></div>`).join(''):'<div class="empty">主控尚未執行。</div>';
+  const cls={'工作中':'w','排隊中':'q','閒置':'i'};
+  $('partners').innerHTML=(o.partners||[]).map(p=>`<div class="it"><div class="tx">${esc(p.role)}<small>${p.next?'下一項：'+esc(String(p.next).slice(0,48)):'沒有待辦'}</small></div><span class="st ${cls[p.state]}">${p.state}</span></div>`).join('');
+  $('data').innerHTML=(o.data||[]).map(d=>`<div class="it"><div class="tx">${esc(d.name)}<small>${d.date?'資料日 '+esc(d.date)+'・':''}${esc(d.updated||'—')}</small></div></div>`).join('');
+  $('jobs').innerHTML=(o.jobs||[]).map(j=>`<div class="it"><div class="tx">${esc(j.name)}<small>${esc(j.schedule)}</small></div><span class="st ${j.result==='success'?'w':j.result?'q':'i'}">${j.status==='completed'?(j.result==='success'?'成功':esc(j.result||'')):j.status?'執行中':'—'}</span></div>`).join('')}
+(async()=>{for(const u of ['../../data/ops.json','https://yui661133-bot.github.io/flow-radar/data/ops.json']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){render(await r.json(),true);return}}catch(e){}}if(OPS0)render(OPS0,false);else $('at').textContent='讀不到狀態檔。'})();
+</script>
+</body>
+</html>
