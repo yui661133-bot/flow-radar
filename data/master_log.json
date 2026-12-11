@@ -175,6 +175,14 @@
    "summary": "R2 延長期貨樣本：期交所 CSV 只給近 3 年（data/chips 2023-11 前 tx_f 全空），新增 r2_fut_old.py 改用網頁查詢 futContractsDate 回補 2020-01～2023-11 外資臺指期未平倉，先與 CSV 比對 5 日一致才採用；r2old.yml 推送即跑、自動續跑；r2_measure.py 回補完成才併入",
    "result": "資料管線（未改網站）；回補交 Actions，結果下輪檢查",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T06:40+08:00",
+   "issue": null,
+   "role": "產業研究員（主控代做）",
+   "summary": "R5 第 3 步：新增 r5_elec.py＋r5e.yml 從證交所 MI_INDEX 回補電子類／半導體類指數 2010 起月底值，r5_analyze.py 加電子類對照（資料 ≥125 個月才判定，加權指數結果不變）",
+   "result": "資料管線（未改網站）；回補交 Actions",
+   "ok": true
   }
  ],
  "current": null,
@@ -229,6 +237,14 @@
    "date": "2026-12-12",
    "role": "資料工程師",
    "t": "R2 延長期貨樣本第 1 步：期交所網頁查詢回補程式（含自我檢查）與排程",
+   "due": "2026-12-12",
+   "why": null,
+   "done": true
+  },
+  {
+   "date": "2026-12-12",
+   "role": "產業研究員",
+   "t": "R5 第 3 步：電子類指數月底值回補程式與排程",
    "due": "2026-12-12",
    "why": null,
    "done": true

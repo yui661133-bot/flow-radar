@@ -1,0 +1,33 @@
+name: r5-elec-index
+# R5 第 3 步：證交所電子類、半導體類指數月底值 2010 起回補，完成後重跑 r5_analyze.py（本機連不到證交所，由 Actions 執行）。可續跑，最多 round 4
+on:
+  push:
+    branches: [main]
+    paths: [r5_elec.py]
+  workflow_dispatch:
+    inputs:
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
+concurrency: { group: r5-elec, cancel-in-progress: false }
+jobs:
+  r5e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 40m python r5_elec.py || true
+        env: { R5_MINUTES: "35" }
+      - run: python r5_analyze.py || true
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/r5 data/r5_lead.json; git diff --cached --quiet || git commit -m "r5: elec index round ${{ inputs.round || '1' }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未完成則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          DONE=$(python -c "import json;print(int(json.load(open('data/r5/elec_m.json'))['complete']))" 2>/dev/null || echo 0)
+          R=${{ inputs.round || '1' }}
+          if [ "$DONE" != "1" ] && [ "$R" -lt 4 ]; then gh workflow run r5e.yml -R ${{ github.repository }} -f round=$((R+1)); fi

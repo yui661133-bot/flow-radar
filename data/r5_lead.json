@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T06:19+08:00",
+ "generated_at": "2026-12-12T06:28+08:00",
  "grade": "A（原始資料）／計算衍生（訊號）",
  "source": "公開資訊觀測站 t21sc03 月營收彙總表（data/r5/rev_hist.json）、證交所加權指數（data/taiex_hist.json）",
  "as_of": "2026-11",
@@ -173,7 +173,7 @@
   "all_fwd3_mean_pct": 3.08,
   "note": "轉折事件不設門檻、樣本重疊（3 個月報酬互相重疊），只作描述，不作上架依據"
  },
- "electronics": "資料不足：repo 內沒有電子類股指數歷史（證交所 MI_INDEX 類股指數需另行回補）",
+ "electronics": "資料不足：電子類指數月底值只有 0 個月（r5_elec.py 回補中，需 ≥ 125 個月）",
  "bias": [
   "追蹤清單是 2026 年依 AI 題材挑選（事後挑選偏誤），通過也要以全市場電子業月營收重做對照",
   "台積電、鴻海、廣達營收占比大，S1 近似大型權值股營收；S3 中位數用來對照"
@@ -324,5 +324,6 @@
    25
   ]
  },
- "pass_any": false
+ "pass_any": false,
+ "pass_any_electronics": null
 }
