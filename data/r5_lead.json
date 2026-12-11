@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T06:28+08:00",
+ "generated_at": "2026-12-12T06:42+08:00",
  "grade": "A（原始資料）／計算衍生（訊號）",
  "source": "公開資訊觀測站 t21sc03 月營收彙總表（data/r5/rev_hist.json）、證交所加權指數（data/taiex_hist.json）",
  "as_of": "2026-11",
@@ -173,7 +173,151 @@
   "all_fwd3_mean_pct": 3.08,
   "note": "轉折事件不設門檻、樣本重疊（3 個月報酬互相重疊），只作描述，不作上架依據"
  },
- "electronics": "資料不足：電子類指數月底值只有 0 個月（r5_elec.py 回補中，需 ≥ 125 個月）",
+ "electronics": {
+  "source": "證交所 MI_INDEX type=IND 電子類指數（月底，data/r5/elec_m.json）",
+  "months": 203,
+  "range": [
+   "2010-01",
+   "2026-11"
+  ],
+  "signals": {
+   "S1": {
+    "name": "合計年增率",
+    "formula": "同上",
+    "tests": {
+     "1個月": {
+      "n": 201,
+      "range": [
+       "2010-01",
+       "2026-09"
+      ],
+      "oos_from": "2020-01",
+      "ic_is": -0.042,
+      "ic_oos": -0.006,
+      "oos_hi_n": 47,
+      "oos_hi_mean_pct": 2.49,
+      "oos_lo_n": 21,
+      "oos_lo_mean_pct": 2.84,
+      "oos_all_mean_pct": 2.33,
+      "pass": false,
+      "why": "樣本外 < 0.05"
+     },
+     "3個月": {
+      "n": 199,
+      "range": [
+       "2010-01",
+       "2026-07"
+      ],
+      "oos_from": "2019-12",
+      "ic_is": -0.08,
+      "ic_oos": 0.019,
+      "oos_hi_n": 45,
+      "oos_hi_mean_pct": 7.34,
+      "oos_lo_n": 22,
+      "oos_lo_mean_pct": 9.3,
+      "oos_all_mean_pct": 7.66,
+      "pass": false,
+      "why": "樣本外 < 0.05"
+     }
+    },
+    "corr_with_past_3m_return": 0.079,
+    "latest": [
+     "2026-11",
+     66.54
+    ]
+   },
+   "S2": {
+    "name": "年增率轉折",
+    "formula": "同上",
+    "tests": {
+     "1個月": {
+      "n": 196,
+      "range": [
+       "2010-06",
+       "2026-09"
+      ],
+      "oos_from": "2020-03",
+      "ic_is": 0.037,
+      "ic_oos": -0.063,
+      "oos_hi_n": 42,
+      "oos_hi_mean_pct": 1.77,
+      "oos_lo_n": 17,
+      "oos_lo_mean_pct": 2.51,
+      "oos_all_mean_pct": 2.39,
+      "pass": false,
+      "why": "樣本外 < 0.05"
+     },
+     "3個月": {
+      "n": 194,
+      "range": [
+       "2010-06",
+       "2026-07"
+      ],
+      "oos_from": "2020-02",
+      "ic_is": 0.22,
+      "ic_oos": -0.021,
+      "oos_hi_n": 38,
+      "oos_hi_mean_pct": 7.07,
+      "oos_lo_n": 18,
+      "oos_lo_mean_pct": 7.33,
+      "oos_all_mean_pct": 7.93,
+      "pass": false,
+      "why": "樣本外 < 0.05"
+     }
+    },
+    "corr_with_past_3m_return": -0.026,
+    "latest": [
+     "2026-11",
+     -3.08
+    ]
+   },
+   "S3": {
+    "name": "年增率中位數",
+    "formula": "同上",
+    "tests": {
+     "1個月": {
+      "n": 201,
+      "range": [
+       "2010-01",
+       "2026-09"
+      ],
+      "oos_from": "2020-01",
+      "ic_is": 0.064,
+      "ic_oos": -0.04,
+      "oos_hi_n": 59,
+      "oos_hi_mean_pct": 2.75,
+      "oos_lo_n": 13,
+      "oos_lo_mean_pct": 1.44,
+      "oos_all_mean_pct": 2.33,
+      "pass": false,
+      "why": "樣本外 < 0.05"
+     },
+     "3個月": {
+      "n": 199,
+      "range": [
+       "2010-01",
+       "2026-07"
+      ],
+      "oos_from": "2019-12",
+      "ic_is": 0.18,
+      "ic_oos": -0.083,
+      "oos_hi_n": 57,
+      "oos_hi_mean_pct": 7.26,
+      "oos_lo_n": 13,
+      "oos_lo_mean_pct": 8.26,
+      "oos_all_mean_pct": 7.66,
+      "pass": false,
+      "why": "樣本外 < 0.05"
+     }
+    },
+    "corr_with_past_3m_return": 0.147,
+    "latest": [
+     "2026-11",
+     71.31
+    ]
+   }
+  }
+ },
  "bias": [
   "追蹤清單是 2026 年依 AI 題材挑選（事後挑選偏誤），通過也要以全市場電子業月營收重做對照",
   "台積電、鴻海、廣達營收占比大，S1 近似大型權值股營收；S3 中位數用來對照"
@@ -325,5 +469,5 @@
   ]
  },
  "pass_any": false,
- "pass_any_electronics": null
+ "pass_any_electronics": false
 }
