@@ -1640,6 +1640,17 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#f3d38
 .mc-hx{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(8,6,26,.45);border:1px solid var(--ln);font-size:13px}.mc-hg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .mc-hg>div{display:flex;flex-direction:column;gap:2px}.mc-hg small{color:var(--dim)}.mc-hg em{font-style:normal;font:700 22px "Inter Tight",sans-serif}.mc-hg span{font-size:12px;color:var(--dim)}
 @media(max-width:700px){.mc-hg{grid-template-columns:minmax(0,1fr)}}
+#calm-sec{padding-top:12px;padding-bottom:0}#calm-sec:not(.on){display:none!important}
+.calm{border:1px solid rgba(243,211,140,.45);border-radius:18px;padding:18px 20px;background:linear-gradient(160deg,rgba(47,39,102,.78),rgba(20,16,52,.85));box-shadow:0 0 0 1px rgba(134,182,255,.08) inset}
+.calm-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}.calm-h h2{margin:0;font-size:20px;color:var(--gold)}.calm-h .calm-why{color:var(--dn);font-size:14px}
+.calm-h .calm-x{margin-left:auto;font-size:13px}
+.calm-wait{margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:rgba(243,211,140,.08);color:var(--ink);font-size:15px;line-height:1.7}
+.calm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.calm-b{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.035);font-size:14px;line-height:1.7;color:var(--dim)}.calm-b h3{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.calm-b .calm-tag{font-size:11.5px;padding:1px 7px;border-radius:99px;border:1px solid var(--ln);margin-left:6px;color:var(--ac);font-weight:400}
+.calm-q{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px 8px;font-variant-numeric:tabular-nums}.calm-q small,.calm-q span{white-space:nowrap;text-align:right}.calm-q b{color:var(--ink);font-weight:600}.calm-q .up{color:var(--up)}.calm-q .dn{color:var(--dn)}
+.calm-b ol{margin:0;padding-left:20px}.calm-src{margin:10px 0 0;font-size:12.5px;color:#a9a3cc;line-height:1.6}
+@media(max-width:520px){.calm{padding:14px}.calm-h h2{font-size:18px}.calm-q{grid-template-columns:auto 1fr 1fr 1fr;font-size:13px}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1662,6 +1673,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 <nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">即時新聞</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">散戶</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#ind">產業決策</a><a href="#picks">精選股</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#report">報告</a></nav>
 
 <main>
+<section data-view="flow" class="band" id="calm-sec" aria-live="polite"><div id="calmCard"></div></section>
 <section data-view="flow" class="band reveal" id="globe-sec">
   <div class="hero">
     <div class="hn" id="heroNews"><div class="eyebrow">今日焦點</div><p class="sub">新聞載入中…</p></div>
@@ -1928,7 +1940,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.15';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.16';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -5672,6 +5684,41 @@ function mcFastHist(cur){const F=mcFastTW();if(!F||cur==null)return null;const {
      <p class="n">分批買進時可以參考「最大再跌」：歷史上同樣位置，之後半年一般還會再跌 ${Math.abs(b?b.dd50:a.dd50).toFixed(0)}% 左右才回升，差的情況會再跌 ${Math.abs(b?b.dd10:a.dd10).toFixed(0)}%；資金分幾批、間隔多久，可以用這個幅度來設計。以上為歷史統計，不是報酬保證或買賣建議。</p></div>`}
   box.querySelector('.mc-hx')?.remove();box.insertAdjacentHTML('beforeend',hx);
   const ds=host.querySelector('.mc-p .ph .dst');if(ds&&!host.querySelector('.mc-daily')) ds.insertAdjacentHTML('afterend',`<span class="mc-daily">每日更新・${String(P.fastDate).slice(0,10)}</span>`)}}
+/* ===== 恐慌時刻模式（#3）：加權指數單日跌逾 3% 或中期風險分數一個月內跳升 15 分以上 → 首頁最上方顯示冷靜卡；不是買賣建議 ===== */
+const CALM_RULES=['跌深時不加槓桿、不借錢買股。','單一次加碼不超過原先規劃投入資金的三分之一，兩次之間至少隔 5 個交易日。','不在盤中做決定：收盤後寫下理由，隔天再看一次才下單。'];
+function calmData(){if(MKT!=='tw')return null;const D=tcData();if(!D||D.n<300)return null;const c=D.c,n=D.n-1;if(c[n]==null||c[n-1]==null)return null;
+  const r=(c[n]/c[n-1]-1)*100,why=[];if(r<=-3)why.push(`加權指數 ${D.d[n].slice(5).replace('-','/')} 收盤 ${r.toFixed(2)}%`);
+  const R=LIVE.risk,H=R&&R.hist;let jump=null;if(H&&H.length>5){const a=H[H.length-1],b=H[H.length-5];if(a[2]!=null&&b[2]!=null&&a[2]-b[2]>=15){jump=[b[2],a[2],b[0]];why.push(`中期風險分數 ${b[2]}→${a[2]}（${b[0].slice(5).replace('-','/')} 起）`)}}
+  if(!why.length)return null;
+  /* 歷史上單日跌逾 3% 的交易日，之後 20／60 個交易日加權指數表現（只算已有完整後續的日子） */
+  const ev=[];for(let j=1;j<n;j++){if(c[j]==null||c[j-1]==null)continue;if(c[j]/c[j-1]-1<=-.03)ev.push(j)}
+  const st={};for(const h of [20,60]){const x=ev.filter(j=>j+h<=n).map(j=>(c[j+h]/c[j]-1)*100).sort((a,b)=>a-b);if(x.length<20){st[h]=null;continue}
+    const q=p=>x[Math.round(p*(x.length-1))];st[h]={n:x.length,p10:q(.1),p50:q(.5),p90:q(.9),min:x[0],max:x[x.length-1],up:Math.round(x.filter(v=>v>0).length/x.length*100)}}
+  let ep=0,lastJ=-99;ev.filter(j=>j+20<=n).forEach(j=>{if(j-lastJ>20)ep++;lastJ=j});
+  const ms=R&&R.score&&R.score.mid?R.score.mid.v:null,bt=R&&R.backtest&&R.backtest.mid,band=ms==null||!bt?null:bt.groups.find(g=>{const [lo,hi]=g.band.split('–').map(Number);return ms>=lo&&(ms<hi||hi===100)});
+  return {date:D.d[n].slice(0,10),r,why,st,ev:ev.filter(j=>j+20<=n).length,ep,from:D.d[0].slice(0,4),ms,band,bt,asof:R&&R.as_of}}
+function renderCalm(){const sec=$('calm-sec'),el=$('calmCard');if(!sec||!el)return;let C=null;try{C=calmData()}catch(e){console.log(e)}
+  let dis=null;try{dis=localStorage.getItem('flowradar_calm_off')}catch(_){}
+  if(!C||dis===C.date){sec.classList.remove('on');el.innerHTML='';return}
+  const f=x=>x==null?'—':(x>=0?'+':'')+x.toFixed(1)+'%',cl=x=>x>=0?'up':'dn';
+  const row=(k,x)=>x?`<b>${k}</b><span class="${cl(x.p90)}">${f(x.p90)}</span><span class="${cl(x.p50)}">${f(x.p50)}</span><span class="${cl(x.p10)}">${f(x.p10)}</span>`:`<b>${k}</b><span>資料不足</span><span></span><span></span>`;
+  const S=C.st[20]||C.st[60];
+  el.innerHTML=`<div class="calm" role="region" aria-label="恐慌時刻：冷靜卡">
+   <div class="calm-h"><h2>恐慌時刻・先停一下</h2><span class="calm-why">${C.why.join('；')}</span><button type="button" class="btn calm-x" id="calmOff">今天先收起</button></div>
+   <div class="calm-wait"><b>建議等 24 小時再決定</b>：至少等到下一個交易日收盤後，再看一次這張卡與自己的計畫。大跌當天做的決定，最容易是情緒的決定。</div>
+   <div class="calm-g">
+    <div class="calm-b"><h3>歷史上單日跌逾 3% 之後<span class="calm-tag">計算衍生</span></h3>
+     ${S?`<div class="calm-q"><span></span><small>好的 1 成</small><small>一般</small><small>差的 1 成</small>${row('20 個交易日後',C.st[20])}${row('60 個交易日後',C.st[60])}</div>
+     <p class="calm-src">${C.from} 起共 ${C.ev} 天（約 ${C.ep} 段下跌期，常集中出現，樣本彼此重疊）；60 日後上漲機率 ${C.st[60]?C.st[60].up+'%':'—'}，最差一次 ${C.st[60]?f(C.st[60].min):'—'}。未含股利；歷史描述，不保證未來。</p>`:'<p>資料不足</p>'}</div>
+    <div class="calm-b"><h3>中期風險分數（已通過驗證）</h3>
+     ${C.ms!=null&&C.band?`<p>目前 <b style="color:var(--ink);font-size:18px">${C.ms}</b> 分（${C.band.band} 區間，資料日 ${C.asof||'—'}）。歷史上同區間之後 ${C.bt.horizon_days} 個交易日：平均最大跌幅 <b class="dn" style="color:var(--dn)">${C.band.avg_mdd}%</b>，跌逾 10% 的機率 <b>${C.band.p_drop10}%</b>（${C.band.n} 個樣本）。</p><p class="calm-src">分數越高，之後半年出現大回檔的機率越高；它描述風險，不預測明天漲跌。<a href="#risk">看系統風險 →</a></p>`:'<p>資料不足</p>'}</div>
+    <div class="calm-b"><h3>我冷靜時寫下的規則<span class="calm-tag">範本</span></h3><ol>${CALM_RULES.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    <div class="calm-b"><h3>動手前問自己三題</h3><ol><li>這筆錢未來 6 個月內會用到嗎？</li><li>如果再跌 10%～20%，我的部位和生活受得了嗎？</li><li>我現在想做的事，是原本計畫裡就寫好的，還是因為今天的價格？</li></ol></div>
+   </div>
+   <p class="calm-src">資料：證交所加權指數日線（${C.date}）、本站中期風險分數（risk.json）。只描述歷史與目前位置，不是買賣建議。</p></div>`;
+  sec.classList.add('on')}
+document.addEventListener('click',e=>{if(e.target.id!=='calmOff')return;const C=calmData();try{if(C)localStorage.setItem('flowradar_calm_off',C.date)}catch(_){}renderCalm()});
+{const _rl3=renderLive;renderLive=function(){const r=_rl3.apply(this,arguments);try{renderCalm()}catch(e){console.log(e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
