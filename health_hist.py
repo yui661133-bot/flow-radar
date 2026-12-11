@@ -10,7 +10,7 @@
   情緒    上市融資餘額年增率（越熱分數越低，反向）
   風險    data/risk.json 中期風險分數（越危險分數越低）
 權重：每個月只用「當時已經知道結果」的樣本（未來 3 個月報酬已實現）計算各面向的等級相關係數（Spearman IC），
-      權重 ∝ max(IC, 0)；IC ≤ 0 的面向權重為 0（歷史上沒有預測力）。至少 60 個月樣本才開始。
+      權重 ∝ IC；IC < 0.05 的面向權重為 0（歷史上沒有預測力或只是雜訊）。至少 60 個月樣本才開始。
 回測：用上述「當時的權重」算出的綜合分數（樣本外），分組看未來報酬與上漲機率。
 """
 import json, bisect, os, ssl, time, urllib.request, datetime as dt
@@ -174,6 +174,7 @@ def build():
 
     # ---- 樣本外權重與綜合分數 ----
     H = 3
+    IC_MIN = 0.05  # 低於此值視為雜訊（月資料、3 個月重疊樣本，|IC| < 0.05 不具統計意義）
     def weights_at(j):
         """第 j 列（月底）時，只用未來 3 個月報酬已經實現的樣本（列 ≤ j-3）。"""
         known = [r for r in rows[:max(0, j - H + 1)] if r['f3'] is not None]
@@ -181,7 +182,7 @@ def build():
         for k in F:
             pr = [(r['s'][k], r['f3']) for r in known if r['s'][k] is not None]
             c = spearman([a for a, _ in pr], [b for _, b in pr]) if len(pr) >= 60 else None
-            ic[k] = (round(c, 3) if c is not None else None, len(pr)); w[k] = max(c, 0) if c is not None else 0
+            ic[k] = (round(c, 3) if c is not None else None, len(pr)); w[k] = c if c is not None and c >= IC_MIN else 0
         s = sum(w.values())
         return ({k: (v / s if s else 0) for k, v in w.items()}, ic)
 
@@ -201,7 +202,7 @@ def build():
     first_oos = next((r['ym'] for r in rows if r['A'] is not None), None)
     return {
         'generated_at': NOW.isoformat(timespec='minutes'), 'as_of': M[cur_ym]['date'], 'grade': 'C', 'kind': '計算衍生（官方原始資料）',
-        'method': '五面向各自以當時以前的歷史百分位換成 0～100；權重＝各面向與未來 3 個月加權指數報酬的等級相關（只用當時已實現的樣本），負相關或樣本不足給 0',
+        'method': '五面向各自以當時以前的歷史百分位換成 0～100；權重＝各面向與未來 3 個月加權指數報酬的等級相關（只用當時已實現的樣本），低於 0.05、負相關或樣本不足給 0',
         'sources': {'資金面': '證交所 BFI82U 月報、加權指數成交金額', '總經面': '國發會景氣指標（延後 2 個月）', '位階': '證交所 BWIBBU 本益比中位數、加權指數',
                     '情緒': '證交所信用交易（融資餘額）', '風險': 'data/risk.json 中期風險分數'},
         'current': {'A': last['A'], 'coverage': last['cov'], 'facets': cur},

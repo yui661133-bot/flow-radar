@@ -1607,6 +1607,20 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 @media(max-width:900px){#globeBox:has(.g-card:not([hidden])) .g-src{display:none}}
 .gc-note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:4px}
 #globeBox .g-read{top:40px}#globeBox.gm-debt .g-read{display:none}
+.hv-rows{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.hv-r{display:grid;grid-template-columns:64px minmax(0,1fr) 46px;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(8,6,26,.38);border:1px solid var(--ln);text-decoration:none;color:var(--ink)}
+.hv-r.off{opacity:.62}.hv-r .hk{font-weight:600;font-size:14px}.hv-r .hb{height:8px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.hv-r .hb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#86b6ff,#f3d38c,#ff8fb1)}
+.hv-r b{font:700 18px "Inter Tight",sans-serif;text-align:right}.hv-r .hm{grid-column:1/-1;font-size:12px;color:var(--dim);line-height:1.55}.hv-r .hm em{font-style:normal;color:var(--ink)}
+.hv-w{display:inline-block;font-size:11px;padding:0 6px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid var(--ln);color:var(--dim)}.hv-w.on{color:#f3d38c;border-color:rgba(243,211,140,.45)}
+.hv-x{font-size:12px;color:var(--dim);line-height:1.6;margin-top:8px}.hv-x b{color:var(--ink)}
+.hvm.grid2b{grid-template-columns:minmax(0,1fr)}.hvm .hwrap{grid-template-columns:230px minmax(0,1fr);align-items:start}
+.hvm .hv-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;margin-top:0}
+.hvm .insuf{text-align:left}.hvm .five{margin-top:4px}
+@media(max-width:600px){.hvm .hwrap{grid-template-columns:minmax(0,1fr)}.hvm .hv-rows{grid-template-columns:minmax(0,1fr)}}
+.s3v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.s3v>div{background:rgba(8,6,26,.45);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.s3v small{display:block;font-size:12px;color:var(--dim)}.s3v b{font:700 24px "Inter Tight",sans-serif;display:block;margin:2px 0}.s3v p{margin:4px 0 0;font-size:12px;color:var(--dim);line-height:1.55}.s3v p em{font-style:normal;color:var(--ink)}
+.s3v table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}.s3v td,.s3v th{padding:2px 4px;text-align:right;border-top:1px solid var(--ln);color:var(--dim);font-weight:400}.s3v td:first-child,.s3v th:first-child{text-align:left}.s3v tr.cur td{color:var(--ink);font-weight:600}
+@media(max-width:760px){.s3v{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1651,7 +1665,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 <section data-view="flow" class="band sec-div-w"><h2 class="sec-div">判定依據<small>盤勢體檢與五條件：今天的數字代表什麼</small></h2></section>
 <section data-view="flow" class="band reveal" id="health-sec" style="padding-top:0">
   <div class="grid2b" id="health">
-    <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h2>盤勢體檢</h2></div><p class="n">五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">權重為研究假設・尚未經歷史驗證</b>｜下方三項分數分開呈現，不混為一談</p>
+    <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h2>盤勢體檢</h2></div><p class="n" id="hNote">五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">權重為研究假設・尚未經歷史驗證</b>｜下方三項分數分開呈現，不混為一談</p>
       <div class="hwrap"><div id="hScore"></div><div class="hrows" id="hRows"></div></div><div class="hzrow" id="hHz"></div><div class="s3" id="hS3"></div></div>
     <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.2l6-.7z"/></svg><h2>五條件進場檢核</h2></div><p class="n">利空不跌・站上月線・量價確認・融資乾淨・法人續買</p>
       <div class="five" id="fiveN"></div><ul class="fivel" id="fiveL"></ul><p class="fivev" id="fiveV"></p></div>
@@ -1891,7 +1905,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.7';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.8';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3337,8 +3351,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo]=res.map(x=>x[0]);LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt]=res.map(x=>x[0]);LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -3984,7 +3998,7 @@ if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>{SAMPLE=
 function siteContext(){const L=[],M=DSUM.mk[MKT]||DSUM.mk.tw;L.push(`市場：${MKT==='tw'?'台股':'美股'}；日期 ${DSUM.date}`,`今日總結：${M.verdict}（${M.tone}）`);
   M.sections.forEach(s=>L.push(`${s.tag}：${s.t}。${s.x} ${s.p.join('；')}`));
   try{const t=twLive();if(t)L.push(`三大法人 ${t.date}：外資 ${t.f.toFixed(1)} 億、投信 ${t.t.toFixed(1)} 億、自營 ${t.d.toFixed(1)} 億、融資增減 ${t.m!=null?t.m.toFixed(1):'—'} 億`)}catch(e){}
-  try{const h=healthScores();L.push(h.all==null?'盤勢體檢：資料不足，暫不判讀':`盤勢體檢 ${h.all} 分（研究框架）：`+h.S.map(x=>`${x[0]} ${x[1]==null?'資料不足':x[1]}（${x[3]}）`).join('、'));L.push('五條件：'+(fiveCond()||[]).map(x=>`${x[0]}${x[2]?'成立':'未成立'}（${x[1]}）`).join('；'))}catch(e){}
+  try{const h=healthScores();L.push(h.all==null?(h.validated?'盤勢體檢：綜合分數未通過歷史驗證，不提供總分；各面向：'+h.S.map(x=>`${x[0]} ${x[1]==null?'資料不足':x[1]}`).join('、'):'盤勢體檢：資料不足，暫不判讀'):`盤勢體檢 ${h.all} 分（${h.validated?'歷史驗證權重':'研究框架'}）：`+h.S.map(x=>`${x[0]} ${x[1]==null?'資料不足':x[1]}（${x[3]}）`).join('、'));L.push('五條件：'+(fiveCond()||[]).map(x=>`${x[0]}${x[2]?'成立':'未成立'}（${x[1]}）`).join('；'))}catch(e){}
   try{if(RL_LIVE)L.push('風險燈號：'+RL.map(x=>`${x[0]} ${x[1]}${['','（警戒）','（危險）'][x[3]]}`).join('、'))}catch(e){}
   try{if(CH.idx){const k=Object.keys(CH.idx.latest).sort().pop(),d=CH.idx.latest[k];L.push(`期貨籌碼 ${k}：外資台指期淨 ${d.tx_f?d.tx_f[2]:'—'} 口、小台非法人淨部位代理 ${d.mtx?d.mtx.ratio:'—'}%、P/C 未平倉 ${d.pc?d.pc[1]:'—'}%`)}}catch(e){}
   try{const q=LIVE.mkt&&LIVE.mkt.quotes;if(q)L.push('行情：'+Object.values(q).map(x=>`${x.name} ${x.v}（${x.date}）`).join('、'))}catch(e){}
@@ -5509,6 +5523,44 @@ function rmoBuild(){const S=LIVE.rmo&&LIVE.rmo.series;if(!S)return null;const g=
   const v=el.querySelector('.fx-verdict');if(v)v.innerHTML=B.verdict.length?`最新官方月資料：<b>${esc(B.verdict.join('；'))}</b>。`:'';
   const n=el.querySelector('.ph+p.n');if(n)n.textContent=`中央銀行、金管會銀行局、聯徵中心官方月資料，每天自動檢查更新（${(LIVE.rmo.generated_at||'').slice(0,10)}）｜按 ⟲ 看歷史紀錄、複製 CSV 回測`;
   return r}}
+/* ===== 盤勢體檢（台股）：歷史驗證版（data/health.json）。權重來自歷史檢驗，不用假設；三個分數分開呈現 ===== */
+function hvBand(gs,v){if(v==null||!gs)return null;return gs.find(g=>{const [a,b]=g.band.split('–').map(Number);return v>=a&&(v<b||b===100&&v<=100)})||null}
+function hvPct(x){return x==null?'—':(x>=0?'+':'')+x.toFixed(1)+'%'}
+function renderHealthV(){const H=LIVE.health;if(MKT!=='tw'||!H||!H.current)return false;const C=H.current,F=C.facets,T=H.facet_tests,A=H.A_test&&H.A_test.f3,ok=A&&A.ic!=null&&A.ic>=.05&&A.n>=120;
+  const go={'資金面':'inst','總經面':'macro','位階':'cycle','情緒':'retail','風險':'risk'},nm=Object.keys(F),act=nm.filter(k=>F[k].weight>0);
+  $('hNote').innerHTML=`權重由 ${H.sample.from.replace('-','/')}～${H.sample.to.replace('-','/')} 共 ${H.sample.months} 個月的歷史資料決定（每個月只用當時已公布的數字，樣本外檢驗）｜有效面向 ${act.length}／${nm.length}｜下方三項分數分開呈現`;
+  /* 環形分數：只有綜合分數通過歷史驗證才顯示 */
+  const R=46,Cc=2*Math.PI*R,a=C.A;
+  if(ok&&a!=null){const st=a>=60?'偏多':a>=45?'中性':'偏空',col=a>=60?UP:a>=45?'#f3d38c':DN;
+    $('hScore').innerHTML=`<svg viewBox="0 0 120 120" class="hring"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#86b6ff"/><stop offset=".5" stop-color="#f3d38c"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(8,6,26,.7)" stroke-width="9"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#hg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(Cc*a/100).toFixed(1)} ${Cc.toFixed(1)}" transform="rotate(-90 60 60)" class="harc"/><text x="60" y="56" text-anchor="middle" font-size="28" font-weight="700" fill="#f6f2ff">${a}</text><text x="60" y="78" text-anchor="middle" font-size="13" fill="${col}" font-weight="600">${st}</text></svg>`}
+  else $('hScore').innerHTML=`<div class="insuf"><b>綜合分數未通過歷史驗證</b>五面向合成的分數，在 ${H.oos_start?H.oos_start.replace('-','/')+' 以後':''}的樣本外檢驗中與未來 3 個月報酬${A&&A.ic!=null?`的等級相關為 ${A.ic.toFixed(2)}`:'沒有足夠樣本'}，沒有預測力，因此不提供總分。請看下方各面向各自的歷史紀錄。</div>`;
+  /* 各面向：目前分數、權重、歷史上同區間的未來 3 個月表現 */
+  $('hRows').innerHTML=`<div class="hv-rows">`+nm.map(k=>{const f=F[k],t=T[k]&&T[k].f3,g=t&&hvBand(t.groups,f.score),raw=Object.entries(f.raw||{}).map(([x,y])=>{const u=/ %$/.test(x);return `${u?x.slice(0,-2):x} ${y==null?'資料不足':y+(u?'%':'')}`}).join('、');
+    const w=f.weight>0?`<span class="hv-w on">權重 ${f.weight}%</span>`:`<span class="hv-w">權重 0</span>`;
+    const why=f.ic_oos==null?`歷史樣本不足（${f.ic_n} 個月），暫不計分`:f.weight>0?`歷史上分數越高、未來 3 個月報酬越好（等級相關 ${f.ic_oos.toFixed(2)}，${f.ic_n} 個月）`:`歷史上與未來報酬${f.ic_oos<0?'反向':'幾乎無關'}（等級相關 ${f.ic_oos.toFixed(2)}，${f.ic_n} 個月），不納入總分`;
+    const hist=g&&g.n?`目前落在 ${g.band} 分：過去 ${g.n} 次，未來 3 個月平均 <em>${hvPct(g.avg)}</em>、上漲機率 <em>${g.up}%</em>（全部月份平均 ${hvPct(t.base_avg)}、${t.base_up}%）`:'';
+    return `<a class="hv-r${f.weight>0?'':' off'}" href="#${go[k]}"><span class="hk">${k}</span><span class="hb"><i style="width:${f.score??0}%"></i></span><b>${f.score??'—'}</b><span class="hm">${w} ${esc(raw)}<br>${why}${hist?'<br>'+hist:''}</span></a>`}).join('')+`</div>`;
+  /* 綜合分數的三個期限（僅在通過驗證時） */
+  const hz=$('hHz');if(hz){if(ok&&a!=null){hz.innerHTML=[['未來 1 個月','f1'],['未來 3 個月','f3'],['未來 6 個月','f6']].map(([k,h])=>{const t=H.A_test[h],g=t&&hvBand(t.groups,a);return `<div class="hz2"><small>${k}（歷史同區間）</small><b>${g&&g.n?hvPct(g.avg):'—'}</b><em>${g&&g.n?`上漲 ${g.up}%・${g.n} 次`:'樣本不足'}</em></div>`}).join('');hz.hidden=false}else{hz.innerHTML='';hz.hidden=true}}
+  /* 三個分數分開：A 趨勢、B 風險、C 資料可靠度，各自附歷史紀錄 */
+  const tb=(gs,cur,cols)=>`<table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${gs.map(g=>`<tr class="${g===cur?'cur':''}">${cols.map(c=>`<td>${c[1](g)}</td>`).join('')}</tr>`).join('')}</table>`;
+  const Bt=H.risk_test,Bn=H.risk_now,Bg=Bt&&hvBand(Bt.groups,Bn);
+  $('hS3').className='s3v';
+  $('hS3').innerHTML=`<div><small>A 市場趨勢分數（未來 3 個月）</small><b class="${ok&&a!=null?(a>=60?'up':a>=45?'gold':'dn'):''}">${ok&&a!=null?a:'不提供'}</b>
+      <p>${ok?`有效面向依歷史權重合成；樣本外 ${A.n} 個月，等級相關 ${A.ic.toFixed(2)}。`:`樣本外 ${A?A.n:0} 個月檢驗未通過（等級相關 ${A&&A.ic!=null?A.ic.toFixed(2):'—'}，門檻 0.05）。`}</p>
+      ${A?tb(A.groups,ok?hvBand(A.groups,a):null,[['分數',g=>g.band],['次數',g=>g.n],['3 個月平均',g=>hvPct(g.avg)],['上漲',g=>g.up==null?'—':g.up+'%']]):''}</div>
+    <div><small>B 市場風險分數（中期，越高越危險）</small><b class="${Bn==null?'':Bn>=70?'dn':Bn>=50?'gold':'up'}">${Bn??'資料不足'}</b>
+      <p>來自系統風險頁的中期風險分數（12 項指標歷史百分位）。歷史上同區間，未來 ${Bt?Bt.horizon_days:120} 個交易日的平均最大跌幅與跌逾 10% 機率：</p>
+      ${Bt?tb(Bt.groups,Bg,[['分數',g=>g.band],['次數',g=>g.n],['最大跌幅',g=>g.avg_mdd==null?'—':g.avg_mdd+'%'],['跌逾 10%',g=>g.p_drop10==null?'—':g.p_drop10+'%']]):''}</div>
+    <div><small>C 資料可靠度</small><b class="${C.coverage>=80?'okc':C.coverage>=50?'gold':'dn'}">${C.coverage}%</b>
+      <p>有效面向中，目前有資料的權重占比。歷史樣本 <em>${H.sample.from.replace('-','/')}～${H.sample.to.replace('-','/')}</em>（${H.sample.months} 個月），樣本外檢驗自 <em>${(H.oos_start||'—').replace('-','/')}</em> 起。</p>
+      <p>資料：${Object.entries(H.sources).map(([k,v])=>`${k}－${esc(v)}`).join('；')}。更新 ${(H.generated_at||'').slice(0,10)}。</p></div>`;
+  $('health').classList.add('hvm');try{retag({'盤勢體檢':'C'})}catch(e){}
+  return true}
+{const _hs0=healthScores;healthScores=function(){const r=_hs0.apply(this,arguments);const H=LIVE.health;if(MKT==='tw'&&H&&H.current){const A=H.A_test&&H.A_test.f3,ok=A&&A.ic!=null&&A.ic>=.05&&A.n>=120;
+  r.all=ok?H.current.A:null;r.validated=true;r.rel=H.current.coverage;r.S=Object.entries(H.current.facets).map(([k,f])=>{const o=(r.S||[]).find(x=>x[0]===k)||[k,null,'',''];return [k,f.score,o[2],`權重 ${f.weight}%`]})}return r}}
+{const _rh2=renderHealth;renderHealth=function(){_rh2.apply(this,arguments);try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderHealthV()}catch(e){console.log('healthV',e)}
+  if(MKT!=='tw'){$('health').classList.remove('hvm');const n=$('hNote');if(n)n.innerHTML='五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">美股版權重為研究假設・尚未完成歷史驗證（台股版已改用歷史驗證權重）</b>｜下方三項分數分開呈現';const s3=$('hS3');if(s3)s3.className='s3';const hz=$('hHz');if(hz)hz.hidden=false}}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
