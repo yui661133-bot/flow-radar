@@ -143,6 +143,14 @@
    "summary": "R5 第 1 步：revenue.json 只有 26 個月不足門檻，新增 r5_hist.py＋r5.yml 從公開資訊觀測站 t21sc03 回補 25 家 2010 起月營收（推送即執行、自動續跑），R5.md 寫好檢驗設計與事後挑選偏誤",
    "result": "資料管線（未改網站）；回補交 Actions",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T05:23+08:00",
+   "issue": null,
+   "role": "獨立稽核與 QA",
+   "summary": "R2 F1b 期交所原始表抽 10 日（Actions qa_r2.yml）10／10 一致，複核完成，BACKLOG 該項改 [x]",
+   "result": "data/qa/r2_f1b.json；docs/research/R2-qa.md 更新",
+   "ok": true
   }
  ],
  "current": null,
