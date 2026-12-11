@@ -47,6 +47,30 @@
    "summary": "R1 市場狀態卡實作（首頁風險區下方：防守／持有主狀態，破底、落底研究中），r1_states.py 排入收盤後工作流程；因本次環境無法截圖驗收，網站改動還原、程式存成 docs/patches/r1-market-state-card.patch 待套用",
    "result": "smoke.py PASS；1366／390 截圖無法執行（環境權限拒絕）→ 未上線",
    "ok": false
+  },
+  {
+   "at": "2026-12-12T03:25+08:00",
+   "issue": 9,
+   "role": "產業研究員",
+   "summary": "R6 高股息第 1 步：證交所官方資料抓取程式 r6_fetch.py（TWT49U 除權息、BWIBBU_d 月底殖利率、MI_INDEX 月底收盤、t187ap45_L 配息來源、STOCK_DAY 填息）＋Actions r6.yml，報告骨架 docs/research/R6.md；派送 workflow 被權限擋下 → 等你拍板 docs/decisions/ops-permissions.md",
+   "result": "模擬資料測試解析與續跑邏輯通過；實際抓取未啟動（未上網站）",
+   "ok": false
+  },
+  {
+   "at": "2026-12-12T03:25+08:00",
+   "issue": null,
+   "role": "資料工程師",
+   "summary": "R2 資金面四口徑第一版（主控代做）：外資臺指期淨未平倉 5 日變化通過日門檻且方向穩定（樣本外 20 日差距 +1.93%，96 日）；現貨買賣超 20 日、連續天數、持股比月變化方向翻轉不採用；報告 docs/research/R2.md、程式 r2_measure.py",
+   "result": "研究報告（未改網站）；只用 repo 內官方資料",
+   "ok": true
+  },
+  {
+   "at": "2026-12-12T03:25+08:00",
+   "issue": null,
+   "role": "研究主管／團隊總控",
+   "summary": "派工：資料工程師待辦 15→10，改派 景氣燈號構成、外銷訂單→總經研究員；全市場月營收分布→產業研究員；P/C 比長期圖→量化研究員；注意／處置股→AI 應用與自動化工程師；新增 QA：R2 F1b 抽樣重算（12/19）；新增角色：無；#4／#6／#8 因截圖驗收被擋暫不動工",
+   "result": "依 5.0.2 待辦 > 10 改派職責相近角色；截圖與 workflow 派送權限寫入 docs/decisions/ops-permissions.md",
+   "ok": true
   }
  ],
  "current": null,
