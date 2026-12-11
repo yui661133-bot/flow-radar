@@ -1656,6 +1656,18 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#f3d38
 .r3-c.now{border-color:rgba(243,211,140,.6);background:rgba(243,211,140,.06)}.r3-c h3{margin:0 0 4px;font-size:16px;color:var(--ink)}.r3-c .r3-k{font-size:12px;color:var(--gold)}
 .r3-c dl{margin:6px 0 0}.r3-c dt{color:var(--ink);font-weight:600;margin-top:6px}.r3-c dd{margin:0}.r3-st{margin-top:8px;padding-top:8px;border-top:1px dashed var(--ln);font-variant-numeric:tabular-nums}
 .r3-now{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim)}.r3-now b{color:var(--ink)}
+.rk-hero{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.rk-hero .hring{width:150px;height:150px}
+.rk-cap{display:flex;flex-direction:column;gap:4px;align-items:center}.rk-cap b{font-size:14px}.rk-cap em{font-style:normal;font-size:13px;color:var(--rc)}.rk-cap small{font-size:12px;color:var(--dim);line-height:1.55}
+.rk-badge{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;color:#1a1238;background:var(--rc)}
+.rk-scale{display:flex;gap:3px;margin-top:4px}.rk-scale span{font-size:11px;padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--sc);opacity:.55;display:flex;flex-direction:column;line-height:1.3}
+.rk-scale span i{font-style:normal;font-size:10px;opacity:.8}.rk-scale span.on{opacity:1;outline:1.5px solid var(--sc)}
+.rk-el .rk-glow{animation:rkPulse 2.6s ease-in-out infinite}.rk-hi .rk-glow{animation:rkPulse 1.3s ease-in-out infinite}.rk-hi .hring{animation:rkHalo 1.3s ease-in-out infinite;border-radius:50%}
+.rk-hi .rk-badge{animation:rkBlink 1.3s ease-in-out infinite}
+@keyframes rkPulse{0%,100%{filter:drop-shadow(0 0 2px var(--rc))}50%{filter:drop-shadow(0 0 10px var(--rc))}}
+@keyframes rkHalo{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 28px 2px color-mix(in srgb,var(--rc) 45%,transparent)}}
+@keyframes rkBlink{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.rk-glow,.rk-hero .hring,.rk-badge{animation:none!important}}
+.hvm .hwrap{grid-template-columns:260px minmax(0,1fr)}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1946,7 +1958,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.17';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.18';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -4045,7 +4057,7 @@ if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>{SAMPLE=
 function siteContext(){const L=[],M=DSUM.mk[MKT]||DSUM.mk.tw;L.push(`市場：${MKT==='tw'?'台股':'美股'}；日期 ${DSUM.date}`,`今日總結：${M.verdict}（${M.tone}）`);
   M.sections.forEach(s=>L.push(`${s.tag}：${s.t}。${s.x} ${s.p.join('；')}`));
   try{const t=twLive();if(t)L.push(`三大法人 ${t.date}：外資 ${t.f.toFixed(1)} 億、投信 ${t.t.toFixed(1)} 億、自營 ${t.d.toFixed(1)} 億、融資增減 ${t.m!=null?t.m.toFixed(1):'—'} 億`)}catch(e){}
-  try{const h=healthScores();L.push(h.all==null?(h.validated?'盤勢體檢：綜合分數未通過歷史驗證，不提供總分；各面向：'+h.S.map(x=>`${x[0]} ${x[1]==null?'資料不足':x[1]}`).join('、'):'盤勢體檢：資料不足，暫不判讀'):`盤勢體檢 ${h.all} 分（${h.validated?'歷史驗證權重':'研究框架'}）：`+h.S.map(x=>`${x[0]} ${x[1]==null?'資料不足':x[1]}（${x[3]}）`).join('、'));L.push('五條件：'+(fiveCond()||[]).map(x=>`${x[0]}${x[2]?'成立':'未成立'}（${x[1]}）`).join('；'))}catch(e){}
+  try{const h=healthScores();L.push(h.all==null?(h.validated?`中期風險分數 ${LIVE.health&&LIVE.health.risk_now!=null?LIVE.health.risk_now:'資料不足'}（越高越危險；綜合總分未通過驗證不提供）；各面向：`+h.S.map(x=>`${x[0]} ${x[1]==null?'資料不足':x[1]}`).join('、'):'盤勢體檢：資料不足，暫不判讀'):`盤勢體檢 ${h.all} 分（${h.validated?'歷史驗證權重':'研究框架'}）：`+h.S.map(x=>`${x[0]} ${x[1]==null?'資料不足':x[1]}（${x[3]}）`).join('、'));L.push('五條件：'+(fiveCond()||[]).map(x=>`${x[0]}${x[2]?'成立':'未成立'}（${x[1]}）`).join('；'))}catch(e){}
   try{if(RL_LIVE)L.push('風險燈號：'+RL.map(x=>`${x[0]} ${x[1]}${['','（警戒）','（危險）'][x[3]]}`).join('、'))}catch(e){}
   try{if(CH.idx){const k=Object.keys(CH.idx.latest).sort().pop(),d=CH.idx.latest[k];L.push(`期貨籌碼 ${k}：外資台指期淨 ${d.tx_f?d.tx_f[2]:'—'} 口、小台非法人淨部位代理 ${d.mtx?d.mtx.ratio:'—'}%、P/C 未平倉 ${d.pc?d.pc[1]:'—'}%`)}}catch(e){}
   try{const q=LIVE.mkt&&LIVE.mkt.quotes;if(q)L.push('行情：'+Object.values(q).map(x=>`${x.name} ${x.v}（${x.date}）`).join('、'))}catch(e){}
@@ -5601,7 +5613,15 @@ function renderHealthV(){const H=LIVE.health;if(MKT!=='tw'||!H||!H.current)retur
   const R=46,Cc=2*Math.PI*R,a=C.A;
   if(ok&&a!=null){const st=a>=60?'偏多':a>=45?'中性':'偏空',col=a>=60?UP:a>=45?'#f3d38c':DN;
     $('hScore').innerHTML=`<svg viewBox="0 0 120 120" class="hring"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#86b6ff"/><stop offset=".5" stop-color="#f3d38c"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(8,6,26,.7)" stroke-width="9"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#hg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(Cc*a/100).toFixed(1)} ${Cc.toFixed(1)}" transform="rotate(-90 60 60)" class="harc"/><text x="60" y="56" text-anchor="middle" font-size="28" font-weight="700" fill="#f6f2ff">${a}</text><text x="60" y="78" text-anchor="middle" font-size="13" fill="${col}" font-weight="600">${st}</text></svg>`}
-  else $('hScore').innerHTML=`<div class="insuf"><b>綜合分數未通過歷史驗證</b>五面向合成的分數，在 ${H.oos_start?H.oos_start.replace('-','/')+' 以後':''}的樣本外檢驗中與未來 3 個月報酬${A&&A.ic!=null?`的等級相關為 ${A.ic.toFixed(2)}`:'沒有足夠樣本'}，沒有預測力，因此不提供總分。請看下方各面向各自的歷史紀錄。</div>`;
+  else{/* 產品負責人決定（12/12，選 B）：總分未通過驗證時，改以唯一通過驗證的中期風險分數當主角；依警示等級分色與動態 */
+    const rv=H.risk_now,Bt=H.risk_test,bg=Bt&&rv!=null?hvBand(Bt.groups,rv):null;
+    if(rv==null){$('hScore').innerHTML=`<div class="insuf"><b>中期風險分數：資料不足</b>綜合分數未通過歷史驗證，風險分數暫時無資料。</div>`}
+    else{const lv=rv>=70?{k:'hi',n:'高風險',c:'#ff5a6e',d:'警示：歷史上這個區間半年內跌逾 10% 的機率接近一半'}:rv>=50?{k:'el',n:'風險偏高',c:'#ffb15c',d:'注意：回檔可能較深，分批間隔可拉長'}:rv>=30?{k:'md',n:'中性',c:'#a98bff',d:'一般水準'}:{k:'lo',n:'低風險',c:'#6aa8ff',d:'歷史上大跌機率低'};
+      $('hScore').innerHTML=`<div class="rk-hero rk-${lv.k}" style="--rc:${lv.c}"><svg viewBox="0 0 120 120" class="hring"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(8,6,26,.7)" stroke-width="9"/>
+        <circle class="rk-glow" cx="60" cy="60" r="${R}" fill="none" stroke="${lv.c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(Cc*rv/100).toFixed(1)} ${Cc.toFixed(1)}" transform="rotate(-90 60 60)"/>
+        <text x="60" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="#f6f2ff">${rv}</text><text x="60" y="79" text-anchor="middle" font-size="12.5" fill="${lv.c}" font-weight="700">${lv.n}</text></svg>
+        <div class="rk-cap"><b>中期風險分數</b><span class="rk-badge">${lv.k==='hi'?'⚠ ':''}${lv.n}</span><em>${lv.d}</em>${bg?`<small>歷史同區間（${bg.band} 分，${bg.n} 次）：半年內平均最大跌幅 ${bg.avg_mdd}%、跌逾 10% 機率 ${bg.p_drop10}%</small>`:''}<small>越高越危險；只說可能跌多深，不是買賣訊號。綜合總分未通過歷史驗證，不提供。</small>
+        <div class="rk-scale">${[['0–30','低','#6aa8ff'],['30–50','中性','#a98bff'],['50–70','偏高','#ffb15c'],['70–100','高','#ff5a6e']].map(([b,n,c])=>`<span style="--sc:${c}" class="${b===(bg&&bg.band)?'on':''}">${n}<i>${b}</i></span>`).join('')}</div></div></div>`}}
   /* 各面向：目前分數、權重、歷史上同區間的未來 3 個月表現 */
   $('hRows').innerHTML=`<div class="hv-rows">`+nm.map(k=>{const f=F[k],t=T[k]&&T[k].f3,g=t&&hvBand(t.groups,f.score),raw=Object.entries(f.raw||{}).map(([x,y])=>{const u=/ %$/.test(x);return `${u?x.slice(0,-2):x} ${y==null?'資料不足':y+(u?'%':'')}`}).join('、');
     const w=f.weight>0?`<span class="hv-w on">權重 ${f.weight}%</span>`:`<span class="hv-w">權重 0</span>`;
