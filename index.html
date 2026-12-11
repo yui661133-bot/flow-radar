@@ -1792,6 +1792,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <div class="panel sheet"><div class="ph"><h2>全球基金經理人調查</h2></div><p class="n">美銀 Global Fund Manager Survey 每月公布｜2026/11 實際調查（人工整理新聞摘要，B 類）</p><div class="kpis k4 stag" id="fms"></div><div class="note" id="fmsNote" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px"></div></div>
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>期貨倉位 COT</h2></div><p class="n">美國 CFTC 每週五公布（免費）｜近 3 年百分位，極端值代表擁擠｜資料載入中</p><div id="cot"></div></div>
    <div class="panel sheet"><div class="ph"><h2><span class="mktName">台股</span>機構倉位</h2></div><p class="n">在地法人與基金的持股、期貨部位｜資料載入中</p><div id="posLocal"></div></div></div>
+  <div class="panel sheet tw-only" id="qfiiPanel" style="margin-top:16px"><div class="ph"><h2>外資持股比月走勢（上市）</h2></div><p class="n" id="qfiiNote">外資及陸資持股市值占上市總市值｜資料載入中</p><div id="qfiiBox"></div></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>分析師共識</h2></div><p class="n">沒有免費且可驗證的共識資料來源，不顯示數字</p><div id="anaBar"></div><script>document.currentScript.closest('.panel').hidden=true</script>
    <div class="grid2c" style="margin-top:8px"><div class="scroll"><table id="anaT"></table></div><div class="scroll"><table id="anaS"></table></div></div></div>
 </section>
@@ -1919,7 +1920,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.9';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.10';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3365,8 +3366,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt]=res.map(x=>x[0]);LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi]=res.map(x=>x[0]);LIVE.qfii=qfi;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -5277,6 +5278,21 @@ function patchT17(){const T=LIVE.twh;if(!T)return;const A={};[...(T.fsc_t17_arch
   Object.assign(it,{st:'A',v:v.toFixed(1)+'%',ch:d!=null?`較前月 ${d>=0?'+':''}${d.toFixed(1)} 個百分點`:'',c:d==null?'':d>=0?'up':'dn',per:ym,src:'金管會證期局 t17',nx:'金管會更新時（約晚 1～2 個月）',
     r:`本國自然人 ${v.toFixed(1)}%、本國法人 ${(+l['本國法人_百分比']).toFixed(1)}%、僑外法人 ${(+l['僑外法人_百分比']).toFixed(1)}%。散戶占比升高常見於行情熱絡、追價期。`,h:k.map(x=>[x.slice(0,4)+'-'+x.slice(4,6)+'-01',+A[x]['本國自然人_百分比']]),u:'%'})}
 {const _rm=renderRM;renderRM=function(){try{patchT17()}catch(e){console.log(e)}return _rm.apply(this,arguments)}}
+/* v39.10 外資持股比月走勢（data/qfii.json：證交所計算 C 級＋金管會官方 A 級核對） */
+function renderQFII(){const box=$('qfiiBox'),P=$('qfiiPanel');if(!box||!P)return;P.hidden=MKT==='us';if(MKT==='us')return;const Q=LIVE.qfii,nt=$('qfiiNote');
+  if(!Q||!Q.series||!Object.keys(Q.series).length){box.innerHTML=`<div class="insuf"><b>資料不足</b>${Q?esc((Q.status||[]).slice(-1)[0]||'尚未回補'):'data/qfii.json 讀取失敗'}；不以舊值或估計值代替。</div>`;return}
+  const S=Q.series,ks=Object.keys(S).sort(),arr=ks.map(k=>[k+'-01',S[k].ratio]),L=S[ks[ks.length-1]],ym=k=>k.replace('-','/'),pk=ks.filter(k=>!S[k].partial),
+   prevK=ks.length>1?ks[ks.length-2]:null,d=prevK?L.ratio-S[prevK].ratio:null,y1K=ks.find(k=>k===(+ks[ks.length-1].slice(0,4)-1)+ks[ks.length-1].slice(4)),d1=y1K?L.ratio-S[y1K].ratio:null,
+   v=arr.map(x=>x[1]),mx=Math.max(...v),mn=Math.min(...v),mxK=ks[v.indexOf(mx)],mnK=ks[v.indexOf(mn)],pr=Math.round(v.filter(x=>x<=L.ratio).length/v.length*100),
+   off=(Q.official||[]).filter(r=>r.listed!=null),oL=off.length?off[off.length-1]:null,sg=x=>x==null?'—':(x>=0?'+':'')+x.toFixed(2),cl=x=>x==null?'':x>=0?'up':'dn';
+  const card=(k,v,c,sub)=>`<div class="fcc"><small>${k}</small><b class="${c||''}">${v}</b>${sub?`<em>${sub}</em>`:''}</div>`;
+  if(nt)nt.innerHTML=`${stChip('C')} 證交所外資持股 × 收盤價計算・資料日 ${esc(L.date)}${L.partial?'（本月至今）':''}・${esc(ym(ks[0]))} 起 ${ks.length} 個月${oL?`｜官方核對 ${stChip('A')} 金管會證期局 ${esc(ym(oL.ym))}`:''}`;
+  const val=(Q.validation||[]).slice(-3);
+  box.innerHTML=`<div class="fck">${card('外資持股比（上市）',L.ratio.toFixed(2)+'%','',`${ym(L.date.slice(0,7))}${L.partial?' 月中':' 月底'}・${esc(L.date)}`)}${card('較前月（百分點）',sg(d),cl(d),prevK?`${ym(prevK)} ${S[prevK].ratio.toFixed(2)}%`:'資料不足')}${card('較去年同月（百分點）',sg(d1),cl(d1),y1K?`${ym(y1K)} ${S[y1K].ratio.toFixed(2)}%`:'資料不足')}${card(`${ym(ks[0])} 起位置`,`PR ${pr}`,'',`高 ${mx.toFixed(2)}%（${ym(mxK)}）・低 ${mn.toFixed(2)}%（${ym(mnK)}）`)}</div>`+
+   (arr.length>=3?mcSpark(arr,null,150,'%'):`<div class="insuf"><b>資料不足</b>目前只有 ${arr.length} 個月，至少 3 個月才畫走勢</div>`)+
+   `<p class="n" style="margin-top:8px">外資持有市值 ${nf(L.mv_foreign)} 億元 ÷ 上市總市值 ${nf(L.mv_total)} 億元（${L.n} 檔，排除 ETF；當日無收盤價 ${L.n_noprice} 檔不列入）。${val.length?`與金管會官方月資料核對：${val.map(x=>`${ym(x.ym)} 計算 ${x.calc.toFixed(2)}% / 官方 ${x.fsc.toFixed(2)}%`).join('、')}，最大差 ${(+Q.max_abs_diff).toFixed(2)} 個百分點。`:'尚無重疊月份可與金管會官方值核對。'}${oL?` 金管會最新公布：${ym(oL.ym)} 上市 ${oL.listed.toFixed(2)}%、上櫃 ${oL.otc!=null?oL.otc.toFixed(2)+'%':'—'}（公告 ${esc(String(oL.announced||'').replace(/(\d{4})(\d\d)(\d\d)/,'$1/$2/$3'))}）。`:''}公式：${esc(Q.formula||'')}。</p>`}
+{const _rl=renderLive;renderLive=function(){const r=_rl.apply(this,arguments);try{renderQFII()}catch(e){console.log(e)}return r}}
+{const _ri2=renderInst;renderInst=function(){const r=_ri2.apply(this,arguments);try{renderQFII()}catch(e){console.log(e)}return r}}
 /* v38.12 產業資金流向：左側清單高度跟右側表格對齊，避免下方空白 */
 function fxBalance(){const g=document.querySelector('#fxPanel .fxg')||document.querySelector('.fxg');if(!g||innerWidth<900)return;const L=g.children[0],R=g.children[1],ol=L&&L.querySelector('.fxind'),h3=L&&L.querySelector('h3');if(!ol||!R)return;ol.style.maxHeight=Math.max(420,R.offsetHeight-(h3?h3.offsetHeight+8:0))+'px'}
 {const _fx=renderFX;renderFX=function(){const r=_fx.apply(this,arguments);requestAnimationFrame(fxBalance);return r}}

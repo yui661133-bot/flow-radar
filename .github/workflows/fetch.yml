@@ -47,6 +47,9 @@ jobs:
       - run: timeout 6m python twhist.py
         continue-on-error: true
         env: { TWH_MAX: "30" }
+      - run: timeout 6m python qfii.py   # 外資持股市值比（讀 twhist 的金管會官方值核對）
+        continue-on-error: true
+        env: { QFII_MAX: "40" }
       - run: timeout 8m python breadth.py
         continue-on-error: true
         env: { BREADTH_MAX_NEW: "120" }
