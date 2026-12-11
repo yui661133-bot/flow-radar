@@ -215,6 +215,22 @@
    "summary": "R4 第二版：retail_money.py 完整歷史另存 retail_money_hist.json（網站檔仍 60 期），Actions 抓到央行 427、聯徵 175、金管會 141 期；信貸、消費貸款、劃撥年增率依公布延遲平移檢驗全部未通過；融資 60 日變化隨回補延長重算仍非反向",
    "result": "資料管線與研究報告（網站畫面不變）；retailmoney Actions success；smoke PASS",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T07:28+08:00",
+   "issue": null,
+   "role": "獨立稽核與 QA（主控代做）",
+   "summary": "指標驗證覆蓋率第 1 次（補 12/11 週五）：新增 qa_coverage.py 從資料檔與 index.html 自動盤點，32 項訊號指標 18 項有歷史紀錄卡（56.2%，目標 2027-03 80%）→ docs/research/coverage.md、data/qa/coverage.json",
+   "result": "研究報告（未改網站）；smoke PASS",
+   "ok": true
+  },
+  {
+   "at": "2026-12-12T07:28+08:00",
+   "issue": null,
+   "role": "研究主管／團隊總控",
+   "summary": "派工：量化研究員→風險分數 12 個單一成分樣本外檢驗（01/10）；AI 應用與自動化工程師→信用卡序列期別解析錯誤修正（12/20）；新增角色：無",
+   "result": "覆蓋率缺口 12／14 來自風險單一成分；retail_money_hist.json 發現信用卡最早期別解析錯誤；各角色待辦皆 ≤ 10 件、無閒置",
+   "ok": true
   }
  ],
  "current": null,
