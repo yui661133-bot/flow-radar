@@ -1928,7 +1928,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.14';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.15';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -4965,24 +4965,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('.lang-t button')
 function twM(k,i){const d=LIVE.twh&&LIVE.twh[k];if(!d)return [];return Object.keys(d).sort().map(m=>[m,d[m][i]]).filter(x=>x[1]!=null)}
 function ndcS(name){const S=LIVE.ndc&&LIVE.ndc.series;if(!S)return [];const k=S[name]?name:Object.keys(S).find(x=>x.startsWith(name));if(!k)return [];const o=S[k];
   const arr=Array.isArray(o)?o:Object.entries(o);return arr.filter(x=>typeof x[1]==='number').sort((a,b)=>a[0]<b[0]?-1:1)}
-/* 每月以「當時以前」的資料算各項百分位（最少 36 期），平均成鐘擺分數；再看之後 12 個月加權指數報酬與最大回檔 */
-function mcBacktestTW(){const D=tcData();if(!D)return null;const me={};D.d.forEach((d,i)=>me[d.slice(0,7)]=i);const ms=Object.keys(me).sort();
-  const close=m=>D.c[me[m]];const ser={};
-  ms.forEach((m,j)=>{if(j>=12)(ser.perf=ser.perf||{})[m]=(close(m)/close(ms[j-12])-1)*100;const i=me[m];if(D.dev[240][i]!=null)(ser.pos=ser.pos||{})[m]=D.dev[240][i]});
-  const toMap=a=>Object.fromEntries(a);const mg=twM('margin',1);ser.lev=toMap(mg.map((x,i)=>i>=12?[x[0],(x[1]/mg[i-12][1]-1)*100]:null).filter(Boolean));
-  ser.val=toMap(twM('pe_med',1));ser.econ=toMap(ndcS('景氣對策信號綜合分數'));const ln=ndcS('全體金融機構放款與投資');ser.credit=toMap(ln.map((x,i)=>i>=12?[x[0],(x[1]/ln[i-12][1]-1)*100]:null).filter(Boolean));
-  const keys=Object.keys(ser),hist={};keys.forEach(k=>hist[k]=[]);const rows=[];
-  ms.forEach((m,j)=>{const sc=[];keys.forEach(k=>{const v=ser[k][m];if(v==null)return;hist[k].push(v);if(hist[k].length>=36){const h=hist[k];sc.push((h.filter(x=>x<=v).length/h.length*100-50)/50)}});
-    if(sc.length<4)return;const s=sc.reduce((a,b)=>a+b,0)/sc.length;let f=null,dd=null;
-    if(j+12<ms.length){f=(close(ms[j+12])/close(m)-1)*100;const i0=me[m],i1=me[ms[j+12]];let pk=D.c[i0],mx=0;for(let i=i0;i<=i1;i++){pk=Math.max(pk,D.c[i]);mx=Math.min(mx,D.c[i]/pk-1)}dd=mx*100}
-    rows.push({m,s,n:sc.length,f,dd})});
-  if(rows.length<24)return null;const B=[['偏向恐懼',-9,-.35],['略偏謹慎',-.35,-.12],['接近中間',-.12,.12],['略偏樂觀',.12,.35],['偏向貪婪',.35,9]];
+/* 回測與上方擺向用同一套「每日」項目：波動率、250 日報酬、年線乖離（＋外資 20 日累計、融資 60 日變化，資料起始後加入）；
+   每個百分位都是擴張視窗、只用當天以前的資料（最少 250 筆）；每月取最後一個交易日的分數，看之後 12 個月加權指數報酬與最大回檔 */
+function mcDailyScoreTW(){const F=mcFastTW();if(!F)return null;const {D,P}=F,n=D.n,ix={};D.d.forEach((d,i)=>ix[d.slice(0,10)]=i);
+  const ext=(rows,fn)=>{const out=new Array(n).fill(null);if(!rows||!rows.length)return {out,from:null};const v=fn(rows),pc=mcPctSeries(v);let from=null;
+    rows.forEach((r,j)=>{const i=ix[String(r[0]).slice(0,10)];if(i!=null&&pc[j]!=null){out[i]=pc[j];if(!from)from=r[0]}});return {out,from}};
+  const fx=ext(LIVE.bfh&&LIVE.bfh.rows,R=>{const f=R.map(r=>r[1]);return f.map((x,i)=>{if(i<19)return null;let s=0;for(let k=i-19;k<=i;k++){if(f[k]==null)return null;s+=f[k]}return s})});
+  const lv=ext(LIVE.mgh&&LIVE.mgh.rows,R=>{const m=R.map(r=>r[2]);return m.map((x,i)=>i>=60&&x!=null&&m[i-60]?(x/m[i-60]-1)*100:null)});
+  const sc=new Array(n).fill(null),cnt=new Array(n).fill(0);
+  for(let i=0;i<n;i++){const a=P.perf[i],b=P.pos[i],v=P.vol[i];if(a==null||b==null||v==null)continue;const z=[(a-50)/50,(b-50)/50,((100-v)-50)/50];
+    if(fx.out[i]!=null)z.push((fx.out[i]-50)/50);if(lv.out[i]!=null)z.push((lv.out[i]-50)/50);sc[i]=z.reduce((x,y)=>x+y,0)/z.length;cnt[i]=z.length}
+  return {D,sc,cnt,fxFrom:fx.from,lvFrom:lv.from}}
+function mcBacktestTW(){const S=mcDailyScoreTW();if(!S)return null;const {D,sc,cnt}=S,c=D.c;
+  const me={};D.d.forEach((d,i)=>me[d.slice(0,7)]=i);const ms=Object.keys(me).sort();const rows=[];
+  ms.forEach((m,j)=>{const i0=me[m];if(sc[i0]==null)return;let f=null,dd=null;
+    if(j+12<ms.length){const i1=me[ms[j+12]];f=(c[i1]/c[i0]-1)*100;let pk=c[i0],mx=0;for(let i=i0;i<=i1;i++){pk=Math.max(pk,c[i]);mx=Math.min(mx,c[i]/pk-1)}dd=mx*100}
+    rows.push({m,s:sc[i0],n:cnt[i0],f,dd})});
+  if(rows.filter(x=>x.f!=null).length<24)return null;const B=[['偏向恐懼',-9,-.35],['略偏謹慎',-.35,-.12],['接近中間',-.12,.12],['略偏樂觀',.12,.35],['偏向貪婪',.35,9]];
   const bk=B.map(([n,lo,hi])=>{const r=rows.filter(x=>x.s>lo&&x.s<=hi&&x.f!=null);const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
     return {n,cnt:r.length,f:avg(r.map(x=>x.f)),win:r.length?r.filter(x=>x.f>0).length/r.length*100:null,dd:avg(r.map(x=>x.dd)),worst:r.length?Math.min(...r.map(x=>x.f)):null}});
-  const cur=rows[rows.length-1];let P=null;try{P=mcPendulum(mcItems(null))}catch(e){}const cb=P&&P.avg!=null?B.find(([,lo,hi])=>P.avg>lo&&P.avg<=hi):B.find(([,lo,hi])=>cur.s>lo&&cur.s<=hi);return {rows,bk,cur,cb:cb&&cb[0],from:rows[0].m,live:P&&P.avg!=null?P.ok:null}}
+  let li=D.n-1;while(li>0&&sc[li]==null)li--;const cur={d:D.d[li].slice(0,10),s:sc[li],n:cnt[li]};const cb=B.find(([,lo,hi])=>cur.s>lo&&cur.s<=hi);
+  return {rows,bk,cur,cb:cb&&cb[0],from:rows[0].m,tested:rows.filter(x=>x.f!=null).length,fxFrom:S.fxFrom,lvFrom:S.lvFrom}}
 function mcBtHtml(){if(MKT!=='tw')return '';const R=mcBacktestTW();const f=(x,d=1)=>x==null?'—':(x>=0?'+':'')+x.toFixed(d);
-  if(!R)return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月</h3><div class="insuf"><b>回補中</b>融資與本益比月資料回補完成後計算（需要至少 4 項、各 36 個月歷史）。</div></div>`;
-  return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月加權指數</h3><p class="n">${R.from} 起 ${R.rows.length} 個月；每月只用當時以前的資料算百分位（不偷看未來）；未含股利；國發會資料為修正後數值。目前位置：<b>${R.cb||'—'}</b>（${R.live?`依上方鐘擺 ${R.live} 項`:`${R.cur.m}，${R.cur.n} 項`}）</p>
+  if(!R)return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月</h3><div class="insuf"><b>資料不足</b>加權指數日線歷史不足（每項需要至少 250 個交易日才能算百分位）。</div></div>`;
+  return `<div class="mc-bt"><h3>回測：鐘擺位置 → 之後 12 個月加權指數</h3><p class="n">與上方擺向同一套<b>每日項目</b>：波動率、250 日報酬、年線乖離${R.fxFrom?`，外資 20 日累計（${String(R.fxFrom).slice(0,7)} 起計入）`:''}${R.lvFrom?`，融資 60 日變化（${String(R.lvFrom).slice(0,7)} 起計入）`:''}。每月取最後一個交易日的分數，${R.from} 起 ${R.tested} 個月有完整 12 個月後續；百分位只用當天以前的資料（不偷看未來）；未含股利。目前位置：<b>${R.cb||'—'}</b>（${R.cur.d}，${R.cur.n} 項，分數 ${(R.cur.s*100>=0?'+':'')+(R.cur.s*100).toFixed(0)}）</p>
    <div class="tscroll"><table class="cht"><thead><tr><th>鐘擺位置</th><th class="num">月數</th><th class="num">平均報酬</th><th class="num">上漲機率</th><th class="num">平均最大回檔</th><th class="num">最差一次</th></tr></thead><tbody>
    ${R.bk.map(b=>`<tr${b.n===R.cb?' class="mc-cur"':''}><td>${b.n}${b.n===R.cb?' ◀ 目前':''}</td><td class="num">${b.cnt}</td><td class="num ${b.f>=0?'up':'dn'}">${f(b.f)}%</td><td class="num">${b.win==null?'—':b.win.toFixed(0)+'%'}</td><td class="num dn">${f(b.dd)}%</td><td class="num dn">${f(b.worst)}%</td></tr>`).join('')}</tbody></table></div>
    <p class="n">月份彼此重疊（12 個月視窗），有效獨立樣本遠少於月數；結果是歷史描述，不保證未來。</p></div>`}
