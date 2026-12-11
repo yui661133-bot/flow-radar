@@ -40,13 +40,13 @@ def ym_add(ym, k):
 def bfi_month():
     try: C = J(CACHE)
     except Exception: C = {'source': '證交所 BFI82U 三大法人買賣金額統計表（月報）', 'url': 'https://www.twse.com.tw/zh/trading/foreign/bfi82u.html', 'unit': '億元', 'rows': {}, 'empty': []}
-    R = C['rows']; ym = '2004-04'; cur = NOW.strftime('%Y-%m'); n = 0
+    R = C['rows']; ym = '2004-04'; cur = NOW.strftime('%Y-%m'); n = 0; fail = 0
     while ym <= cur:
         need = (ym not in R and ym not in C['empty'] or ym >= ym_add(cur, -1)) and not os.environ.get('NOFETCH')
         if need and n < 400:
             y, m = int(ym[:4]), int(ym[5:7]); last = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
             if last > NOW.date(): last = NOW.date()
-            url = f'https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=month&dayDate={last:%Y%m%d}&response=json'
+            url = f'https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=month&monthDate={y:04d}{m:02d}01&response=json'
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r: d = json.loads(r.read().decode('utf-8'))
                 n += 1
@@ -57,8 +57,10 @@ def bfi_month():
                     R[ym] = {'foreign': round(num(f[0][3]) / 1e8, 2), 'total': round(num(tot[0][3]) / 1e8, 2) if tot else None}
                     if ym in C['empty']: C['empty'].remove(ym)
                 elif d.get('stat') and ym < ym_add(cur, -1) and ym not in C['empty']: C['empty'].append(ym)
+                fail = 0
             except Exception as e:
-                print('BFI82U', ym, e)
+                print('BFI82U', ym, e); fail += 1
+                if fail >= 6: print('BFI82U 連續失敗，停止本次補抓'); break
             time.sleep(1.2)
         ym = ym_add(ym, 1)
     C['updated'] = NOW.isoformat(timespec='minutes')

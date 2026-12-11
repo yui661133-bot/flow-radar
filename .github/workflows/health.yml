@@ -1,0 +1,25 @@
+name: health
+# 盤勢體檢歷史驗證（health_hist.py）：BFI82U 月報快取＋五面向歷史檢驗；台北 19:23（平日）
+on:
+  schedule:
+    - cron: "23 11 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python health_hist.py
+      - name: commit
+        run: |
+          git config user.name "flow-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/health.json data/bfi82u_month.json
+          git diff --cached --quiet || git commit -m "health: $(date -u +%FT%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
