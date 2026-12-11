@@ -121,7 +121,6 @@ const G=[['市場總覽',[['資金流向','ux'],['即時新聞','edit'],['週期
 const T=[
  ['lead','羅盤→星盤整合計畫','2026-12-10','2026-12-10','done'],
  ['lead','團隊分工表與分頁負責人','2026-12-11','2026-12-11','done'],
- ['lead','每週一進度檢查（更新本頁）','2026-12-14','2027-02-01','plan'],
  ['ux','首頁地球與今日焦點版面調整','2026-12-10','2026-12-10','done'],
  ['ux','首頁規劃書＋全站可用性檢查（v39.9）','2026-12-11','2026-12-11','done'],
  ['ux','Design System 第一版','2026-12-30','2026-12-30','sched'],
@@ -178,7 +177,18 @@ const T=[
  ['data','外資、融資每日歷史回補（2004／2010 起）','2026-12-11','2026-12-13','sched'],
  ['ai','散戶資金流向改官方自動資料（v39.6）','2026-12-11','2026-12-11','done'],
  ['lead','作業狀態自動更新（每 2 小時）','2026-12-11','2026-12-11','done'],
- ['daily','星盤日報（每天 20:47，推播通知）','2026-12-11','2027-02-06','sched']];
+ ['daily','星盤日報（每天 20:47，推播通知）','2026-12-11','2027-02-06','sched'],
+ ['lead','制定研究大方向（R1～R5）','2026-12-11','2026-12-11','done'],
+ ['lead','研究週會紀要（每週一）','2026-12-14','2027-03-29','sched'],
+ ['macro','R3 景氣情境卡第一版','2026-12-27','2026-12-27','plan'],
+ ['quant','R1 風險三狀態定義與回測','2027-01-15','2027-01-15','plan'],
+ ['quant','R1 市場狀態卡上線','2027-01-31','2027-01-31','plan'],
+ ['data','外資與融資每日歷史補齊','2026-12-31','2026-12-31','sched'],
+ ['data','R2 資金面四種口徑檢驗','2027-01-20','2027-01-20','plan'],
+ ['ind','R5 AI 供應鏈營收領先性檢驗','2027-01-25','2027-01-25','plan'],
+ ['ai','R4 散戶反向指標檢驗','2027-01-31','2027-01-31','plan'],
+ ['quant','美股盤勢體檢歷史驗證','2027-02-28','2027-02-28','plan'],
+ ['qa','指標驗證覆蓋率統計（每週五）','2026-12-18','2027-03-26','sched']];
 const ST={done:'✓ 已完成',sched:'◷ 排程自動',plan:'○ 待規劃'};
 const LV=[[1,'第一層・決策與把關','#f3d38c'],[2,'第二層・核心研究','#ff8fb8'],[3,'第三層・工程與資料','#8fd3ff'],[4,'第四層・內容與體驗','#8fe3c0']];
 const TIER={daily:4,lead:1,qa:1,macro:2,ind:2,quant:2,fe:3,data:3,ai:3,edit:4,ux:4};
@@ -200,7 +210,7 @@ $('map').innerHTML=G.map(([g,ps])=>`<div class="grp"><h3>${g}</h3>${ps.map(([p,o
 function cards(){$('cards').innerHTML=R.slice().sort((a,b)=>TIER[a.id]-TIER[b.id]).map(r=>{const ts=T.filter(t=>t[0]===r.id),d=ts.filter(t=>t[4]==='done').length,nx=ts.filter(t=>t[4]!=='done').sort((a,b)=>a[2]<b[2]?-1:1)[0];
  return `<div class="pc" data-r="${r.id}" role="button" tabindex="0" aria-pressed="${sel===r.id}" style="border-left:4px solid ${col(r.id)}"><h3>${r.n}<small>${d}／${ts.length}・${Math.round(d/ts.length*100)}%</small></h3><div class="pages">${LV[TIER[r.id]-1][1]}｜${r.p}</div><div class="bar"><i style="width:${d/ts.length*100}%;background:${col(r.id)}"></i></div>${nx?`<div class="nx">下一項 <b>${md(nx[2])}</b> ${nx[1]}</div>`:''}</div>`}).join('')}
 function fil(){$('fil').innerHTML=`<button data-r="" aria-pressed="${!sel}">全部</button>`+R.map(r=>`<button data-r="${r.id}" aria-pressed="${sel===r.id}" style="${sel===r.id?'':'border-color:'+col(r.id)+'55'}">${r.n.replace(/（.*）/,'')}</button>`).join('')}
-function cal(){const M=['2026-12','2027-01','2027-02'];$('calh').innerHTML=M.map(m=>`<button data-m="${m}" aria-pressed="${m===MON}">${+m.slice(5)} 月</button>`).join('')+`<button data-m="today">回到今天</button>`;
+function cal(){const M=['2026-12','2027-01','2027-02','2027-03'];$('calh').innerHTML=M.map(m=>`<button data-m="${m}" aria-pressed="${m===MON}">${+m.slice(5)} 月</button>`).join('')+`<button data-m="today">回到今天</button>`;
  const [y,mo]=MON.split('-').map(Number),f=new Date(y,mo-1,1),st=new Date(f);st.setDate(1-f.getDay());let h=[...WD].map(w=>`<div class="wd">${w}</div>`).join('');
  for(let i=0;i<42;i++){const d=new Date(st);d.setDate(st.getDate()+i);if(i>=35&&d.getMonth()!==mo-1)break;const k=iso(d),out=d.getMonth()!==mo-1,{one}=on(k);
   h+=`<div class="day${out?' out':''}${k===TODAY?' today':''}" data-d="${out?'':k}" aria-pressed="${k===DAY&&!out}"><div class="dn">${d.getDate()}${k===TODAY?'<span class="tdy"> 今天</span>':''}</div>`+
