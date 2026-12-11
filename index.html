@@ -1132,6 +1132,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .fcc small{display:block;font-size:12px;color:var(--dim)}.fcc b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}.fcc em{display:block;font-style:normal;font-size:11.5px;color:var(--dim);margin-top:2px}
 .fccap{caption-side:top;text-align:left;font-size:12px;color:var(--dim);padding:0 0 6px}.fcc em b{display:inline;font-size:inherit;margin:0}
 .plt tr.pltl td{background:rgba(243,211,140,.06)}.plt td small{display:block;font-size:11px;color:var(--dim)}.hv-note{margin-top:8px}
+.r3home{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:rgba(8,6,26,.38);border:1px solid var(--ln);font-size:13px;color:var(--dim)}.r3home b{color:var(--ink)}.r3home em{font-style:normal;color:#f3d38c;margin-left:6px;font-size:12px}.r3home a{color:#f3d38c}.r3-warn{margin:6px 0 0;font-size:12px;color:#f3d38c}
 .fcm p,.fcm li{font-size:12.5px;color:var(--dim);line-height:1.65}.fcm ul{margin:4px 0;padding-left:18px}.fcw{color:#f3d38c!important}
 .fold-btn{display:inline-flex;align-items:center;gap:7px;max-width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(46,37,104,.45);border:1px solid var(--ln);border-radius:99px;min-height:36px;padding:0 14px;margin:8px 0 6px;cursor:pointer}
 .fold-btn:hover{border-color:rgba(243,211,140,.5)}.fold-on{color:#f3d38c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52vw}.fold-car{opacity:.7;transition:transform .2s}.fold-btn[aria-expanded=true] .fold-car{transform:rotate(180deg)}
@@ -1783,7 +1784,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 <section data-view="flow" class="band reveal" id="health-sec" style="padding-top:0">
   <div class="grid2b" id="health">
     <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h2>盤勢體檢</h2></div><p class="n" id="hNote">五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">權重為研究假設・尚未經歷史驗證</b>｜下方三項分數分開呈現，不混為一談</p>
-      <div class="hwrap"><div id="hScore"></div><div class="hrows" id="hRows"></div></div><div class="hzrow" id="hHz"></div><div class="s3" id="hS3"></div></div>
+      <div class="hwrap"><div id="hScore"></div><div class="hrows" id="hRows"></div></div><div class="hzrow" id="hHz"></div><div class="s3" id="hS3"></div><p class="r3home" id="r3Home" hidden></p></div>
     <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.2l6-.7z"/></svg><h2>五條件進場檢核</h2></div><p class="n">利空不跌・站上月線・量價確認・融資乾淨・法人續買</p>
       <div class="five" id="fiveN"></div><ul class="fivel" id="fiveL"></ul><p class="fivev" id="fiveV"></p></div>
   </div>
@@ -5820,10 +5821,12 @@ function r3Calc(){const D=tcData();if(!D)return null;const sg=Object.fromEntries
   const lm=Object.keys(sg).filter(m=>li[m]!=null).sort().pop(),cur=st(lm),l3=[0,1,2,3].map(k=>li[add(lm,-k)]);
   return {cur,lm,s:sg[lm],s3:sg[add(lm,-3)],l6:li[lm]-li[add(lm,-6)],lchg:l3[0]-l3[1],ldown:l3.every((x,i)=>i===0||l3[i-1]<x)?3:(l3[0]<l3[1]?(l3[1]<l3[2]?2:1):0),
     stat,rho,oos:OOS.length,cut,from:rows[0].m,pass:rho>=.05&&OOS.length>=120}}
-function renderR3(){const el=$('r3Wrap');if(!el)return;el.hidden=MKT!=='tw';if(MKT!=='tw')return;let R=null;try{R=r3Calc()}catch(e){console.log(e)}
-  if(!R){el.innerHTML='<div class="panel sheet"><div class="ph"><h2>景氣情境卡</h2></div><div class="insuf"><b>資料不足</b>國發會景氣指標或加權指數歷史尚未載入。</div></div>';return}
+function renderR3(){const el=$('r3Wrap');if(!el)return;el.hidden=MKT!=='tw';if(MKT!=='tw'){const h=$('r3Home');if(h)h.hidden=true;return}let R=null;try{R=r3Calc()}catch(e){console.log(e)}
+  if(!R){el.innerHTML='<div class="panel sheet"><div class="ph"><h2>景氣情境卡</h2></div><div class="insuf"><b>資料不足</b>國發會景氣指標或加權指數歷史尚未載入。</div></div>';const h=$('r3Home');if(h){h.innerHTML='景氣情境：資料不足';h.hidden=false}return}
+  /* #8（12/12 主控依授權採選項 2）：首頁盤勢體檢下方一行摘要 */
+  {const h=$('r3Home');if(h){h.innerHTML=`景氣情境：<b>${R.cur}・${esc(R3_DEF[R.cur][0])}</b>（國發會 ${R.lm}）${R.cur==='B'?'<em>排序不穩定，不單獨作為減碼依據</em>':''} → <a href="#cycle">看情境卡</a>`;h.hidden=false}}
   const f=x=>x==null?'—':(x>=0?'+':'')+x.toFixed(1),alt=['A','B','C'].filter(k=>k!==R.cur),cards=R.cur==='O'?['O','A','B','C']:[R.cur,...alt];
-  const card=(k,i)=>{const d=R3_DEF[k],S=R.stat[k];return `<div class="r3-c${i===0?' now':''}"><span class="r3-k">${i===0?'基準情境（目前）':`替代情境 ${i}`}</span><h3>${k}・${d[0]}</h3><div>${d[1]}</div>
+  const card=(k,i)=>{const d=R3_DEF[k],S=R.stat[k];return `<div class="r3-c${i===0?' now':''}"><span class="r3-k">${i===0?'基準情境（目前）':`替代情境 ${i}`}</span><h3>${k}・${d[0]}</h3><div>${d[1]}</div>${k==='B'?'<p class="r3-warn">⚠ 排序不穩定，不單獨作為減碼依據</p>':''}
     <dl><dt>${i===0?'目前符合的條件':'觸發條件'}</dt><dd>${d[2]}</dd><dt>${i===0?'離開條件':'解除條件'}</dt><dd>${d[3]}</dd></dl>
     <div class="r3-st">${S?`歷史 ${S.n} 個月：之後 12 個月加權指數平均 <b class="${S.r>=0?'up':'dn'}">${f(S.r)}%</b>、上漲 ${S.up}%；期間回檔逾 10% 的比例 ${S.p10}%（平均最大回檔 ${S.dd.toFixed(1)}%）`:'資料不足'}</div></div>`};
   el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>景氣情境卡：基準與替代情境</h2><span class="dst ${R.pass?'c':'d'}"><b>${R.pass?'C':'D'}</b>${R.pass?'計算衍生・樣本外通過':'研究中'}</span></div>
