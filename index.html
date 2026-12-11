@@ -1651,6 +1651,11 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#f3d38
 .calm-q{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px 8px;font-variant-numeric:tabular-nums}.calm-q small,.calm-q span{white-space:nowrap;text-align:right}.calm-q b{color:var(--ink);font-weight:600}.calm-q .up{color:var(--up)}.calm-q .dn{color:var(--dn)}
 .calm-b ol{margin:0;padding-left:20px}.calm-src{margin:10px 0 0;font-size:12.5px;color:#a9a3cc;line-height:1.6}
 @media(max-width:520px){.calm{padding:14px}.calm-h h2{font-size:18px}.calm-q{grid-template-columns:auto 1fr 1fr 1fr;font-size:13px}}
+.r3-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.r3-c{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--ln);font-size:14px;line-height:1.7;color:var(--dim)}
+.r3-c.now{border-color:rgba(243,211,140,.6);background:rgba(243,211,140,.06)}.r3-c h3{margin:0 0 4px;font-size:16px;color:var(--ink)}.r3-c .r3-k{font-size:12px;color:var(--gold)}
+.r3-c dl{margin:6px 0 0}.r3-c dt{color:var(--ink);font-weight:600;margin-top:6px}.r3-c dd{margin:0}.r3-st{margin-top:8px;padding-top:8px;border-top:1px dashed var(--ln);font-variant-numeric:tabular-nums}
+.r3-now{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim)}.r3-now b{color:var(--ink)}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1781,6 +1786,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </section>
 <section data-view="cycle" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>週期與位階</h1><p class="sub">分析師先問兩件事：現在在週期的哪裡？價格在歷史的哪個位置？</p>
+  <div id="r3Wrap" class="twc" hidden></div>
   <div id="twCyc" class="twc" hidden></div>
   <div class="panel sheet"><div class="ph"><h2>週期定位：短・中・長</h2></div><p class="n">金線＝已走過的路徑，菱形＝目前位置｜依時間尺度分三層，每層給出綜合判讀</p><div id="hzWrap"></div></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>市場位階溫度計</h2></div><p class="n">溫度計：越右代表越貴、越過熱｜表格：指標本身在近 10 年的百分位</p><div id="posSum"></div><div class="scroll"><table id="posT" class="post"></table></div></div>
@@ -1940,7 +1946,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.16';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.17';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -5719,6 +5725,40 @@ function renderCalm(){const sec=$('calm-sec'),el=$('calmCard');if(!sec||!el)retu
   sec.classList.add('on')}
 document.addEventListener('click',e=>{if(e.target.id!=='calmOff')return;const C=calmData();try{if(C)localStorage.setItem('flowradar_calm_off',C.date)}catch(_){}renderCalm()});
 {const _rl3=renderLive;renderLive=function(){const r=_rl3.apply(this,arguments);try{renderCalm()}catch(e){console.log(e)}return r}}
+/* ===== R3 景氣情境卡（總經研究員；docs/research/R3.md）：國發會景氣對策信號分數＋領先指標（不含趨勢）判定四種狀態；
+   回測時國發會資料延後 2 個月才算已知；前 60% 月份定順序、後 40% 樣本外檢驗（等級相關 ≥ 0.05、≥120 個月才上架） ===== */
+const R3_DEF={A:['擴張延續','景氣熱、領先指標仍在上升','燈號分數 ≥ 32（黃紅燈以上），且領先指標（不含趨勢）較 6 個月前上升','領先指標連 3 個月下降（轉 B），或分數 3 個月內掉 6 分以上（轉 C），或分數跌破 32'],
+  B:['高檔轉折','領先指標連續下滑，景氣動能放慢','領先指標（不含趨勢）連 3 個月下降，且燈號分數 ≥ 23','領先指標任一個月回升（連續下降中斷）'],
+  C:['急速降溫','燈號分數短期大幅下滑，常見於外部衝擊','燈號分數較 3 個月前低 6 分以上','分數 3 個月變化回到 −6 分以內'],
+  O:['一般／修復','不屬於以上三種，多為低檔修復或平穩期','以上條件皆不成立','進入 A、B、C 任一條件']};
+function r3Calc(){const D=tcData();if(!D)return null;const sg=Object.fromEntries(ndcS('景氣對策信號綜合分數')),li=Object.fromEntries(ndcS('領先指標不含趨勢指數'));if(!Object.keys(sg).length||!Object.keys(li).length)return null;
+  const add=(m,k)=>{let y=+m.slice(0,4),mo=+m.slice(5,7)+k;y+=Math.floor((mo-1)/12);mo=((mo-1)%12+12)%12+1;return `${y}-${String(mo).padStart(2,'0')}`};
+  const st=d=>{const s=sg[d],l=[0,1,2,3,4,5,6].map(k=>li[add(d,-k)]);if(s==null||l.some(x=>x==null))return null;const s3=sg[add(d,-3)];
+    if(s3!=null&&s-s3<=-6)return 'C';if(l[0]<l[1]&&l[1]<l[2]&&l[2]<l[3]&&s>=23)return 'B';if(s>=32&&l[0]-l[6]>0)return 'A';return 'O'};
+  const mc={};D.d.forEach((d,i)=>{if(D.c[i]!=null)mc[d.slice(0,7)]=D.c[i]});const ms=Object.keys(mc).sort(),rows=[];
+  ms.forEach(m=>{const k=st(add(m,-2));if(!k)return;const f=add(m,12);let r=null,dd=null;if(mc[f]!=null){r=(mc[f]/mc[m]-1)*100;let pk=mc[m],mx=0;for(let j=0;j<=12;j++){const x=mc[add(m,j)];if(x==null)continue;pk=Math.max(pk,x);mx=Math.min(mx,x/pk-1)}dd=mx*100}rows.push({m,k,r,dd})});
+  const T=rows.filter(x=>x.r!=null);if(T.length<200)return null;const cut=rows[Math.floor(rows.length*.6)].m;
+  const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,IS=T.filter(x=>x.m<cut),OOS=T.filter(x=>x.m>=cut);
+  const ord=['A','B','C','O'].map(k=>[k,IS.filter(x=>x.k===k)]).filter(x=>x[1].length).sort((a,b)=>avg(a[1].map(x=>x.r))-avg(b[1].map(x=>x.r))).map(x=>x[0]);
+  const rk=a=>{const s=a.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0]),r=new Array(a.length);for(let i=0;i<s.length;){let j=i;while(j+1<s.length&&s[j+1][0]===s[i][0])j++;for(let q=i;q<=j;q++)r[s[q][1]]=(i+j)/2;i=j+1}return r};
+  const spr=(x,y)=>{const a=rk(x),b=rk(y),ma=avg(a),mb=avg(b);let n=0,da=0,db=0;a.forEach((v,i)=>{n+=(v-ma)*(b[i]-mb);da+=(v-ma)**2;db+=(b[i]-mb)**2});return n/Math.sqrt(da*db)};
+  const rho=spr(OOS.map(x=>ord.indexOf(x.k)),OOS.map(x=>x.r));
+  const stat={};['A','B','C','O'].forEach(k=>{const a=T.filter(x=>x.k===k);stat[k]=a.length?{n:a.length,r:avg(a.map(x=>x.r)),up:Math.round(a.filter(x=>x.r>0).length/a.length*100),dd:avg(a.map(x=>x.dd)),p10:Math.round(a.filter(x=>x.dd<=-10).length/a.length*100)}:null});
+  /* 目前：用最新一期國發會資料（不延後） */
+  const lm=Object.keys(sg).filter(m=>li[m]!=null).sort().pop(),cur=st(lm),l3=[0,1,2,3].map(k=>li[add(lm,-k)]);
+  return {cur,lm,s:sg[lm],s3:sg[add(lm,-3)],l6:li[lm]-li[add(lm,-6)],lchg:l3[0]-l3[1],ldown:l3.every((x,i)=>i===0||l3[i-1]<x)?3:(l3[0]<l3[1]?(l3[1]<l3[2]?2:1):0),
+    stat,rho,oos:OOS.length,cut,from:rows[0].m,pass:rho>=.05&&OOS.length>=120}}
+function renderR3(){const el=$('r3Wrap');if(!el)return;el.hidden=MKT!=='tw';if(MKT!=='tw')return;let R=null;try{R=r3Calc()}catch(e){console.log(e)}
+  if(!R){el.innerHTML='<div class="panel sheet"><div class="ph"><h2>景氣情境卡</h2></div><div class="insuf"><b>資料不足</b>國發會景氣指標或加權指數歷史尚未載入。</div></div>';return}
+  const f=x=>x==null?'—':(x>=0?'+':'')+x.toFixed(1),alt=['A','B','C'].filter(k=>k!==R.cur),cards=R.cur==='O'?['O','A','B','C']:[R.cur,...alt];
+  const card=(k,i)=>{const d=R3_DEF[k],S=R.stat[k];return `<div class="r3-c${i===0?' now':''}"><span class="r3-k">${i===0?'基準情境（目前）':`替代情境 ${i}`}</span><h3>${k}・${d[0]}</h3><div>${d[1]}</div>
+    <dl><dt>${i===0?'目前符合的條件':'觸發條件'}</dt><dd>${d[2]}</dd><dt>${i===0?'離開條件':'解除條件'}</dt><dd>${d[3]}</dd></dl>
+    <div class="r3-st">${S?`歷史 ${S.n} 個月：之後 12 個月加權指數平均 <b class="${S.r>=0?'up':'dn'}">${f(S.r)}%</b>、上漲 ${S.up}%；期間回檔逾 10% 的比例 ${S.p10}%（平均最大回檔 ${S.dd.toFixed(1)}%）`:'資料不足'}</div></div>`};
+  el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>景氣情境卡：基準與替代情境</h2><span class="dst ${R.pass?'c':'d'}"><b>${R.pass?'C':'D'}</b>${R.pass?'計算衍生・樣本外通過':'研究中'}</span></div>
+   <div class="r3-now"><span>國發會資料月：<b>${R.lm}</b></span><span>燈號分數 <b>${R.s}</b>（3 個月前 ${R.s3??'—'}）</span><span>領先指標（不含趨勢）月變化 <b class="${R.lchg>=0?'up':'dn'}">${f(R.lchg)}</b>，較 6 個月前 ${f(R.l6)}</span></div>
+   <div class="r3-g">${cards.slice(0,3).map(card).join('')}</div>
+   <p class="n">檢驗：${R.from} 起，國發會資料延後 2 個月才算已知；${R.cut} 以前定情境順序、之後 ${R.oos} 個月樣本外檢驗，情境順序與之後 12 個月報酬的等級相關 ${R.rho.toFixed(2)}（門檻 0.05、120 個月）${R.pass?'，通過':'，未通過'}。國發會數值為修正後資料、12 個月視窗彼此重疊，有效樣本遠少於月數；未含股利。情境描述景氣位置，不是買賣訊號。來源：國發會景氣指標（data.gov.tw 6099）、證交所加權指數。<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/research/R3.md" target="_blank" rel="noopener">研究報告 ↗</a></p></div>`}
+{const _rl4=renderLive;renderLive=function(){const r=_rl4.apply(this,arguments);try{renderR3()}catch(e){console.log(e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));

@@ -15,6 +15,14 @@
    "summary": "首頁恐慌時刻冷靜卡上線（12/11 加權 −5.31% 已觸發）：等 24 小時、歷史跌逾 3% 後分布、中期風險分數、規則範本、三個自問（v39.16）；規則三選一等你拍板 docs/decisions/issue-3.md",
    "result": "smoke.py PASS；1366／390 截圖確認、收起按鈕與分頁切換正常",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T01:30+08:00",
+   "issue": null,
+   "role": "總經研究員",
+   "summary": "R3 景氣情境卡第一版：四種情境（擴張延續／高檔轉折／急速降溫／一般），樣本外等級相關 0.17（166 個月）通過，上架週期位階頁（v39.17），目前基準＝A 擴張延續；報告 docs/research/R3.md",
+   "result": "smoke.py PASS；1366／390 截圖確認；前端計算與 Python 回測數字一致",
+   "ok": true
   }
  ],
  "current": null,
@@ -23,6 +31,12 @@
    "issue": 3,
    "file": "docs/decisions/issue-3.md",
    "title": "冷靜卡規則選 A 分批紀律／B 部位守門／C 先不動",
+   "status": "等你拍板"
+  },
+  {
+   "issue": null,
+   "file": "docs/decisions/R3.md",
+   "title": "景氣情境卡擺放：維持週期位階／首頁一行摘要／與風險分數並列",
    "status": "等你拍板"
   }
  ]
