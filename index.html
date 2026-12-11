@@ -1679,6 +1679,10 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#f3d38
 .pn-c.rk-hi .pn-v b,.pn-c.rk-el .pn-v b{animation:rkGlowT 2.6s ease-in-out infinite}.pn-c.rk-hi .pn-v b{animation-duration:1.3s}
 @keyframes rkGlowT{50%{text-shadow:0 0 14px var(--pc)}}
 @media(max-width:760px){.pn-g{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.pn-v b{animation:none!important}}
+/* #10 頂部列簡化：只留 Logo＋名稱、資料日、台股／美股、搜尋 */
+.top #clock,.top #eq,.top #simBtn,.top #pause,.top #healthBtn{display:none!important}
+.mg-sub{padding-top:8px}.vh2{font-size:clamp(22px,3vw,30px);margin-top:8px;border-top:1px solid rgba(243,211,140,.18);padding-top:22px}
+@media(max-width:520px){header.top{flex-wrap:nowrap;gap:6px}header.top .logo{min-width:0;flex:1 1 auto;white-space:nowrap;font-size:16px}header.top .mkt{flex:none}header.top .upd{flex:none}header.top #cmdBtn{flex:none;width:36px;height:36px;padding:0}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1698,7 +1702,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <button class="btn icb ticon" id="cmdBtn" type="button" aria-label="搜尋（Ctrl+K）" title="搜尋（Ctrl+K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button><button class="btn ticon" id="healthBtn" type="button" aria-label="資料健檢" title="資料健檢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></button><button class="btn ticon" id="pause" type="button" aria-pressed="false" aria-label="暫停動畫" title="暫停動畫"></button>
 </header>
 <div class="tape is-demo-tape" aria-label="收盤行情跑馬燈（非即時報價）"><span class="tape-l">收盤行情・非即時</span><div id="tape"></div></div>
-<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">即時新聞</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經</a><a href="#cb">各國央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">恐慌指數</a><a href="#risk">系統風險</a><a href="#trump">川普專區</a><a href="#ind">產業決策</a><a href="#picks">精選股</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#report">報告</a></nav>
+<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">新聞・川普</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經・央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">恐慌指數</a><a href="#risk">系統風險</a><a href="#ind">產業決策</a><a href="#picks">精選股（待優化）</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#report">報告</a></nav>
 
 <main>
 <section data-view="flow" class="band" id="calm-sec" aria-live="polite"><div id="calmBan"></div></section>
@@ -1826,8 +1830,8 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <div class="mgrid stag" id="macroGrid"></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>各國總經對照</h2></div><p class="n">事後實質利率＝政策利率 − 最新 CPI 年增（非以通膨預期計算的事前實質利率；為負不必然代表寬鬆）｜資料不足＝未查得最新官方數據｜查證至 2026/12/1</p><div class="scroll"><table id="cmp"></table></div></div>
 </section>
-<section data-view="cb" class="band" hidden>
-  <h1 class="vh">各國央行</h1><p class="sub">2026 年下半年，主要央行從降息轉向升息；利率方向決定全球資金的成本與去向。</p>
+<section data-view="macro" class="band mg-sub" hidden>
+  <h2 class="vh vh2">各國央行</h2><p class="sub">2026 年下半年，主要央行從降息轉向升息；利率方向決定全球資金的成本與去向。</p>
   <div class="kpis k3 stag" id="cbKpi"></div>
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>政策利率階梯</h2></div><p class="n">粉色＝升息循環、金色＝按兵、藍色＝寬鬆｜依公開報導整理至 2026/11 初</p><div class="ladder stag" id="cbLadder"></div></div>
    <div class="panel sheet"><div class="ph"><h2>鷹鴿光譜</h2></div><p class="n">依最近動作與前瞻指引評估的立場位置（分析判讀）</p><div id="cbSpec"></div>
@@ -1871,6 +1875,15 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <div class="panel sheet is-auto news-page" id="newsPanel"></div>
   <div class="panel sheet" id="intelPanel" style="margin-top:16px"></div>
 </section>
+<section data-view="news" class="band mg-sub" hidden>
+  <h2 class="vh vh2">川普與美國政策</h2><p class="sub">追蹤美國政策對<span class="mktName">台股</span>的影響：關稅、產業政策與不確定性指標。</p>
+  <div class="kpis k3 stag" id="trKpi"></div>
+  <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>關稅與協議追蹤</h2></div><p class="n">依公開報導整理，點來源可查看原文；政策變動快，請以最新官方公告為準</p><div class="scroll"><table id="trTariff"></table></div></div>
+   <div class="panel sheet"><div class="ph"><h2>政策時間軸</h2></div><p class="n">本月與近 45 天的重要節點（可上下捲動），下方可依年月查詢</p><ul class="timeline tl2" id="trTl"></ul><div id="tlQ"></div></div></div>
+  <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>產業影響矩陣</h2></div><p class="n">政策方向對各產業的可能影響（分析框架，非預測）</p><ul class="impl" id="trImp"></ul></div>
+   <div class="panel sheet"><div class="ph"><h2>發言關鍵字熱度</h2></div><p class="n">資料載入中</p><div id="trKw"></div>
+    <div class="note" style="margin-top:14px"><p><b class="lbl">免費追蹤來源</b>白宮與美國商務部公告、Federal Register（行政命令）、USTR、policyuncertainty.com（EPU 指數）</p></div></div></div>
+</section>
 <section data-view="chips" class="band" hidden>
   <h1 class="vh">台指期籌碼歷史</h1><p class="sub">外資、大額交易人、小台微台的非法人部位與選擇權，每天收盤後自動累積；可依年月查回過去。</p>
   <div class="panel sheet is-auto"><div class="ph"><h2>今日籌碼快照</h2><span class="auto-b">● 每日自動更新</span><span class="sig-asof" id="chipsAsof"></span></div>
@@ -1901,15 +1914,6 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>系統性風險雷達</h2></div><p class="n">分數越高風險越大（0–100）</p><svg id="radar" class="radarsvg" viewBox="0 0 340 300" role="img" aria-label="系統性風險雷達"></svg><ul class="syslist" id="sysList"></ul></div>
    <div class="panel sheet"><div class="ph"><h2>結構性風險</h2></div><p class="n">慢變但影響深遠的體質問題</p><ul class="strlist" id="strList"></ul>
     <div class="note" style="margin-top:14px"><p><b class="lbl">系統性</b>像傳染病：信用、流動性、槓桿出問題時，好壞資產一起被賣。</p><p><b class="lbl">結構性</b>像體質：產業集中、人口、債務，不會一天爆發，但決定長期評價。</p></div></div></div>
-</section>
-<section data-view="trump" class="band" hidden>
-  <h1 class="vh">川普專區</h1><p class="sub">追蹤美國政策對<span class="mktName">台股</span>的影響：關稅、產業政策與不確定性指標。</p>
-  <div class="kpis k3 stag" id="trKpi"></div>
-  <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>關稅與協議追蹤</h2></div><p class="n">依公開報導整理，點來源可查看原文；政策變動快，請以最新官方公告為準</p><div class="scroll"><table id="trTariff"></table></div></div>
-   <div class="panel sheet"><div class="ph"><h2>政策時間軸</h2></div><p class="n">本月與近 45 天的重要節點（可上下捲動），下方可依年月查詢</p><ul class="timeline tl2" id="trTl"></ul><div id="tlQ"></div></div></div>
-  <div class="grid2b" style="margin-top:16px"><div class="panel sheet"><div class="ph"><h2>產業影響矩陣</h2></div><p class="n">政策方向對各產業的可能影響（分析框架，非預測）</p><ul class="impl" id="trImp"></ul></div>
-   <div class="panel sheet"><div class="ph"><h2>發言關鍵字熱度</h2></div><p class="n">資料載入中</p><div id="trKw"></div>
-    <div class="note" style="margin-top:14px"><p><b class="lbl">免費追蹤來源</b>白宮與美國商務部公告、Federal Register（行政命令）、USTR、policyuncertainty.com（EPU 指數）</p></div></div></div>
 </section>
 <section data-view="ind" class="band" hidden>
   <h1 class="vh">產業決策平台</h1><p class="sub">用法說會與財報電話會議的原話，檢查產業題材有沒有變成真的營收與獲利。</p>
@@ -1970,7 +1974,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.19';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.20';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3031,7 +3035,7 @@ $('btLagBars').addEventListener('click',e=>{const b=e.target.closest('.lagb');if
 $('btThr').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){BT.thr=v;renderBT()}});
 
 /* ---------- command palette ---------- */
-function cmdItems(){const v=[['flow','資金流向','族群資金天秤、地球、區域地圖'],['cycle','週期位階','短中長期週期、康波、位階溫度計'],['macro','總經','景氣象限、總經指標、各國對照'],['cb','各國央行','利率階梯、鷹鴿光譜'],['inst','機構觀點','基金倉位、COT、分析師共識'],['whale','大戶','鯨魚雷達、個股大戶'],['retail','恐慌指數','市場鐘擺、散戶情緒、冷靜卡、散戶指標'],['risk','系統風險','風險燈號、雷達'],['trump','川普專區','關稅追蹤、產業影響'],['ind','產業決策','AI 導入：法說會證據、誰真的靠 AI 獲利'],['picks','精選股','每月 2 檔量化精選、績效追蹤、評等警示'],['bt','回測','年增圖、比較圖、條件回測'],['report','報告','日報、週報、月報']];
+function cmdItems(){const v=[['flow','資金流向','族群資金天秤、地球、區域地圖'],['cycle','週期位階','短中長期週期、康波、位階溫度計'],['macro','總經','景氣象限、總經指標、各國對照'],['cb','各國央行（在總經頁）','利率階梯、鷹鴿光譜'],['inst','機構觀點','基金倉位、COT、分析師共識'],['whale','大戶','鯨魚雷達、個股大戶'],['retail','恐慌指數','市場鐘擺、散戶情緒、冷靜卡、散戶指標'],['risk','系統風險','風險燈號、雷達'],['trump','川普與美國政策（在新聞頁）','關稅追蹤、產業影響'],['ind','產業決策','AI 導入：法說會證據、誰真的靠 AI 獲利'],['picks','精選股','每月 2 檔量化精選、績效追蹤、評等警示'],['bt','回測','年增圖、比較圖、條件回測'],['report','報告','日報、週報、月報']];
   const it=v.map(([h,n,d])=>({t:n,d,go:()=>{location.hash=h}}));
   ['tw','us'].forEach(m=>MK[m].macro.ind.forEach(x=>it.push({t:`${x.k}（${MK[m].label}）`,d:`${x.v}｜${x.st}`,go:()=>{if(MKT!==m)setMarket(m);location.hash='macro'}})));
   it.push({t:'切換台股／美股',d:'目前：'+D.label,go:()=>setMarket(MKT==='tw'?'us':'tw')},{t:'資料健檢',d:'檢查哪些數據是實際、哪些是示範',go:openHealth},{t:'暫停／播放動畫',d:'',go:()=>$('pause').click()});return it}
@@ -3049,11 +3053,11 @@ $('cmdBtn').addEventListener('click',openCmd);
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('cmd').hidden?openCmd():closeCmd()}if(e.key==='Escape'){closeDlg();closeCmd()}});
 /* router + market */
 const VIEWS=['flow','news','chips','cycle','macro','cb','inst','whale','retail','risk','trump','ind','picks','lab','bt','report'];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='flow';
+function route(){let v=location.hash.slice(1);const AL={trump:'news',cb:'macro'};if(AL[v]){v=AL[v];try{history.replaceState(null,'','#'+v)}catch(_){}}if(!VIEWS.includes(v))v='flow';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.vtabs a, .vg-menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   G.views=G.views||{};if(!G.views[v]){G.views[v]=1;saveG();renderGame()}
-  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='lab')renderLab();if(v==='cycle')renderCycle();if(v==='trump')renderTrump();if(v==='ind')renderInd();if(v==='picks')renderPicks();if(v==='cb')renderCB();if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
+  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='lab')renderLab();if(v==='cycle')renderCycle();if(v==='news')try{renderTrump()}catch(e){console.log(e)};if(v==='ind')renderInd();if(v==='picks')renderPicks();if(v==='macro')try{renderCB()}catch(e){console.log(e)};if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
   document.querySelectorAll('[data-view="'+v+'"] .reveal').forEach(el=>el.classList.add('in'));scrollTo({top:0})}
 addEventListener('hashchange',route);
 function setMarket(m){document.body.classList.toggle('mk-us',m==='us');setTimeout(()=>{if(typeof renderLive==='function')renderLive()},0);setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
@@ -4252,7 +4256,7 @@ addEventListener('hashchange',()=>setTimeout(applyGate,60));setTimeout(applyGate
 tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cloneNode(true);nb.removeAttribute('title');nb.setAttribute('aria-pressed','false');nb.disabled=true;b.replaceWith(nb)}}
 /* ---------- 上方選單分組：新聞／籌碼／總經／研究工具 為下拉 ---------- */
 (function(){const nav=document.querySelector('nav.vtabs');if(!nav)return;const LK={};nav.querySelectorAll('a[href^="#"]').forEach(a=>LK[a.getAttribute('href').slice(1)]=a);const A=h=>LK[h]||null;
-  const G=[{k:'市場總覽',it:['flow','news','cycle']},{k:'籌碼與資金',it:['chips','inst','whale','retail']},{k:'全球總經',it:['macro','cb']},{k:'風險與事件',it:['risk','trump']},{k:'研究工作台',it:['lab','ind','picks','bt','report']}];
+  const G=[{k:'市場總覽',it:['flow','news','cycle']},{k:'籌碼與資金',it:['chips','whale','retail','inst']},{k:'總經與風險',it:['macro','risk']},{k:'研究工作台',it:['report','lab','ind','bt','picks']}];/* #10（12/12）：川普併入即時新聞、各國央行併入總經；兩組合併為「總經與風險」；研究工作台依使用順序排 */
   const frag=document.createDocumentFragment(),grps=[];
   G.forEach(g=>{if(Array.isArray(g)){const a=A(g[0]);if(a)frag.appendChild(a);return}
     const w=document.createElement('div');w.className='vg';const b=document.createElement('button');b.type='button';b.className='vg-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','true');
