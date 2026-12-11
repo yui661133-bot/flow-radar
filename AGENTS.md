@@ -99,6 +99,8 @@
 
 ## 5.0.2 主控（每小時 :17 排程）與後台
 
+- 角色登錄檔：`docs/team/roles.json`（name、tier、pages、duty、aliases）。主控可以新增角色：缺少負責人的工作（例如新研究主題、新分頁）反覆出現、或某角色待辦長期 > 10 件時，新增一個角色、寫明職責，補到上方 5.0 分頁負責人表，並在主控紀錄說明理由；不得刪除既有角色，改名或合併需產品負責人拍板。
+
 - 後台：`docs/admin/`（GitHub Pages：/flow-radar/docs/admin/），讀 data/ops.json 的 master 區塊。
 - 佇列＝GitHub Issues：`queue` 待辦、`P1` 優先、`in-progress` 處理中、`needs-decision` 等產品負責人拍板。
 - 主控順序：in-progress（上次沒做完的）→ P1 → 其他 queue（舊到新）→ BACKLOG「研究主題」區（期限最早者）。needs-decision 不做，只在產品負責人留言回覆後才移回 queue。

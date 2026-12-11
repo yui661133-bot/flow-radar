@@ -14,10 +14,11 @@ NOW = dt.datetime.now(TZ)
 TODAY = NOW.date().isoformat()
 REPO = os.environ.get('GITHUB_REPOSITORY', 'yui661133-bot/flow-radar')
 
-ROLES = ['研究主管／團隊總控', 'UI/UX 設計師', '總經研究員', '產業研究員', '量化研究員', '研究助理／內容編輯', '資料工程師',
-         'AI 應用與自動化工程師', '全端工程師', '獨立稽核與 QA', '日報編輯']
-ALIAS = {'研究主管': '研究主管／團隊總控', '總控': '研究主管／團隊總控', 'UI/UX': 'UI/UX 設計師', '內容編輯': '研究助理／內容編輯',
-         'AI 應用': 'AI 應用與自動化工程師', '自動化工程師': 'AI 應用與自動化工程師', 'QA': '獨立稽核與 QA', '稽核': '獨立稽核與 QA', '日報': '日報編輯'}
+# 角色登錄檔：docs/team/roles.json（主控可新增角色）
+REG = json.load(open('docs/team/roles.json', encoding='utf-8'))
+ROLES = [r['name'] for r in sorted(REG['roles'], key=lambda r: r['tier'])]
+ALIAS = {a: r['name'] for r in REG['roles'] for a in r.get('aliases', [])}
+TIER = {r['name']: r['tier'] for r in REG['roles']}
 
 # Claude 排程任務（雲端，Actions 看不到，固定列出；時間為台北）
 TASKS = [
@@ -106,7 +107,7 @@ def main():
         acts = [s for _, s in cms if key in s]
         done_today = [x for x in mine if x['done'] and TODAY in x['text']]
         state = '工作中' if acts or done_today else '排隊中' if todo else '閒置'
-        P.append({'role': r, 'state': state, 'todo': len(todo), 'done': len(mine) - len(todo), 'next': todo[0]['text'] if todo else None,
+        P.append({'role': r, 'tier': TIER.get(r, 4), 'state': state, 'todo': len(todo), 'done': len(mine) - len(todo), 'next': todo[0]['text'] if todo else None,
                   'today': (acts + [x['text'] for x in done_today])[:3],
                   'list': sorted([{'t': clean(re.sub(r'^(' + '|'.join(re.escape(z) for z in [r, r.split('／')[0], r.split('／')[-1]]) + r')[：:]\s*', '', re.sub(r'（負責：[^）]+）', '', x['text']).strip()), x['sec']), 'sec': x['sec'].split('（')[0].strip(), 'due': due(x['text'])} for x in todo], key=lambda y: y['due'] or '9999')[:12],
                   'recent': [x['text'] for x in mine if x['done']][-3:][::-1]})
@@ -154,7 +155,7 @@ def main():
         return '待修改'
     REQ = [dict(x, status=stat(x)) for x in allq]
     o_master = {'requests': REQ, 'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
-    o = {'master': o_master, 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
+    o = {'tiers': REG['tiers'], 'master': o_master, 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
          'commits_today': [[tpe(a) or a, s[:120]] for a, s in cms[:30]]}
     json.dump(o, open('data/ops.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for p in P: print(p['role'], p['state'], p['todo'], p['next'])
