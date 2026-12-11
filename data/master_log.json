@@ -135,6 +135,14 @@
    "summary": "R2 F1b 複核：獨立重寫重算與 r2_measure.json 完全一致、期貨序列無缺日；發現樣本外觸發日重疊（20 日 96 日僅 32 段、14 個不重疊區間），門檻是否加段數→等你拍板 docs/decisions/r2-overlap.md；期交所原始表 10 日核對交 Actions qa_r2.yml",
    "result": "研究稽核（未改網站）；docs/research/R2-qa.md",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T05:23+08:00",
+   "issue": null,
+   "role": "產業研究員（主控代做）",
+   "summary": "R5 第 1 步：revenue.json 只有 26 個月不足門檻，新增 r5_hist.py＋r5.yml 從公開資訊觀測站 t21sc03 回補 25 家 2010 起月營收（推送即執行、自動續跑），R5.md 寫好檢驗設計與事後挑選偏誤",
+   "result": "資料管線（未改網站）；回補交 Actions",
+   "ok": true
   }
  ],
  "current": null,
@@ -165,6 +173,14 @@
    "date": "2026-12-12",
    "role": "獨立稽核與 QA",
    "t": "R2 F1b 獨立重算與口徑稽核（期交所原始表核對交 Actions）",
+   "due": "2026-12-12",
+   "why": null,
+   "done": true
+  },
+  {
+   "date": "2026-12-12",
+   "role": "產業研究員",
+   "t": "R5 第 1 步：月營收 2010 起長歷史回補程式與排程",
    "due": "2026-12-12",
    "why": null,
    "done": true

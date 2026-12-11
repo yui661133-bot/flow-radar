@@ -1,0 +1,32 @@
+name: r5-revenue-hist
+# R5：AI 供應鏈 25 家月營收 2010 起長歷史回補（公開資訊觀測站 t21sc03）。可續跑；未完成自動接續（最多 round 5）
+on:
+  push:
+    branches: [main]
+    paths: [r5_hist.py]
+  workflow_dispatch:
+    inputs:
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
+concurrency: { group: r5-hist, cancel-in-progress: false }
+jobs:
+  r5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 50m python r5_hist.py || true
+        env: { R5_MINUTES: "45" }
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/r5; git diff --cached --quiet || git commit -m "r5: revenue hist round ${{ inputs.round || '1' }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未完成則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          DONE=$(python -c "import json;print(int(json.load(open('data/r5/rev_hist.json'))['complete']))" 2>/dev/null || echo 0)
+          R=${{ inputs.round || '1' }}
+          if [ "$DONE" != "1" ] && [ "$R" -lt 5 ]; then gh workflow run r5.yml -R ${{ github.repository }} -f round=$((R+1)); fi
