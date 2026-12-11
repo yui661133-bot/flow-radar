@@ -7,7 +7,7 @@
   - 月資料門檻：樣本外（後 40% 月份）平均等級相關 ≥ 0.05，且有效月份 ≥ 120。
   - 缺資料一律 null，status 寫原因；未通過照樣公開。
 """
-import json, os, datetime as dt
+import csv, json, os, datetime as dt
 from statistics import mean, median
 
 TZ = dt.timezone(dt.timedelta(hours=8))
@@ -107,18 +107,35 @@ def backtest(bw, cl, ev, cy, have_tw_years):
             # 五分組（殖利率 0 的另成一組「不配息」）
             pos = sorted((y, r) for y, r in zip(ys, rs) if y > 0)
             q = [mean(r for _, r in pos[k * len(pos) // 5:(k + 1) * len(pos) // 5]) for k in range(5)] if len(pos) >= 50 else None
+            qmed = [median(r for _, r in pos[k * len(pos) // 5:(k + 1) * len(pos) // 5]) for k in range(5)] if len(pos) >= 50 else None
+            # 踩雷率：持有期含息報酬 ≤ −30% 的比例（月資料無法算期間內最大跌幅，用期末大跌代替）
+            ql = [sum(1 for _, r in pos[k * len(pos) // 5:(k + 1) * len(pos) // 5] if r <= -0.3) / max(1, len(pos[k * len(pos) // 5:(k + 1) * len(pos) // 5])) for k in range(5)] if len(pos) >= 50 else None
             zero = [r for y, r in zip(ys, rs) if y == 0]
-            rows.append({'d': d0, 'n': len(rs), 'ic_yield': spearman(ys, rs), 'ic_streak': spearman(ss, rs),
-                         'all': mean(rs), 'q': q, 'zero': mean(zero) if len(zero) >= 10 else None})
+            rows.append({'ql': ql, 'all_loss': sum(1 for r in rs if r <= -0.3) / len(rs), 'd': d0, 'n': len(rs), 'ic_yield': spearman(ys, rs), 'ic_streak': spearman(ss, rs),
+                         'ic_yield_pos': spearman([y for y, _ in pos], [r for _, r in pos]),
+                         'all': mean(rs), 'all_med': median(rs), 'q': q, 'qmed': qmed,
+                         'zero': mean(zero) if len(zero) >= 10 else None, 'zero_med': median(zero) if len(zero) >= 10 else None})
         cut = int(len(rows) * 0.6)
         def summ(key, part):
             v = [r[key] for r in part if r[key] is not None]
             return {'months': len(v), 'mean_ic': round(mean(v), 4) if v else None}
         ins, oos = rows[:cut], rows[cut:]
         qa = [r['q'] for r in oos if r['q']]
+        qm = [r['qmed'] for r in oos if r['qmed']]
+        zm = [r['zero_med'] for r in oos if r['zero_med'] is not None]
+        ql = [r['ql'] for r in oos if r['ql']]
         res = {'months': len(rows), 'period': [rows[0]['d'], rows[-1]['d']] if rows else None,
                'yield': {'in': summ('ic_yield', ins), 'out': summ('ic_yield', oos)},
+               # 只看有配息的股票（排除殖利率 0），避免「不配息股表現差」單獨撐起相關
+               'yield_pos_only': {'in': summ('ic_yield_pos', ins), 'out': summ('ic_yield_pos', oos)},
+               # 中位數：五分組（低→高殖利率）每月中位數報酬的樣本外平均，不受少數飆股拉高平均影響
+               'oos_quintile_median': [round(mean(x[k] for x in qm) * 100, 2) for k in range(5)] if qm else None,
+               'oos_quintile_loss30_pct': [round(mean(x[k] for x in ql) * 100, 2) for k in range(5)] if ql else None,
+               'oos_all_loss30_pct': round(mean(r['all_loss'] for r in oos) * 100, 2) if oos else None,
+               'oos_zero_median': round(mean(zm) * 100, 2) if zm else None,
+               'oos_all_median': round(mean(r['all_med'] for r in oos) * 100, 2) if oos else None,
                'streak': {'in': summ('ic_streak', ins), 'out': summ('ic_streak', oos)},
+               'quintile_order': '低殖利率 → 高殖利率（不含殖利率 0）',
                'oos_quintile_mean': [round(mean(x[k] for x in qa) * 100, 2) for k in range(5)] if qa else None,
                'oos_all_mean': round(mean(r['all'] for r in oos) * 100, 2) if oos else None}
         for key in ('yield', 'streak'):
@@ -219,6 +236,17 @@ def main():
     if not fills: res['status'].append('填息需要除權息事件與 STOCK_DAY 日收盤，資料不足')
     res['status'] += [f'fetch: {x}' for x in ((st or {}).get('status') or [])[:5]]
     with open('data/r6_screen.json', 'w') as f: json.dump(res, f, ensure_ascii=False, separators=(',', ':'))
+    # 篩選表 CSV（同 JSON；缺值寫「資料不足」）
+    with open('data/r6_screen.csv', 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f)
+        w.writerow([f'# {res["screen"]["rule"]}；來源：{res["source"]}；{res["note"]}'])
+        w.writerow(['代號', '名稱', '殖利率%', '股利年度', '連續配息年數（至去年）', '非盈餘配息占比%（最新年度）', '填息事件數', '已填息數', '填息天數中位數（交易日）'])
+        miss = '資料不足'
+        for x in screen:
+            fx = fills.get(x['code']) or {}
+            w.writerow([x['code'], x['name'] or miss, x['yield'], x['div_year'], miss if x['streak'] is None else x['streak'],
+                        miss if x['non_earn_pct'] is None else x['non_earn_pct'], fx.get('events', miss), fx.get('filled', miss),
+                        miss if fx.get('median_days') is None else fx['median_days']])
     print(json.dumps({k: v for k, v in res.items() if k not in ('screen', 'fill')}, ensure_ascii=False)[:2500])
     print('screen rows', len(screen))
 

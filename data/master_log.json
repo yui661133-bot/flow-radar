@@ -201,7 +201,12 @@
    "ok": true
   }
  ],
- "current": null,
+ "current": {
+  "issue": 9,
+  "title": "R6 高股息與現金流：檢查除權息重抓、跑回測寫結論",
+  "role": "產業研究員",
+  "since": "2026-12-12T07:18+08:00"
+ },
  "decisions": [
   {
    "issue": 3,
