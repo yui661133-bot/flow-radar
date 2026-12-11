@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T05:21+08:00",
+ "generated_at": "2026-12-12T05:22+08:00",
  "source": "期交所 futContractsDateDown（A 段）；repo 內 data/chips、data/taiex_hist.json（B、C 段）",
  "A_raw_check": {
   "dates": [
@@ -10,9 +10,12 @@
      39385.0,
      -15603.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     23782,
+     39385,
+     -15603
+    ],
+    "match": true
    },
    {
     "d": "2024-08-05",
@@ -21,9 +24,12 @@
      58264.0,
      -39446.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     18818,
+     58264,
+     -39446
+    ],
+    "match": true
    },
    {
     "d": "2025-01-21",
@@ -32,9 +38,12 @@
      48744.0,
      -33695.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     15049,
+     48744,
+     -33695
+    ],
+    "match": true
    },
    {
     "d": "2025-02-20",
@@ -43,9 +52,12 @@
      47498.0,
      -24533.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     22965,
+     47498,
+     -24533
+    ],
+    "match": true
    },
    {
     "d": "2025-03-21",
@@ -54,9 +66,12 @@
      50178.0,
      -35588.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     14590,
+     50178,
+     -35588
+    ],
+    "match": true
    },
    {
     "d": "2025-12-19",
@@ -65,9 +80,12 @@
      44668.0,
      -24428.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     20240,
+     44668,
+     -24428
+    ],
+    "match": true
    },
    {
     "d": "2026-03-23",
@@ -76,9 +94,12 @@
      46648.0,
      -37717.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     8931,
+     46648,
+     -37717
+    ],
+    "match": true
    },
    {
     "d": "2026-08-14",
@@ -87,9 +108,12 @@
      98113.0,
      -85179.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     12934,
+     98113,
+     -85179
+    ],
+    "match": true
    },
    {
     "d": "2026-08-27",
@@ -98,9 +122,12 @@
      91799.0,
      -84836.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     6963,
+     91799,
+     -84836
+    ],
+    "match": true
    },
    {
     "d": "2026-11-03",
@@ -109,13 +136,16 @@
      102318.0,
      -91812.0
     ],
-    "taifex": null,
-    "match": null,
-    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+    "taifex": [
+     10506,
+     102318,
+     -91812
+    ],
+    "match": true
    }
   ],
-  "checked": 0,
-  "matched": 0,
+  "checked": 10,
+  "matched": 10,
   "mismatched": []
  },
  "B_recompute": {
