@@ -1,0 +1,21 @@
+name: qa-r2-f1b
+# 獨立稽核與 QA：R2 F1b 抽 10 日對期交所原始表重算（本機連不到期交所，改由 Actions 執行）
+on:
+  push:
+    branches: [main]
+    paths: [qa_r2_f1b.py]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: qa-r2, cancel-in-progress: false }
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python qa_r2_f1b.py
+      - run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/qa; git diff --cached --quiet || git commit -m "qa: R2 F1b 期交所原始表核對 $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done

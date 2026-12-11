@@ -1,0 +1,167 @@
+{
+ "generated_at": "2026-12-12T05:21+08:00",
+ "source": "期交所 futContractsDateDown（A 段）；repo 內 data/chips、data/taiex_hist.json（B、C 段）",
+ "A_raw_check": {
+  "dates": [
+   {
+    "d": "2024-05-08",
+    "repo": [
+     23782.0,
+     39385.0,
+     -15603.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2024-08-05",
+    "repo": [
+     18818.0,
+     58264.0,
+     -39446.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2025-01-21",
+    "repo": [
+     15049.0,
+     48744.0,
+     -33695.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2025-02-20",
+    "repo": [
+     22965.0,
+     47498.0,
+     -24533.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2025-03-21",
+    "repo": [
+     14590.0,
+     50178.0,
+     -35588.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2025-12-19",
+    "repo": [
+     20240.0,
+     44668.0,
+     -24428.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2026-03-23",
+    "repo": [
+     8931.0,
+     46648.0,
+     -37717.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2026-08-14",
+    "repo": [
+     12934.0,
+     98113.0,
+     -85179.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2026-08-27",
+    "repo": [
+     6963.0,
+     91799.0,
+     -84836.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   },
+   {
+    "d": "2026-11-03",
+    "repo": [
+     10506.0,
+     102318.0,
+     -91812.0
+    ],
+    "taifex": null,
+    "match": null,
+    "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or "
+   }
+  ],
+  "checked": 0,
+  "matched": 0,
+  "mismatched": []
+ },
+ "B_recompute": {
+  "20日": {
+   "n": 709,
+   "rule": "≥ 863.0（樣本內最高 40%）",
+   "oos_on_days": 96,
+   "oos_gap_pct": 1.93,
+   "oos_segments": 32,
+   "oos_independent_windows": 14,
+   "r2_measure": {
+    "n": 709,
+    "rule": "≥ 863.0（樣本內最高 40%）",
+    "oos_on_days": 96,
+    "oos_gap_pct": 1.93,
+    "pass": true
+   },
+   "same_as_r2_measure": true
+  },
+  "60日": {
+   "n": 669,
+   "rule": "≥ 5364.0（樣本內最高 20%）",
+   "oos_on_days": 32,
+   "oos_gap_pct": 1.63,
+   "oos_segments": 18,
+   "oos_independent_windows": 4,
+   "r2_measure": {
+    "n": 669,
+    "rule": "≥ 5364.0（樣本內最高 20%）",
+    "oos_on_days": 32,
+    "oos_gap_pct": 1.63,
+    "pass": true
+   },
+   "same_as_r2_measure": true
+  }
+ },
+ "C_audit": {
+  "fut_range": [
+   "2023-12-01",
+   "2026-12-11"
+  ],
+  "fut_days": 734,
+  "taiex_days_in_range": 734,
+  "missing_days": [],
+  "missing_count": 0,
+  "f1b_not_5_trading_days": 0,
+  "f1b_not_5_examples": []
+ }
+}
