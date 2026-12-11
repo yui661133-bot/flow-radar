@@ -1621,6 +1621,18 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 .s3v small{display:block;font-size:12px;color:var(--dim)}.s3v b{font:700 24px "Inter Tight",sans-serif;display:block;margin:2px 0}.s3v p{margin:4px 0 0;font-size:12px;color:var(--dim);line-height:1.55}.s3v p em{font-style:normal;color:var(--ink)}
 .s3v table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}.s3v td,.s3v th{padding:2px 4px;text-align:right;border-top:1px solid var(--ln);color:var(--dim);font-weight:400}.s3v td:first-child,.s3v th:first-child{text-align:left}.s3v tr.cur td{color:var(--ink);font-weight:600}
 @media(max-width:760px){.s3v{grid-template-columns:minmax(0,1fr)}}
+/* ===== v39.9 UI/UX 規劃書（docs/reports/2026-12-11-flow-uiux.md）===== */
+/* 修改：美股模式「資料不足」面板隱藏殘留的台股說明與新鮮度燈號，避免「資料不足」與綠燈 12/10 互相矛盾 */
+.gated>p.n{display:none!important}.gated>.ph .fr-b{display:none!important}
+/* 修改：沒有產業別資料的來源按鈕停用 */
+.srcb[disabled]{opacity:.45;cursor:not-allowed}
+/* 優化：手機版面板標題保留最小寬度，徽章改到下一行，不再把標題擠成每行 3～4 字 */
+@media(max-width:700px){.panel .ph{flex-wrap:wrap;row-gap:6px}.panel .ph h2{min-width:min(100%,11em);flex:1 1 auto}}
+/* 優化：區域排行在窄螢幕改單欄，國名不再逐字斷行 */
+@media(max-width:520px){.rglist{grid-template-columns:minmax(0,1fr)}.rgt b{white-space:nowrap}}
+/* 優化：新鮮度膠囊縮成一行（說明移到提示文字），頁尾留白避免最後內容被固定元件蓋住 */
+.fr-sum .fr-p{display:none}main{padding-bottom:72px}
+.devjson{opacity:.85}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1662,15 +1674,6 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <div class="ix-head"><h2 class="ix-t">主要指數</h2><span class="ix-asof" id="ixAsof"></span><a class="must" href="#chips" id="mustGo"><b>盤前必看</b>台指期籌碼歷史 →</a></div>
   <div class="ix-row" id="ixRow" role="list"></div>
 </section>
-<section data-view="flow" class="band sec-div-w"><h2 class="sec-div">判定依據<small>盤勢體檢與五條件：今天的數字代表什麼</small></h2></section>
-<section data-view="flow" class="band reveal" id="health-sec" style="padding-top:0">
-  <div class="grid2b" id="health">
-    <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h2>盤勢體檢</h2></div><p class="n" id="hNote">五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">權重為研究假設・尚未經歷史驗證</b>｜下方三項分數分開呈現，不混為一談</p>
-      <div class="hwrap"><div id="hScore"></div><div class="hrows" id="hRows"></div></div><div class="hzrow" id="hHz"></div><div class="s3" id="hS3"></div></div>
-    <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.2l6-.7z"/></svg><h2>五條件進場檢核</h2></div><p class="n">利空不跌・站上月線・量價確認・融資乾淨・法人續買</p>
-      <div class="five" id="fiveN"></div><ul class="fivel" id="fiveL"></ul><p class="fivev" id="fiveV"></p></div>
-  </div>
-</section>
 <section data-view="flow" class="band sec-div-w"><h2 class="sec-div">族群與個股資金<small>外資把錢放到哪些產業、哪些股票</small></h2></section>
 <section data-view="flow" class="band reveal" id="flow-sec" style="padding-top:0">
   <div class="grid2">
@@ -1682,8 +1685,8 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
       <div class="fbars stag" id="fbars"></div><div class="fb-scale" id="fbScale"></div><div class="tip" id="skTip" hidden></div></div>
     </div>
     <div class="panel sheet">
-      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><h2>即時資金事件</h2></div>
-      <p class="n">大額異動即時推播</p>
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><h2>外資個股大額買賣</h2></div>
+      <p class="n">收盤後外資個股大額買賣超（證交所 T86）｜非盤中即時</p>
       <div class="seg2 lg-fil" id="logFil" role="group" aria-label="篩選"><button type="button" data-f="all" aria-pressed="true">全部</button><button type="button" data-f="b" aria-pressed="false">外資買超</button><button type="button" data-f="s" aria-pressed="false">外資賣超</button></div><ul class="log" id="log" aria-live="polite"></ul>
     </div>
   </div>
@@ -1705,7 +1708,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 <section data-view="flow" class="band reveal" id="today-sec" style="padding-top:0">
   <div class="panel sheet">
     <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><h2>今日趨勢</h2></div>
-    <p class="n">依當下資金分布自動判讀，盤中隨數據更新</p>
+    <p class="n">依最近交易日收盤後的法人產業資金自動判讀</p>
     <div class="tug" aria-label="多空力道"><div class="tug-l" id="tugL"></div><div class="tug-r" id="tugR"></div><div class="tug-track"><i id="tugBar"></i><b id="tugKnot"></b></div></div>
     <div class="trends stag" id="trends"></div>
   </div>
@@ -1722,11 +1725,15 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
     </div>
   </div>
 
-  <details>
-    <summary>貼上自己的資料（JSON）</summary>
-    <textarea id="json" spellcheck="false"></textarea>
-    <p><button class="btn" id="apply" type="button">套用資料</button><span class="msg" id="msg"></span></p>
-  </details>
+</section>
+<section data-view="flow" class="band sec-div-w"><h2 class="sec-div">判定依據<small>盤勢體檢與五條件：今天的數字代表什麼</small></h2></section>
+<section data-view="flow" class="band reveal" id="health-sec" style="padding-top:0">
+  <div class="grid2b" id="health">
+    <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h2>盤勢體檢</h2></div><p class="n" id="hNote">五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">權重為研究假設・尚未經歷史驗證</b>｜下方三項分數分開呈現，不混為一談</p>
+      <div class="hwrap"><div id="hScore"></div><div class="hrows" id="hRows"></div></div><div class="hzrow" id="hHz"></div><div class="s3" id="hS3"></div></div>
+    <div class="panel sheet"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.2l6-.7z"/></svg><h2>五條件進場檢核</h2></div><p class="n">利空不跌・站上月線・量價確認・融資乾淨・法人續買</p>
+      <div class="five" id="fiveN"></div><ul class="fivel" id="fiveL"></ul><p class="fivev" id="fiveV"></p></div>
+  </div>
 </section>
 <section data-view="flow" class="band sec-div-w"><h2 class="sec-div">全球與區域資金<small>月資料為主，注意資料月份</small></h2></section>
 <section data-view="flow" class="band reveal" id="map-sec" style="padding-top:0">
@@ -1746,6 +1753,13 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 <section data-view="flow" class="band sec-div-w"><h2 class="sec-div">原始資料與研究<small>官方數字表、歷史事件研究（事後研究）</small></h2></section>
 <section data-view="flow" class="band reveal" id="bfi-sec" style="padding-top:0"><div class="panel sheet" id="bfiBox"></div></section>
 <section data-view="flow" class="band reveal" id="fxev-sec" style="padding-top:0"><div class="panel sheet" id="fxEvPanel"></div></section>
+<section data-view="flow" class="band" id="devjson-sec" style="padding-top:0">
+  <details class="devjson">
+    <summary>進階：貼上自己的資料（JSON，僅在本機瀏覽器預覽，非官方數據）</summary>
+    <textarea id="json" spellcheck="false"></textarea>
+    <p><button class="btn" id="apply" type="button">套用資料</button><span class="msg" id="msg"></span></p>
+  </details>
+</section>
 <section data-view="cycle" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>週期與位階</h1><p class="sub">分析師先問兩件事：現在在週期的哪裡？價格在歷史的哪個位置？</p>
   <div id="twCyc" class="twc" hidden></div>
@@ -1905,7 +1919,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.8';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.9';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2267,7 +2281,7 @@ const SRC_COL=['#f3d38c','#ff9ec7','#8fd3ff','#c8b2fd'];
 const sk={parts:[],links:[],hover:null};const fb={on:[1,1,1,1],sort:'net',key:'',thk:18};try{const t=+localStorage.getItem('flowradar_thk');if(t)fb.thk=t}catch(e){}document.documentElement.style.setProperty('--bh',fb.thk+'px');
 const fbEl=document.getElementById('fbars'),skTip=document.getElementById('skTip');
 function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v||1))),n=v/p;return [1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(x=>x>=n)*p}
-function renderFbCtl(){document.getElementById('fbSrc').innerHTML=D.sources.map((s,i)=>`<button type="button" class="srcb" data-i="${i}" aria-pressed="${!!fb.on[i]}" style="--c:${SRC_COL[i]}"><i></i>${esc(s)}</button>`).join('')+
+function renderFbCtl(){document.getElementById('fbSrc').innerHTML=D.sources.map((s,i)=>{const na=MKT==='tw'&&i===3&&D.sectors[0]&&D.sectors[0].live;return `<button type="button" class="srcb" data-i="${i}" aria-pressed="${na?false:!!fb.on[i]}"${na?' disabled title="證交所融資餘額沒有產業別資料，不列入計算（不以 0 代替）"':''} style="--c:${SRC_COL[i]}"><i></i>${esc(s)}${na?'（無產業別資料）':''}</button>`}).join('')+
   `<label class="thk">粗細<input type="range" id="fbThk" min="10" max="32" step="2" value="${fb.thk}" aria-label="色條粗細"><output>${fb.thk}px</output></label><span class="fb-sort"><button type="button" data-s="net" aria-pressed="${fb.sort==='net'}">依淨額</button><button type="button" data-s="src" aria-pressed="${fb.sort==='src'}">依${esc(D.sources[0])}</button></span>`}
 function layoutSankey(){renderFlowBars()}function drawSankey(){}
 function renderFlowBars(){if(!fbEl)return;const on=i=>fb.on[i];
@@ -3097,7 +3111,7 @@ $('qIcons')?.addEventListener('click',e=>{const b=e.target.closest('.qic');if(!b
 
 /* ---------- 資料狀態標記（A–H） ---------- */
 const DST={A:['A','官方數據','ok'],B:['B','第三方／新聞','b'],C:['C','計算衍生','c'],D:['D','研究判讀','d'],E:['E','代理指標','e'],F:['F','示範／模擬','f'],G:['G','過期','g'],H:['H','資料不足','h']};
-const SEC_ST={'今日事件時間軸':'F','最新風險訊號':'B','各國總經對照':'B','政策利率階梯':'A','會議日程與市場預期':'A','關稅與協議追蹤':'B','政策時間軸':'B','景氣象限：成長 × 通膨':'D','週期定位：短・中・長':'D','鷹鴿光譜':'D','產業影響矩陣':'D','盤勢體檢':'F','五條件進場檢核':'F','族群資金天秤':'F','即時資金事件':'F','區域資金地圖':'F','跨資產資金':'F','族群籌碼位階':'F','今日趨勢':'F','市場位階溫度計':'F','季節性':'F','全球基金經理人調查':'B','期貨倉位 COT':'F','機構倉位':'F','分析師共識':'H','鯨魚雷達':'F','大戶持倉明細':'F','散戶情緒儀表':'F','指數 K 線 × 散戶指標':'F','當前風險指標燈號':'F','系統性風險雷達':'F','結構性風險':'F','發言關鍵字熱度':'F','條件回測':'F'};
+const SEC_ST={'今日事件時間軸':'F','最新風險訊號':'B','各國總經對照':'B','政策利率階梯':'A','會議日程與市場預期':'A','關稅與協議追蹤':'B','政策時間軸':'B','景氣象限：成長 × 通膨':'D','週期定位：短・中・長':'D','鷹鴿光譜':'D','產業影響矩陣':'D','盤勢體檢':'F','五條件進場檢核':'F','族群資金天秤':'F','外資個股大額買賣':'F','區域資金地圖':'F','跨資產資金':'F','族群籌碼位階':'F','今日趨勢':'F','市場位階溫度計':'F','季節性':'F','全球基金經理人調查':'B','期貨倉位 COT':'F','機構倉位':'F','分析師共識':'H','鯨魚雷達':'F','大戶持倉明細':'F','散戶情緒儀表':'F','指數 K 線 × 散戶指標':'F','當前風險指標燈號':'F','系統性風險雷達':'F','結構性風險':'F','發言關鍵字熱度':'F','條件回測':'F'};
 function stChip(c){const [k,n,cl]=DST[c];return `<button type="button" class="dst ${cl}" data-st="${c}" title="資料狀態：${n}（點開資料健檢）"><b>${k}</b>${n}</button>`}
 function tagSections(){document.querySelectorAll('.panel .ph h2').forEach(h=>{if(h.parentElement.querySelector('.dst'))return;const t=h.textContent.replace(/^(台股|美股)/,'').trim(),c=SEC_ST[t];if(c)h.insertAdjacentHTML('afterend',stChip(c))})}
 tagSections();document.addEventListener('click',e=>{const d=e.target.closest('.dst');if(d){openHealth()}});
@@ -3940,13 +3954,13 @@ function applyTwLive(){const FI=LIVE.flows&&LIVE.flows.foreign;if(MKT!=='tw'||!F
   TW_APPLIED=true;
   try{layoutSankey()}catch(e){}try{renderRank()}catch(e){}try{renderToday()}catch(e){}try{renderTimeline()}catch(e){}
   const setN=(h2,t)=>{const h=[...document.querySelectorAll('.panel .ph h2')].find(x=>x.textContent.replace(/^(台股|美股)/,'').trim()===h2);const n=h&&h.closest('.panel').querySelector('p.n');if(n)n.textContent=t};
-  setN('族群資金天秤',`TWSE T86 ${dd}：外資、投信、自營商依產業加總（股數×收盤價估算）｜融資無產業別資料，顯示 0`);
-  setN('即時資金事件',`${dd} 收盤後外資個股大額買賣超（TWSE T86，估算）｜非盤中即時`);
+  setN('族群資金天秤',`TWSE T86 ${dd}：外資、投信、自營商依產業加總（股數×收盤價估算）｜融資沒有產業別官方資料，不列入計算`);
+  setN('外資個股大額買賣',`${dd} 收盤後外資個股大額買賣超（TWSE T86，估算）｜非盤中即時`);
   setN('族群籌碼位階','TWSE T86：今日、5 日、20 日為外資＋投信合計；連續天數與位階依近 20 日計算（非 1 年）');
   setN('今日趨勢',`依 ${dd} 法人產業資金分布自動判讀`);
   setN('今日事件時間軸','台北時間｜台股固定排程與當日政策事件（公布時間為約略值）');
   const th=document.querySelector('.rankt thead');if(th)th.innerHTML=th.innerHTML.replace('1 年位階','20 日強度');
-  retag({'族群資金天秤':'C','即時資金事件':'C','族群籌碼位階':'C','今日趨勢':'C','今日事件時間軸':'C',...(REG_META?{}:{'區域資金地圖':'H'})});try{renderXAsset()}catch(e){console.log(e)}return true}
+  retag({'族群資金天秤':'C','外資個股大額買賣':'C','族群籌碼位階':'C','今日趨勢':'C','今日事件時間軸':'C',...(REG_META?{}:{'區域資金地圖':'H'})});try{renderXAsset()}catch(e){console.log(e)}return true}
 const _ra=renderAssets;renderAssets=function(){if(LIVE.xa&&LIVE.xa.daily)return renderXAsset();_ra()};
 const _rr2=rankRows;rankRows=function(){if(MKT==='tw'&&D.sectors[0]&&D.sectors[0].live)return D.sectors.map(s=>({n:s.name,t:secTot(s),d5:s.d5,d20:s.d20}));return _rr2()};
 /* ---------- 美國景氣循環（FRED：CFNAI、NBER 衰退、GDP、零售、就業、物價、聯準會） ---------- */
@@ -4171,7 +4185,7 @@ const _renderChipsCov=renderChips;renderChips=async function(){await _renderChip
   const recent=ks.slice(-12).map(k=>{const c=C[k].c||{};return `<tr><td>${k}</td>${Object.keys(lab).map(x=>{const v=c[x];return `<td class="num">${v==null?'—':v==='n/a'?'<span class="na">未上市</span>':v==='source_unavailable'?'<span class="na">來源不提供</span>':Array.isArray(v)?`${v[0]}/${v[1]}`:'—'}</td>`}).join('')}</tr>`}).join('');
   el.insertAdjacentHTML('beforeend',`<details class="chcov" id="chCov"><summary>資料覆蓋率：${done}/${ks.length} 個月完整${fail?`・${fail} 個月有來源失敗紀錄`:''}</summary><p class="chcov-n">實際筆數／應有交易日數。微台 2024-07-29 上市前標「未上市」不計缺失；期交所三大法人下載只提供近約 3 年，更早月份標「來源不提供」。小台／微台代理指標需外資、投信、自營商三類齊全才計算。</p><div class="rkwrap"><table class="rankt"><thead><tr><th>月份</th>${Object.values(lab).map(x=>`<th style="text-align:right">${x}</th>`).join('')}</tr></thead><tbody>${recent}</tbody></table></div></details>`)};
 /* ---------- 示範資料隔離：沒有免費真實來源的面板，在該市場一律顯示「資料不足，暫不判讀」 ---------- */
-const GATE={us:{'族群資金天秤':'美股類股資金流（ETF 申贖、機構買賣）需付費資料，目前沒有免費官方來源。','即時資金事件':'美股個股大額異動需要盤中逐筆或付費資料。','族群籌碼位階':'同上：缺少美股類股資金流的真實歷史。','今日趨勢':'由類股資金流推算，資料來源同上不足。','機構法人近 20 日買賣超與累計':'美國沒有像證交所三大法人的每日公開統計；跨境資金請看「區域資金地圖」（TIC 月資料）。','散戶情緒儀表':'美股散戶部位（AAII、券商資料）沒有可再散布的免費 API。','指數 K 線 × 散戶指標':'缺少美股散戶指標的真實日資料，不顯示示範序列。'},tw:{}};
+const GATE={us:{'族群資金天秤':'美股類股資金流（ETF 申贖、機構買賣）需付費資料，目前沒有免費官方來源。','外資個股大額買賣':'美股個股大額異動需要盤中逐筆或付費資料。','族群籌碼位階':'同上：缺少美股類股資金流的真實歷史。','今日趨勢':'由類股資金流推算，資料來源同上不足。','機構法人近 20 日買賣超與累計':'美國沒有像證交所三大法人的每日公開統計；跨境資金請看「區域資金地圖」（TIC 月資料）。','散戶情緒儀表':'美股散戶部位（AAII、券商資料）沒有可再散布的免費 API。','指數 K 線 × 散戶指標':'缺少美股散戶指標的真實日資料，不顯示示範序列。'},tw:{}};
 function applyGate(){document.querySelectorAll('.panel .ph h2').forEach(h=>{const t=h.textContent.replace(/^(台股|美股)/,'').trim(),P=h.closest('.panel'),why=(GATE[MKT]||{})[t];if(!P)return;
   let g=P.querySelector(':scope>.gate-insuf');if(why){if(!g){g=document.createElement('div');g.className='insuf gate-insuf';P.appendChild(g)}g.innerHTML=`<b>資料不足，暫不判讀</b>${why}`;P.classList.add('gated');try{retag({[t]:'H'})}catch(e){}}
   else if(P.classList.contains('gated')){P.classList.remove('gated');if(g)g.remove()}})}
@@ -4716,7 +4730,7 @@ const FG={
 /* 頻率：tw 台股每日｜us 美國每日（FRED 隔日上架）｜w 週｜m 月｜q 季｜n 新聞｜man 人工整理｜h 無資料源 */
 const FLIM={us:[5,'FRED 尚未上架最新交易日（通常延遲 1 個營業日）'],w:[12,'週資料尚未公布新一期'],m:[95,'月資料尚未公布新一期（官方通常延遲 1–2 個月）'],q:[255,'季資料尚未公布新一季（官方延遲約 2–3 個月）'],n:[1,'新聞排程超過 1 天未執行']};
 const FS={
- '盤勢體檢':['tw','flows'],'五條件進場檢核':['tw','flows'],'族群資金天秤':['tw','flows'],'即時資金事件':['tw','flows'],'三大法人官方金額':['tw','bfi'],
+ '盤勢體檢':['tw','flows'],'五條件進場檢核':['tw','flows'],'族群資金天秤':['tw','flows'],'外資個股大額買賣':['tw','flows'],'三大法人官方金額':['tw','bfi'],
  '區域資金地圖':['m','reg','美國財政部 TIC 為月資料，官方延遲約 6–7 週'],'區域排行':['m','reg','美國財政部 TIC 為月資料，官方延遲約 6–7 週'],'跨資產表現・流動性・部位':['us',FG.xa('SP500')],'跨資產表現':['us',FG.xa('SP500')],'聯準會流動性':['w','liq'],'期貨投機部位':['w','cot'],
  '外資近 20 日買賣超':['tw','flows'],'族群籌碼位階':['tw','flows'],'今日趨勢':['tw','flows'],'最新風險訊號':['n','news'],'今日事件時間軸':['n','news'],'最新新聞':['n','news'],
  '台股市場綜合判讀':['tw','taiex'],'六大循環交叉研究':['m','ndc'],'加權指數・均線・回撤':['tw','taiex'],'四組位階':['tw','taiex'],'A 估值位階':['tw','val'],'B 價格與趨勢':['tw','taiex'],'C 籌碼擁擠':['tw','chips'],'D 市場情緒':['tw','margin'],'指標明細':['tw','taiex'],
@@ -4768,7 +4782,7 @@ function applyFresh(){if(frBusy)return;frBusy=true;try{
 function frSummary(){const ps=[...document.querySelectorAll('.panel')].filter(p=>p.offsetParent&&p.querySelector(':scope > .ph .fr-b'));let s=$('frSum');
   if(!s){s=document.createElement('button');s.type='button';s.id='frSum';s.className='fr-sum';document.body.appendChild(s);s.addEventListener('click',()=>{const o=document.querySelector('.panel.fr-warn')||document.querySelector('.panel.fr-lag')||document.querySelector('.panel.fr-na');if(o)o.scrollIntoView({behavior:'smooth',block:'center'})})}
   const n=c=>ps.filter(p=>p.classList.contains('fr-'+c)).length;s.hidden=!ps.length;s.title='綠＝最新｜黃＝停在前一期｜紅＝警示｜灰＝尚未找到資料。點擊跳到需要注意的面板';
-  const html=`<i class="d ok"></i>${n('ok')}<i class="d lag"></i>${n('lag')}<i class="d warn"></i>${n('warn')}<i class="d na"></i>${n('na')}${frTwPending()&&MKT==='tw'?`<small class="fr-p">${frTwPending()}</small>`:''}`;if(s.innerHTML!==html)s.innerHTML=html}
+  const html=`<i class="d ok"></i>${n('ok')}<i class="d lag"></i>${n('lag')}<i class="d warn"></i>${n('warn')}<i class="d na"></i>${n('na')}`;const pend=frTwPending()&&MKT==='tw'?frTwPending():'';s.title='綠＝最新｜黃＝停在前一期｜紅＝警示｜灰＝尚未找到資料'+(pend?'｜'+pend:'')+'。點擊跳到需要注意的面板';s.setAttribute('aria-label','資料新鮮度：'+['ok','lag','warn','na'].map((c,i)=>['最新','前一期','警示','無資料'][i]+' '+n(c)).join('、')+(pend?'；'+pend:''));if(s.innerHTML!==html)s.innerHTML=html}
 (async()=>{try{const [a,b,c,d]=await Promise.all(['ndc','cycles','chips/index','regions'].map(f=>fetch(`data/${f}.json`,{cache:'no-cache'}).catch(()=>({ok:false}))));if(a.ok)FR.nd=await a.json();if(b.ok)FR.cy=await b.json();if(c.ok)FR.ch=await c.json();if(d.ok)FR.rg=await d.json()}catch(e){}
   let tm=0;const mo=new MutationObserver(()=>{if(frBusy||tm)return;tm=setTimeout(()=>{tm=0;applyFresh()},400)});mo.observe(document.body,{childList:true,subtree:true});
   window.addEventListener('hashchange',()=>setTimeout(applyFresh,600));document.addEventListener('click',e=>{if(e.target.closest('.mkt button'))setTimeout(applyFresh,800)});setInterval(applyFresh,60000);setTimeout(applyFresh,1500)})();
@@ -5559,7 +5573,14 @@ function renderHealthV(){const H=LIVE.health;if(MKT!=='tw'||!H||!H.current)retur
   return true}
 {const _hs0=healthScores;healthScores=function(){const r=_hs0.apply(this,arguments);const H=LIVE.health;if(MKT==='tw'&&H&&H.current){const A=H.A_test&&H.A_test.f3,ok=A&&A.ic!=null&&A.ic>=.05&&A.n>=120;
   r.all=ok?H.current.A:null;r.validated=true;r.rel=H.current.coverage;r.S=Object.entries(H.current.facets).map(([k,f])=>{const o=(r.S||[]).find(x=>x[0]===k)||[k,null,'',''];return [k,f.score,o[2],`權重 ${f.weight}%`]})}return r}}
+/* v39.9 修改：台股綜合分數未通過歷史驗證（all=null）時，原流程會連帶清空五條件；五條件本身用 TWSE 真實資料（twFiveLive），應獨立顯示 */
+function renderFiveLive(){const F=fiveCond();if(!F||!$('fiveL'))return;const ok=F.filter(x=>x[2]).length;
+  $('fiveN').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<ok?'on':''}" style="--d:${i*.12}s"></i>`).join('')+`<b>${ok} / 5</b>`;
+  $('fiveL').innerHTML=F.map(([k,n,p])=>`<li class="${p?'ok':'no'}"><span class="fc">${p?'✓':'✕'}</span><div><b>${k}</b><small>${esc(n)}</small></div></li>`).join('');
+  $('fiveV').textContent=`${ok}/5 條件成立（TWSE 真實資料計算；條件門檻為研究假設、尚未回測驗證；與盤勢體檢綜合分數分開判讀）。`+(ok>=5?'條件齊備不等於保證上漲，仍需搭配風險分數。':ok>=4?`缺：${F.find(x=>!x[2])[0]}。4/5 不應直接解讀為買進訊號。`:'條件不足，以觀察為主。');
+  try{retag({'五條件進場檢核':'C'})}catch(e){}}
 {const _rh2=renderHealth;renderHealth=function(){_rh2.apply(this,arguments);try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderHealthV()}catch(e){console.log('healthV',e)}
+  try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderFiveLive()}catch(e){console.log('five',e)}
   if(MKT!=='tw'){$('health').classList.remove('hvm');const n=$('hNote');if(n)n.innerHTML='五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">美股版權重為研究假設・尚未完成歷史驗證（台股版已改用歷史驗證權重）</b>｜下方三項分數分開呈現';const s3=$('hS3');if(s3)s3.className='s3';const hz=$('hHz');if(hz)hz.hidden=false}}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
