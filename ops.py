@@ -1,0 +1,120 @@
+"""團隊作業狀態 → data/ops.json（排程頁「目前作業狀態」與日報使用）
+
+內容：
+  partners  每位夥伴：待辦／已完成數、下一項、今天是否有動作（commit 訊息或 BACKLOG 勾選）、狀態（工作中／排隊中／閒置）
+  jobs      主要 GitHub Actions 的最近一次執行時間與結果、下一次排程（台北時間）
+  data      主要資料檔的資料日與更新時間
+  tasks     Claude 排程任務（固定清單，與 docs/team 一致）
+需在 GitHub Actions 內執行（使用 GH_TOKEN 讀取工作流程紀錄）；本機執行時 jobs 會是空的。
+"""
+import json, os, re, subprocess, datetime as dt
+
+TZ = dt.timezone(dt.timedelta(hours=8))
+NOW = dt.datetime.now(TZ)
+TODAY = NOW.date().isoformat()
+REPO = os.environ.get('GITHUB_REPOSITORY', 'yui661133-bot/flow-radar')
+
+ROLES = ['研究主管／團隊總控', 'UI/UX 設計師', '總經研究員', '產業研究員', '量化研究員', '研究助理／內容編輯', '資料工程師',
+         'AI 應用與自動化工程師', '全端工程師', '獨立稽核與 QA', '日報編輯']
+ALIAS = {'研究主管': '研究主管／團隊總控', '總控': '研究主管／團隊總控', 'UI/UX': 'UI/UX 設計師', '內容編輯': '研究助理／內容編輯',
+         'AI 應用': 'AI 應用與自動化工程師', '自動化工程師': 'AI 應用與自動化工程師', 'QA': '獨立稽核與 QA', '稽核': '獨立稽核與 QA', '日報': '日報編輯'}
+
+# Claude 排程任務（雲端，Actions 看不到，固定列出；時間為台北）
+TASKS = [
+    {'name': '分頁規劃報告（每日一份）', 'when': '每天 10:37', 'role': '輪值（依 BACKLOG）'},
+    {'name': '每日新增數據功能', 'when': '每天 15:43', 'role': '資料工程師／AI 應用與自動化工程師'},
+    {'name': '每週新功能開發', 'when': '每週三 14:23', 'role': '全端工程師'},
+    {'name': '星盤日報', 'when': '每天 20:47', 'role': '日報編輯'},
+    {'name': '星盤週報', 'when': '每週六', 'role': '研究助理／內容編輯'},
+    {'name': '資安站長（網站）', 'when': '每天 07:13', 'role': '獨立稽核與 QA'},
+    {'name': '資安站長（電腦，只回報）', 'when': '每天 20:47', 'role': '獨立稽核與 QA'},
+]
+JOBS = [('fetch.yml', '市場資料（收盤後）', '平日 17:50 起，18:35／19:35／20:35 補跑；早上 05:50～07:50 再檢查'),
+        ('news.yml', '新聞', '每 2 小時'), ('social.yml', 'PTT 社群情緒', '08:20、13:50、21:20'),
+        ('assist.yml', '基本面與價格歷史', '平日 18:53'), ('health.yml', '盤勢體檢與五條件回測', '平日 19:23'),
+        ('retailmoney.yml', '散戶資金流向（官方月資料）', '每天 09:17'), ('revenue.yml', 'AI 供應鏈月營收', '每月 1～15 日 10:17、每週一'),
+        ('bfi82u.yml', '外資買賣超歷史回補', '手動／自動接續'), ('marginfill.yml', '融資餘額歷史回補', '手動／自動接續')]
+
+
+def role_of(text, default):
+    m = re.search(r'（負責：([^）]+)）', text)
+    if m:
+        r = m.group(1).strip()
+        for k, v in ALIAS.items():
+            if k in r: return v
+        return r if r in ROLES else default
+    for r in ROLES:
+        if text.lstrip('- []x').startswith(r.split('／')[0]): return r
+    for k, v in ALIAS.items():
+        if text.lstrip('- []x').startswith(k): return v
+    return default
+
+
+def backlog():
+    try: L = open('docs/BACKLOG.md', encoding='utf-8').read().splitlines()
+    except Exception: return []
+    sec, items = '', []
+    for ln in L:
+        if ln.startswith('## '): sec = ln[3:].strip(); continue
+        m = re.match(r'^- \[( |x)\] (.+)$', ln.strip())
+        if not m: continue
+        default = '資料工程師' if '每日' in sec else '全端工程師' if '每週' in sec else '研究主管／團隊總控'
+        items.append({'done': m.group(1) == 'x', 'text': m.group(2), 'sec': sec, 'role': role_of(m.group(2), default)})
+    return items
+
+
+def commits_today():
+    try:
+        out = subprocess.run(['git', 'log', '--since', f'{TODAY}T00:00:00+08:00', '--format=%ad\t%s', '--date=iso-strict'], capture_output=True, text=True, timeout=30).stdout
+        return [l.split('\t', 1) for l in out.splitlines() if '\t' in l]
+    except Exception: return []
+
+
+def gh(path):
+    try:
+        out = subprocess.run(['gh', 'api', path], capture_output=True, text=True, timeout=60)
+        return json.loads(out.stdout) if out.returncode == 0 else None
+    except Exception: return None
+
+
+def tpe(s):
+    try: return dt.datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(TZ).strftime('%m/%d %H:%M')
+    except Exception: return None
+
+
+def main():
+    items = backlog(); cms = commits_today(); P = []
+    for r in ROLES:
+        mine = [x for x in items if x['role'] == r]; todo = [x for x in mine if not x['done']]
+        key = {'研究助理／內容編輯': '內容編輯', '研究主管／團隊總控': '團隊總控', '日報編輯': '日報'}.get(r, r)
+        acts = [s for _, s in cms if key in s]
+        done_today = [x for x in mine if x['done'] and TODAY in x['text']]
+        state = '工作中' if acts or done_today else '排隊中' if todo else '閒置'
+        P.append({'role': r, 'state': state, 'todo': len(todo), 'done': len(mine) - len(todo), 'next': todo[0]['text'] if todo else None,
+                  'today': (acts + [x['text'] for x in done_today])[:3]})
+    J = []
+    for wf, name, sched in JOBS:
+        d = gh(f'repos/{REPO}/actions/workflows/{wf}/runs?per_page=1')
+        r = (d or {}).get('workflow_runs') or [{}]
+        r = r[0] if r else {}
+        J.append({'wf': wf, 'name': name, 'schedule': sched, 'last': tpe(r.get('updated_at') or ''), 'status': r.get('status'), 'result': r.get('conclusion')})
+    def j(p):
+        try: return json.load(open(p, encoding='utf-8'))
+        except Exception: return {}
+    m = j('data/market.json'); bf = j('data/bfi82u_hist.json'); mg = j('data/margin_hist.json')
+    DATA = [
+        {'name': '加權指數收盤', 'date': (m.get('taiex') or [[None]])[-1][0], 'updated': (m.get('generated_at') or '')[:16].replace('T', ' ')},
+        {'name': '新聞', 'date': None, 'updated': (j('data/news.json').get('generated_at') or '')[:16].replace('T', ' ')},
+        {'name': '散戶資金流向（官方月資料）', 'date': ((j('data/retail_money.json').get('series') or {}).get('settle') or {}).get('obs', [[None]])[-1][0], 'updated': (j('data/retail_money.json').get('generated_at') or '')[:16].replace('T', ' ')},
+        {'name': '盤勢體檢歷史驗證', 'date': j('data/health.json').get('as_of'), 'updated': (j('data/health.json').get('generated_at') or '')[:16].replace('T', ' ')},
+        {'name': '外資買賣超歷史（回補）', 'date': (bf.get('range') or [None, None])[1], 'updated': f"{bf.get('n', 0)} 個交易日，自 {(bf.get('range') or ['—'])[0]}"},
+        {'name': '融資餘額歷史（回補）', 'date': (mg.get('range') or [None, None])[1], 'updated': f"{mg.get('n', 0)} 個交易日，自 {(mg.get('range') or ['—'])[0]}"},
+    ]
+    o = {'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
+         'commits_today': [[tpe(a) or a, s[:120]] for a, s in cms[:30]]}
+    json.dump(o, open('data/ops.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    for p in P: print(p['role'], p['state'], p['todo'], p['next'])
+
+
+if __name__ == '__main__':
+    main()

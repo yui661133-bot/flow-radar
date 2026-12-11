@@ -61,6 +61,15 @@ td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--dim)}
 .dg .it i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:6px}.dg .it small{display:block;color:var(--dim);font-size:12px}
 .dg .it .st{margin-left:auto}
 @media(max-width:760px){.day{min-height:52px;padding:4px}.day .chip,.day .more{display:none}.day .dots{display:flex}.tdy{display:none}}
+.ops{display:grid;gap:10px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.ops .bx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ops h3{margin:0 0 6px;font-size:14px;color:var(--gold);font-weight:600}
+.op{display:grid;grid-template-columns:150px 64px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.op:first-of-type{border-top:0}
+.badge{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;text-align:center}.b-work{background:rgba(243,211,140,.18);color:var(--gold)}.b-q{background:rgba(185,163,245,.18);color:var(--lav)}.b-idle{background:rgba(255,255,255,.06);color:var(--dim)}
+.op small{color:var(--dim)}
+.jb{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}.jb:first-of-type{border-top:0}.jb span{color:var(--dim);text-align:right}
+.ok{color:#8fe3c0}.bad{color:#ff8fb8}
+@media(max-width:760px){.ops{grid-template-columns:minmax(0,1fr)}.op{grid-template-columns:110px 56px minmax(0,1fr)}}
 @media(max-width:760px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}td.p{display:none}}
 </style>
 </head>
@@ -70,6 +79,10 @@ td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--dim)}
   <div class="sub" id="asof"></div>
   <div class="hero" id="kpis"></div>
   <div class="flow"><em>① 負責人交分頁規劃書</em>→<em>② UI/UX 出規格</em>→<em>③ 全端工程師（主聊天室）實作</em>→<em>④ QA 驗收</em>→<em>⑤ 產品負責人拍板上線</em></div>
+
+  <h2>目前作業狀態</h2>
+  <div class="sub" id="opsAt" style="margin:-4px 0 8px"></div>
+  <div class="ops" id="ops"></div>
 
   <h2>工作月曆</h2>
   <div class="lv" id="lv"></div>
@@ -101,7 +114,8 @@ const R=[
  {id:'data',n:'資料工程師',p:'籌碼歷史、機構觀點、資料排程'},
  {id:'ai',n:'AI 應用與自動化工程師',p:'散戶、排程與通知'},
  {id:'fe',n:'全端工程師（主聊天室）',p:'依規劃書開發所有分頁功能'},
- {id:'qa',n:'獨立稽核與 QA',p:'全站驗收、資安站長'}];
+ {id:'qa',n:'獨立稽核與 QA',p:'全站驗收、資安站長'},
+ {id:'daily',n:'日報編輯',p:'每日盤後日報、作業狀態回報'}];
 const G=[['市場總覽',[['資金流向','ux'],['即時新聞','edit'],['週期位階','macro']]],['籌碼與資金',[['籌碼歷史','data'],['機構觀點','data'],['大戶','quant'],['散戶','ai']]],['全球總經',[['總經','macro'],['各國央行','macro']]],['風險與事件',[['系統風險','quant'],['川普專區','edit']]],['研究工作台',[['研究助理','quant'],['產業決策','ind'],['精選股','ind'],['回測','quant'],['報告','edit']]]];
 // [負責, 工作, 開始, 結束, 狀態 done|sched|plan]
 const T=[
@@ -109,7 +123,7 @@ const T=[
  ['lead','團隊分工表與分頁負責人','2026-12-11','2026-12-11','done'],
  ['lead','每週一進度檢查（更新本頁）','2026-12-14','2027-02-01','plan'],
  ['ux','首頁地球與今日焦點版面調整','2026-12-10','2026-12-10','done'],
- ['ux','首頁規劃書＋全站可用性檢查','2026-12-12','2026-12-12','plan'],
+ ['ux','首頁規劃書＋全站可用性檢查（v39.9）','2026-12-11','2026-12-11','done'],
  ['ux','Design System 第一版','2026-12-30','2026-12-30','sched'],
  ['macro','通膨、生產力、美債殖利率','2026-12-06','2026-12-06','done'],
  ['macro','台灣景氣循環面板、巴菲特指標','2026-12-10','2026-12-10','done'],
@@ -138,7 +152,7 @@ const T=[
  ['edit','首頁「今日三件事」摘要卡','2027-01-06','2027-01-06','sched'],
  ['data','排程權限修復，補齊 12/07～12/10','2026-12-10','2026-12-10','done'],
  ['data','期貨資料備援（gapfill）','2026-12-10','2026-12-10','done'],
- ['data','外資持股比月走勢圖','2026-12-11','2026-12-11','sched'],
+ ['data','外資持股比月走勢圖（v39.10）','2026-12-11','2026-12-11','done'],
  ['data','漲停、跌停家數每日序列','2026-12-13','2026-12-13','sched'],
  ['data','當沖比率歷史走勢','2026-12-15','2026-12-15','sched'],
  ['data','融券、借券賣出餘額趨勢','2026-12-16','2026-12-16','sched'],
@@ -158,10 +172,16 @@ const T=[
  ['fe','全站搜尋','2027-01-27','2027-01-27','sched'],
  ['qa','整站自動測試（smoke）','2026-12-10','2026-12-10','done'],
  ['qa','資安站長每日檢查','2026-12-11','2027-02-06','sched'],
- ['qa','規劃書驗收清單','2026-12-19','2026-12-19','plan']];
+ ['qa','規劃書驗收清單','2026-12-19','2026-12-19','plan'],
+ ['quant','盤勢體檢改用歷史驗證權重（v39.8）','2026-12-11','2026-12-11','done'],
+ ['quant','五條件門檻歷史回測（v39.11）','2026-12-11','2026-12-11','done'],
+ ['data','外資、融資每日歷史回補（2004／2010 起）','2026-12-11','2026-12-13','sched'],
+ ['ai','散戶資金流向改官方自動資料（v39.6）','2026-12-11','2026-12-11','done'],
+ ['lead','作業狀態自動更新（每 2 小時）','2026-12-11','2026-12-11','done'],
+ ['daily','星盤日報（每天 20:47，推播通知）','2026-12-11','2027-02-06','sched']];
 const ST={done:'✓ 已完成',sched:'◷ 排程自動',plan:'○ 待規劃'};
 const LV=[[1,'第一層・決策與把關','#f3d38c'],[2,'第二層・核心研究','#ff8fb8'],[3,'第三層・工程與資料','#8fd3ff'],[4,'第四層・內容與體驗','#8fe3c0']];
-const TIER={lead:1,qa:1,macro:2,ind:2,quant:2,fe:3,data:3,ai:3,edit:4,ux:4};
+const TIER={daily:4,lead:1,qa:1,macro:2,ind:2,quant:2,fe:3,data:3,ai:3,edit:4,ux:4};
 const col=id=>LV[TIER[id]-1][2];
 const rn=id=>R.find(r=>r.id===id).n,md=s=>+s.slice(5,7)+'/'+ +s.slice(8),WD='日一二三四五六';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -199,6 +219,17 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m)
  const c=e.target.closest('[data-r]');if(!c)return;const v=c.dataset.r||null;sel=(sel===v||!v)?null:v;all()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pc'))e.target.click()});
 all();
+
+/* 目前作業狀態：讀 data/ops.json（GitHub Actions 每 2 小時更新）；讀不到時用發布時的快照 */
+const OPS0=/*OPS_SNAPSHOT*/null;
+function opsRender(o,live){if(!o){$('ops').innerHTML='<div class="bx">作業狀態尚未產生。</div>';return}
+  const cls={'工作中':'b-work','排隊中':'b-q','閒置':'b-idle'};
+  $('opsAt').textContent=`狀態更新 ${o.generated_at.slice(5,16).replace('T',' ')}（台灣時間）${live?'':'・發布時快照'}｜工作中＝今天有提交或完成項目；排隊中＝有待辦、尚未輪到；閒置＝目前沒有待辦`;
+  $('ops').innerHTML=`<div class="bx"><h3>夥伴狀態</h3>${o.partners.map(p=>`<div class="op"><b>${p.role}</b><span class="badge ${cls[p.state]}">${p.state}</span><div>${p.today&&p.today.length?`今天：${p.today.map(x=>String(x).slice(0,60)).join('；')}<br>`:''}<small>${p.next?`下一項：${String(p.next).slice(0,70)}`:'沒有待辦'}（待辦 ${p.todo}）</small></div></div>`).join('')}</div>
+   <div><div class="bx"><h3>資料更新</h3>${o.data.map(d=>`<div class="jb">${d.name}<span>${d.date?'資料日 '+d.date+'・':''}${d.updated||'—'}</span></div>`).join('')}</div>
+   <div class="bx" style="margin-top:10px"><h3>自動排程（最近一次）</h3>${o.jobs.map(j=>`<div class="jb">${j.name}<span>${j.last||'尚未執行'} <b class="${j.result==='success'?'ok':j.result?'bad':''}">${j.status==='completed'?(j.result==='success'?'成功':j.result||''):j.status?'執行中':''}</b><br>${j.schedule}</span></div>`).join('')}</div>
+   <div class="bx" style="margin-top:10px"><h3>Claude 排程任務</h3>${o.tasks.map(t=>`<div class="jb">${t.name}<span>${t.when}・${t.role}</span></div>`).join('')}</div></div>`}
+(async()=>{for(const u of ['../../data/ops.json','https://yui661133-bot.github.io/flow-radar/data/ops.json']){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){opsRender(await r.json(),true);return}}catch(e){}}opsRender(OPS0,false)})();
 </script>
 </body>
 </html>

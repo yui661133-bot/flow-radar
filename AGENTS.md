@@ -80,8 +80,18 @@
 | 大戶、系統風險、回測、研究助理 | 量化研究員 |
 | 散戶 | AI 應用與自動化工程師 |
 | 產業決策、精選股 | 產業研究員 |
+| 報告頁「星盤日報」、每日作業狀態回報 | 日報編輯 |
 
 規劃書放 `docs/pages/<頁>.md`，內容：目前問題（附截圖或實測）、使用者要回答的問題、要保留／移除／新增的區塊、每個指標的來源與資料日、手機版排列、驗收條件。最後把可實作的項目以「（負責：角色）」加進 BACKLOG 對應區。排程表：`docs/team/index.html`。
+
+## 5.0.1 日報編輯（每天 20:47 排程）
+
+- 輸入：當天 data/*.json（market、flows、chips、news、social、risk、health、five、retail_money、ops）。只寫資料裡有的數字，每個數字附資料日；缺的寫「資料不足」，不得估算。
+- 輸出：`docs/daily/YYYY-MM-DD.md`（全文）與 `data/daily_report.json`（網站報告頁顯示）：
+  `{"date","title","data_as_of","lead","sections":[{"h","items":[...]}]}`，sections 固定順序：今日盤勢、資金與籌碼、散戶與情緒、風險與體檢、明日觀察、團隊作業狀態。
+- 先給數據與變動，再用一句話說明意義；全文手機一屏半內。
+- 「團隊作業狀態」來自 data/ops.json：誰今天完成什麼、誰排隊中、誰閒置、資料是否已更新到當天。
+- 只改 docs/daily/ 與 data/daily_report.json，不改網站程式。
 
 ## 5.1 維護模式與資安
 

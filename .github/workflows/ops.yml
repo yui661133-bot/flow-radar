@@ -1,0 +1,26 @@
+name: ops
+# 團隊作業狀態（ops.py → data/ops.json）：每 2 小時（台北 :40）更新一次，供排程頁與日報使用
+on:
+  schedule:
+    - cron: "40 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 200 }
+      - run: python3 ops.py
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: commit
+        run: |
+          git config user.name "flow-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/ops.json
+          git diff --cached --quiet || git commit -m "ops: $(date -u +%FT%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done

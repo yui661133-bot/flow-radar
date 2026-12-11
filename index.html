@@ -1633,6 +1633,8 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 /* 優化：新鮮度膠囊縮成一行（說明移到提示文字），頁尾留白避免最後內容被固定元件蓋住 */
 .fr-sum .fr-p{display:none}main{padding-bottom:72px}
 .devjson{opacity:.85}
+.edd h2{margin:0;font-size:18px}.edd .ed-m{font-size:12.5px;color:var(--dim);margin:2px 0 10px}.edd .ed-s{margin-top:10px}.edd .ed-s h3{font-size:14px;color:#f3d38c;margin:0 0 4px}
+.edd ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}.edd .ed-lead{font-size:15px;line-height:1.7;margin:0}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
@@ -1889,6 +1891,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </section>
 <section data-view="report" class="band" hidden>
   <h1 class="vh">自動報告</h1><p class="sub">依目前<span class="mktName">台股</span>數據自動產生日報、週報、月報，可一鍵複製貼到筆記或社群。</p>
+  <div class="panel edd" id="edDaily" hidden></div>
   <div class="panel sheet"><div class="rp-bar"><div class="seg2" id="repTabs" role="group" aria-label="報告類型"><button type="button" data-k="d" aria-pressed="true">日報</button><button type="button" data-k="w" aria-pressed="false">週報</button><button type="button" data-k="m" aria-pressed="false">月報</button></div><span class="rp-act"><button class="btn" type="button" id="repRefresh">重新產生</button><button class="btn" type="button" id="repCopy">複製全文</button></span></div>
    <article class="rpdoc" id="repDoc"></article><textarea id="repTxt" hidden aria-label="報告文字"></textarea></div>
 </section>
@@ -1920,7 +1923,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.11';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.12';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -3366,8 +3369,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii','five'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi,fv5]=res.map(x=>x[0]);LIVE.qfii=qfi;LIVE.five=fv5;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii','five','daily_report'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi,fv5,edr]=res.map(x=>x[0]);LIVE.edr=edr;LIVE.qfii=qfi;LIVE.five=fv5;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -5607,6 +5610,13 @@ function renderFiveLive(){const F=fiveCond();if(!F||!$('fiveL'))return;const ok=
 {const _rh2=renderHealth;renderHealth=function(){_rh2.apply(this,arguments);try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderHealthV()}catch(e){console.log('healthV',e)}
   try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderFiveLive()}catch(e){console.log('five',e)}
   if(MKT!=='tw'){$('health').classList.remove('hvm');const n=$('hNote');if(n)n.innerHTML='五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">美股版權重為研究假設・尚未完成歷史驗證（台股版已改用歷史驗證權重）</b>｜下方三項分數分開呈現';const s3=$('hS3');if(s3)s3.className='s3';const hz=$('hHz');if(hz)hz.hidden=false}}}
+/* 星盤日報（日報編輯，每天 20:47 排程產出 data/daily_report.json）：顯示在報告頁最上方；舊於 3 天不顯示 */
+function renderEdDaily(){const el=$('edDaily'),R=LIVE.edr;if(!el)return;if(!R||!R.date){el.hidden=true;return}
+  const age=(Date.now()-new Date(R.date+'T20:00:00+08:00'))/864e5;if(age>3){el.hidden=true;return}
+  el.hidden=false;el.innerHTML=`<h2>${esc(R.title||'星盤日報')}</h2><div class="ed-m">${esc(R.date)}・日報編輯・資料截至 ${esc(R.data_as_of||R.date)}｜<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/daily/${esc(R.date)}.md" target="_blank" rel="noopener">全文</a></div>`+
+   (R.lead?`<p class="ed-lead">${esc(R.lead)}</p>`:'')+(R.sections||[]).map(x=>`<div class="ed-s"><h3>${esc(x.h)}</h3><ul>${(x.items||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-v="report"],a[href="#report"]'))setTimeout(renderEdDaily,50)});
+addEventListener('hashchange',()=>{if(location.hash==='#report')renderEdDaily()});setTimeout(()=>{try{renderEdDaily()}catch(e){}},4000);
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
