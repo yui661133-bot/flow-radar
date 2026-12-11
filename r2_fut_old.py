@@ -9,7 +9,7 @@
 可續跑；R2_MINUTES 控制本輪時間。輸出 data/r2/fut_old.json：{"verified": bool, "d": {"YYYY-MM-DD": [多, 空, 淨]}, ...}
 缺值不補 0；交易日取自 data/taiex_hist.json（證交所），與期交所交易日相同。
 """
-import glob, html, json, os, re, time, urllib.parse, urllib.request, datetime as dt
+import glob, html, json, os, re, time, urllib.error, urllib.parse, urllib.request, datetime as dt
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 NOW = dt.datetime.now(TZ)
@@ -71,16 +71,25 @@ def main():
         if not c['verified']: st.append('自我檢查未通過：網頁解析值與 CSV 不一致或無法解析，不回補')
     if c['verified']:
         tdays = [r[0] for r in json.load(open('data/taiex_hist.json'))['rows'] if r[4] is not None and START <= r[0] <= END]
+        why = c.setdefault('why', {}); busy = 0
         for d in tdays:
             if d in c['d'] or c['fail'].get(d, 0) >= 3: continue
             if time.time() - T0 > LIMIT: st.append('本輪時間到，下輪接續'); break
             try:
-                v = parse(get(d))
+                t = get(d); v = parse(t); busy = 0
                 if v: c['d'][d] = v
-                else: c['fail'][d] = c['fail'].get(d, 0) + 1
+                else:
+                    c['fail'][d] = c['fail'].get(d, 0) + 1
+                    if len(why) < 5: why[d] = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))[:300]  # 解析失敗時留回應片段（例如「查無資料」）
+            except urllib.error.HTTPError as e:
+                if e.code == 429:  # 期交所限流：不算失敗，等 90 秒；連 3 次就結束本輪
+                    busy += 1; st.append(f'{d}: 429 限流，暫停')
+                    if busy >= 3: st.append('連續限流，本輪結束，下輪接續'); break
+                    time.sleep(90); continue
+                c['fail'][d] = c['fail'].get(d, 0) + 1; st.append(f'{d}: HTTP {e.code}')
             except Exception as e:
                 c['fail'][d] = c['fail'].get(d, 0) + 1; st.append(f'{d}: {str(e)[:60]}')
-            time.sleep(1.2)
+            time.sleep(4)
         need = len(tdays); done = sum(1 for d in tdays if d in c['d'])
         c.update(days=need, days_done=done, complete=done + sum(1 for d in tdays if c['fail'].get(d, 0) >= 3 and d not in c['d']) >= need)
     else:

@@ -32,4 +32,4 @@ jobs:
           DONE=$(python -c "import json;print(int(json.load(open('data/r2/fut_old.json'))['complete']))" 2>/dev/null || echo 0)
           R=${{ inputs.round || '1' }}
           echo "verified=$V complete=$DONE round=$R"
-          if [ "$V" = "1" ] && [ "$DONE" != "1" ] && [ "$R" -lt 6 ]; then gh workflow run r2old.yml -R ${{ github.repository }} -f round=$((R+1)); fi
+          if [ "$V" = "1" ] && [ "$DONE" != "1" ] && [ "$R" -lt 12 ]; then gh workflow run r2old.yml -R ${{ github.repository }} -f round=$((R+1)); fi
