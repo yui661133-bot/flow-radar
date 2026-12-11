@@ -85,30 +85,75 @@ def month_ends(start='2010-01'):
 
 
 # 1. TWT49U
+# 2026-12-12 第一輪全部 JSONDecodeError（回應不是 JSON）：改成多組網址輪流試、整年失敗再改逐月查，
+# 並把回應開頭記進 status 方便排查。
+TWT49U_URLS = [
+    'https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={a}&endDate={b}&response=json',
+    'https://www.twse.com.tw/exchangeReport/TWT49U?response=json&strDate={a}&endDate={b}',
+    'https://www.twse.com.tw/rwd/zh/exchangeReport/TWT49U?startDate={a}&endDate={b}&response=json',
+]
+
+
+def get_raw(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40, context=ssl.create_default_context()) as r:
+        b = r.read()
+    time.sleep(SLEEP)
+    return b.decode('utf-8-sig', 'replace')
+
+
+def twt49u_query(a, b):
+    """回傳 (fields, data) 或 None；試過的網址與回應開頭寫進 STATUS。"""
+    for u in TWT49U_URLS:
+        url = u.format(a=a, b=b)
+        try:
+            txt = get_raw(url)
+        except Exception as e:
+            STATUS.append(f'TWT49U {a}-{b} {url.split("?")[0][-30:]}: {type(e).__name__} {e}'); continue
+        try:
+            j = json.loads(txt)
+        except ValueError:
+            STATUS.append(f'TWT49U {a}-{b} {url.split("?")[0][-30:]}: 非 JSON 開頭 {txt[:60]!r}'); continue
+        if j.get('stat') == 'OK' and j.get('fields'):
+            return j['fields'], j.get('data') or []
+        if 'stat' in j and '沒有符合' in str(j.get('stat')):
+            return j.get('fields') or [], []
+        STATUS.append(f'TWT49U {a}-{b} {url.split("?")[0][-30:]}: {str(j.get("stat"))[:40]}')
+    return None
+
+
+def twt49u_rows(f, data):
+    ix = {k: i for i, k in enumerate(f)}
+    def g(r, *keys):
+        for k in keys:
+            for name, i in ix.items():
+                if k in name: return r[i]
+        return None
+    return [[roc(g(r, '資料日期')), str(g(r, '股票代號')).strip(), str(g(r, '名稱')).strip(),
+             num(g(r, '除權息前收盤價')), num(g(r, '除權息參考價')), num(g(r, '權值+息值', '權值＋息值')), str(g(r, '權/息')).strip()]
+            for r in data]
+
+
 def twt49u():
     c = load('twt49u.json', {'years': {}, 'fields': None})
     for y in range(2005, NOW.year + 1):
         ys = str(y)
-        if ys in c['years'] and y < NOW.year: continue
-        if left() < 60: break
+        if c['years'].get(ys) and y < NOW.year: continue
+        if left() < 120: break
         end = f'{y}1231' if y < NOW.year else NOW.strftime('%Y%m%d')
-        try:
-            j = get(f'https://www.twse.com.tw/rwd/zh/exchangeReport/TWT49U?startDate={y}0101&endDate={end}&response=json')
-            if j.get('stat') != 'OK': STATUS.append(f'TWT49U {y}: {j.get("stat")}'); c['years'][ys] = []; continue
-            f = j['fields']; c['fields'] = f
-            ix = {k: f.index(k) for k in f}
-            def g(r, *keys):
-                for k in keys:
-                    for name, i in ix.items():
-                        if k in name: return r[i]
-                return None
-            rows = []
-            for r in j['data']:
-                rows.append([roc(g(r, '資料日期')), str(g(r, '股票代號')).strip(), str(g(r, '名稱')).strip(),
-                             num(g(r, '除權息前收盤價')), num(g(r, '除權息參考價')), num(g(r, '權值+息值', '權值＋息值')), str(g(r, '權/息')).strip()])
-            c['years'][ys] = rows
-        except Exception as e:
-            STATUS.append(f'TWT49U {y}: {type(e).__name__} {e}')
+        res = twt49u_query(f'{y}0101', end)
+        if res is not None:
+            c['fields'] = res[0] or c['fields']; c['years'][ys] = twt49u_rows(*res) if res[0] else []
+            continue
+        # 整年查不到 → 逐月
+        rows, ok = [], True
+        for m in range(1, 13):
+            a = dt.date(y, m, 1)
+            if a > NOW.date() or left() < 120: ok = a > NOW.date(); break
+            b = min((a + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1), NOW.date())
+            r = twt49u_query(a.strftime('%Y%m%d'), b.strftime('%Y%m%d'))
+            if r is None: ok = False; break
+            if r[0]: c['fields'] = r[0]; rows += twt49u_rows(*r)
+        if ok: c['years'][ys] = rows
     c['source'] = '證交所 除權除息計算結果表 TWT49U https://www.twse.com.tw/zh/trading/exright/twt49u.html'
     c['row'] = ['日期', '代號', '名稱', '除權息前收盤價', '除權息參考價', '權值+息值', '權/息']
     c['generated_at'] = NOW.isoformat(timespec='minutes')
@@ -232,6 +277,7 @@ if __name__ == '__main__':
     st = {'generated_at': NOW.isoformat(timespec='minutes'), 'twt49u_years': len([y for y, v in tw['years'].items() if v]),
           'month_ends': need_m, 'bwibbu_done': len([1 for v in bw['d'].values() if v]), 'close_done': len([1 for v in cl['d'].values() if v]),
           'candidates': codes, 'stock_day_requests_this_round': n, 'complete': False, 'status': STATUS[-80:]}
-    st['complete'] = st['bwibbu_done'] + 3 >= need_m and st['close_done'] + 3 >= need_m and left() > 60
+    # 除權息年表至少要有 2010 起各年（分組回測與連續配息年數都靠它），否則不算完成
+    st['complete'] = st['bwibbu_done'] + 3 >= need_m and st['close_done'] + 3 >= need_m and st['twt49u_years'] >= NOW.year - 2010 and left() > 60
     save('status.json', st)
     print(json.dumps({k: v for k, v in st.items() if k != 'candidates'}, ensure_ascii=False)[:1500])
