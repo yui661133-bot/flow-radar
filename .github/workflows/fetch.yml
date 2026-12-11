@@ -60,6 +60,9 @@ jobs:
       - run: timeout 5m python margin_hist.py
         continue-on-error: true
         env: { MG_MAX_NEW: "40" }
+      # R1 市場狀態卡（讀 risk、taiex_hist、bfi82u_hist、margin_hist）
+      - run: python r1_states.py
+        continue-on-error: true
       # v38：量化精選股（讀 data/t86、tdcc、taiex_hist；放在 taiex_hist 之後）
       - run: python picks.py
         continue-on-error: true

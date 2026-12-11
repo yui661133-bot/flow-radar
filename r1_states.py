@@ -54,6 +54,9 @@ def build():
         f20 = round(sum(fw), 1) if None not in fw else None
         mg = m.get(d); mg0 = m.get(dates[i - 60]) if i >= 60 else None
         m60 = round((mg / mg0 - 1) * 100, 2) if mg and mg0 else None
+        fl = dict(breakdown=bool(low120 and mid is not None and c < low120 and mid >= 50),
+                  bottom=bool(hi250 and c / hi250 - 1 <= -0.15 and prev4 and max(prev4) >= 80 and s is not None and s < 70 and m20 and c > m20),
+                  defense=bool(mid is not None and ma60 and mid >= 60 and c < ma60))
         st_ = '持有'
         if low120 and mid is not None and c < low120 and mid >= 50:
             st_ = '破底'
@@ -66,7 +69,7 @@ def build():
             if i + h < len(close):
                 seg = close[i + 1:i + h + 1]
                 fwd[h] = (close[i + h] / c - 1, min(seg) / c - 1)
-        out.append(dict(i=i, d=d, st=st_, f20=f20, m60=m60, fwd=fwd, short=s, mid=mid))
+        out.append(dict(i=i, d=d, st=st_, fl=fl, close=c, ma60=round(ma60, 2) if ma60 else None, low120=low120, f20=f20, m60=m60, fwd=fwd, short=s, mid=mid))
     return out
 
 
@@ -124,6 +127,19 @@ def evaluate(rows, split):
     return res, base
 
 
+def _since(rows):
+    """目前若為防守，回傳這一段的起始日（同段＝中斷 ≤ GAP 交易日）"""
+    if not rows[-1]['fl']['defense']:
+        return None
+    start, last = rows[-1]['d'], rows[-1]['i']
+    for r in reversed(rows):
+        if r['fl']['defense']:
+            if last - r['i'] > GAP:
+                break
+            start, last = r['d'], r['i']
+    return start
+
+
 def main():
     rows = build()
     # A：全期 2007 起（只有基本條件有意義）；B：資金資料可用期間
@@ -139,7 +155,8 @@ def main():
         'method': '狀態條件事前設定；段＝同狀態相隔 ≤5 交易日合併、取首日；報酬不含息；dd10＝之後期間最大跌幅 ≥10% 的比例',
         'A': {'range': [rows[0]['d'], rows[-1]['d']], 'split': splitA, 'base': baseA, 'res': resA},
         'B': {'range': [fund[0]['d'], fund[-1]['d']], 'split': splitB, 'base': baseB, 'res': resB},
-        'now': {'date': last['d'], 'state': last['st'], 'short': last['short'], 'mid': last['mid'], 'f20': last['f20'], 'm60': last['m60']},
+        'now': {'date': last['d'], 'state': last['st'], **last['fl'], 'close': last['close'], 'ma60': last['ma60'], 'low120': last['low120'], 'short': last['short'], 'mid': last['mid'], 'f20': last['f20'], 'm60': last['m60']},
+        'def_since': _since(rows),
         'recent': [[r['d'], r['st']] for r in rows[-30:]],
     }
     json.dump(o, open('data/r1_states.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

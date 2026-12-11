@@ -1,0 +1,60 @@
+diff --git a/index.html b/index.html
+index 146c72b..322c0a9 100644
+--- a/index.html
++++ b/index.html
+@@ -1656,6 +1656,13 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#f3d38
+ .r3-c.now{border-color:rgba(243,211,140,.6);background:rgba(243,211,140,.06)}.r3-c h3{margin:0 0 4px;font-size:16px;color:var(--ink)}.r3-c .r3-k{font-size:12px;color:var(--gold)}
+ .r3-c dl{margin:6px 0 0}.r3-c dt{color:var(--ink);font-weight:600;margin-top:6px}.r3-c dd{margin:0}.r3-st{margin-top:8px;padding-top:8px;border-top:1px dashed var(--ln);font-variant-numeric:tabular-nums}
+ .r3-now{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim)}.r3-now b{color:var(--ink)}
++.r1-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:10px}
++.r1-st{display:flex;align-items:baseline;gap:10px}.r1-st em{font-style:normal;font-size:34px;font-weight:800;line-height:1;color:var(--gold)}.r1-st.hold em{color:var(--ink)}.r1-st span{font-size:13px;color:var(--dim)}
++.r1-cond{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}.r1-cond b{color:var(--ink)}.r1-cond .ok{color:var(--gold)}
++.r1-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
++.r1-c{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--ln);font-size:14px;line-height:1.7;color:var(--dim)}.r1-c.main{border-color:rgba(243,211,140,.6);background:rgba(243,211,140,.06)}
++.r1-c h3{margin:0 0 4px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.r1-c .tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--dim);font-weight:600}.r1-c .tag.on{border-color:var(--gold);color:var(--gold)}
++.r1-c p{margin:4px 0 0}.r1-c b{color:var(--ink);font-variant-numeric:tabular-nums}
+ </style>
+ 
+ <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c153f"></head>
+@@ -1946,7 +1953,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
+ </script>
+ <script>
+ {
+-const SITE_VERSION='v39.17';/* 介面版本；資料模型版本見 snapshot.json model_version */
++const SITE_VERSION='v39.18';/* 介面版本；資料模型版本見 snapshot.json model_version */
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
+@@ -5759,6 +5766,32 @@ function renderR3(){const el=$('r3Wrap');if(!el)return;el.hidden=MKT!=='tw';if(M
+    <div class="r3-g">${cards.slice(0,3).map(card).join('')}</div>
+    <p class="n">檢驗：${R.from} 起，國發會資料延後 2 個月才算已知；${R.cut} 以前定情境順序、之後 ${R.oos} 個月樣本外檢驗，情境順序與之後 12 個月報酬的等級相關 ${R.rho.toFixed(2)}（門檻 0.05、120 個月）${R.pass?'，通過':'，未通過'}。國發會數值為修正後資料、12 個月視窗彼此重疊，有效樣本遠少於月數；未含股利。情境描述景氣位置，不是買賣訊號。來源：國發會景氣指標（data.gov.tw 6099）、證交所加權指數。<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/research/R3.md" target="_blank" rel="noopener">研究報告 ↗</a></p></div>`}
+ {const _rl4=renderLive;renderLive=function(){const r=_rl4.apply(this,arguments);try{renderR3()}catch(e){console.log(e)}return r}}
++/* ===== R1 市場狀態卡（量化研究員；docs/research/R1.md 第二版；資料 data/r1_states.json，收盤後 r1_states.py 更新）：
++   主狀態只用通過驗證的「防守／持有」；破底、落底未達門檻，以「研究中」顯示歷史段數。不是買賣訊號。 */
++let R1S=null,R1L=0;
++function renderR1(){const hz=$('rkHz');if(!hz)return;let el=$('r1Card');
++  if(!el){el=document.createElement('div');el.id='r1Card';el.className='panel sheet is-auto';el.style.marginTop='16px';hz.after(el)}
++  el.hidden=MKT!=='tw';if(MKT!=='tw')return;
++  if(!R1S){el.innerHTML='<div class="ph"><h2>市場狀態卡</h2></div><div class="insuf"><b>讀取中</b>data/r1_states.json 尚未載入。</div>';
++    if(!R1L){R1L=1;fetch('data/r1_states.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{R1S=j||{};renderR1()}).catch(()=>{R1S={};renderR1()})}return}
++  const N=R1S.now,A=R1S.A;
++  if(!N||!A){el.innerHTML='<div class="ph"><h2>市場狀態卡</h2></div><div class="insuf"><b>資料不足</b>市場狀態回測資料尚未產生。</div>';return}
++  const g=(k,v)=>((A.res[k]||[]).find(x=>x.variant===v)||{}),pc=v=>v==null?'—':`${v}%`,sg=v=>v==null?'—':(v>=0?'+':'')+v.toFixed(1)+'%';
++  const D=g('防守','基本'),Bk=g('破底','基本'),Bt=g('落底','基本'),bo=A.base.out||{};
++  const e=(o,h)=>(o.out||{})['e'+h]||null,ei=(o,h)=>(o.in||{})['e'+h]||null;
++  const d60=e(D,60),d120=e(D,120),b60=bo.d60,b120=bo.d120,def=!!N.defense;
++  const gap=N.ma60?((N.close/N.ma60-1)*100):null;
++  const res=(o,nm)=>{const x=e(o,60),y=ei(o,60);return x?`樣本外 <b>${x.n}</b> 段（${o.out.days} 天）：之後 60 日平均 <b class="${x.ret>=0?'up':'dn'}">${sg(x.ret)}</b>、跌逾 10% 比例 <b>${pc(x.dd10)}</b>${y?`；樣本內 ${y.n} 段：${sg(y.ret)}、${pc(y.dd10)}`:''}`:'資料不足'};
++  el.innerHTML=`<div class="ph"><h2>市場狀態卡：防守還是持有</h2><span class="dst c"><b>C</b>計算衍生・樣本外通過</span></div>
++  <div class="r1-top"><div class="r1-st ${def?'':'hold'}"><em>${def?'防守':'持有'}</em><span>${N.date}${def&&R1S.def_since?`・自 ${R1S.def_since} 起`:''}</span></div>
++   <div class="r1-cond"><span>中期風險分數 <b class="${N.mid!=null&&N.mid>=60?'ok':''}">${N.mid??'—'}</b>（防守門檻 ≥ 60）</span><span>收盤 <b>${N.close!=null?Math.round(N.close).toLocaleString():'—'}</b>，60 日均線 <b>${N.ma60!=null?Math.round(N.ma60).toLocaleString():'—'}</b>（<b class="${gap!=null&&gap<0?'dn':'up'}">${gap!=null?sg(gap):'—'}</b>）</span></div></div>
++  <div class="r1-g"><div class="r1-c main"><h3>防守＝中期風險 ≥ 60 且收盤在 60 日均線之下<span class="tag ${def?'on':''}">${def?'目前成立':'目前未成立'}</span></h3>
++     <p>歷史上進入防守後（${A.split} 起樣本外，以段計）：之後 60 個交易日跌逾 10% 的比例 <b>${pc(d60&&d60.dd10)}</b>，全部交易日 <b>${pc(b60&&b60.dd10)}</b>；120 日 <b>${pc(d120&&d120.dd10)}</b> vs <b>${pc(b120&&b120.dd10)}</b>（${d60?d60.n:'—'} 段）。</p>
++     <p>意思是「回檔風險較高」，不是賣出訊號：防守之後的平均報酬仍可能為正（樣本外 60 日 ${sg(d60&&d60.ret)}）。</p></div>
++   <div class="r1-c"><h3>破底<span class="tag">研究中</span><span class="tag ${N.breakdown?'on':''}">${N.breakdown?'目前成立':'目前未成立'}</span></h3><p>收盤跌破前 120 日最低收盤（${N.low120!=null?Math.round(N.low120).toLocaleString():'—'}），且中期風險 ≥ 50。</p><p>${res(Bk)}。未達樣本外 200 個交易日門檻。</p></div>
++   <div class="r1-c"><h3>落底<span class="tag">研究中</span><span class="tag ${N.bottom?'on':''}">${N.bottom?'目前成立':'目前未成立'}</span></h3><p>距 250 日高點跌逾 15%、短期風險從 ≥ 80 回到 < 70，且站回 20 日均線。</p><p>${res(Bt)}。段數太少，只供參考。</p></div></div>
++  <p class="n">方法：${A.range[0]}～${A.range[1]} 加權指數日線，條件事前設定、未做參數最佳化；同一狀態相隔 5 個交易日以內算同一段，每段只取第一天；${A.split} 以前為樣本內、之後為樣本外。報酬不含息；風險分數為週頻。加入外資 20 日累計、融資 60 日變化後沒有提高區分力，未採用。破底、落底不進任何總分。來源：證交所加權指數、本站風險分數（risk.json）。<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/research/R1.md" target="_blank" rel="noopener">研究報告 ↗</a></p>`}
++{const _rl5=renderLive;renderLive=function(){const r=_rl5.apply(this,arguments);try{renderR1()}catch(e){console.log(e)}return r}}
+ /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
+ const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
+ const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));

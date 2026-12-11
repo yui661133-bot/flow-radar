@@ -39,6 +39,14 @@
    "summary": "R1 第二版：破底／落底改以段為單位重算（落底樣本外 4 段 60 日 +10.6% vs 基準 +5.4%，方向轉穩），加外資 20 日、融資 60 日條件無額外區分力不採用；防守維持通過（樣本外 15 段跌逾 10% 33% vs 19%）；程式 r1_states.py → data/r1_states.json",
    "result": "研究報告更新 docs/research/R1.md；未改網站（市場狀態卡 01/31）；破底、落底仍未達 200 交易日門檻不上架",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T02:22+08:00",
+   "issue": null,
+   "role": "量化研究員＋全端工程師",
+   "summary": "R1 市場狀態卡實作（首頁風險區下方：防守／持有主狀態，破底、落底研究中），r1_states.py 排入收盤後工作流程；因本次環境無法截圖驗收，網站改動還原、程式存成 docs/patches/r1-market-state-card.patch 待套用",
+   "result": "smoke.py PASS；1366／390 截圖無法執行（環境權限拒絕）→ 未上線",
+   "ok": false
   }
  ],
  "current": null,
