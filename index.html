@@ -1131,6 +1131,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .fck{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 6px}.fcc{padding:10px 12px;border-radius:12px;background:rgba(8,6,26,.35)}
 .fcc small{display:block;font-size:12px;color:var(--dim)}.fcc b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}.fcc em{display:block;font-style:normal;font-size:11.5px;color:var(--dim);margin-top:2px}
 .fccap{caption-side:top;text-align:left;font-size:12px;color:var(--dim);padding:0 0 6px}.fcc em b{display:inline;font-size:inherit;margin:0}
+.plt tr.pltl td{background:rgba(243,211,140,.06)}.plt td small{display:block;font-size:11px;color:var(--dim)}.hv-note{margin-top:8px}
 .fcm p,.fcm li{font-size:12.5px;color:var(--dim);line-height:1.65}.fcm ul{margin:4px 0;padding-left:18px}.fcw{color:#f3d38c!important}
 .fold-btn{display:inline-flex;align-items:center;gap:7px;max-width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(46,37,104,.45);border:1px solid var(--ln);border-radius:99px;min-height:36px;padding:0 14px;margin:8px 0 6px;cursor:pointer}
 .fold-btn:hover{border-color:rgba(243,211,140,.5)}.fold-on{color:#f3d38c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52vw}.fold-car{opacity:.7;transition:transform .2s}.fold-btn[aria-expanded=true] .fold-car{transform:rotate(180deg)}
@@ -1816,6 +1817,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <h1 class="vh"><span class="mktName">台股</span>週期與位階</h1><p class="sub">分析師先問兩件事：現在在週期的哪裡？價格在歷史的哪個位置？</p>
   <div id="r3Wrap" class="twc" hidden></div>
   <div id="twCyc" class="twc" hidden></div>
+  <div id="posLT" class="twc" style="margin-top:16px" hidden></div>
   <div class="panel sheet"><div class="ph"><h2>週期定位：短・中・長</h2></div><p class="n">金線＝已走過的路徑，菱形＝目前位置｜依時間尺度分三層，每層給出綜合判讀</p><div id="hzWrap"></div></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>市場位階溫度計</h2></div><p class="n">溫度計：越右代表越貴、越過熱｜表格：指標本身在近 10 年的百分位</p><div id="posSum"></div><div class="scroll"><table id="posT" class="post"></table></div></div>
   <div class="panel sheet dsum-p" style="margin-top:16px"><div class="dsum" data-sum></div></div>
@@ -5657,13 +5659,15 @@ function renderHealthV(){const H=LIVE.health;if(MKT!=='tw'||!H||!H.current)retur
         <div class="rk-cap"><b>中期風險分數</b><span class="rk-badge">${lv.k==='hi'?'⚠ ':''}${lv.n}</span><em>${lv.d}</em>${bg?`<small>歷史同區間（${bg.band} 分，${bg.n} 次）：半年內平均最大跌幅 ${bg.avg_mdd}%、跌逾 10% 機率 ${bg.p_drop10}%</small>`:''}<small>越高越危險；只說可能跌多深，不是買賣訊號。綜合總分未通過歷史驗證，不提供。</small>
         <div class="rk-scale">${[['0–30','低','#6aa8ff'],['30–50','中性','#a98bff'],['50–70','偏高','#ffb15c'],['70–100','高','#ff5a6e']].map(([b,n,c])=>`<span style="--sc:${c}" class="${b===(bg&&bg.band)?'on':''}">${n}<i>${b}</i></span>`).join('')}</div></div></div>`}}
   /* 各面向：目前分數、權重、歷史上同區間的未來 3 個月表現 */
-  $('hRows').innerHTML=`<div class="hv-rows">`+nm.map(k=>{const f=F[k],t=T[k]&&T[k].f3,g=t&&hvBand(t.groups,f.score),raw=Object.entries(f.raw||{}).map(([x,y])=>{const u=/ %$/.test(x);return `${u?x.slice(0,-2):x} ${y==null?'資料不足':y+(u?'%':'')}`}).join('、');
+  /* #6（產品負責人 12/12）：首頁只留通過驗證的面向；位階整張移到週期位階頁（renderPosLT） */
+  const offK=nm.filter(k=>!(F[k].weight>0)&&k!=='位階');
+  $('hRows').innerHTML=`<div class="hv-rows">`+act.map(k=>{const f=F[k],t=T[k]&&T[k].f3,g=t&&hvBand(t.groups,f.score),raw=Object.entries(f.raw||{}).map(([x,y])=>{const u=/ %$/.test(x);return `${u?x.slice(0,-2):x} ${y==null?'資料不足':y+(u?'%':'')}`}).join('、');
     const w=f.weight>0?`<span class="hv-w on">權重 ${f.weight}%</span>`:`<span class="hv-w">權重 0</span>`;
     const why=f.ic_oos==null?`歷史樣本不足（${f.ic_n} 個月），暫不計分`:f.weight>0?`歷史上分數越高、未來 3 個月報酬越好（等級相關 ${f.ic_oos.toFixed(2)}，${f.ic_n} 個月）`:`歷史上與未來報酬${f.ic_oos<0?'反向':'幾乎無關'}（等級相關 ${f.ic_oos.toFixed(2)}，${f.ic_n} 個月），不納入總分`;
     const LT=k==='位階'&&T['位階_長線'],lt=LT?['f24','f36'].map(h=>{const t=LT[h],gg=t&&hvBand(t.groups,f.score);return t?`${h==='f24'?'24':'36'} 個月：等級相關 ${t.ic.toFixed(2)}${gg&&gg.n?`，目前區間平均 ${hvPct(gg.avg)}（${gg.n} 次）`:''}`:''}).filter(Boolean).join('；'):'';
     const hist0=lt?`<br>長線背景（不計入短期體檢）：${lt}。估值在 2～3 年才有參考性，1～6 個月沒有。`:'';
     const hist=(g&&g.n?`目前落在 ${g.band} 分：過去 ${g.n} 次，未來 3 個月平均 <em>${hvPct(g.avg)}</em>、上漲機率 <em>${g.up}%</em>（全部月份平均 ${hvPct(t.base_avg)}、${t.base_up}%）`:'')+hist0;
-    return `<a class="hv-r${f.weight>0?'':' off'}" href="#${go[k]}"><span class="hk">${k}</span><span class="hb"><i style="width:${f.score??0}%"></i></span><b>${f.score??'—'}</b><span class="hm">${w} ${esc(raw)}<br>${why}${hist?'<br>'+hist:''}</span></a>`}).join('')+`</div>`;
+    return `<a class="hv-r${f.weight>0?'':' off'}" href="#${go[k]}"><span class="hk">${k}</span><span class="hb"><i style="width:${f.score??0}%"></i></span><b>${f.score??'—'}</b><span class="hm">${w} ${esc(raw)}<br>${why}${hist?'<br>'+hist:''}</span></a>`}).join('')+`</div><p class="n hv-note">未通過歷史驗證、不納入體檢：${offK.length?offK.join('、')+'（各自頁面仍可查看）':'無'}｜位階：短期（1～6 個月）無預測力，已移到<a href="#cycle">週期位階頁</a>當長線背景</p>`;try{renderPosLT()}catch(e){console.log('posLT',e)}
   /* 綜合分數的三個期限（僅在通過驗證時） */
   const hz=$('hHz');if(hz){if(ok&&a!=null){hz.innerHTML=[['未來 1 個月','f1'],['未來 3 個月','f3'],['未來 6 個月','f6']].map(([k,h])=>{const t=H.A_test[h],g=t&&hvBand(t.groups,a);return `<div class="hz2"><small>${k}（歷史同區間）</small><b>${g&&g.n?hvPct(g.avg):'—'}</b><em>${g&&g.n?`上漲 ${g.up}%・${g.n} 次`:'樣本不足'}</em></div>`}).join('');hz.hidden=false}else{hz.innerHTML='';hz.hidden=true}}
   /* 三個分數分開：A 趨勢、B 風險、C 資料可靠度，各自附歷史紀錄 */
@@ -5694,7 +5698,18 @@ function renderFiveLive(){const F=fiveCond();if(!F||!$('fiveL'))return;const ok=
   try{retag({'五條件進場檢核':'C'})}catch(e){}}
 {const _rh2=renderHealth;renderHealth=function(){_rh2.apply(this,arguments);try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderHealthV()}catch(e){console.log('healthV',e)}
   try{if(MKT==='tw'&&!(vGate&&vGate().blocked))renderFiveLive()}catch(e){console.log('five',e)}
-  if(MKT!=='tw'){$('health').classList.remove('hvm');const n=$('hNote');if(n)n.innerHTML='五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">美股版權重為研究假設・尚未完成歷史驗證（台股版已改用歷史驗證權重）</b>｜下方三項分數分開呈現';const s3=$('hS3');if(s3)s3.className='s3';const hz=$('hHz');if(hz)hz.hidden=false}}}
+  if(MKT!=='tw'){try{renderPosLT()}catch(e){}$('health').classList.remove('hvm');const n=$('hNote');if(n)n.innerHTML='五面向加權（資金 30%、總經 20%、位階 20%、情緒 15%、風險 15%）｜<b class="hyp">美股版權重為研究假設・尚未完成歷史驗證（台股版已改用歷史驗證權重）</b>｜下方三項分數分開呈現';const s3=$('hS3');if(s3)s3.className='s3';const hz=$('hHz');if(hz)hz.hidden=false}}}
+/* #6：位階面向（長線背景）放在週期位階頁，保留 12／24／36 個月長線檢驗與說明；資料 data/health.json */
+function renderPosLT(){const el=$('posLT'),H=LIVE.health;if(!el)return;if(MKT!=='tw'||!H||!H.current||!H.current.facets['位階']){el.hidden=true;return}
+  const f=H.current.facets['位階'],T=H.facet_tests['位階']||{},LT=H.facet_tests['位階_長線']||{},raw=Object.entries(f.raw||{}).map(([x,y])=>{const u=/ %$/.test(x);return `${u?x.slice(0,-2):x} ${y==null?'資料不足':y+(u?'%':'')}`}).join('、');
+  const hs=[['1 個月',T.f1],['3 個月',T.f3],['6 個月',T.f6],['12 個月',LT.f12],['24 個月',LT.f24],['36 個月',LT.f36]].filter(x=>x[1]);
+  const row=([k,t])=>{const g=hvBand(t.groups,f.score),lt=/^(24|36)/.test(k);return `<tr class="${lt?'pltl':''}"><td>${k}</td><td class="num ${t.ic>=.05?'up':t.ic<=-.05?'dn':''}">${t.ic.toFixed(2)}</td><td class="num hide-s">${t.n}</td><td class="num">${g&&g.n?hvPct(g.avg)+`<small>${g.n} 次・上漲 ${g.up}%</small>`:'—'}</td><td class="num">${hvPct(t.base_avg)}<small>上漲 ${t.base_up}%</small></td><td>${lt&&t.ic>=.05?'<b class="okc">有參考性</b>':t.ic>=.05?'弱正相關':'無預測力'}</td></tr>`};
+  el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>位階長線檢驗</h2><span class="dst c"><b>C</b>計算</span></div>
+   <p class="n">原本是首頁盤勢體檢的一個面向；歷史上對 1～6 個月沒有預測力，產品負責人 12/12 決定移到這裡當長線背景，不計入首頁體檢。｜${esc(H.sources['位階']||'')}｜資料日 ${esc(H.as_of||'—')}</p>
+   <div class="fck"><div class="fcc"><small>位階分數（越高越便宜）</small><b>${f.score??'資料不足'}</b><em>${esc(raw)}</em></div><div class="fcc"><small>目前區間</small><b>${(hvBand((LT.f24||T.f3||{}).groups,f.score)||{}).band||'—'} 分</b><em>分數 0–30／30–50／50–70／70–100 四組</em></div></div>
+   <div class="tscroll"><table class="cht oit plt"><thead><tr><th>之後</th><th>等級相關</th><th class="hide-s">樣本（月）</th><th>目前區間平均報酬</th><th>全部月份平均</th><th>判讀</th></tr></thead><tbody>${hs.map(row).join('')}</tbody></table></div>
+   <p class="n" style="margin-top:8px">等級相關 ≥ 0.05 視為有正向關係。估值在 2～3 年才有參考性（24 個月 ${LT.f24?LT.f24.ic.toFixed(2):'—'}、36 個月 ${LT.f36?LT.f36.ic.toFixed(2):'—'}），1～6 個月沒有；長天期的樣本月份彼此重疊，實際獨立樣本較少，只當背景不當買賣依據。</p></div>`;
+  el.hidden=false}
 /* 星盤日報（日報編輯，每天 20:47 排程產出 data/daily_report.json）：顯示在報告頁最上方；舊於 3 天不顯示 */
 function renderEdDaily(){const el=$('edDaily'),R=LIVE.edr;if(!el)return;if(!R||!R.date){el.hidden=true;return}
   const age=(Date.now()-new Date(R.date+'T20:00:00+08:00'))/864e5;if(age>3){el.hidden=true;return}
