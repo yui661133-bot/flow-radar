@@ -25,7 +25,9 @@ def get(url, timeout=60):
 
 OUT = 'data/retail_money.json'
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
-KEEP = 60  # 保留最近 60 期
+KEEP = 100000  # 抓取時保留官方檔完整歷史（R4 檢驗用）
+SITE_KEEP = 60  # 網站用 data/retail_money.json 只放最近 60 期；完整歷史另存 data/retail_money_hist.json
+HIST = 'data/retail_money_hist.json'
 
 
 def rows(url):
@@ -195,10 +197,24 @@ def main():
     for k, v in old.items():
         if k not in S: v['stale'] = True; S[k] = v
     if not S: raise SystemExit('全部來源失敗，不寫檔\n' + '\n'.join(log))
-    json.dump({'generated_at': NOW.isoformat(timespec='minutes'), 'grade': 'A', 'log': log, 'series': S},
+    stamp = NOW.isoformat(timespec='minutes')
+    fresh = {k: v for k, v in S.items() if not v.get('stale')}
+    if fresh:  # 完整歷史只寫這次實際抓到的序列（舊檔留下的 stale 序列只有 60 期，不寫入）
+        try: H = json.load(open(HIST, encoding='utf-8'))['series']
+        except Exception: H = {}
+        H.update(fresh)
+        json.dump({'generated_at': stamp, 'grade': 'A', 'note': '官方檔完整歷史（R4 檢驗用）；網站用 retail_money.json 只放最近 60 期', 'series': H},
+                  open(HIST, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    site = {}
+    for k, v in S.items():
+        v = dict(v)
+        for f in ('obs', 'chg'):
+            if f in v: v[f] = v[f][-SITE_KEEP:]
+        site[k] = v
+    json.dump({'generated_at': stamp, 'grade': 'A', 'log': log, 'series': site},
               open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('\n'.join(log))
-    for k, v in S.items(): print(k, v['name'], v['obs'][-3:], '(stale)' if v.get('stale') else '')
+    for k, v in S.items(): print(k, v['name'], len(v['obs']), v['obs'][-3:], '(stale)' if v.get('stale') else '')
 
 
 if __name__ == '__main__':

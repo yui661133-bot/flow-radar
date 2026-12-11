@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T03:25+08:00",
+ "generated_at": "2026-12-12T07:23+08:00",
  "monthly": {
   "M1 融資餘額年增率（%）": {
    "1個月": {
@@ -52,32 +52,32 @@
  "daily": {
   "M2 融資餘額 60 日變化率（%）": {
    "20日": {
-    "n": 1721,
+    "n": 2120,
     "range": [
-     "2019-10-17",
+     "2018-03-02",
      "2026-11-13"
     ],
-    "ic_is": 0.032,
-    "ic_oos": 0.154,
-    "rule": "≥ 13.4%（樣本內最高 30%）",
-    "is_gap_pct": -0.42,
-    "oos_on_days": 310,
-    "oos_gap_pct": -1.43,
+    "ic_is": 0.12,
+    "ic_oos": 0.07,
+    "rule": "≥ 4.9%（樣本內最高 40%）",
+    "is_gap_pct": -1.04,
+    "oos_on_days": 589,
+    "oos_gap_pct": -0.68,
     "pass": false,
     "why": "樣本外觸發後報酬未低於平均或觸發不足"
    },
    "60日": {
-    "n": 1681,
+    "n": 2080,
     "range": [
-     "2019-10-17",
+     "2018-03-02",
      "2026-09-11"
     ],
-    "ic_is": 0.048,
-    "ic_oos": 0.29,
-    "rule": "≥ 9.3%（樣本內最高 40%）",
-    "is_gap_pct": -1.36,
-    "oos_on_days": 376,
-    "oos_gap_pct": -4.07,
+    "ic_is": 0.062,
+    "ic_oos": 0.204,
+    "rule": "≥ 4.4%（樣本內最高 40%）",
+    "is_gap_pct": -0.71,
+    "oos_on_days": 602,
+    "oos_gap_pct": -2.06,
     "pass": false,
     "why": "樣本外觸發後報酬未低於平均或觸發不足"
    }
@@ -85,26 +85,26 @@
  },
  "insufficient": [
   {
-   "name": "其他個人消費貸款（信貸等）戶數",
-   "periods": 60,
-   "freq": "M",
-   "why": "retail_money.py 只保留最近 60 期（KEEP=60），未達 120 個月；官方來源有更長歷史，需加長保存後再測"
-  },
-  {
    "name": "個人信用貸款借款人數",
    "periods": 60,
    "freq": "Q",
-   "why": "retail_money.py 只保留最近 60 期（KEEP=60），未達 120 個月；官方來源有更長歷史，需加長保存後再測"
+   "why": "尚未有完整歷史檔（retail_money_hist.json），只有網站用 60 期（可檢驗跨度 48 個月）"
+  },
+  {
+   "name": "其他個人消費貸款（信貸等）戶數",
+   "periods": 60,
+   "freq": "M",
+   "why": "尚未有完整歷史檔（retail_money_hist.json），只有網站用 60 期（可檢驗跨度 48 個月）"
   },
   {
    "name": "證券劃撥存款餘額",
    "periods": 60,
    "freq": "M",
-   "why": "retail_money.py 只保留最近 60 期（KEEP=60），未達 120 個月；官方來源有更長歷史，需加長保存後再測"
+   "why": "尚未有完整歷史檔（retail_money_hist.json），只有網站用 60 期（可檢驗跨度 49 個月）"
   },
   {
    "name": "PTT 股票版情緒",
-   "periods": 47,
+   "periods": 48,
    "freq": "D",
    "why": "只有近期資料，未達 200 交易日"
   },
@@ -131,5 +131,5 @@
    -27.9
   ]
  },
- "source": "證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）"
+ "source": "證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）、央行／金管會銀行局／聯徵中心（data/retail_money_hist.json）"
 }

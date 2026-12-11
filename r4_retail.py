@@ -84,13 +84,45 @@ for h in (20, 60):
                     'oos_on_days': len(on_o), 'oos_gap_pct': round(gap_o * 100, 2) if gap_o is not None else None, 'pass': ok,
                     'why': '通過（觸發後報酬低於平均）' if ok else '樣本外觸發後報酬未低於平均或觸發不足'}
 out['daily']['M2 融資餘額 60 日變化率（%）'] = res
-R = json.load(open('data/retail_money.json'))['series']
-for k in ('loan_pl_n', 'jcic_n', 'settle'):
-    s = R[k]; out['insufficient'].append({'name': s['name'], 'periods': len(s['obs']), 'freq': s['freq'], 'why': 'retail_money.py 只保留最近 60 期（KEEP=60），未達 120 個月；官方來源有更長歷史，需加長保存後再測'})
+# M3～M5 信貸、消費貸款戶數、證券劃撥餘額年增率（月／季）：用 data/retail_money_hist.json 完整歷史；
+# 依公布延遲平移（聯徵約 4 個月、金管會銀行局 2 個月、央行 1 個月），訊號在「資料月＋延遲」月底才算已知。
+LAG = {'jcic_n': 4, 'loan_pl_n': 2, 'settle': 1}
+try: RH = json.load(open('data/retail_money_hist.json'))['series']
+except Exception: RH = None
+R = RH or json.load(open('data/retail_money.json'))['series']
+
+
+def madd(m, k):
+    y, mo = int(m[:4]), int(m[5:7]) + k
+    y += (mo - 1) // 12; mo = (mo - 1) % 12 + 1
+    return f'{y}-{mo:02d}'
+
+
+for k in ('jcic_n', 'loan_pl_n', 'settle'):
+    s = R.get(k)
+    if not s: out['insufficient'].append({'name': k, 'periods': 0, 'why': '來源無資料'}); continue
+    ob = {p[:7]: v for p, v in s['obs'] if v}
+    yoy = {m: (v / ob[madd(m, -12)] - 1) * 100 for m, v in ob.items() if madd(m, -12) in ob}
+    sig = {madd(m, LAG[k]): v for m, v in yoy.items() if madd(m, LAG[k]) < cur}  # 已知月份 → 年增率
+    span = (lambda a: (int(a[-1][:4]) - int(a[0][:4])) * 12 + int(a[-1][5:]) - int(a[0][5:]) + 1)(sorted(sig)) if sig else 0
+    nm = f"{s['name']}年增率（%，延後 {LAG[k]} 個月）"
+    if span < 120:
+        out['insufficient'].append({'name': s['name'], 'periods': len(s['obs']), 'freq': s['freq'],
+                                    'why': ('完整歷史仍不足 120 個月' if RH else '尚未有完整歷史檔（retail_money_hist.json），只有網站用 60 期') + f'（可檢驗跨度 {span} 個月）'})
+        continue
+    res = {}
+    for h in (1, 3, 6):
+        ms = [m for m in sorted(sig) if mret(m, h) is not None]; n = len(ms); c = int(n * 0.6)
+        a = sp([sig[m] for m in ms[:c]], [mret(m, h) for m in ms[:c]]); b = sp([sig[m] for m in ms[c:]], [mret(m, h) for m in ms[c:]])
+        sp_ = span if h == 1 else span - h
+        ok = sp_ >= 120 and b is not None and b <= -0.05 and a is not None and a < 0
+        res[f'{h}個月'] = {'n': n, 'span_months': sp_, 'range': [ms[0], ms[-1]] if ms else None, 'ic_is': a, 'ic_oos': b, 'pass': ok,
+                         'why': '通過（反向且方向穩定）' if ok else ('跨度不足 120 個月' if sp_ < 120 else '樣本外不是反向或方向不穩')}
+    out['monthly'][nm] = res
 S = json.load(open('data/social.json'))
 out['insufficient'].append({'name': 'PTT 股票版情緒', 'periods': len(S['days']), 'freq': 'D', 'why': '只有近期資料，未達 200 交易日'})
 out['insufficient'] += [{'name': '定期定額投資戶數', 'periods': 0, 'freq': 'M', 'why': '尚未抓取（BACKLOG 每日數據）'}, {'name': '證券新開戶數', 'periods': 0, 'freq': 'M', 'why': '尚未抓取（BACKLOG 每日數據）'}]
 out['latest'] = {'M1': [max(m1), round(m1[max(m1)], 1)], 'M2': [max(m2), round(m2[max(m2)], 1)]}
-out['source'] = '證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）'
+out['source'] = '證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）、央行／金管會銀行局／聯徵中心（data/retail_money_hist.json）'
 json.dump(out, open('data/r4_retail.json', 'w'), ensure_ascii=False, indent=1)
 print(json.dumps({k: out[k] for k in ('monthly', 'daily', 'latest')}, ensure_ascii=False, indent=0))
