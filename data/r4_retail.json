@@ -1,0 +1,135 @@
+{
+ "generated_at": "2026-12-12T03:25+08:00",
+ "monthly": {
+  "M1 融資餘額年增率（%）": {
+   "1個月": {
+    "n": 294,
+    "range": [
+     "2002-01",
+     "2026-10"
+    ],
+    "ic_is": -0.091,
+    "ic_oos": -0.069,
+    "hi_threshold_pct": 23.7,
+    "oos_hi_months": 47,
+    "oos_hi_mean_pct": 1.69,
+    "oos_all_mean_pct": 1.35,
+    "pass": true,
+    "why": "通過（反向且方向穩定）"
+   },
+   "3個月": {
+    "n": 292,
+    "range": [
+     "2002-01",
+     "2026-08"
+    ],
+    "ic_is": -0.147,
+    "ic_oos": -0.15,
+    "hi_threshold_pct": 23.8,
+    "oos_hi_months": 45,
+    "oos_hi_mean_pct": 3.94,
+    "oos_all_mean_pct": 4.49,
+    "pass": true,
+    "why": "通過（反向且方向穩定）"
+   },
+   "6個月": {
+    "n": 289,
+    "range": [
+     "2002-01",
+     "2026-05"
+    ],
+    "ic_is": -0.264,
+    "ic_oos": -0.286,
+    "hi_threshold_pct": 23.8,
+    "oos_hi_months": 42,
+    "oos_hi_mean_pct": 4.61,
+    "oos_all_mean_pct": 9.29,
+    "pass": true,
+    "why": "通過（反向且方向穩定）"
+   }
+  }
+ },
+ "daily": {
+  "M2 融資餘額 60 日變化率（%）": {
+   "20日": {
+    "n": 1721,
+    "range": [
+     "2019-10-17",
+     "2026-11-13"
+    ],
+    "ic_is": 0.032,
+    "ic_oos": 0.154,
+    "rule": "≥ 13.4%（樣本內最高 30%）",
+    "is_gap_pct": -0.42,
+    "oos_on_days": 310,
+    "oos_gap_pct": -1.43,
+    "pass": false,
+    "why": "樣本外觸發後報酬未低於平均或觸發不足"
+   },
+   "60日": {
+    "n": 1681,
+    "range": [
+     "2019-10-17",
+     "2026-09-11"
+    ],
+    "ic_is": 0.048,
+    "ic_oos": 0.29,
+    "rule": "≥ 9.3%（樣本內最高 40%）",
+    "is_gap_pct": -1.36,
+    "oos_on_days": 376,
+    "oos_gap_pct": -4.07,
+    "pass": false,
+    "why": "樣本外觸發後報酬未低於平均或觸發不足"
+   }
+  }
+ },
+ "insufficient": [
+  {
+   "name": "其他個人消費貸款（信貸等）戶數",
+   "periods": 60,
+   "freq": "M",
+   "why": "retail_money.py 只保留最近 60 期（KEEP=60），未達 120 個月；官方來源有更長歷史，需加長保存後再測"
+  },
+  {
+   "name": "個人信用貸款借款人數",
+   "periods": 60,
+   "freq": "Q",
+   "why": "retail_money.py 只保留最近 60 期（KEEP=60），未達 120 個月；官方來源有更長歷史，需加長保存後再測"
+  },
+  {
+   "name": "證券劃撥存款餘額",
+   "periods": 60,
+   "freq": "M",
+   "why": "retail_money.py 只保留最近 60 期（KEEP=60），未達 120 個月；官方來源有更長歷史，需加長保存後再測"
+  },
+  {
+   "name": "PTT 股票版情緒",
+   "periods": 47,
+   "freq": "D",
+   "why": "只有近期資料，未達 200 交易日"
+  },
+  {
+   "name": "定期定額投資戶數",
+   "periods": 0,
+   "freq": "M",
+   "why": "尚未抓取（BACKLOG 每日數據）"
+  },
+  {
+   "name": "證券新開戶數",
+   "periods": 0,
+   "freq": "M",
+   "why": "尚未抓取（BACKLOG 每日數據）"
+  }
+ ],
+ "latest": {
+  "M1": [
+   "2026-11",
+   35.9
+  ],
+  "M2": [
+   "2026-12-11",
+   -27.9
+  ]
+ },
+ "source": "證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）"
+}

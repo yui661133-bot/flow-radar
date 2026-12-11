@@ -1,0 +1,96 @@
+"""R4 散戶行為是反向指標嗎（第一版：融資）→ data/r4_retail.json（AI 應用與自動化工程師＋量化研究員）
+
+已有足夠歷史的只有融資：
+  M1 融資餘額年增率（月底，2002 起）← data/twhist.json margin（證交所 MI_MARGN 月底，億元）
+  M2 融資餘額 60 日變化率（日，2019-07 起）← data/margin_hist.json（證交所 MI_MARGN）
+目標：加權指數未來 1／3／6 個月報酬（月）、未來 20／60 個交易日報酬（日）。反向指標＝高值之後報酬較差（等級相關為負）。
+門檻：月資料樣本外（後 40%）等級相關 ≤ −0.05（反向）且 ≥ 120 個月，樣本內外同號；日資料 ≥ 200 交易日，前 60% 挑門檻，後 40% 觸發日報酬仍低於平均。
+其他候選（信貸人數、PTT 情緒、定期定額、新開戶）歷史不足或尚無資料，列出期數與原因，不估算。
+"""
+import json, math, datetime as dt
+
+
+def rank(a):
+    o = sorted(range(len(a)), key=lambda i: a[i]); r = [0.0] * len(a); i = 0
+    while i < len(a):
+        j = i
+        while j + 1 < len(a) and a[o[j + 1]] == a[o[i]]: j += 1
+        for k in range(i, j + 1): r[o[k]] = (i + j) / 2
+        i = j + 1
+    return r
+
+
+def sp(x, y):
+    if len(x) < 10: return None
+    rx, ry = rank(x), rank(y); n = len(x); mx = sum(rx) / n; my = sum(ry) / n
+    c = sum((a - mx) * (b - my) for a, b in zip(rx, ry)); vx = sum((a - mx) ** 2 for a in rx); vy = sum((b - my) ** 2 for b in ry)
+    return round(c / math.sqrt(vx * vy), 3) if vx and vy else None
+
+
+mean = lambda a: sum(a) / len(a) if a else None
+T = [r for r in json.load(open('data/taiex_hist.json'))['rows'] if r[4] is not None]
+dates = [r[0] for r in T]; close = {r[0]: r[4] for r in T}; pos = {d: i for i, d in enumerate(dates)}
+mend = {}
+for d in dates: mend[d[:7]] = d
+cur = dates[-1][:7]; months = sorted(m for m in mend if m < cur)
+
+
+def mret(m, k):
+    if m not in months: return None
+    i = months.index(m)
+    return close[mend[months[i + k]]] / close[mend[m]] - 1 if i + k < len(months) else None
+
+
+def fwd(d, h):
+    i = pos.get(d)
+    return close[dates[i + h]] / close[d] - 1 if i is not None and i + h < len(dates) else None
+
+
+out = {'generated_at': dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec='minutes'), 'monthly': {}, 'daily': {}, 'insufficient': []}
+M = json.load(open('data/twhist.json'))['margin']
+mm = sorted(m for m in M if m < cur and M[m] and M[m][1])
+m1 = {}
+for m in mm:
+    y = f'{int(m[:4]) - 1}{m[4:]}'
+    if y in M and M[y] and M[y][1]: m1[m] = (M[m][1] / M[y][1] - 1) * 100
+res = {}
+for h in (1, 3, 6):
+    ms = [m for m in sorted(m1) if mret(m, h) is not None]; n = len(ms); c = int(n * 0.6)
+    a = sp([m1[m] for m in ms[:c]], [mret(m, h) for m in ms[:c]]); b = sp([m1[m] for m in ms[c:]], [mret(m, h) for m in ms[c:]])
+    # 高檔（樣本內前 20%）之後的平均報酬
+    th = sorted(m1[m] for m in ms[:c])[int(c * 0.8)]
+    hi_o = [mret(m, h) for m in ms[c:] if m1[m] >= th]
+    ok = n >= 120 and b is not None and b <= -0.05 and a is not None and a < 0
+    res[f'{h}個月'] = {'n': n, 'range': [ms[0], ms[-1]], 'ic_is': a, 'ic_oos': b, 'hi_threshold_pct': round(th, 1), 'oos_hi_months': len(hi_o),
+                     'oos_hi_mean_pct': round(mean(hi_o) * 100, 2) if hi_o else None, 'oos_all_mean_pct': round(mean([mret(m, h) for m in ms[c:]]) * 100, 2),
+                     'pass': ok, 'why': '通過（反向且方向穩定）' if ok else ('月數不足' if n < 120 else '樣本外不是反向或方向不穩')}
+out['monthly']['M1 融資餘額年增率（%）'] = res
+D = {r[0]: r[2] for r in json.load(open('data/margin_hist.json'))['rows'] if r[2]}
+dd = [d for d in dates if d in D]
+m2 = {dd[i]: (D[dd[i]] / D[dd[i - 60]] - 1) * 100 for i in range(60, len(dd))}
+res = {}
+for h in (20, 60):
+    ds = [d for d in sorted(m2) if fwd(d, h) is not None]; n = len(ds); c = int(n * 0.6); IS, OS = ds[:c], ds[c:]
+    best = None
+    for q in (0.2, 0.3, 0.4):
+        th = sorted((m2[d] for d in IS), reverse=True)[int(len(IS) * q) - 1]
+        on = [fwd(d, h) for d in IS if m2[d] >= th]; gap = mean([fwd(d, h) for d in IS]) - mean(on)
+        if best is None or gap > best[0]: best = (gap, q, th, len(on))
+    gap, q, th, non = best
+    on_o = [fwd(d, h) for d in OS if m2[d] >= th]; gap_o = mean([fwd(d, h) for d in OS]) - mean(on_o) if on_o else None
+    a = sp([m2[d] for d in IS], [fwd(d, h) for d in IS]); b = sp([m2[d] for d in OS], [fwd(d, h) for d in OS])
+    ok = n >= 200 and gap_o is not None and gap_o > 0 and len(on_o) >= 20
+    res[f'{h}日'] = {'n': n, 'range': [ds[0], ds[-1]], 'ic_is': a, 'ic_oos': b, 'rule': f'≥ {round(th, 1)}%（樣本內最高 {int(q * 100)}%）', 'is_gap_pct': round(gap * 100, 2),
+                    'oos_on_days': len(on_o), 'oos_gap_pct': round(gap_o * 100, 2) if gap_o is not None else None, 'pass': ok,
+                    'why': '通過（觸發後報酬低於平均）' if ok else '樣本外觸發後報酬未低於平均或觸發不足'}
+out['daily']['M2 融資餘額 60 日變化率（%）'] = res
+R = json.load(open('data/retail_money.json'))['series']
+for k in ('loan_pl_n', 'jcic_n', 'settle'):
+    s = R[k]; out['insufficient'].append({'name': s['name'], 'periods': len(s['obs']), 'freq': s['freq'], 'why': 'retail_money.py 只保留最近 60 期（KEEP=60），未達 120 個月；官方來源有更長歷史，需加長保存後再測'})
+S = json.load(open('data/social.json'))
+out['insufficient'].append({'name': 'PTT 股票版情緒', 'periods': len(S['days']), 'freq': 'D', 'why': '只有近期資料，未達 200 交易日'})
+out['insufficient'] += [{'name': '定期定額投資戶數', 'periods': 0, 'freq': 'M', 'why': '尚未抓取（BACKLOG 每日數據）'}, {'name': '證券新開戶數', 'periods': 0, 'freq': 'M', 'why': '尚未抓取（BACKLOG 每日數據）'}]
+out['latest'] = {'M1': [max(m1), round(m1[max(m1)], 1)], 'M2': [max(m2), round(m2[max(m2)], 1)]}
+out['source'] = '證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）'
+json.dump(out, open('data/r4_retail.json', 'w'), ensure_ascii=False, indent=1)
+print(json.dumps({k: out[k] for k in ('monthly', 'daily', 'latest')}, ensure_ascii=False, indent=0))
