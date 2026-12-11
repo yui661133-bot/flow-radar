@@ -1,0 +1,205 @@
+{
+ "generated_at": "2026-12-12T07:28+08:00",
+ "total": 32,
+ "covered": 18,
+ "pct": 56.2,
+ "target": {
+  "pct": 80,
+  "by": "2027-03"
+ },
+ "definition": "（docs/RESEARCH_DIRECTION.md 三之 1、五）：\n  「訊號指標」＝網站上會讓人據以判斷多空、風險或進出場的分數、燈號、條件、狀態（不含行情、買賣超等描述性資料）。\n  「有歷史紀錄卡」＝網站上同時給出樣本期間、次數、之後表現與樣本外結果（未通過也算有卡，標「研究中／未通過」）。\n  「事後研究」＝有歷史回顧但未做樣本外，不算覆蓋。\n覆蓋率＝有歷史紀錄卡的訊號指標 ÷ 全部訊號指標。目標 2027-03 達 80%。",
+ "items": [
+  {
+   "group": "盤勢體檢",
+   "name": "面向：資金面",
+   "status": "有卡",
+   "evidence": "data/health.json facet_tests（樣本外自 2010-03）"
+  },
+  {
+   "group": "盤勢體檢",
+   "name": "面向：總經面",
+   "status": "有卡",
+   "evidence": "data/health.json facet_tests（樣本外自 2010-03）"
+  },
+  {
+   "group": "盤勢體檢",
+   "name": "面向：位階",
+   "status": "有卡",
+   "evidence": "data/health.json facet_tests（樣本外自 2010-03）"
+  },
+  {
+   "group": "盤勢體檢",
+   "name": "面向：情緒",
+   "status": "有卡",
+   "evidence": "data/health.json facet_tests（樣本外自 2010-03）"
+  },
+  {
+   "group": "盤勢體檢",
+   "name": "面向：風險",
+   "status": "有卡",
+   "evidence": "data/health.json facet_tests（樣本外自 2010-03）"
+  },
+  {
+   "group": "盤勢體檢",
+   "name": "面向：位階_長線",
+   "status": "有卡",
+   "evidence": "data/health.json facet_tests（樣本外自 2010-03）"
+  },
+  {
+   "group": "盤勢體檢",
+   "name": "A 趨勢分數",
+   "status": "有卡",
+   "evidence": "data/health.json A_test"
+  },
+  {
+   "group": "風險",
+   "name": "短中長期風險分數（合成）",
+   "status": "有卡",
+   "evidence": "data/risk.json backtest"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：VIX 恐慌指數",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：台股 20 日波動率",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：市場廣度（10 日上漲家數比）",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：外資台指期淨未平倉",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：加權指數距 120 日均線",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：聖路易金融壓力指數",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：國發會領先指標 3 個月變化",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：上市融資餘額年增率",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：上市個股本益比中位數",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：美債殖利率曲線（近 12 月最深倒掛）",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：國發會景氣燈號分數",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "風險",
+   "name": "風險成分：美國失業率薩姆指標",
+   "status": "無",
+   "evidence": "只在合成分數內回測，單一成分沒有歷史紀錄卡"
+  },
+  {
+   "group": "五條件進場",
+   "name": "利空不跌",
+   "status": "有卡",
+   "evidence": "data/five.json（fail，樣本外自 2011-06-14）"
+  },
+  {
+   "group": "五條件進場",
+   "name": "站上月線",
+   "status": "有卡",
+   "evidence": "data/five.json（pass，樣本外自 2011-06-14）"
+  },
+  {
+   "group": "五條件進場",
+   "name": "量價確認",
+   "status": "有卡",
+   "evidence": "data/five.json（pass，樣本外自 2011-06-14）"
+  },
+  {
+   "group": "五條件進場",
+   "name": "融資乾淨",
+   "status": "有卡",
+   "evidence": "data/five.json（fail，樣本外自 2023-12-01）"
+  },
+  {
+   "group": "五條件進場",
+   "name": "法人續買",
+   "status": "有卡",
+   "evidence": "data/five.json（pass，樣本外自 2023-10-26）"
+  },
+  {
+   "group": "市場狀態（R1）",
+   "name": "防守",
+   "status": "有卡",
+   "evidence": "data/r1_states.json＋首頁市場狀態卡"
+  },
+  {
+   "group": "市場狀態（R1）",
+   "name": "破底",
+   "status": "有卡",
+   "evidence": "data/r1_states.json＋首頁市場狀態卡"
+  },
+  {
+   "group": "市場狀態（R1）",
+   "name": "落底",
+   "status": "有卡",
+   "evidence": "data/r1_states.json＋首頁市場狀態卡"
+  },
+  {
+   "group": "景氣情境（R3）",
+   "name": "景氣情境卡",
+   "status": "有卡",
+   "evidence": "index.html renderR3（前端計算，樣本外等級相關）"
+  },
+  {
+   "group": "組合",
+   "name": "HRP 階層風險平價",
+   "status": "有卡",
+   "evidence": "index.html 研究助理 HRP 樣本外回測"
+  },
+  {
+   "group": "事後研究",
+   "name": "崩盤前預警檢驗",
+   "status": "事後研究",
+   "evidence": "頁面標「事後研究」：未做樣本外"
+  },
+  {
+   "group": "事後研究",
+   "name": "外資極端買賣超之後大盤",
+   "status": "事後研究",
+   "evidence": "頁面標「事後研究」：未做樣本外"
+  }
+ ]
+}
