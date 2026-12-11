@@ -57,6 +57,16 @@ for f in sorted(glob.glob('data/chips/20*.json')):
     for d, v in json.load(open(f)).items():
         tf = v.get('tx_f') if isinstance(v, dict) else None
         if tf and len(tf) > 2 and tf[2] is not None: fut[d] = tf[2]
+# 2020-01～2023-11 舊資料（r2_fut_old.py，期交所網頁查詢）：自我檢查通過且整段回補完成才併入，避免缺日讓 5 日變化錯位
+FUT_OLD = None
+try:
+    _o = json.load(open('data/r2/fut_old.json'))
+    if _o.get('verified') and _o.get('complete'):
+        for d, v in _o['d'].items():
+            if d not in fut and v and v[2] is not None: fut[d] = v[2]
+        FUT_OLD = {'days': len(_o['d']), 'range': _o.get('range'), 'missing': sorted(d for d, k in _o.get('fail', {}).items() if k >= 3 and d not in _o['d'])}
+except FileNotFoundError:
+    pass
 
 S = {}
 fd = sorted(fut)
@@ -142,6 +152,7 @@ latest = {}
 for k, sig in {**S, **mon}.items():
     d = max(sig); latest[k] = {'date': d, 'value': round(sig[d], 3)}
 out['latest'] = latest
+out['fut_old'] = FUT_OLD or '未併入（r2_fut_old.py 尚未通過自我檢查或尚未回補完成）'
 out['source'] = '期交所三大法人期貨（data/chips）、證交所 BFI82U、MI_QFIIS、加權指數歷史（data/taiex_hist.json）'
 json.dump(out, open('data/r2_measure.json', 'w'), ensure_ascii=False, indent=1)
 for sec in ('daily', 'monthly'):

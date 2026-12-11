@@ -1,0 +1,35 @@
+name: r2-fut-old
+# R2 延長期貨樣本：期交所網頁查詢回補外資臺指期未平倉 2020-01～2023-11（本機連不到期交所，由 Actions 執行）。先自我檢查，可續跑，最多 round 6
+on:
+  push:
+    branches: [main]
+    paths: [r2_fut_old.py]
+  workflow_dispatch:
+    inputs:
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
+concurrency: { group: r2-old, cancel-in-progress: false }
+jobs:
+  r2old:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 50m python r2_fut_old.py || true
+        env: { R2_MINUTES: "45" }
+      - run: python r2_measure.py || true
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/r2 data/r2_measure.json; git diff --cached --quiet || git commit -m "r2: fut old round ${{ inputs.round || '1' }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未完成則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(python -c "import json;print(int(json.load(open('data/r2/fut_old.json'))['verified']))" 2>/dev/null || echo 0)
+          DONE=$(python -c "import json;print(int(json.load(open('data/r2/fut_old.json'))['complete']))" 2>/dev/null || echo 0)
+          R=${{ inputs.round || '1' }}
+          echo "verified=$V complete=$DONE round=$R"
+          if [ "$V" = "1" ] && [ "$DONE" != "1" ] && [ "$R" -lt 6 ]; then gh workflow run r2old.yml -R ${{ github.repository }} -f round=$((R+1)); fi

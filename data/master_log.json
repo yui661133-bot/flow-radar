@@ -167,6 +167,14 @@
    "summary": "週六週報重跑：補寫產業研究員、全端工程師、量化研究員、資料工程師、QA、AI 應用 6 份本週結論（含 12/12 凌晨完成的 R1 卡、R2、R5、R6），重新產出 2026-W50 各角色 PDF",
    "result": "docs/weekly/2026-W50（11 份 PDF＋README）",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T06:30+08:00",
+   "issue": null,
+   "role": "資料工程師（主控代做）",
+   "summary": "R2 延長期貨樣本：期交所 CSV 只給近 3 年（data/chips 2023-11 前 tx_f 全空），新增 r2_fut_old.py 改用網頁查詢 futContractsDate 回補 2020-01～2023-11 外資臺指期未平倉，先與 CSV 比對 5 日一致才採用；r2old.yml 推送即跑、自動續跑；r2_measure.py 回補完成才併入",
+   "result": "資料管線（未改網站）；回補交 Actions，結果下輪檢查",
+   "ok": true
   }
  ],
  "current": null,
@@ -213,6 +221,14 @@
    "date": "2026-12-12",
    "role": "產業研究員",
    "t": "R5 第 2 步：r5_analyze.py 領先性檢驗",
+   "due": "2026-12-12",
+   "why": null,
+   "done": true
+  },
+  {
+   "date": "2026-12-12",
+   "role": "資料工程師",
+   "t": "R2 延長期貨樣本第 1 步：期交所網頁查詢回補程式（含自我檢查）與排程",
    "due": "2026-12-12",
    "why": null,
    "done": true
