@@ -37,7 +37,7 @@ h1{font-size:21px;margin:0}h2{font-size:15px;margin:22px 0 8px;color:var(--gold)
     <a class="add" id="add" href="https://github.com/yui661133-bot/flow-radar/issues/new?labels=queue" target="_blank" rel="noopener">＋ 新增需求</a>
   </div>
   <div class="strip" id="strip"></div>
-  <div class="how"><b>怎麼用：</b>按「＋ 新增需求」在 GitHub 寫下要做的事（標題一句話、內文寫清楚），送出就會排進佇列；加上 <b>P1</b> 標籤會優先處理。主控每小時檢查一次：做完一件、確認測試通過並上線後，自動接著做下一件；需要你決定的會移到「等你拍板」，在那則需求下留言回覆即可。</div>
+  <div class="how"><b>怎麼用：</b>按「＋ 新增需求」在 GitHub 寫下要做的事（標題一句話、內文寫清楚），送出就會排進佇列；加上 <b>P1</b> 標籤會優先處理。主控每小時 :17 自動執行：先替閒置的夥伴排下一件工作，再依「處理中 → P1 → 其他待辦 → 研究主題」做事；做完一件、測試通過並上線後自動接著做下一件（GitHub 會自動關閉該需求）。需要你決定的會出現在「等你拍板」，點進去看選項，在需求下留言回覆即可。</div>
 
   <div class="cols">
     <div>
@@ -59,7 +59,7 @@ h1{font-size:21px;margin:0}h2{font-size:15px;margin:22px 0 8px;color:var(--gold)
 const OPS0=/*OPS_SNAPSHOT*/null;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tags=l=>(l.includes('P1')?'<span class="tag P1">P1 優先</span>':'')+(l.includes('in-progress')?'<span class="tag doing">處理中</span>':'')+(l.includes('needs-decision')?'<span class="tag dec">等你拍板</span>':'');
-const iss=(a,emp,extra)=>a&&a.length?a.map(x=>`<div class="it"><span class="no">#${x.n}</span><div class="tx"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${tags(x.labels||[])}<small>${extra?extra(x):`建立 ${esc(x.created||'')}`}</small></div></div>`).join(''):`<div class="empty">${emp}</div>`;
+const iss=(a,emp,extra)=>a&&a.length?a.map(x=>`<div class="it"><span class="no">${x.n?"#"+x.n:"—"}</span><div class="tx"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>${tags(x.labels||[])}<small>${extra?extra(x):`建立 ${esc(x.created||'')}`}</small></div></div>`).join(''):`<div class="empty">${emp}</div>`;
 function render(o,live){const M=o.master||{queue:{doing:[],queue:[],decide:[],done:[]},runs:[]},Q=M.queue,R=M.runs||[],last=R[R.length-1];
   if(M.new_issue)$('add').href=M.new_issue;
   $('at').textContent=`狀態更新 ${o.generated_at.slice(5,16).replace('T',' ')}（台灣時間）${live?'':'・發布時快照'}`;

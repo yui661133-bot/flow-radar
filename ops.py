@@ -123,6 +123,11 @@ def main():
          'decide': [x for x in opn if 'needs-decision' in x['labels']], 'done': cls[:10]}
     try: ML = json.load(open('data/master_log.json', encoding='utf-8'))
     except Exception: ML = {'runs': []}
+    import glob
+    dec = [{'n': None, 't': os.path.basename(f)[:-3], 'labels': ['needs-decision'], 'created': '', 'url': f'https://github.com/{REPO}/blob/main/{f}'} for f in sorted(glob.glob('docs/decisions/*.md'))]
+    Q['decide'] = Q['decide'] + [d for d in dec if not any(f"issue-{x['n']}" == d['t'] for x in Q['decide'])]
+    cur = ML.get('current')
+    if cur: Q['doing'] = [{'n': cur.get('issue'), 't': f"{cur.get('title', '')}（{cur.get('role', '')}）", 'labels': ['in-progress'], 'created': cur.get('since', ''), 'url': f"https://github.com/{REPO}/issues/{cur.get('issue')}" if cur.get('issue') else f'https://github.com/{REPO}/blob/main/docs/BACKLOG.md'}] + Q['doing']
     o_master = {'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
     o = {'master': o_master, 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
          'commits_today': [[tpe(a) or a, s[:120]] for a, s in cms[:30]]}
