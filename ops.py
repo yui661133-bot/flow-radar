@@ -53,7 +53,13 @@ def role_of(text, default):
     return default
 
 
+def why(t):
+    m = re.search(r'（期限原因：([^）]+)）', t)
+    return m.group(1).strip() if m else None
+
+
 def clean(t, sec):
+    t = re.sub(r'（期限原因：[^）]+）', '', t)
     t = re.sub(r'\s*→\s*[^（]*', '', t)          # 去掉「→ docs/…」路徑
     t = re.sub(r'（\d{1,2}/\d{1,2}）', '', t).strip()
     if sec.startswith('分頁規劃書') and not t.startswith('分頁規劃'): t = '分頁規劃書：' + t
@@ -99,6 +105,25 @@ def tpe(s):
     except Exception: return None
 
 
+def week_block(items, ML):
+    """本週（週一～週日，台北時間）進度：主控每日排程 plan＋BACKLOG 期限在本週的項目＋主控紀錄 runs。"""
+    d0 = NOW.date() - dt.timedelta(days=NOW.weekday()); days = [(d0 + dt.timedelta(days=i)).isoformat() for i in range(7)]
+    inw = lambda d: bool(d) and days[0] <= d[:10] <= days[-1]
+    plan = [x for x in ML.get('plan', []) if inw(x.get('date'))]; runs = [x for x in ML.get('runs', []) if inw(x.get('at'))]
+    key = lambda r: r.split('／')[0]
+    R = []
+    for r in ROLES:
+        pl = [x for x in plan if key(r) in (x.get('role') or '')]
+        bl = [x for x in items if x['role'] == r and inw(due(x['text']))]
+        rn = [] if pl else [x for x in runs if key(r) in (x.get('role') or '')]
+        tot = len(pl) + len(bl) + len(rn); dn = sum(1 for x in pl if x.get('done')) + sum(1 for x in bl if x['done']) + sum(1 for x in rn if x.get('ok') is not False)
+        R.append({'role': r, 'tier': TIER.get(r, 4), 'done': dn, 'total': tot,
+                  'today': [{'t': x.get('t'), 'done': bool(x.get('done')), 'due': x.get('due') or x.get('date'), 'why': x.get('why')} for x in pl if x.get('date') == TODAY]})
+    D = [{'d': d, 'done': sum(1 for x in runs if x['at'][:10] == d and x.get('ok') is not False) + sum(1 for x in plan if x.get('date') == d and x.get('done')),
+          'plan': sum(1 for x in plan if x.get('date') == d)} for d in days]
+    return {'from': days[0], 'to': days[-1], 'days': D, 'roles': R, 'done': sum(x['done'] for x in R), 'total': sum(x['total'] for x in R)}
+
+
 def main():
     items = backlog(); cms = commits_today(); P = []
     for r in ROLES:
@@ -109,7 +134,7 @@ def main():
         state = '工作中' if acts or done_today else '排隊中' if todo else '閒置'
         P.append({'role': r, 'tier': TIER.get(r, 4), 'state': state, 'todo': len(todo), 'done': len(mine) - len(todo), 'next': todo[0]['text'] if todo else None,
                   'today': (acts + [x['text'] for x in done_today])[:3],
-                  'list': sorted([{'t': clean(re.sub(r'^(' + '|'.join(re.escape(z) for z in [r, r.split('／')[0], r.split('／')[-1]]) + r')[：:]\s*', '', re.sub(r'（負責：[^）]+）', '', x['text']).strip()), x['sec']), 'sec': x['sec'].split('（')[0].strip(), 'due': due(x['text'])} for x in todo], key=lambda y: y['due'] or '9999')[:12],
+                  'list': sorted([{'t': clean(re.sub(r'^(' + '|'.join(re.escape(z) for z in [r, r.split('／')[0], r.split('／')[-1]]) + r')[：:]\s*', '', re.sub(r'（負責：[^）]+）', '', x['text']).strip()), x['sec']), 'sec': x['sec'].split('（')[0].strip(), 'due': due(x['text']), 'why': why(x['text'])} for x in todo], key=lambda y: y['due'] or '9999')[:12],
                   'recent': [x['text'] for x in mine if x['done']][-3:][::-1]})
     J = []
     for wf, name, sched in JOBS:
@@ -155,7 +180,7 @@ def main():
         return '待修改'
     REQ = [dict(x, status=stat(x)) for x in allq]
     o_master = {'requests': REQ, 'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
-    o = {'tiers': REG['tiers'], 'master': o_master, 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
+    o = {'tiers': REG['tiers'], 'master': o_master, 'week': week_block(items, ML), 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
          'commits_today': [[tpe(a) or a, s[:120]] for a, s in cms[:30]]}
     json.dump(o, open('data/ops.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for p in P: print(p['role'], p['state'], p['todo'], p['next'])
