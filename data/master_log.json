@@ -199,14 +199,25 @@
    "summary": "R5 結案：電子類指數 2010 起 203 個月回補完成，AI 供應鏈營收三種訊號對電子類指數 1／3 個月同樣全部未通過（樣本外 −0.08～0.02），產業領先燈不上架，BACKLOG 改 [x]",
    "result": "研究報告（未改網站）；未通過門檻，結果公開",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T07:26+08:00",
+   "issue": 9,
+   "role": "產業研究員（主控代做）",
+   "summary": "R6 第 3 步：除權息表 22 年到齊，殖利率與連續配息年數通過月門檻（樣本外 0.066～0.085）；高殖利率組中位數較高、踩雷率約全市場一半，但平均報酬低於全市場；篩選表 data/r6_screen.csv；上架位置等你拍板 docs/decisions/r6-display.md",
+   "result": "研究報告與資料（未改網站）；smoke PASS；填息其餘候選 Actions 抓取中，issue 保持開啟",
+   "ok": true
+  },
+  {
+   "at": "2026-12-12T07:26+08:00",
+   "issue": null,
+   "role": "AI 應用與自動化工程師（主控代做）",
+   "summary": "R4 第二版：retail_money.py 完整歷史另存 retail_money_hist.json（網站檔仍 60 期），Actions 抓到央行 427、聯徵 175、金管會 141 期；信貸、消費貸款、劃撥年增率依公布延遲平移檢驗全部未通過；融資 60 日變化隨回補延長重算仍非反向",
+   "result": "資料管線與研究報告（網站畫面不變）；retailmoney Actions success；smoke PASS",
+   "ok": true
   }
  ],
- "current": {
-  "issue": 9,
-  "title": "R6 高股息與現金流：檢查除權息重抓、跑回測寫結論",
-  "role": "產業研究員",
-  "since": "2026-12-12T07:18+08:00"
- },
+ "current": null,
  "decisions": [
   {
    "issue": 3,
