@@ -1,0 +1,35 @@
+name: margin-backfill
+# 上市融資餘額（MI_MARGN）歷史回補（2010 起）：每輪最多 100 分鐘；未補完自動派送下一輪（最多 round 8）
+on:
+  workflow_dispatch:
+    inputs:
+      days: { description: "每輪最多請求天數", default: "2600" }
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
+concurrency: { group: margin-backfill, cancel-in-progress: false }
+jobs:
+  bfi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 100m python margin_hist.py || true
+        env: { MG_MAX_NEW: "${{ inputs.days }}" }
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/margin_hist.json; git diff --cached --quiet || git commit -m "margin: backfill round ${{ inputs.round }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未補完則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          LEFT=$(python -c "
+          import json
+          d=json.load(open('data/margin_hist.json')); cal=[r[0] for r in json.load(open('data/taiex_hist.json'))['rows'] if r[0]>='2010-01-04']
+          have=set(x[0] for x in d['rows'])|set(d.get('tried',{}))
+          print(sum(1 for c in cal if c not in have))" 2>/dev/null || echo 999)
+          R=${{ inputs.round }}
+          echo "尚缺 $LEFT 日，本輪 $R"
+          if [ "$LEFT" -gt 5 ] && [ "$R" -lt 8 ]; then gh workflow run marginfill.yml -R ${{ github.repository }} -f days=${{ inputs.days }} -f round=$((R+1)); fi
