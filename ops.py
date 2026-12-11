@@ -52,6 +52,13 @@ def role_of(text, default):
     return default
 
 
+def clean(t, sec):
+    t = re.sub(r'\s*→\s*[^（]*', '', t)          # 去掉「→ docs/…」路徑
+    t = re.sub(r'（\d{1,2}/\d{1,2}）', '', t).strip()
+    if sec.startswith('分頁規劃書') and not t.startswith('分頁規劃'): t = '分頁規劃書：' + t
+    return t
+
+
 def due(t):
     m = re.findall(r'（(\d{1,2})/(\d{1,2})）', t)
     if not m: return None
@@ -101,7 +108,7 @@ def main():
         state = '工作中' if acts or done_today else '排隊中' if todo else '閒置'
         P.append({'role': r, 'state': state, 'todo': len(todo), 'done': len(mine) - len(todo), 'next': todo[0]['text'] if todo else None,
                   'today': (acts + [x['text'] for x in done_today])[:3],
-                  'list': sorted([{'t': re.sub(r'^(' + '|'.join(re.escape(z) for z in [r, r.split('／')[0], r.split('／')[-1]]) + r')[：:]\s*', '', re.sub(r'（負責：[^）]+）', '', x['text']).strip()), 'sec': x['sec'].split('（')[0].strip(), 'due': due(x['text'])} for x in todo], key=lambda y: y['due'] or '9999')[:12],
+                  'list': sorted([{'t': clean(re.sub(r'^(' + '|'.join(re.escape(z) for z in [r, r.split('／')[0], r.split('／')[-1]]) + r')[：:]\s*', '', re.sub(r'（負責：[^）]+）', '', x['text']).strip()), x['sec']), 'sec': x['sec'].split('（')[0].strip(), 'due': due(x['text'])} for x in todo], key=lambda y: y['due'] or '9999')[:12],
                   'recent': [x['text'] for x in mine if x['done']][-3:][::-1]})
     J = []
     for wf, name, sched in JOBS:
