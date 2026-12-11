@@ -62,6 +62,8 @@ S = {}
 fd = sorted(fut)
 S['F1a 外資期貨淨未平倉（口）'] = dict(fut)
 S['F1b 外資期貨淨未平倉 5 日變化（口）'] = {fd[i]: fut[fd[i]] - fut[fd[i - 5]] for i in range(5, len(fd))}
+# F1c：F1a 改近 250 個交易日百分位（第二版，避免部位結構漂移；只用當日以前資料，不看未來）
+S['F1c 外資期貨淨未平倉 250 日百分位（%）'] = {fd[i]: round(sum(1 for x in fd[i - 249:i + 1] if fut[x] <= fut[fd[i]]) / 250 * 100, 1) for i in range(249, len(fd))}
 bd = [d for d in dates if d in B]
 f3 = {}
 for i in range(19, len(bd)):

@@ -111,6 +111,14 @@
    "summary": "R1 市場狀態卡上線：套用 docs/patches/r1-market-state-card.patch（與 v39.20 衝突手動合併），首頁風險區下方顯示主狀態「防守（自 11/24）」，破底、落底以研究中顯示",
    "result": "smoke.py PASS；1366／390 截圖確認 → 已上線；R1 主題保持未完成（破底、落底未達門檻）",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T04:52+08:00",
+   "issue": null,
+   "role": "資料工程師",
+   "summary": "R2 第二版（主控代做）：F1a 改 250 日百分位（F1c）重測，方向穩定（60 日樣本內 0.18→樣本外 0.71）但樣本外觸發 6／19 日未達 20 日門檻，不上架；r2_measure.py、docs/research/R2.md 更新",
+   "result": "研究報告（未改網站）",
+   "ok": true
   }
  ],
  "current": null,
