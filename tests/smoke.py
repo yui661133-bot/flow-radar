@@ -1,11 +1,16 @@
 """網站冒煙測試：啟動本機伺服器，台股／美股 × 全部頁面 × 桌機 1366／手機 390，
 檢查 JS 錯誤、HTTP 錯誤與橫向溢出。通過時結束碼 0，否則 1。
-用法：python tests/smoke.py   （需要 pip install playwright && python -m playwright install chromium）"""
+用法：python tests/smoke.py [--shots [頁面,頁面]]   （需要 pip install playwright && python -m playwright install chromium）"""
 import asyncio, subprocess, sys, time, os, re
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = ['flow', 'news', 'chips', 'cycle', 'macro', 'cb', 'inst', 'whale', 'retail', 'risk', 'trump', 'ind', 'picks', 'lab', 'bt', 'report']
 PORT = 8799
+# --shots：同時把台股各頁 1366／390 截圖存到 /tmp/smoke_shots/<頁面>_<寬>.png，給主控看圖驗收（不另開伺服器）
+SHOTS = '--shots' in sys.argv
+_i = sys.argv.index('--shots') + 1 if SHOTS else 0
+SHOT_V = sys.argv[_i].split(',') if SHOTS and _i < len(sys.argv) and not sys.argv[_i].startswith('-') else None
+SHOT_DIR = '/tmp/smoke_shots'
 
 
 def js_syntax():
@@ -30,6 +35,10 @@ async def run():
                 for v in V:
                     await pg.evaluate(f"location.hash='{v}'"); await pg.wait_for_timeout(500)
                     if await pg.evaluate('document.documentElement.scrollWidth>window.innerWidth+1'): errs.append(f'overflow {mk} {v} @{W}')
+                    if SHOTS and mk == 'tw' and (SHOT_V is None or v in SHOT_V):
+                        await pg.wait_for_timeout(1500); os.makedirs(SHOT_DIR, exist_ok=True)
+                        hh = await pg.evaluate('document.documentElement.scrollHeight')
+                        await pg.screenshot(path=f'{SHOT_DIR}/{v}_{W}.png', full_page=True, clip={'x': 0, 'y': 0, 'width': W, 'height': min(hh, 6000)})
             print(W, 'errs', errs[:10], 'bad', bad[:5])
             fail += errs + [f'HTTP {u}' for u in bad]
         await b.close()
@@ -43,6 +52,7 @@ def main():
     time.sleep(1.5)
     try: fail = asyncio.run(run())
     finally: srv.terminate()
+    if SHOTS: print('截圖：', SHOT_DIR)
     print('PASS' if not fail else f'FAIL {len(fail)}'); sys.exit(0 if not fail else 1)
 
 
