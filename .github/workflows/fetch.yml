@@ -59,7 +59,7 @@ jobs:
       # v38：量化精選股（讀 data/t86、tdcc、taiex_hist；放在 taiex_hist 之後）
       - run: timeout 5m python margin_hist.py
         continue-on-error: true
-        env: { BFI_MAX_NEW: "40" }
+        env: { MG_MAX_NEW: "40" }
       # v38：量化精選股（讀 data/t86、tdcc、taiex_hist；放在 taiex_hist 之後）
       - run: python picks.py
         continue-on-error: true
