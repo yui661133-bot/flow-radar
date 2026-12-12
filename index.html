@@ -1720,6 +1720,26 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#ecd49
 .hvw-ind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hvw-i{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03)}.hvw-i p{margin:4px 0;font-size:13.5px;line-height:1.6}.hvw-i .fut{color:#cfe9ff}.hvw-i small{color:var(--dim);font-size:11.5px}
 @media(max-width:860px){.hvw-now,.hvw-st,.hvw-2,.hvw-3,.hvw-ind{grid-template-columns:minmax(0,1fr)}}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--dim);margin:4px 0}.lgd i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.dd-dates{display:flex;align-items:center;gap:6px;margin:4px 0 10px}.dd-strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;flex:1;padding-bottom:4px}
+.dd-strip button{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px;padding:5px 6px;border-radius:10px;border:1px solid rgba(182,190,255,.18);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;cursor:pointer}
+.dd-strip button b{font-size:13px}.dd-strip button i{font-style:normal;font-size:11px}.dd-strip button.on{background:rgba(236,212,150,.16);border-color:var(--gold)}
+.dd-nav{flex:none;width:32px;height:44px;border-radius:10px;border:1px solid rgba(182,190,255,.25);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}.dd-nav:disabled{opacity:.3;cursor:default}
+.dd-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.dd-tabs button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid rgba(182,190,255,.25);background:transparent;color:var(--dim);cursor:pointer}.dd-tabs button.on{background:rgba(182,190,255,.18);color:var(--ink);border-color:rgba(182,190,255,.6)}
+.dd-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.dd-c{position:relative;padding:10px 12px 8px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(182,190,255,.1);display:flex;flex-direction:column;gap:2px}
+.dd-c small{color:var(--dim);font-size:12px}.dd-c b{font-size:21px;font-variant-numeric:tabular-nums}.dd-c b i{font-style:normal;font-size:12px;color:var(--dim);margin-left:3px}.dd-c em{font-style:normal;font-size:11.5px;color:var(--dim)}.dd-sp{width:100%;height:30px;margin-top:2px}.dd-src{font-size:10px;color:#7f86b8}
+.dd h3{font-size:15px;margin:14px 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.dd h3 small{font-size:12px;color:var(--dim);font-weight:400}
+.dd-u2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}.dd-q{width:100%;max-width:420px;display:block}.dd-now{font-size:13.5px;line-height:1.6;border-left:3px solid var(--c);padding:6px 10px;background:rgba(255,255,255,.03);border-radius:0 8px 8px 0}
+.dd-ev{list-style:none;margin:0;padding:0;font-size:13px}.dd-ev li{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(182,190,255,.08)}.dd-ev li.past{color:var(--dim)}.dd-ev li span{font-variant-numeric:tabular-nums;width:42px;color:var(--gold)}.dd-ev li i{width:7px;height:7px;border-radius:50%;background:#8ec5ff}.dd-ev li i.fed{background:#ff9d8a}
+.dd-ch{margin-bottom:6px}.dd-t{width:100%;border-collapse:collapse;font-size:12.5px}.dd-t th{font-weight:500;color:var(--dim);text-align:left;padding:5px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}.dd-t td{padding:6px;border-bottom:1px solid rgba(182,190,255,.08);font-variant-numeric:tabular-nums}.dd-t td.sc{color:var(--dim);min-width:160px}.dd-t tr.on td{background:rgba(236,212,150,.08)}.dd-t tr.on td:first-child{box-shadow:inset 3px 0 0 var(--gold)}.dd-t .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dd-m{max-width:520px}.dd-help dt{font-weight:700;margin-top:10px;color:var(--gold)}.dd-help dd{margin:3px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink)}
+.dd-usd{overflow-x:auto}
+@media(max-width:860px){.dd-u2{grid-template-columns:minmax(0,1fr)}.dd-g{grid-template-columns:repeat(2,minmax(0,1fr))}.dd-c b{font-size:18px}}
+.dd-tr{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;margin:4px 0 14px;padding:12px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(182,190,255,.12)}
+.dd-trh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:4px}.dd-trh b{font-size:15px}.dd-trh span{font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}.dd-trh em{font-style:normal;font-size:12px;color:var(--dim)}
+.dd-rng{margin-left:auto;display:flex;gap:4px}.dd-rng button,.dd-ig button{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid rgba(182,190,255,.22);background:transparent;color:var(--dim);cursor:pointer}.dd-rng button.on,.dd-ig button.on{background:rgba(236,212,150,.16);color:var(--ink);border-color:var(--gold)}
+.dd-trl{font-size:11px;color:var(--dim);margin:2px 0 0 46px}.dd-ind{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto}.dd-ig{display:flex;flex-wrap:wrap;gap:5px}.dd-ig small{width:100%;font-size:11px;color:var(--gold)}
+.dd-sel{display:none;font-size:13px;color:var(--dim)}.dd-sel select{margin-left:8px;font:inherit;font-size:13px;background:#14204f;color:var(--ink);border:1px solid rgba(182,190,255,.3);border-radius:8px;padding:4px 8px;max-width:230px}
+@media(max-width:860px){.dd-tr{grid-template-columns:minmax(0,1fr)}.dd-ig{display:none}.dd-sel{display:block}.dd-ind{order:-1;max-height:none}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121b42"></head>
@@ -1924,7 +1944,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
     <div class="note" style="margin-top:14px"><p><b class="lbl">免費追蹤來源</b>白宮與美國商務部公告、Federal Register（行政命令）、USTR、policyuncertainty.com（EPU 指數）</p></div></div></div>
 </section>
 <section data-view="chips" class="band" hidden>
-  <h1 class="vh">台指期籌碼歷史</h1><p class="sub">外資、大額交易人、小台微台的非法人部位與選擇權，每天收盤後自動累積；可依年月查回過去。</p>
+  <h1 class="vh">台指期籌碼歷史</h1><div id="ddWrap" style="margin:6px 0 16px"></div><p class="sub">外資、大額交易人、小台微台的非法人部位與選擇權，每天收盤後自動累積；可依年月查回過去。</p>
   <div class="panel sheet is-auto"><div class="ph"><h2>今日籌碼快照</h2><span class="auto-b">● 每日自動更新</span><span class="sig-asof" id="chipsAsof"></span></div>
    <p class="n">TAIFEX 期交所官方下載檔（三大法人、期貨每日行情、P/C 比、大額交易人）｜缺值不補 0｜僅供參考，非投資建議</p><div class="chg" id="chipsSum"></div></div>
    <p class="n" style="margin-top:8px">前五／前十大＝臺股期貨全部月份合計的前五、前十大交易人；特法＝其中的「特定法人」。小字為與前一交易日相比的變化。粉紅＝淨多、藍色＝淨空。</p></div>
@@ -2025,7 +2045,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.33';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.35';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -3515,8 +3535,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii','five','daily_report','margin_hist','daily_research','houseview','twvix'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi,fv5,edr,mgh,drs,hvw,tvx]=res.map(x=>x[0]);LIVE.mgh=mgh;LIVE.drs=drs;LIVE.hvw=hvw;LIVE.tvx=tvx;LIVE.edr=edr;LIVE.qfii=qfi;LIVE.five=fv5;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii','five','daily_report','margin_hist','daily_research','houseview','twvix','ma_breadth'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi,fv5,edr,mgh,drs,hvw,tvx,mab]=res.map(x=>x[0]);LIVE.mgh=mgh;LIVE.drs=drs;LIVE.hvw=hvw;LIVE.tvx=tvx;LIVE.mab=mab;LIVE.edr=edr;LIVE.qfii=qfi;LIVE.five=fv5;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -6190,6 +6210,150 @@ function renderTwVix(){const el=$('twvixP');if(!el)return;if(MKT!=='tw'){el.inne
    <p class="n">色帶是市場慣用的參考區間（20 以下平靜、20～30 偏高、30 以上恐慌、40 以上極度恐慌），<b>未經本站歷史驗證</b>。期交所只免費提供最近 4 個月，本站從 ${R[0][0]} 開始累積（目前 ${R.length} 天），累積滿 200 天後再做歷史檢驗。${oddN?`空心點 ${oddN} 個是官方數字與前後交易日差異過大（例如 ${d[odd.indexOf(true)]} 為 ${tw0[odd.indexOf(true)]}），線圖略過但保留原值。`:''}</p>
    <p class="calm-src">來源：臺灣期貨交易所「臺指選擇權波動率指數」每日收盤（A 類）；美國 VIX：FRED VIXCLS。只描述市場情緒，不是買賣訊號。</p></div>`}
 {const _rl7=renderLive;renderLive=function(){const r=_rl7.apply(this,arguments);try{renderTwVix()}catch(e){console.log(e)}return r}}
+/* ===== 每日市場數據：近 20 個交易日回看（12/12，產品負責人需求）=====
+   分頁：每日數據／市場寬度／乖離率／美元美債／趨勢／選擇權／月統計／指標說明；每項附 20 日趨勢小圖與前一日變化。
+   全部讀本站已累積的官方資料（證交所、期交所、FRED），缺值顯示「—」，不補 0。 */
+const DD={sel:null,tab:'day',chips:{}};
+const FOMC26=['2026-01-28','2026-03-18','2026-04-29','2026-06-17','2026-07-29','2026-09-16','2026-10-28','2026-12-09'];
+function ddDates(){const R=LIVE.th&&LIVE.th.rows||[];return R.map(r=>r[0])}
+function ddMap(rows){const m={};(rows||[]).forEach(r=>m[r[0]]=r);return m}
+function ddXa(sid,d,back=0){const o=LIVE.xa&&LIVE.xa.daily&&LIVE.xa.daily[sid]&&LIVE.xa.daily[sid].obs;if(!o)return null;let i=o.length-1;while(i>=0&&o[i][0]>d)i--;if(i<0)return null;const j=i-back;return j<0?null:o[j]}
+function ddSpark(v,si,col){const n=v.length,ok=v.filter(x=>x!=null);if(ok.length<2)return '<svg class="dd-sp"></svg>';const lo=Math.min(...ok),hi=Math.max(...ok),r=hi-lo||1,W=120,H=30,X=i=>2+i*(W-4)/(n-1),Y=x=>H-3-(x-lo)/r*(H-6);
+  let p='',pen=false;v.forEach((x,i)=>{if(x==null){pen=false;return}p+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(x).toFixed(1);pen=true});
+  return `<svg class="dd-sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${p}" fill="none" stroke="${col||'#b6beff'}" stroke-width="1.6"/>${v[si]!=null?`<circle cx="${X(si)}" cy="${Y(v[si])}" r="2.6" fill="#ecd496"/>`:''}</svg>`}
+function ddFmt(v,dg,u){return v==null||isNaN(v)?'—':v.toLocaleString('zh-TW',{minimumFractionDigits:dg,maximumFractionDigits:dg})+(u||'')}
+function ddMA(cl,i,n){if(i<n-1)return null;let s=0;for(let k=i-n+1;k<=i;k++){if(cl[k]==null)return null;s+=cl[k]}return s/n}
+async function ddChips(ds){const ms=[...new Set(ds.map(d=>d.slice(0,7)))];for(const k of ms){if(!DD.chips[k]){try{DD.chips[k]=await chMonth(k)||{}}catch(e){DD.chips[k]={}}}}}
+function ddCh(d){const m=DD.chips[d.slice(0,7)];return m&&m[d]||null}
+function ddMetrics(tab,D,idx){const TH=LIVE.th.rows,cl=TH.map(r=>r[4]),ti=Object.fromEntries(TH.map((r,i)=>[r[0],i])),BF=ddMap(LIVE.bfh&&LIVE.bfh.rows),MG=ddMap(LIVE.mgh&&LIVE.mgh.rows),BR=LIVE.br&&LIVE.br.days||{},MB=LIVE.mab&&LIVE.mab.days||{},TV=ddMap(LIVE.tvx&&LIVE.tvx.rows);
+  const C=d=>cl[ti[d]],P=d=>cl[ti[d]-1];
+  const M={day:[['加權指數收盤','點',2,d=>C(d),0,'證交所'],['漲跌幅','%',2,d=>P(d)?(C(d)/P(d)-1)*100:null,1,'證交所'],['成交值','億',0,d=>TH[ti[d]]&&TH[ti[d]][5],0,'證交所'],
+      ['外資買賣超','億',1,d=>BF[d]&&BF[d][1],1,'證交所 BFI82U'],['投信買賣超','億',1,d=>BF[d]&&BF[d][2],1,'證交所 BFI82U'],['自營商買賣超','億',1,d=>BF[d]&&BF[d][3],1,'證交所 BFI82U'],
+      ['融資餘額增減','億',1,d=>MG[d]&&MG[d][2]!=null&&MG[d][1]!=null?MG[d][2]-MG[d][1]:null,1,'證交所'],['外資台指期淨未平倉','口',0,d=>{const c=ddCh(d);return c&&c.tx_f?c.tx_f[2]:null},1,'期交所'],['臺指 VIX','',2,d=>TV[d]&&TV[d][1],2,'期交所']],
+    br:[['上漲家數','家',0,d=>BR[d]&&BR[d][0],0,'證交所'],['下跌家數','家',0,d=>BR[d]&&BR[d][1],0,'證交所'],['漲跌家數比','倍',2,d=>BR[d]&&BR[d][1]?BR[d][0]/BR[d][1]:null,0,'證交所'],
+      ['騰落線（20 日累計）','家',0,d=>{const k=D.indexOf(d);let s=0,ok=false;for(let j=0;j<=k;j++){const b=BR[D[j]];if(b){s+=b[0]-b[1];ok=true}}return ok?s:null},1,'證交所'],
+      ['站上 20 日線比例','%',1,d=>MB[d]&&MB[d].a20,0,'證交所（本站計算）'],['站上 60 日線比例','%',1,d=>MB[d]&&MB[d].a60,0,'證交所（本站計算）']],
+    bias:[5,10,20,60,120,240].map(n=>[`${n} 日乖離率`,'%',2,d=>{const i=ti[d],m=ddMA(cl,i,n);return m?(cl[i]/m-1)*100:null},1,'證交所（本站計算）']),
+    trend:[['短均線多空比','倍',2,d=>MB[d]&&MB[d].sr?MB[d].sb/MB[d].sr:null,0,'5／10／20 日線'],['短均線多頭排列','家',0,d=>MB[d]&&MB[d].sb,0,'MA5>MA10>MA20'],['短均線空頭排列','家',0,d=>MB[d]&&MB[d].sr,0,'MA5＜MA10＜MA20'],
+      ['長均線多空比','倍',2,d=>MB[d]&&MB[d].lr?MB[d].lb/MB[d].lr:null,0,'20／60／120 日線'],['長均線多頭排列','家',0,d=>MB[d]&&MB[d].lb,0,'MA20>MA60>MA120'],['長均線空頭排列','家',0,d=>MB[d]&&MB[d].lr,0,'MA20＜MA60＜MA120']],
+    opt:[['P/C 成交量比','%',2,d=>{const c=ddCh(d);return c&&c.pc?c.pc[0]:null},0,'期交所'],['P/C 未平倉比','%',2,d=>{const c=ddCh(d);return c&&c.pc?c.pc[1]:null},0,'期交所'],
+      ['外資買權淨未平倉','口',0,d=>{const c=ddCh(d);return c&&c.opt_f?c.opt_f.c[2]:null},1,'期交所'],['外資賣權淨未平倉','口',0,d=>{const c=ddCh(d);return c&&c.opt_f?c.opt_f.p[2]:null},1,'期交所'],
+      ['小台非法人淨部位','口',0,d=>{const c=ddCh(d);return c&&c.mtx?c.mtx.noninst_net:null},1,'期交所（本站估算）'],['臺指 VIX','',2,d=>TV[d]&&TV[d][1],2,'期交所']],
+    usd:[['美元指數（廣義）','',2,d=>{const o=ddXa('DTWEXBGS',d);return o&&o[1]},1,'FRED'],['美元／新台幣','',3,d=>{const o=ddXa('DEXTAUS',d);return o&&o[1]},1,'FRED'],['美債 10 年','%',2,d=>{const o=ddXa('DGS10',d);return o&&o[1]},1,'FRED'],
+      ['美債 2 年','%',2,d=>{const o=ddXa('DGS2',d);return o&&o[1]},1,'FRED'],['10Y−2Y 利差','%',2,d=>{const a=ddXa('DGS10',d),b=ddXa('DGS2',d);return a&&b?a[1]-b[1]:null},1,'FRED'],['高收益債利差','%',2,d=>{const o=ddXa('BAMLH0A0HYM2',d);return o&&o[1]},2,'FRED']]};
+  return (M[tab]||[]).map(([n,u,dg,f,sg,src])=>{const v=D.map(d=>{try{const x=f(d);return x==null||isNaN(x)?null:x}catch(e){return null}});const dl=tab==='usd'?D.map(d=>{const sid={'美元指數（廣義）':'DTWEXBGS','美元／新台幣':'DEXTAUS','美債 10 年':'DGS10','美債 2 年':'DGS2','高收益債利差':'BAMLH0A0HYM2'}[n];if(sid){const a=ddXa(sid,d),b=ddXa(sid,d,1);return a&&b?a[1]-b[1]:null}const a=ddXa('DGS10',d),b=ddXa('DGS2',d),c=ddXa('DGS10',d,1),e=ddXa('DGS2',d,1);return a&&b&&c&&e?(a[1]-b[1])-(c[1]-e[1]):null}):null;
+    return {n,u,dg,v,sg,src,dl,asof:tab==='usd'?D.map(d=>{const sid={'美元指數（廣義）':'DTWEXBGS','美元／新台幣':'DEXTAUS','高收益債利差':'BAMLH0A0HYM2'}[n]||'DGS10',a=ddXa(sid,d);return a&&a[0]}):null}})}
+function ddCards(ms,idx){return `<div class="dd-g">${ms.map(m=>{const v=m.v[idx],pv=idx>0?m.v[idx-1]:null,ch=m.dl?m.dl[idx]:(v!=null&&pv!=null?v-pv:null),cls=m.sg===1?(v>0?'up':v<0?'dn':''):m.sg===2?(v>=30?'dn':''):'';
+   return `<div class="dd-c"><small>${m.n}</small><b class="${cls}">${ddFmt(v,m.dg,m.u==='%'||m.u==='倍'?m.u:'')}${m.u&&m.u!=='%'&&m.u!=='倍'?`<i>${m.u}</i>`:''}</b><em>${ch==null?'前日 —':(m.dl?'較前一筆 ':'較前日 ')+(ch>0?'+':'')+ddFmt(ch,m.dg)}${m.asof&&m.asof[idx]?`（美國 ${m.asof[idx].slice(5).replace('-','/')}）`:''}</em>${ddSpark(m.v,idx,m.sg===1?'#ecd496':'#b6beff')}<span class="dd-src">${m.src}</span></div>`}).join('')}</div>`}
+function ddUsd(D,idx){const d=D[idx],ch=(sid,n,bp)=>{const a=ddXa(sid,d),b=ddXa(sid,d,n);return a&&b?(bp?(a[1]-b[1])*100:(a[1]/b[1]-1)*100):null};
+  /* 四象限：美元 20 日變化 × 10 年殖利率 20 日變化（以 FRED 最新可得日計） */
+  const pts=D.map(x=>{const a=ddXa('DTWEXBGS',x),b=ddXa('DTWEXBGS',x,20),c=ddXa('DGS10',x),e=ddXa('DGS10',x,20);return a&&b&&c&&e?{d:x,x:(a[1]/b[1]-1)*100,y:(c[1]-e[1])*100}:null});
+  const Q={UU:['美元↑・殖利率↑','美國利率走高、資金回流美國；新興市場與台股資金承壓','#ff9d8a'],UD:['美元↑・殖利率↓','避險模式：資金逃向美元與美債，風險資產偏弱','#ffb15c'],DU:['美元↓・殖利率↑','通膨或財政疑慮、期限溢價上升；資金流出美債，可能轉向商品與非美資產','#b6beff'],DD:['美元↓・殖利率↓','寬鬆環境：資金流向新興市場與風險資產，對台股較友善','#8fd9bb']};
+  const qk=p=>p?(p.x>=0?'U':'D')+(p.y>=0?'U':'D'):null,cur=pts[idx],ck=qk(cur);
+  const ok=pts.filter(Boolean),mx=Math.max(1,...ok.map(p=>Math.abs(p.x)))*1.25,my=Math.max(10,...ok.map(p=>Math.abs(p.y)))*1.25,W=360,H=280,X=v=>W/2+v/mx*(W/2-16),Y=v=>H/2-v/my*(H/2-16);
+  const qsvg=`<svg viewBox="0 0 ${W} ${H}" class="dd-q"><rect x="${W/2}" y="0" width="${W/2}" height="${H/2}" fill="rgba(255,157,138,.07)"/><rect x="${W/2}" y="${H/2}" width="${W/2}" height="${H/2}" fill="rgba(255,177,92,.07)"/><rect x="0" y="0" width="${W/2}" height="${H/2}" fill="rgba(182,190,255,.07)"/><rect x="0" y="${H/2}" width="${W/2}" height="${H/2}" fill="rgba(143,217,187,.08)"/>
+   <line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="rgba(182,190,255,.35)"/><line y1="0" y2="${H}" x1="${W/2}" x2="${W/2}" stroke="rgba(182,190,255,.35)"/>
+   <text x="${W-6}" y="14" text-anchor="end" font-size="11" fill="#ff9d8a">美元↑ 殖利率↑</text><text x="${W-6}" y="${H-6}" text-anchor="end" font-size="11" fill="#ffb15c">美元↑ 殖利率↓</text><text x="6" y="14" font-size="11" fill="#b6beff">美元↓ 殖利率↑</text><text x="6" y="${H-6}" font-size="11" fill="#8fd9bb">美元↓ 殖利率↓</text>
+   <polyline points="${ok.map(p=>X(p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ')}" fill="none" stroke="rgba(236,212,150,.4)" stroke-width="1.3"/>${ok.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p===cur?6:2.4}" fill="${p===cur?'#ecd496':'rgba(236,212,150,.55)'}"${p===cur?' stroke="#fff" stroke-width="1.5"':''}><title>${p.d}：美元 ${p.x.toFixed(2)}%、10 年 ${p.y.toFixed(0)}bp</title></circle>`).join('')}</svg>`;
+  /* 殖利率曲線四型態：2 年與 10 年 20 日變化 */
+  const d10=ch('DGS10',20,1),d2=ch('DGS2',20,1),sp=d10!=null&&d2!=null?d10-d2:null,lv=d10!=null&&d2!=null?(d10+d2)/2:null;
+  const CT=[['牛陡（Bull Steepener）','下降','擴大','短端（2 年降更多）','市場預期降息、景氣轉弱初期；股市常先震盪','bs'],['熊陡（Bear Steepener）','上升','擴大','長端（10 年升更多）','通膨或財政赤字疑慮、期限溢價上升；高估值股承壓','be'],
+    ['牛平（Bull Flattener）','下降','縮小','長端（10 年降更多）','避險、成長放緩預期；資金買長債','bf'],['熊平（Bear Flattener）','上升','縮小','短端（2 年升更多）','央行升息、緊縮；常出現在升息循環中段','bfl']];
+  const ck2=lv==null?null:lv<0?(sp>=0?'bs':'bf'):(sp>=0?'be':'bfl');
+  /* 歷史：月資料，3 個月變化定型態 → 之後 3 個月加權與那斯達克報酬 */
+  const L=LIVE.long&&(LIVE.long.series||LIVE.long)||{},mo=k=>{const o=L[k]&&L[k].obs;return o?Object.fromEntries(o.map(x=>[x[0].slice(0,7),x[1]])):{}};
+  const g10=mo('DGS10'),gs=mo('T10Y2Y'),g2=mo('DGS2'),gd=mo('DTWEXBGS'),gn=mo('NASDAQCOM'),tm={};(LIVE.th.rows||[]).forEach(r=>{if(r[4]!=null)tm[r[0].slice(0,7)]=r[4]});
+  const add=(m,k)=>{let y=+m.slice(0,4),q=+m.slice(5,7)+k;y+=Math.floor((q-1)/12);q=((q-1)%12+12)%12+1;return `${y}-${String(q).padStart(2,'0')}`};
+  const st=(keyf)=>{const S={};Object.keys(g10).sort().forEach(m=>{const k=keyf(m);if(!k)return;const f=add(m,3),rt=tm[f]&&tm[m]?(tm[f]/tm[m]-1)*100:null,rn=gn[f]&&gn[m]?(gn[f]/gn[m]-1)*100:null;(S[k]=S[k]||[]).push([rt,rn])});return S};
+  const two=m=>g2[m]!=null?g2[m]:(g10[m]!=null&&gs[m]!=null?g10[m]-gs[m]:null);
+  const CS=st(m=>{const p=add(m,-3),a=g10[m],b=g10[p],c=two(m),e=two(p);if([a,b,c,e].some(x=>x==null))return null;const l=((a-b)+(c-e))/2,s=(a-c)-(b-e);return l<0?(s>=0?'bs':'bf'):(s>=0?'be':'bfl')});
+  const QS=st(m=>{const p=add(m,-3);if(gd[m]==null||gd[p]==null||g10[m]==null||g10[p]==null)return null;return (gd[m]>=gd[p]?'U':'D')+(g10[m]>=g10[p]?'U':'D')});
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,cell=(a,i)=>{const v=a.map(x=>x[i]).filter(x=>x!=null);if(v.length<6)return '<td class="na">—</td><td class="na">—</td>';const m=avg(v);return `<td class="${m>=0?'up':'dn'}">${m>=0?'+':''}${m.toFixed(1)}%</td><td>${Math.round(v.filter(x=>x>0).length/v.length*100)}%</td>`};
+  const ctab=`<table class="dd-t"><tr><th>型態</th><th>殖利率方向</th><th>10Y−2Y 利差</th><th>主導端</th><th>常見情境</th><th>之後 3 月加權</th><th>上漲機率</th><th>那斯達克</th><th>上漲機率</th><th>月數</th></tr>${CT.map(r=>{const a=CS[r[5]]||[];return `<tr class="${r[5]===ck2?'on':''}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="sc">${r[4]}</td>${cell(a,0)}${cell(a,1)}<td>${a.length}</td></tr>`}).join('')}</table>`;
+  const qtab=`<table class="dd-t"><tr><th>象限（3 個月變化）</th><th>資金流向解讀</th><th>之後 3 月加權</th><th>上漲機率</th><th>那斯達克</th><th>上漲機率</th><th>月數</th></tr>${['UU','UD','DU','DD'].map(k=>{const a=QS[k]||[];return `<tr class="${k===ck?'on':''}"><td><i class="dot" style="background:${Q[k][2]}"></i><b>${Q[k][0]}</b></td><td class="sc">${Q[k][1]}</td>${cell(a,0)}${cell(a,1)}<td>${a.length}</td></tr>`}).join('')}</table>`;
+  /* 趨勢圖：近 120 個 FRED 觀測 */
+  const line=(sids,cols,names,unit)=>{const ser=sids.map(s=>{const o=LIVE.xa&&LIVE.xa.daily[s]&&LIVE.xa.daily[s].obs||[];return o.filter(x=>x[0]<=d).slice(-120)});if(!ser[0].length)return '';const dates=ser[0].map(x=>x[0]);
+    const W=520,H=170,all=ser.flat().map(x=>x[1]).filter(x=>x!=null);const lo=Math.min(...all),hi=Math.max(...all),r=hi-lo||1,X=i=>40+i*(W-50)/(dates.length-1),Y=v=>10+(hi-v)/r*(H-34);
+    const paths=ser.map((s,k)=>{const m=Object.fromEntries(s);let p='',pen=false;dates.forEach((x,i)=>{const v=m[x];if(v==null){pen=false;return}p+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true});return `<path d="${p}" fill="none" stroke="${cols[k]}" stroke-width="1.8"/>`}).join('');
+    const gl=[0,.5,1].map(f=>{const v=lo+r*f;return `<line x1="40" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(182,190,255,.1)"/><text x="36" y="${Y(v)+3}" text-anchor="end" font-size="9" fill="#8f96c8">${v.toFixed(unit==='%'?2:1)}</text>`}).join('');
+    const xl=dates.map((x,i)=>i%30===0||i===dates.length-1?`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="9" fill="#8f96c8">${x.slice(2,7).replace('-','/')}</text>`:'').join('');
+    return `<div class="dd-ch"><svg viewBox="0 0 ${W} ${H}" width="100%">${gl}${xl}${paths}</svg><div class="lgd">${names.map((n,k)=>`<span><i style="background:${cols[k]}"></i>${n}</span>`).join('')}</div></div>`};
+  const sp2=(()=>{const o10=LIVE.xa&&LIVE.xa.daily.DGS10,o2=LIVE.xa&&LIVE.xa.daily.DGS2;if(!o10||!o2)return null;const m2=Object.fromEntries(o2.obs);LIVE.xa.daily.__SPR={obs:o10.obs.filter(x=>m2[x[0]]!=null).map(x=>[x[0],+(x[1]-m2[x[0]]).toFixed(3)])};return 1})();
+  /* 重要事件：選取日前後 20 天的 FOMC 與美國重要數據（FRED 發布行事曆） */
+  const t0=new Date(d),near=x=>Math.abs((new Date(x)-t0)/864e5)<=20;
+  const ev=FOMC26.filter(near).map(x=>({d:x,t:'FOMC 利率決議（台灣時間隔日凌晨公布）',k:'fed'})).concat(((LIVE.mkt&&LIVE.mkt.calendar)||[]).filter(e=>near(e.date)).map(e=>({d:e.date,t:e.name,k:'data'}))).sort((a,b)=>a.d.localeCompare(b.d));
+  return `<div class="dd-usd"><div class="dd-u2"><div><h3>美元與美債四象限<small>近 20 個交易日軌跡，金點＝選取日</small></h3>${qsvg}${cur?`<p class="dd-now" style="--c:${Q[ck][2]}">目前：<b>${Q[ck][0]}</b>（美元 20 日 ${cur.x>=0?'+':''}${cur.x.toFixed(2)}%、10 年殖利率 ${cur.y>=0?'+':''}${cur.y.toFixed(0)}bp）——${Q[ck][1]}</p>`:'<p class="na">資料不足</p>'}</div>
+    <div><h3>重要事件<small>選取日前後 20 天</small></h3><ul class="dd-ev">${ev.length?ev.map(e=>`<li class="${e.d<=d?'past':''}"><span>${e.d.slice(5).replace('-','/')}</span><i class="${e.k}"></i>${esc(e.t)}</li>`).join(''):'<li class="na">這段期間沒有列入的事件</li>'}</ul>
+     <h3 style="margin-top:12px">趨勢圖</h3>${line(['DTWEXBGS'],['#ecd496'],['美元指數（廣義）'],'')}${line(['DGS10','DGS2'],['#ff9d8a','#8ec5ff'],['美債 10 年','美債 2 年'],'%')}${sp2?line(['__SPR'],['#8fd9bb'],['10Y−2Y 利差'],'%'):''}</div></div>
+   <h3>殖利率曲線四種型態<small>依 2 年、10 年殖利率 20 日變化判斷；目前：${ck2?CT.find(r=>r[5]===ck2)[0]:'資料不足'}（10 年 ${d10!=null?(d10>=0?'+':'')+d10.toFixed(0)+'bp':'—'}、2 年 ${d2!=null?(d2>=0?'+':'')+d2.toFixed(0)+'bp':'—'}）</small></h3>${ctab}
+   <h3>美元×殖利率象限與股市方向<small>2006 年起月資料（美元指數最早可得）</small></h3>${qtab}
+   <p class="n">歷史欄位：用月資料的 3 個月變化分類，統計之後 3 個月加權指數與那斯達克的平均報酬與上漲機率；樣本少於 6 個月顯示「—」。描述歷史，不是預測。延伸閱讀：<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Fed FOMC 行事曆</a>、<a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank" rel="noopener">CME FedWatch 利率預期</a>、<a href="https://data.imf.org/regular.aspx?key=41175" target="_blank" rel="noopener">IMF COFER 各國外匯存底幣別</a>。</p></div>`}
+function ddMonth(D,idx){const d=D[idx],ym=d.slice(0,7),TH=LIVE.th.rows,mon=TH.filter(r=>r[0].slice(0,7)===ym&&r[0]<=d),prevEnd=TH.filter(r=>r[0]<ym+'-01').slice(-1)[0];
+  if(!mon.length)return '<p class="na">資料不足</p>';const BF=ddMap(LIVE.bfh&&LIVE.bfh.rows),MG=ddMap(LIVE.mgh&&LIVE.mgh.rows),BR=LIVE.br&&LIVE.br.days||{},TV=ddMap(LIVE.tvx&&LIVE.tvx.rows);
+  const sum=f=>{let s=0,n=0;mon.forEach(r=>{const v=f(r[0]);if(v!=null){s+=v;n++}});return n?s:null},cnt=f=>mon.filter(r=>f(r)).length;
+  const ret=prevEnd?(mon[mon.length-1][4]/prevEnd[4]-1)*100:null,mg0=MG[mon[0][0]],mg1=MG[mon[mon.length-1][0]];
+  const pcs=mon.map(r=>{const c=ddCh(r[0]);return c&&c.pc?c.pc[0]:null}).filter(x=>x!=null),vx=mon.map(r=>TV[r[0]]&&TV[r[0]][1]).filter(x=>x!=null);
+  const rows=[['月漲跌幅（至選取日）',ret,2,'%',1],['上漲天數／下跌天數',null,0,'',0,`${cnt(r=>{const i=TH.indexOf(r);return i>0&&r[4]>TH[i-1][4]})}／${cnt(r=>{const i=TH.indexOf(r);return i>0&&r[4]<TH[i-1][4]})} 天`],
+    ['外資累計買賣超',sum(x=>BF[x]&&BF[x][1]),1,' 億',1],['投信累計買賣超',sum(x=>BF[x]&&BF[x][2]),1,' 億',1],['自營商累計買賣超',sum(x=>BF[x]&&BF[x][3]),1,' 億',1],
+    ['融資餘額月增減',mg0&&mg1&&mg0[1]!=null?mg1[2]-mg0[1]:null,1,' 億',1],['上漲／下跌家數累計',null,0,'',0,`${sum(x=>BR[x]&&BR[x][0])??'—'}／${sum(x=>BR[x]&&BR[x][1])??'—'} 家`],
+    ['P/C 成交量比平均',pcs.length?pcs.reduce((a,b)=>a+b,0)/pcs.length:null,1,'%',0],['臺指 VIX 月高／月低',null,0,'',0,vx.length?`${Math.max(...vx).toFixed(2)}／${Math.min(...vx).toFixed(2)}`:'—']];
+  return `<table class="dd-t dd-m"><tr><th>${ym.replace('-',' 年 ')} 月（${mon.length} 個交易日）</th><th>數值</th></tr>${rows.map(([n,v,dg,u,sg,txt])=>`<tr><td>${n}</td><td class="${sg&&v!=null?(v>=0?'up':'dn'):''}">${txt||((v!=null&&sg&&v>0?'+':'')+ddFmt(v,dg)+(v!=null?u:''))}</td></tr>`).join('')}</table>`}
+const DD_HELP=[['每日數據','加權指數收盤、成交值（證交所）；三大法人買賣超（證交所 BFI82U，億元）；融資餘額增減（證交所，上市）；外資台指期淨未平倉（期交所，全部月份合計）；臺指 VIX（期交所）。'],
+  ['市場寬度','上漲／下跌家數為上市股票（證交所）；騰落線＝近 20 日每天（上漲−下跌）家數累加；站上 20／60 日線比例＝收盤價高於自身均線的上市一般股票比例（本站以證交所收盤計算）。'],
+  ['乖離率','（加權指數收盤 ÷ N 日均線 − 1）×100%。正值越大代表短線漲多、離均線越遠；負值越大代表跌深。'],
+  ['美元美債','美元指數為聯準會廣義美元指數（DTWEXBGS）；殖利率與利差來自 FRED。美國資料日期比台股晚一天或遇美國假日不更新，以最新可得日計。四象限用 20 個交易日變化；殖利率曲線型態：牛＝殖利率下降、熊＝上升；陡＝10Y−2Y 擴大、平＝縮小。'],
+  ['趨勢','短均線多頭排列＝MA5>MA10>MA20，空頭排列＝MA5<MA10<MA20；長均線＝MA20>MA60>MA120 與反向。多空比＝多頭家數 ÷ 空頭家數，>1 代表多頭排列的股票較多。收盤價未還原除權息。'],
+  ['選擇權','P/C 比＝賣權 ÷ 買權（成交量或未平倉量，%）；外資買權／賣權淨未平倉為口數（期交所）；小台非法人淨部位＝−（三大法人淨未平倉），為散戶代理指標，非精確部位。'],
+  ['月統計','選取日所在月份、從月初到選取日的累計或平均。'],
+  ['使用提醒','所有數據為官方原始或本站依官方資料計算，缺值顯示「—」不補 0。歷史統計描述過去，不是預測，也不是買賣建議。']];
+/* 趨勢圖＋選擇指標（12/12）：外資大小台折算等觀察指標，可切 20／60／120 個交易日 */
+const DD_IND=[['籌碼',[['fx','外資大小台淨部位（折算大台口）','口',d=>{const c=ddCh(d);if(!c||!c.tx_f)return null;const m=c.mtx&&c.mtx.f_net,t=c.tmf&&c.tmf.f_net;if(m==null)return null;return c.tx_f[2]+m/4+(t!=null?t/20:0)},'大台淨未平倉＋小台÷4＋微台÷20（外資，期交所）'],
+    ['ftx','外資台指期淨未平倉（大台）','口',d=>{const c=ddCh(d);return c&&c.tx_f?c.tx_f[2]:null},'期交所'],
+    ['fm','外資小台淨未平倉','口',d=>{const c=ddCh(d);return c&&c.mtx?c.mtx.f_net:null},'期交所'],
+    ['rm','小台非法人淨部位（散戶代理）','口',d=>{const c=ddCh(d);return c&&c.mtx?c.mtx.noninst_net:null},'期交所（本站估算）'],
+    ['rt','微台非法人淨部位（散戶代理）','口',d=>{const c=ddCh(d);return c&&c.tmf?c.tmf.noninst_net:null},'期交所（本站估算）'],
+    ['oc','外資買權淨未平倉','口',d=>{const c=ddCh(d);return c&&c.opt_f?c.opt_f.c[2]:null},'期交所'],['op','外資賣權淨未平倉','口',d=>{const c=ddCh(d);return c&&c.opt_f?c.opt_f.p[2]:null},'期交所'],
+    ['pc','P/C 未平倉比','%',d=>{const c=ddCh(d);return c&&c.pc?c.pc[1]:null},'期交所']]],
+  ['現貨',[['ff','外資買賣超','億',d=>{const r=ddMap(LIVE.bfh&&LIVE.bfh.rows)[d];return r&&r[1]},'證交所'],['ft','三大法人合計買賣超','億',d=>{const r=ddMap(LIVE.bfh&&LIVE.bfh.rows)[d];return r&&r[4]},'證交所'],
+    ['mg','融資餘額','億',d=>{const r=ddMap(LIVE.mgh&&LIVE.mgh.rows)[d];return r&&r[2]},'證交所'],['vol','成交值','億',d=>{const r=ddMap(LIVE.th.rows)[d];return r&&r[5]},'證交所']]],
+  ['情緒與寬度',[['vx','臺指 VIX','',d=>{const r=ddMap(LIVE.tvx&&LIVE.tvx.rows)[d];return r&&r[1]},'期交所'],['ad','漲跌家數比','倍',d=>{const b=LIVE.br&&LIVE.br.days[d];return b&&b[1]?b[0]/b[1]:null},'證交所'],
+    ['a20','站上 20 日線比例','%',d=>{const b=LIVE.mab&&LIVE.mab.days[d];return b&&b.a20},'本站計算'],['sr','短均線多空比','倍',d=>{const b=LIVE.mab&&LIVE.mab.days[d];return b&&b.sr?b.sb/b.sr:null},'本站計算'],['lr','長均線多空比','倍',d=>{const b=LIVE.mab&&LIVE.mab.days[d];return b&&b.lr?b.lb/b.lr:null},'本站計算']]],
+  ['美元美債',[['usd','美元指數（廣義）','',d=>{const o=ddXa('DTWEXBGS',d);return o&&o[1]},'FRED'],['twd','美元／新台幣','',d=>{const o=ddXa('DEXTAUS',d);return o&&o[1]},'FRED'],['y10','美債 10 年','%',d=>{const o=ddXa('DGS10',d);return o&&o[1]},'FRED'],
+    ['spr','10Y−2Y 利差','%',d=>{const a=ddXa('DGS10',d),b=ddXa('DGS2',d);return a&&b?a[1]-b[1]:null},'FRED']]]];
+Object.assign(DD,{ind:'fx',rng:60});
+function ddIndFind(k){for(const [,L] of DD_IND)for(const x of L)if(x[0]===k)return x;return DD_IND[0][1][0]}
+function ddTrend(all){const D=all.slice(-DD.rng),I=ddIndFind(DD.ind),v=D.map(d=>{try{const x=I[3](d);return x==null||isNaN(x)?null:x}catch(e){return null}}),px=D.map(d=>ddMap(LIVE.th.rows)[d][4]);
+  const W=720,H=190,H2=70,ok=v.filter(x=>x!=null),si=D.indexOf(DD.sel);
+  const ch=(vals,h,col,zero,fmt)=>{const o=vals.filter(x=>x!=null);if(o.length<2)return `<div class="na" style="height:${h}px;display:flex;align-items:center;justify-content:center">資料不足或回補中</div>`;let lo=Math.min(...o),hi=Math.max(...o);if(zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}const r=hi-lo||1,X=i=>46+i*(W-56)/(D.length-1),Y=x=>8+(hi-x)/r*(h-24);
+    let p='',pen=false,bars='';vals.forEach((x,i)=>{if(x==null){pen=false;return}p+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(x).toFixed(1);pen=true});
+    const gl=[lo,(lo+hi)/2,hi].map(x=>`<line x1="46" x2="${W-10}" y1="${Y(x)}" y2="${Y(x)}" stroke="rgba(182,190,255,.1)"/><text x="42" y="${Y(x)+3}" text-anchor="end" font-size="10" fill="#8f96c8">${fmt(x)}</text>`).join('');
+    const z=zero&&lo<0&&hi>0?`<line x1="46" x2="${W-10}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(236,212,150,.4)" stroke-dasharray="3 3"/>`:'';
+    const sel=si>=0&&vals[si]!=null?`<line x1="${X(si)}" x2="${X(si)}" y1="6" y2="${h-14}" stroke="rgba(236,212,150,.35)"/><circle cx="${X(si)}" cy="${Y(vals[si])}" r="4" fill="#ecd496" stroke="#fff" stroke-width="1.2"/>`:'';
+    const xl=h>100?D.map((d,i)=>i%Math.ceil(D.length/6)===0||i===D.length-1?`<text x="${X(i)}" y="${h-2}" text-anchor="middle" font-size="10" fill="#8f96c8">${d.slice(5).replace('-','/')}</text>`:'').join(''):'';
+    return `<svg viewBox="0 0 ${W} ${h}" width="100%" preserveAspectRatio="none" style="height:auto">${gl}${z}${xl}<path d="${p}" fill="none" stroke="${col}" stroke-width="2"/>${sel}</svg>`};
+  const big=Math.max(...ok.map(Math.abs),0)>=10000,fm=x=>Math.abs(x)>=10000?(x/10000).toFixed(1)+'萬':Math.abs(x)>=100?Math.round(x).toLocaleString():x.toFixed(2);
+  const cur=si>=0?v[si]:null,first=v.find(x=>x!=null);
+  return `<div class="dd-tr"><div class="dd-trc"><div class="dd-trh"><b>${I[1]}</b><span>${cur==null?'—':fm(cur)}${I[2]&&cur!=null?' '+I[2]:''}</span><em>${D[0].slice(5).replace('-','/')}～${D[D.length-1].slice(5).replace('-','/')} 變化 ${cur!=null&&first!=null?(cur-first>=0?'+':'')+fm(cur-first):'—'}</em>
+     <div class="dd-rng">${[20,60,120].map(n=>`<button type="button" data-dr="${n}" class="${DD.rng===n?'on':''}">${n} 日</button>`).join('')}</div></div>
+     ${ch(v,H,'#ecd496',true,fm)}<div class="dd-trl">加權指數</div>${ch(px,H2,'#8ec5ff',false,x=>(x/1000).toFixed(0)+'k')}<p class="dd-src">來源：${I[4]}</p></div>
+   <div class="dd-ind"><label class="dd-sel">選擇指標<select id="ddIndSel">${DD_IND.map(([g,L])=>`<optgroup label="${g}">${L.map(x=>`<option value="${x[0]}" ${x[0]===DD.ind?'selected':''}>${x[1]}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    ${DD_IND.map(([g,L])=>`<div class="dd-ig"><small>${g}</small>${L.map(x=>`<button type="button" data-di="${x[0]}" class="${x[0]===DD.ind?'on':''}">${x[1]}</button>`).join('')}</div>`).join('')}</div></div>`}
+async function renderDaily(){const el=$('ddWrap');if(!el)return;if(MKT!=='tw'||!LIVE.th||!LIVE.th.rows){el.innerHTML='';return}
+  const all=ddDates(),D=all.slice(-20);if(!D.length)return;if(!DD.sel||!D.includes(DD.sel))DD.sel=D[D.length-1];await ddChips(all.slice(-Math.max(DD.rng,20)));
+  const idx=D.indexOf(DD.sel),TABS=[['day','每日數據'],['br','市場寬度'],['bias','乖離率'],['usd','美元美債'],['trend','趨勢'],['opt','選擇權'],['month','月統計'],['help','指標說明']];
+  const body=DD.tab==='usd'?ddCards(ddMetrics('usd',D,idx),idx)+ddUsd(D,idx):DD.tab==='month'?ddMonth(D,idx):DD.tab==='help'?`<dl class="dd-help">${DD_HELP.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:ddCards(ddMetrics(DD.tab,D,idx),idx);
+  const trendNote=DD.tab==='trend'&&!(LIVE.mab&&Object.keys(LIVE.mab.days||{}).length)?'<p class="na">均線排列資料回補中（證交所每日收盤，約需 170 個交易日），完成後自動顯示。</p>':'';
+  const TH=ddMap(LIVE.th.rows),cl=d=>TH[d]&&TH[d][4],pv=d=>{const i=all.indexOf(d);return i>0?cl(all[i-1]):null};
+  el.innerHTML=`<div class="panel sheet dd"><div class="ph"><h2>每日市場數據：近 20 個交易日</h2><span class="asof">選取 ${DD.sel}</span></div>
+   <div class="dd-dates"><button type="button" class="dd-nav" data-dn="-1" ${idx<=0?'disabled':''} aria-label="前一個交易日">‹</button><div class="dd-strip">${D.map(d=>{const r=pv(d)?(cl(d)/pv(d)-1)*100:null;return `<button type="button" data-dd="${d}" class="${d===DD.sel?'on':''}"><b>${d.slice(5).replace('-','/')}</b><i class="${r>0?'up':r<0?'dn':''}">${r==null?'':(r>0?'+':'')+r.toFixed(1)+'%'}</i></button>`}).join('')}</div><button type="button" class="dd-nav" data-dn="1" ${idx>=D.length-1?'disabled':''} aria-label="後一個交易日">›</button></div>
+   ${ddTrend(all)}<div class="dd-tabs" role="tablist">${TABS.map(([k,n])=>`<button type="button" role="tab" data-dt="${k}" class="${DD.tab===k?'on':''}">${n}</button>`).join('')}</div>${trendNote}${body}
+   <p class="calm-src">每張卡片的小圖是近 20 個交易日走勢，金點為選取日。資料：證交所、期交所、FRED；缺值顯示「—」。</p></div>`;
+  el.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{DD.sel=b.dataset.dd;renderDaily()});
+  el.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const j=idx+ +b.dataset.dn;if(D[j]){DD.sel=D[j];renderDaily()}});
+  el.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{DD.tab=b.dataset.dt;renderDaily()});
+  el.querySelectorAll('[data-di]').forEach(b=>b.onclick=()=>{DD.ind=b.dataset.di;renderDaily()});el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{DD.rng=+b.dataset.dr;renderDaily()});const ss=$('ddIndSel');if(ss)ss.onchange=()=>{DD.ind=ss.value;renderDaily()};
+  const st=el.querySelector('.dd-strip .on');if(st&&st.scrollIntoView)st.parentNode.scrollLeft=st.offsetLeft-st.parentNode.clientWidth/2}
+{const _rl8=renderLive;renderLive=function(){const r=_rl8.apply(this,arguments);try{renderDaily()}catch(e){console.log(e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
