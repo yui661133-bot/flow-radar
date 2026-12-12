@@ -93,23 +93,29 @@ def news_rows(n=5):
     return ''.join(f'<li><b>{E(x["t"])}</b><span>{E(x.get("src"))}・{E((x.get("time") or "")[5:16].replace("T", " "))}・{E(x.get("topic"))}</span></li>' for x in pick)
 
 
+REFS = ''
+
+
 def research_block():
     if not RS or not RS.get('date'):
         return '<h2>研究員觀點</h2><p class="na">今日研究稿尚未產出（總經研究員、產業研究員每日 20:30 前撰寫）。</p>'
     stale = '' if RS.get('date') == DATE else f'<small style="color:#c97a12">研究稿日期 {E(RS["date"])}，非本日</small>'
     ty = lambda t: f'<span class="ty {"inf" if "推論" in t else "fact"}">{E(t)}</span>'
     src = lambda x: f'<span class="src">{E(x.get("src"))}・{md(x.get("d"))}</span>'
+    PC = {'已反映': 'p-in', '部分反映': 'p-part', '尚未反映': 'p-not', '無法判斷': 'p-na'}
+    pr = lambda x: (f'<span class="pr {PC.get(x["priced"], "p-na")}">股價：{E(x["priced"])}</span><span class="pb2">{E(x.get("pbasis"))}</span>') if x.get('priced') else ''
     M = RS.get('macro', {})
-    col = lambda k, n: f'<div class="rc"><h3>{n}</h3>' + ''.join(f'<p>{ty(x.get("type", ""))}{E(x["t"])} {src(x)}</p>' for x in M.get(k, [])) + '</div>'
-    h = f'<h2>總經研究員：短・中・長期觀點<small>{stale or "公開來源重點改寫，標明事實與推論"}</small></h2><div class="g3">' + col('short', '短期（1～3 個月）') + col('mid', '中期（半年～1 年）') + col('long', '長期（1～3 年）') + '</div>'
+    col = lambda k, n: f'<div class="rc"><h3>{n}</h3>' + ''.join(f'<p>{ty(x.get("type", ""))}{E(x["t"])} {src(x)}<br>{pr(x)}</p>' for x in M.get(k, [])) + '</div>'
+    h = f'<h2>總經研究員：短・中・長期觀點<small>{stale or "公開來源重點改寫，標明事實／推論與股價是否已反映"}</small></h2><div class="g3">' + col('short', '短期（1～3 個月）') + col('mid', '中期（半年～1 年）') + col('long', '長期（1～3 年）') + '</div>'
     I = RS.get('industry', {}).get('items', [])
     h += '<h2>產業研究員：產業動態與未來可能性<small>可能性為研究推論，不是買賣建議</small></h2><table class="ind"><tr><th style="width:16%">產業</th><th style="width:40%">目前狀況</th><th>未來可能性</th></tr>' + ''.join(
-        f'<tr><td><b>{E(x["sector"])}</b><br>{ty(x.get("type", ""))}</td><td>{E(x["now"])}</td><td>{E(x["future"])}<br>{src(x)}</td></tr>' for x in I) + '</table>'
+        f'<tr><td><b>{E(x["sector"])}</b><br>{ty(x.get("type", ""))}</td><td>{E(x["now"])}</td><td>{E(x["future"])}<br>{src(x)}<br>{pr(x)}</td></tr>' for x in I) + '</table>'
     links = [x for x in M.get('short', []) + M.get('mid', []) + M.get('long', []) + I if x.get('url')]
     seen = []
     for x in links:
         if x['url'] not in [y['url'] for y in seen]: seen.append(x)
-    h += '<div class="refs">研究來源：' + '；'.join(f'{E(x["src"])} {E(x["url"])}' for x in seen) + '</div>'
+    global REFS
+    REFS = '<div class="refs">研究來源：' + '；'.join(f'{E(x["src"])} {E(x["url"])}' for x in seen) + '</div>'
     return h
 
 
@@ -139,6 +145,7 @@ ul{margin:0;padding-left:16px}li{margin:2px 0}
 .pb{break-before:page}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rc{border:1px solid #e6e2f2;border-radius:6px;padding:6px 9px}.rc h3{margin:0 0 4px;font-size:9.5pt;color:#1c2a6e}.rc p{margin:0 0 5px;font-size:8.6pt;line-height:1.55}
 .ty{display:inline-block;font-size:7pt;padding:0 5px;border-radius:3px;margin-right:4px;vertical-align:1px}.ty.fact{background:#e7eefc;color:#2f4aa8}.ty.inf{background:#fbefd9;color:#9a5a00}
+.pr{display:inline-block;font-size:7pt;font-weight:700;padding:0 5px;border-radius:3px;margin:2px 4px 0 0}.p-in{background:#e9e7ef;color:#5c5776}.p-part{background:#fbefd9;color:#9a5a00}.p-not{background:#dcf3ea;color:#16704f}.p-na{background:#f1f0f5;color:#9a95ad}.pb2{font-size:7.4pt;color:#5c5776}
 .src{color:#8a84a3;font-size:7.4pt;white-space:nowrap}.ind td{font-size:8.6pt;vertical-align:top}.refs{font-size:7pt;color:#8a84a3;margin-top:5px;word-break:break-all;line-height:1.45}
 """
 
@@ -167,6 +174,7 @@ def build():
          f'<h2>風險指標<small>本站風險分數（0～100，越高越危險），資料日 {md(RK.get("as_of"))}</small></h2><div class="rks">{cards}</div>'
          '<table><tr><th>風險最高的分項</th><th class="r">數值</th><th class="r">風險分</th><th class="r">日期</th><th>意義</th></tr>' + pr + '</table>',
          '<div class="g2"><div><h2>散戶與情緒</h2>' + blk('散戶與情緒') + '</div><div><h2>明日觀察</h2>' + blk('明日觀察') + '</div></div>',
+         REFS,
          f'<div class="ft">研究員觀點引用公開機構與媒體資料並改寫，標明事實與推論。資料來源：證交所、期交所、FRED（美國聯準會經濟資料庫）、各國交易所收盤（Yahoo Finance 彙整，B 級）、本站計算之風險分數；新聞為各媒體標題。'
          f'各數據旁標示資料日；週末、休市與各國時差可能使日期不同。本報告由資金星盤自動整理，只描述市場數據與歷史位置，不構成任何投資建議或買賣推薦。</div></body>']
     return ''.join(h)
