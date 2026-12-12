@@ -1702,6 +1702,13 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#ecd49
 .map-side .rgn,.map-side .rgb,.map-side .rg-hf{display:none!important}
 .map-side .rgt b{display:flex;align-items:center;gap:6px;font-size:14px}.map-side .rgi em{font-size:15px}
 @media(max-width:860px){.map-split{grid-template-columns:minmax(0,1fr)}}
+.clk-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}.clk-svg{width:100%;height:auto;display:block}
+.clk-tg{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}.clk-tg button{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid rgba(182,190,255,.3);background:transparent;color:var(--dim);cursor:pointer}.clk-tg button.on{background:rgba(182,190,255,.18);color:var(--ink);border-color:rgba(182,190,255,.6)}
+.clk h3{font-size:15px;margin:4px 0 8px}.clk-t{width:100%;border-collapse:collapse;font-size:13px}.clk-t th{font-weight:500;color:var(--dim);text-align:right;padding:5px 6px;border-bottom:1px solid var(--ln)}.clk-t th:first-child,.clk-t td:first-child{text-align:left}
+.clk-t td{text-align:right;padding:7px 6px;border-bottom:1px solid rgba(182,190,255,.08);font-variant-numeric:tabular-nums}.clk-t td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.clk-t td small{display:block;color:var(--dim);font-size:11px;margin-left:16px}
+.clk-t tr.on td{background:rgba(236,212,150,.08)}.clk-t tr.on td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.clk-now circle:first-child{animation:clkP 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes clkP{50%{transform:scale(1.6);opacity:.05}}
+@media(max-width:860px){.clk-g{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.clk-t td small{display:none}.clk-t td:first-child{white-space:nowrap}.clk-t{font-size:12px}.clk-t th{padding:5px 3px}.clk-t td{padding:7px 3px}}@media(prefers-reduced-motion:reduce){.clk-now circle{animation:none!important}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121b42"></head>
@@ -1817,6 +1824,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </section>
 <section data-view="cycle" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>週期與位階</h1><p class="sub">分析師先問兩件事：現在在週期的哪裡？價格在歷史的哪個位置？</p>
+  <div id="clkWrap" class="twc" hidden></div>
   <div id="r3Wrap" class="twc" hidden></div>
   <div id="twCyc" class="twc" hidden></div>
   <div id="posLT" class="twc" style="margin-top:16px" hidden></div>
@@ -1994,7 +2002,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.24';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.25';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -5971,6 +5979,47 @@ function renderR1(){const hz=$('rkHz');if(!hz)return;let el=$('r1Card');
    <div class="r1-c"><h3>落底<span class="tag">研究中</span><span class="tag ${N.bottom?'on':''}">${N.bottom?'目前成立':'目前未成立'}</span></h3><p>距 250 日高點跌逾 15%、短期風險從 ≥ 80 回到 < 70，且站回 20 日均線。</p><p>${res(Bt)}。段數太少，只供參考。</p></div></div>
   <p class="n">方法：${A.range[0]}～${A.range[1]} 加權指數日線，條件事前設定、未做參數最佳化；同一狀態相隔 5 個交易日以內算同一段，每段只取第一天；${A.split} 以前為樣本內、之後為樣本外。報酬不含息；風險分數為週頻。加入外資 20 日累計、融資 60 日變化後沒有提高區分力，未採用。破底、落底不進任何總分。來源：證交所加權指數、本站風險分數（risk.json）。<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/research/R1.md" target="_blank" rel="noopener">研究報告 ↗</a></p>`}
 {const _rl5=renderLive;renderLive=function(){const r=_rl5.apply(this,arguments);try{renderR1()}catch(e){console.log(e)}return r}}
+/* ===== #11 景氣循環時鐘（總經研究員＋全端工程師，12/12）=====
+   縱軸＝水準：國發會領先指標（不含趨勢）−100，>0 代表高於長期趨勢；橫軸＝方向：領先指標（不含趨勢）6 個月變化。
+   四象限：擴張（高於趨勢且上升）、放緩（高於趨勢但下降）、衰退（低於趨勢且下降）、復甦（低於趨勢但上升）。
+   歷史統計：國發會資料延後 2 個月才算已知，計算之後 12 個月加權指數報酬與最大跌幅（描述歷史，不是預測）。 */
+const CLK_Q={G:['擴張','#8fd9bb','高於趨勢，且還在上升'],S:['放緩','#b6beff','高於趨勢，但開始下降'],R:['衰退','#f2c27a','低於趨勢，且還在下降'],V:['復甦','#8ec5ff','低於趨勢，但開始回升']};
+const CLK_EV={'1990-12':'台股泡沫破裂','2001-09':'網路泡沫','2008-12':'金融海嘯','2011-12':'歐債危機','2015-12':'中國股災','2020-04':'新冠疫情','2022-12':'全球升息'};
+let CLK_MODE='2y';
+function clkQ(y,x){return y>=0?(x>=0?'G':'S'):(x>=0?'V':'R')}
+function clkCalc(){const li=ndcS('領先指標不含趨勢指數');if(li.length<120)return null;const M=Object.fromEntries(li);
+  const add=(m,k)=>{let y=+m.slice(0,4),mo=+m.slice(5,7)+k;y+=Math.floor((mo-1)/12);mo=((mo-1)%12+12)%12+1;return `${y}-${String(mo).padStart(2,'0')}`};
+  const P=li.map(([m,v])=>{const p6=M[add(m,-6)];return p6==null?null:{m,y:v-100,x:v-p6}}).filter(Boolean).map(o=>({...o,q:clkQ(o.y,o.x)}));
+  const D=tcData(),mc={};if(D)D.d.forEach((d,i)=>{if(D.c[i]!=null)mc[d.slice(0,7)]=D.c[i]});
+  const pm=Object.fromEntries(P.map(o=>[o.m,o])),st={G:[],S:[],R:[],V:[]};
+  Object.keys(mc).sort().forEach(m=>{const k=pm[add(m,-2)];if(!k)return;const f=add(m,12);if(mc[f]==null)return;let pk=mc[m],mx=0;for(let j=0;j<=12;j++){const x=mc[add(m,j)];if(x==null)continue;pk=Math.max(pk,x);mx=Math.min(mx,x/pk-1)}st[k.q].push({r:(mc[f]/mc[m]-1)*100,dd:mx*100})});
+  const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,S={};for(const k in st){const a=st[k];S[k]=a.length?{n:a.length,r:avg(a.map(x=>x.r)),up:Math.round(a.filter(x=>x.r>0).length/a.length*100),dd:avg(a.map(x=>x.dd)),p10:Math.round(a.filter(x=>x.dd<=-10).length/a.length*100)}:null}
+  const tot=Object.values(S).filter(Boolean).reduce((a,b)=>a+b.n,0);return {P,S,cur:P[P.length-1],tot}}
+function renderClock(){const el=$('clkWrap');if(!el)return;el.hidden=MKT!=='tw';if(MKT!=='tw')return;let C=null;try{C=clkCalc()}catch(e){console.log(e)}
+  if(!C){el.innerHTML='<div class="panel sheet"><div class="ph"><h2>景氣循環時鐘</h2></div><div class="insuf"><b>資料不足</b>國發會領先指標尚未載入。</div></div>';return}
+  const nar=(el.clientWidth||innerWidth)<620,W=nar?400:640,H=nar?400:440,cx=W/2,cy=H/2,P=C.P,ext=Math.max(...P.map(o=>Math.abs(o.y)))*1.06,exx=Math.max(...P.map(o=>Math.abs(o.x)))*1.06;
+  const sq=(v,e)=>Math.sign(v)*Math.sqrt(Math.abs(v)/e),X=v=>cx+sq(v,exx)*(W/2-34),Y=v=>cy-sq(v,ext)*(H/2-30);/* 平方根刻度：極端月份（如 2008）不會把近年擠在中心 */
+  const tr=CLK_MODE==='2y'?P.slice(-25):CLK_MODE==='5y'?P.slice(-61):P.filter(o=>o.m.endsWith('-12')||CLK_EV[o.m]||o===C.cur);
+  const quad=(k,x,y,anc)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="17" font-weight="700" fill="${CLK_Q[k][1]}" opacity=".9">${CLK_Q[k][0]}</text>`;
+  const rings=[.33,.66,1].map(f=>`<ellipse cx="${cx}" cy="${cy}" rx="${(W/2-34)*f}" ry="${(H/2-30)*f}" fill="none" stroke="rgba(182,190,255,.1)"/>`).join('');
+  let path='';if(CLK_MODE!=='yr'){for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i],op=(.15+.85*i/tr.length).toFixed(2);path+=`<line x1="${X(a.x).toFixed(1)}" y1="${Y(a.y).toFixed(1)}" x2="${X(b.x).toFixed(1)}" y2="${Y(b.y).toFixed(1)}" stroke="${CLK_Q[b.q][1]}" stroke-width="2.2" stroke-linecap="round" opacity="${op}"/>`}}
+  else{path=`<polyline points="${tr.map(o=>X(o.x).toFixed(1)+','+Y(o.y).toFixed(1)).join(' ')}" fill="none" stroke="rgba(182,190,255,.22)" stroke-width="1.2"/>`}
+  const dots=tr.map((o,i)=>{const last=o===C.cur,ev=CLK_EV[o.m],yr=o.m.endsWith('-12');const lab=last?'':ev?`<text x="${X(o.x)+7}" y="${Y(o.y)-6}" font-size="11" fill="#f2c27a">${o.m.slice(0,4)} ${ev}</text>`:(CLK_MODE==='yr'&&yr&&/[05]-12$/.test(o.m.slice(3)))||(CLK_MODE!=='yr'&&(yr||i===0))?`<text x="${X(o.x)+5}" y="${Y(o.y)-5}" font-size="10" fill="#c2c6ea">${CLK_MODE==='yr'?o.m.slice(0,4):o.m.replace('-','/')}</text>`:'';
+    return `<g><circle cx="${X(o.x).toFixed(1)}" cy="${Y(o.y).toFixed(1)}" r="${last?0:ev?4:yr?3:1.8}" fill="${CLK_Q[o.q][1]}"/>${lab}<title>${o.m}｜${CLK_Q[o.q][0]}｜領先指標（不含趨勢）${(o.y+100).toFixed(1)}，6 個月 ${o.x>=0?'+':''}${o.x.toFixed(2)}</title></g>`}).join('');
+  const c=C.cur,cq=CLK_Q[c.q];
+  const cur=`<g class="clk-now"><circle cx="${X(c.x)}" cy="${Y(c.y)}" r="15" fill="${cq[1]}" opacity=".18"/><circle cx="${X(c.x)}" cy="${Y(c.y)}" r="7" fill="${cq[1]}" stroke="#fff" stroke-width="2"/><text x="${X(c.x)+(c.x>0?-14:14)}" y="${Y(c.y)+(c.y>0?24:-14)}" text-anchor="${c.x>0?'end':'start'}" font-size="13" font-weight="700" fill="#fff">目前 ${c.m.replace('-','/')}・${cq[0]}</text></g>`;
+  const svg=`<svg viewBox="0 0 ${W} ${H}" class="clk-svg" role="img" aria-label="景氣循環時鐘，目前位於${cq[0]}">${rings}<text x="${W-20}" y="${H-34}" text-anchor="end" font-size="9" fill="#7f86b8">刻度取平方根，靠近中心的差距被放大</text><line x1="18" y1="${cy}" x2="${W-18}" y2="${cy}" stroke="rgba(182,190,255,.28)"/><line x1="${cx}" y1="14" x2="${cx}" y2="${H-14}" stroke="rgba(182,190,255,.28)"/>
+    ${quad('S',22,34,'start')}${quad('G',W-22,34,'end')}${quad('R',22,H-16,'start')}${quad('V',W-22,H-16,'end')}
+    <text x="${W-20}" y="${cy-6}" text-anchor="end" font-size="10" fill="#9aa0cf">動能上升 →</text><text x="${cx+6}" y="22" font-size="10" fill="#9aa0cf">↑ 高於長期趨勢</text>${path}${dots}${cur}</svg>`;
+  const rows=['G','S','R','V'].map(k=>{const s=C.S[k];return `<tr class="${k===c.q?'on':''}"><td><i style="background:${CLK_Q[k][1]}"></i>${CLK_Q[k][0]}<small>${CLK_Q[k][2]}</small></td>${s?`<td class="${s.r>=0?'up':'dn'}">${s.r>=0?'+':''}${s.r.toFixed(1)}%</td><td>${s.up}%</td><td class="dn">${s.dd.toFixed(1)}%</td><td>${s.p10}%</td><td>${s.n}</td>`:'<td colspan="5" class="na">資料不足</td>'}</tr>`}).join('');
+  el.innerHTML=`<div class="panel sheet clk"><div class="ph"><h2>景氣循環時鐘：台灣目前在哪個位置？</h2><span class="dst c">計算衍生</span><span class="asof">資料月份 ${c.m}</span></div>
+   <p class="n">國發會領先指標（不含趨勢）：<b>上下</b>看是否高於長期趨勢，<b>左右</b>看近 6 個月是在上升還是下降。目前 <b style="color:${cq[1]}">${cq[0]}</b>（${cq[2]}）：指數 ${(c.y+100).toFixed(1)}、6 個月 ${c.x>=0?'+':''}${c.x.toFixed(2)}。</p>
+   <div class="clk-g"><div><div class="clk-tg" role="group" aria-label="軌跡範圍">${[['2y','近 2 年'],['5y','近 5 年'],['yr','歷年（每年 12 月＋事件）']].map(([k,n])=>`<button type="button" data-clk="${k}" class="${CLK_MODE===k?'on':''}">${n}</button>`).join('')}</div>${svg}</div>
+   <div><h3>歷史上各象限之後 12 個月的加權指數</h3><table class="clk-t"><tr><th>象限</th><th>平均報酬</th><th>上漲機率</th><th>平均最大跌幅</th><th>跌逾 10%</th><th>月數</th></tr>${rows}</table>
+   <p class="n"><b>怎麼讀：</b>${(()=>{const s=C.S,b=['G','S','R','V'].filter(k=>s[k]).sort((a,b)=>s[b].r-s[a].r);return b.length?`歷史上「${CLK_Q[b[0]][0]}」之後 12 個月加權表現最好、「${CLK_Q[b[b.length-1]][0]}」最差——股價通常比景氣先走，景氣最熱時常是報酬最低的時候。`:''})()}<br>${C.tot} 個月樣本；國發會資料延後 2 個月才算已知，避免用到當時看不到的數字。只描述歷史，<b>不是買賣訊號</b>，同一象限內差異也很大。景氣情境卡（下方）用燈號分數做更細的分類。</p></div></div>
+   <p class="calm-src">來源：國家發展委員會「景氣指標及燈號」（政府資料開放平台）、證交所加權指數。象限劃分是本站定義，與國發會官方燈號不同。</p></div>`;
+  el.querySelectorAll('[data-clk]').forEach(b=>b.onclick=()=>{CLK_MODE=b.dataset.clk;renderClock()})}
+{const _rl5=renderLive;renderLive=function(){const r=_rl5.apply(this,arguments);try{renderClock()}catch(e){console.log(e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
