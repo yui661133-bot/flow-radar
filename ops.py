@@ -76,6 +76,46 @@ def due(t):
     return f'{y}-{mo:02d}-{d:02d}'
 
 
+HOLD = re.compile(r'先放著|暫緩|延後到 ?20\d\d|需產品負責人拍板|等你拍板|產品負責人拍板；')
+CAP = 2  # 每角色每天排定上限（AGENTS.md 5.0.3：每人每天 1～2 件）
+
+
+def schedule(todo):
+    """#29 產品負責人 12/12：未執行工作由主控自動排定執行日期、逾期自動順延（不改 BACKLOG 原期限）。
+    規則：有期限且未逾期 → 排在期限日（若當天已滿則提前到最近空檔）；逾期 → 從今天起最近空檔，標「順延自」；
+    沒期限 → 依 BACKLOG 順序從今天起填空檔；等拍板／暫緩／延後者不排日，標原因。每角色每天最多 CAP 件。"""
+    t0 = NOW.date(); used = {}
+    def slot(start, latest=None):
+        d = max(start, t0)
+        while used.get(d.isoformat(), 0) >= CAP: d += dt.timedelta(days=1)
+        if latest and d > latest:  # 期限日已滿：往前找空檔
+            d = latest
+            while d > t0 and used.get(d.isoformat(), 0) >= CAP: d -= dt.timedelta(days=1)
+        used[d.isoformat()] = used.get(d.isoformat(), 0) + 1; return d.isoformat()
+    out = {}
+    hold = [x for x in todo if HOLD.search(x['text'])]
+    rest = [x for x in todo if x not in hold]
+    WKD = {'一': 0, '二': 1, '三': 2, '四': 3, '五': 4, '六': 5, '日': 6}
+    for x in rest:  # 例行工作（每週一／每週五）排在下一個該星期幾；「（12/18 首次）」視同期限
+        m = re.search(r'每週([一二三四五六日])', x['text']); f = re.search(r'（(\d{1,2})/(\d{1,2}) 首次）', x['text'])
+        if m:
+            k = (WKD[m.group(1)] - t0.weekday()) % 7
+            x['_d'] = (t0 + dt.timedelta(days=k)).isoformat()
+        elif f and not due(x['text']):
+            x['_d'] = f'{NOW.year}-{int(f.group(1)):02d}-{int(f.group(2)):02d}'
+    _m = {id(x['text']): x.get('_d') for x in rest}
+    dd_ = lambda t: _m.get(id(t)) or due(t)
+    od = [x for x in rest if dd_(x['text']) and dd_(x['text']) < TODAY]
+    fx = sorted([x for x in rest if dd_(x['text']) and dd_(x['text']) >= TODAY], key=lambda x: dd_(x['text']))
+    nd = [x for x in rest if not dd_(x['text'])]
+    for x in od: out[id(x)] = {'plan': slot(t0), 'moved': dd_(x['text'])}
+    for x in fx:
+        dd = dt.date.fromisoformat(dd_(x['text'])); out[id(x)] = {'plan': slot(dd, dd), 'moved': None}
+    for x in nd: out[id(x)] = {'plan': slot(t0), 'moved': None}
+    for x in hold: out[id(x)] = {'plan': None, 'moved': None, 'hold': (HOLD.search(x['text']).group(0).rstrip('；'))}
+    return out
+
+
 def backlog():
     try: L = open('docs/BACKLOG.md', encoding='utf-8').read().splitlines()
     except Exception: return []
@@ -135,9 +175,10 @@ def main():
         acts = [s for _, s in cms if key in s]
         done_today = [x for x in mine if x['done'] and TODAY in x['text']]
         state = '工作中' if acts or done_today else '排隊中' if todo else '閒置'
+        S = schedule(todo)
         P.append({'role': r, 'tier': TIER.get(r, 4), 'state': state, 'todo': len(todo), 'done': len(mine) - len(todo), 'next': todo[0]['text'] if todo else None,
                   'today': (acts + [x['text'] for x in done_today])[:3],
-                  'list': sorted([{'t': clean(re.sub(r'^(' + '|'.join(re.escape(z) for z in [r, r.split('／')[0], r.split('／')[-1]]) + r')[：:]\s*', '', re.sub(r'（負責：[^）]+）', '', x['text']).strip()), x['sec']), 'sec': x['sec'].split('（')[0].strip(), 'due': due(x['text']), 'why': why(x['text'])} for x in todo], key=lambda y: y['due'] or '9999')[:12],
+                  'list': sorted([{'t': clean(re.sub(r'^(' + '|'.join(re.escape(z) for z in [r, r.split('／')[0], r.split('／')[-1]]) + r')[：:]\s*', '', re.sub(r'（負責：[^）]+）', '', x['text']).strip()), x['sec']), 'sec': x['sec'].split('（')[0].strip(), 'due': due(x['text']), 'why': why(x['text']), **S[id(x)]} for x in todo], key=lambda y: y.get('plan') or '9999')[:15],
                   'recent': [x['text'] for x in mine if x['done']][-3:][::-1]})
     J = []
     for wf, name, sched in JOBS:
@@ -183,7 +224,10 @@ def main():
         return '待修改'
     REQ = [dict(x, status=stat(x)) for x in allq]
     o_master = {'requests': REQ, 'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
-    o = {'tiers': REG['tiers'], 'master': o_master, 'week': week_block(items, ML), 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
+    WK = week_block(items, ML)
+    for d in WK['days']:
+        if d['d'] > TODAY: d['sched'] = sum(1 for p in P for x in p['list'] if x.get('plan') == d['d'])
+    o = {'tiers': REG['tiers'], 'master': o_master, 'week': WK, 'generated_at': NOW.isoformat(timespec='minutes'), 'today': TODAY, 'partners': P, 'jobs': J, 'data': DATA, 'tasks': TASKS,
          'commits_today': [[tpe(a) or a, s[:120]] for a, s in cms[:30]]}
     json.dump(o, open('data/ops.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for p in P: print(p['role'], p['state'], p['todo'], p['next'])
