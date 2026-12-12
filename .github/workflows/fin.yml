@@ -1,0 +1,35 @@
+name: fin-company
+# #14 公司財報頁資料：台股全市場月營收 2010 起（公開資訊觀測站，可續跑）＋美股 SEC companyfacts 營收與存貨。未完成自動接續（最多 round 8）
+on:
+  push:
+    branches: [main]
+    paths: [fin_tw.py, fin_us.py]
+  schedule:
+    - cron: "27 3 * * 1"   # 每週一 11:27（台北）更新最近月份與 SEC 新申報
+  workflow_dispatch:
+    inputs:
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
+concurrency: { group: fin-company, cancel-in-progress: false }
+jobs:
+  fin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 15m python fin_us.py || true
+      - run: timeout 42m python fin_tw.py || true
+        env: { FIN_MINUTES: "38" }
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/fin; git diff --cached --quiet || git commit -m "fin: company data round ${{ inputs.round || '1' }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未完成則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          DONE=$(python -c "import json;print(int(json.load(open('data/fin/tw_status.json'))['complete']))" 2>/dev/null || echo 0)
+          R=${{ inputs.round || '1' }}
+          if [ "$DONE" != "1" ] && [ "$R" -lt 8 ]; then gh workflow run fin.yml -R ${{ github.repository }} -f round=$((R+1)); fi
