@@ -1675,14 +1675,14 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#ecd49
 .calm-ban{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,177,92,.5);border-radius:14px;padding:10px 14px;background:rgba(255,177,92,.08)}
 .calm-ban a{flex:1;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;color:var(--ink);text-decoration:none;font-size:14px}.calm-ban a b{color:#ffb15c}.calm-ban a span{color:#ecd496;text-decoration:underline}
 #calmCard .calm{margin-bottom:16px}#calmCard:not(.calm-on) .calm{border-color:rgba(139,155,255,.35)}
-.pn{margin-bottom:16px}.pn-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pn{margin-bottom:16px}.pn-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .pn-c{border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.035);border-top:3px solid var(--pc);display:flex;flex-direction:column;gap:6px}
 .pn-c h3{font-size:15px;margin:0;display:flex;gap:8px;align-items:center}.pn-v{display:flex;align-items:baseline;gap:10px}.pn-v b{font-size:34px;color:var(--pc);line-height:1.1}.pn-v em{font-style:normal;color:var(--pc);font-weight:700}
 .pn-bar{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#6aa8ff,#8b9bff,#ff6f9c);opacity:.85}.pn-bar i{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;margin-left:-7px;border:2px solid #fff}
 .pn-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}.pn-c p{font-size:13px;color:var(--dim);margin:0;line-height:1.6}.pn-lk{font-size:13px;color:#b8c2ff}
 .pn-c.rk-hi .pn-v b,.pn-c.rk-el .pn-v b{animation:rkGlowT 2.6s ease-in-out infinite}.pn-c.rk-hi .pn-v b{animation-duration:1.3s}
 @keyframes rkGlowT{50%{text-shadow:0 0 14px var(--pc)}}
-@media(max-width:760px){.pn-g{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.pn-v b{animation:none!important}}
+@media(max-width:1100px){.pn-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.pn-g{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.pn-v b{animation:none!important}}
 /* #10 頂部列簡化：只留 Logo＋名稱、資料日、台股／美股、搜尋 */
 .top #clock,.top #eq,.top #simBtn,.top #pause,.top #healthBtn{display:none!important}
 .mg-sub{padding-top:8px}.vh2{font-size:clamp(22px,3vw,30px);margin-top:8px;border-top:1px solid rgba(236,212,150,.18);padding-top:22px}
@@ -1719,6 +1719,7 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#ecd49
 .hvw .pr{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:4px;margin-left:6px}.hvw .p-in{background:rgba(255,255,255,.1);color:var(--dim)}.hvw .p-part{background:rgba(255,177,92,.16);color:#ffc98a}.hvw .p-not{background:rgba(143,217,187,.16);color:#9fe7c4}.hvw .p-na{background:rgba(255,255,255,.06);color:#9a95ad}
 .hvw-ind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hvw-i{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03)}.hvw-i p{margin:4px 0;font-size:13.5px;line-height:1.6}.hvw-i .fut{color:#cfe9ff}.hvw-i small{color:var(--dim);font-size:11.5px}
 @media(max-width:860px){.hvw-now,.hvw-st,.hvw-2,.hvw-3,.hvw-ind{grid-template-columns:minmax(0,1fr)}}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--dim);margin:4px 0}.lgd i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121b42"></head>
@@ -1899,7 +1900,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </section>
 <section data-view="retail" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>恐慌指數・散戶溫度</h1><p class="sub">市場恐懼、散戶情緒與中期風險分開看；大跌時先到這頁，用冷靜卡核對自己的計畫。</p>
-  <div id="panicTop"></div><div id="calmCard"></div>
+  <div id="panicTop"></div><div id="twvixP" style="margin-bottom:16px"></div><div id="calmCard"></div>
   <div class="panel sheet" id="rmPanel" style="margin-bottom:16px"></div>
   <div class="rtop"><div class="panel sheet"><div class="ph"><h2>散戶情緒儀表</h2><button type="button" class="qi" data-k="怎麼看散戶指標" data-w="散戶資金通常追漲、使用槓桿，而且反應比法人慢。儀表把融資、當沖、小台多空比等指標綜合成 0–100 分。" data-i="當融資、當沖、槓桿 ETF 同時升溫，代表市場情緒偏熱；若同時大戶在減碼，就要小心「籌碼由大戶流向散戶」。每張指標卡右上的「?」都能看說明與資料來源。" data-e="情緒分數 72、大戶同週減碼 0.3 pp：散戶在接棒追價，短線宜降低追高部位。" data-s="TWSE 信用交易、當沖統計；TAIFEX 小台未平倉；集保結算所股權分散表（皆免費）" aria-label="怎麼看散戶指標">?</button></div><p class="n">0＝極度恐慌，100＝極度貪婪｜外圈小圓點＝過去讀數</p><svg id="gauge" class="gaugesvg" viewBox="0 -4 340 234" role="img" aria-label="散戶情緒儀表"></svg><div class="ghl" id="gHist"></div><div class="gcomp" id="gComp"></div></div>
    <div class="panel sheet"><div class="ph"><h2>指數 K 線 × 散戶指標</h2><button type="button" class="qi" data-k="K 線對照回測" data-w="上方為指數日 K 線（含 5 日、20 日均線與成交量），下方疊加選定的散戶指標。指標觸發門檻時會在 K 線上標記訊號。" data-i="下方統計會計算每次訊號後 5 日、20 日的指數平均報酬與勝率，用來判斷這個指標過去是否有參考價值；「加速度」標記指標變化突然加快的日子。" data-e="情緒 ≥ 80 共觸發 6 次，之後 20 日平均 −2.4%、下跌機率 67%：代表極度貪婪對這個市場有一定的反向參考性。" data-s="指數：TWSE 每日收盤行情／Yahoo Finance；指標：TWSE 信用交易、TAIFEX（免費）" aria-label="K 線說明">?</button><span class="demo-t" id="kDemoTag">載入中</span></div>
@@ -2024,7 +2025,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.32';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.33';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -3514,8 +3515,8 @@ function renderTD(){const el=$('tdPanel');if(!el)return;if(MKT!=='tw'){el.hidden
    <p class="n">驗證規則：${esc(V.rule||'')}。大戶比例變化可能來自增資、股權移轉、集保轉換或帳戶合併，不等於主力買超。</p>${metaFoot('td')}`}
 
 async function loadLive(){const get=u=>fetch(u,{cache:'no-cache'}).then(async r=>{const m={http:r.status};if(!r.ok){m.err=`HTTP ${r.status}`;return [null,m]}try{return [await r.json(),m]}catch(e){m.err='JSON 格式錯誤';return [null,m]}}).catch(e=>[null,{http:0,err:'網路失敗'}]);
-  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii','five','daily_report','margin_hist','daily_research','houseview'];
-  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi,fv5,edr,mgh,drs,hvw]=res.map(x=>x[0]);LIVE.mgh=mgh;LIVE.drs=drs;LIVE.hvw=hvw;LIVE.edr=edr;LIVE.qfii=qfi;LIVE.five=fv5;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
+  const files=['flows','series','snapshot','market','longrun','xasset','regions','taiex_hist','valuation','breadth','trump','twhist','ndc','bfi82u_hist','tdcc/index','verify','calendar','world_idx','checks','macro_ip','twx','risk','social','debt','geo','retail_money','health','qfii','five','daily_report','margin_hist','daily_research','houseview','twvix'];
+  const res=await Promise.all(files.map(k=>get(`data/${k}.json`)));const [f,s,n,mk,lr,xa,rg,th,va,br,trp,twh,ndc,bfh,tdi,vf,cal,wi,ck,mip,twx,rsk,soc,dbt,geo,rmo,hlt,qfi,fv5,edr,mgh,drs,hvw,tvx]=res.map(x=>x[0]);LIVE.mgh=mgh;LIVE.drs=drs;LIVE.hvw=hvw;LIVE.tvx=tvx;LIVE.edr=edr;LIVE.qfii=qfi;LIVE.five=fv5;LIVE.health=hlt;LIVE.rmo=rmo;LIVE.debt=dbt;LIVE.geo=geo;LIVE.risk=rsk;LIVE.soc=soc;LIVE.wi=wi;LIVE.ck=ck;LIVE.mip=mip;LIVE.twx=twx;LIVE.bfh=bfh;LIVE.tdi=tdi;LIVE.vf=vf;LIVE.cal=cal;LIVE.br=br;LIVE.tr=trp;LIVE.twh=twh;LIVE.ndc=ndc;files.forEach((k,i)=>LIVE.mod[k]=Object.assign({file:`data/${k}.json`},res[i][1]));
   LIVE.th=th;LIVE.val=va;LIVE.flows=f;LIVE.series=s&&s.series;LIVE.snap=n;LIVE.mkt=mk;LIVE.long=lr&&lr.series;LIVE.xa=xa;LIVE.reg=rg;LIVE.ok=!!(f||s);/* 舊旗標僅供相容，不作為健康判定 */
   try{healthEval({f,s,n,mk,lr,xa,rg,th,va})}catch(e){console.log(e)}
   if(LIVE.series)Object.entries(LIVE.series).forEach(([k,v])=>HIST[k]={name:(SER_INFO[k]||{}).t||v.name,unit:v.unit,src:v.src,url:v.url,obs:v.obs});
@@ -5981,12 +5982,13 @@ async function renderPanic(){const el=$('panicTop');if(!el)return;if(MKT!=='tw')
   const gv=L?L.g:null,gl=gv==null?null:gv>=75?['過熱','#ff6f9c']:gv>=55?['偏熱','#ff9fc0']:gv>45?['中性','#8b9bff']:gv>25?['偏冷','#9fb8ff']:['冰冷','#6aa8ff'];
   const bar=(x,lo,hi,c)=>x==null?'':`<div class="pn-bar"><i style="left:${((x-lo)/(hi-lo)*100).toFixed(1)}%;background:${c}"></i></div>`;
   const card=(t,tag,v,lab,c,b,note,lk,ex='')=>`<div class="pn-c ${ex}" style="--pc:${c}"><h3>${t}<span class="calm-tag">${tag}</span></h3><div class="pn-v">${v==null?'<span class="na">資料不足</span>':`<b>${v}</b><em>${lab}</em>`}</div>${b}<p>${note}</p>${lk}</div>`;
-  el.innerHTML=`<div class="panel sheet pn"><div class="ph"><h2>恐慌指數：三個讀數分開看</h2></div>
+  el.innerHTML=`<div class="panel sheet pn"><div class="ph"><h2>恐慌指數：四個讀數分開看</h2></div>
    <div class="pn-g">
+    ${twVixCard(card,bar)}
     ${card('市場鐘擺（每日）','計算衍生',pv,P?P.lab:'',pc,bar(pv,-100,100,pc)+'<div class="pn-ax"><span>恐懼 −100</span><span>0</span><span>貪婪 +100</span></div>','波動、匯率、槓桿等每日指標在歷史中的位置，越負代表市場越恐懼。','<a class="pn-lk" href="#cycle">看鐘擺細項與歷史 →</a>')}
     ${card('散戶情緒','尚未驗證',gv,gl?gl[0]:'',gl?gl[1]:'#8891b8',bar(gv,0,100,gl?gl[1]:'#8891b8')+'<div class="pn-ax"><span>冷 0</span><span>50</span><span>熱 100</span></div>','融資、當沖、小台／微台散戶多空比、P/C 比在近 60 個交易日的位階平均；門檻是研究假設。','<a class="pn-lk" href="#retailGrid">看下方散戶指標 ↓</a>')}
     ${card('中期風險分數','已通過驗證',rv,rl?rl[0]:'',rl?rl[1]:'#8891b8',bar(rv,0,100,rl?rl[1]:'#8891b8')+'<div class="pn-ax"><span>低 0</span><span>50</span><span>高 100</span></div>',bg?`歷史同區間（${bg.band}，${bg.n} 次）：半年內平均最大跌幅 ${bg.avg_mdd}%、跌逾 10% 機率 ${bg.p_drop10}%。`:'越高代表之後半年大回檔機率越高。','<a class="pn-lk" href="#risk">看系統風險 →</a>',rl?'rk-'+rl[2]:'')}
-   </div><p class="calm-src">三個讀數口徑不同，不合成總分（合成方式尚未通過歷史驗證）。只描述目前位置，不是買賣建議。</p></div>`}
+   </div><p class="calm-src">四個讀數口徑不同，不合成總分（合成方式尚未通過歷史驗證）。只描述目前位置，不是買賣建議。</p></div>`}
 {const _rl4=renderLive;renderLive=function(){const r=_rl4.apply(this,arguments);try{renderPanic()}catch(e){console.log(e)}return r}}
 /* ===== R1 市場狀態卡（量化研究員；docs/research/R1.md 第二版；資料 data/r1_states.json，收盤後 r1_states.py 更新）：
    主狀態只用通過驗證的「防守／持有」；破底、落底未達門檻，以「研究中」顯示歷史段數。不是買賣訊號。 */
@@ -6165,6 +6167,29 @@ function renderHV(){const el=$('hvWrap');if(!el)return;const V=LIVE.hvw,R=LIVE.d
     <h3 style="margin-top:14px">產業動態與未來可能性</h3><div class="hvw-ind">${I.map(x=>`<div class="hvw-i"><b>${esc(x.sector)}</b>${x.priced?`<span class="pr ${PC[x.priced]||'p-na'}">股價：${esc(x.priced)}</span>`:''}<p>${esc(x.now)}</p><p class="fut">→ ${esc(x.future)}</p><small>${esc(x.src||'')}${x.url?` <a href="${esc(x.url)}" target="_blank" rel="noopener">來源</a>`:''}</small></div>`).join('')}</div>
     <p class="calm-src">公開來源重點改寫；「股價是否已反映」依據期貨定價、指數與族群資金等可觀察資料。不是買賣建議。</p></div>`:''}`}
 {const _rl6=renderLive;renderLive=function(){const r=_rl6.apply(this,arguments);try{if(location.hash==='#hv')renderHV()}catch(e){console.log(e)}return r}}
+/* ===== 台灣版恐慌指數：期交所臺指選擇權波動率指數（TAIWAN VIX，data/twvix.json，12/12）===== */
+function twVixLv(v){return v==null?null:v>=40?['極度恐慌','#ff5a6e']:v>=30?['恐慌','#ffb15c']:v>=20?['偏高','#b6beff']:['平靜','#8ec5ff']}
+function twVixCard(card,bar){const T=LIVE.tvx,R=T&&T.rows||[];if(!R.length)return card('臺指 VIX（台灣恐慌指數）','官方','<span class="na">資料不足</span>','', '#8f88b8','','期交所臺指選擇權波動率指數尚未載入。','');
+  const L=R[R.length-1],v=L[1],p=R.length>1?R[R.length-2][1]:null,lv=twVixLv(v),vs=R.map(r=>r[1]),pct=Math.round(vs.filter(x=>x<=v).length/vs.length*100);
+  const us=LIVE.xa&&LIVE.xa.daily&&LIVE.xa.daily.VIXCLS?LIVE.xa.daily.VIXCLS.obs.slice(-1)[0]:null;
+  return card('臺指 VIX（台灣恐慌指數）','官方・A',v.toFixed(2),lv[0],lv[1],bar(Math.min(v,60),0,60,lv[1])+'<div class="pn-ax"><span>0</span><span>30</span><span>60+</span></div>',
+    `${L[0].slice(5).replace('-','/')} 收盤，較前日 ${p!=null?(v-p>=0?'+':'')+(v-p).toFixed(2):'—'}；本站累積 ${R.length} 天中第 ${pct} 百分位${us?`；美國 VIX ${us[1].toFixed(1)}（${us[0].slice(5).replace('-','/')}）`:''}。`,'<a class="pn-lk" href="#twvixP">看走勢與說明 ↓</a>')}
+function renderTwVix(){const el=$('twvixP');if(!el)return;if(MKT!=='tw'){el.innerHTML='';return}const T=LIVE.tvx,R=T&&T.rows||[];
+  if(R.length<5){el.innerHTML='';return}
+  const usO=LIVE.xa&&LIVE.xa.daily&&LIVE.xa.daily.VIXCLS?LIVE.xa.daily.VIXCLS.obs:[],us=Object.fromEntries(usO);
+  const cw=el.clientWidth||innerWidth,W=cw>900?1100:cw<560?420:640,H=cw>900?230:cw<560?260:210,d=R.map(r=>r[0]),tw0=R.map(r=>r[1]),odd=tw0.map((v,i)=>i>0&&i<tw0.length-1&&(v<.6*Math.min(tw0[i-1],tw0[i+1])||v>1.6*Math.max(tw0[i-1],tw0[i+1]))),tw=tw0.map((v,i)=>odd[i]?null:v),uu=d.map(x=>us[x]??null),all=tw.filter(x=>x!=null).concat(uu.filter(x=>x!=null)),hi=Math.ceil(Math.max(...all,40)/10)*10;
+  const X=i=>36+i*(W-50)/(d.length-1),Y=v=>12+(hi-v)/hi*(H-36),ln=(a,c,w)=>{let s='',pen=false;a.forEach((v,i)=>{if(v==null){pen=false;return}s+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true});return `<path d="${s}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`};
+  const band=[[40,hi,'rgba(255,90,110,.10)'],[30,40,'rgba(255,177,92,.08)'],[20,30,'rgba(182,190,255,.05)']].map(([a,b,c])=>`<rect x="36" width="${W-50}" y="${Y(b)}" height="${Y(a)-Y(b)}" fill="${c}"/>`).join('');
+  const gl=[10,20,30,40,50,60].filter(v=>v<=hi).map(v=>`<line x1="36" x2="${W-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(182,190,255,.1)"/><text x="30" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="#8f96c8">${v}</text>`).join('');
+  const xl=d.map((x,i)=>i%Math.ceil(d.length/6)===0?`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="#8f96c8">${x.slice(5).replace('-','/')}</text>`:'').join('');
+  const mx=Math.max(...tw.filter(x=>x!=null)),mi=tw.indexOf(mx),last=R[R.length-1],oddPts=odd.map((o,i)=>o?`<circle cx="${X(i)}" cy="${Y(tw0[i])}" r="3.5" fill="none" stroke="#ffb15c" stroke-width="1.5"><title>${d[i]} 官方數字 ${tw0[i]}，與前後交易日差異過大，線圖略過；請以期交所公告為準</title></circle>`:'').join(''),oddN=odd.filter(Boolean).length;
+  el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>臺指 VIX：台灣版恐慌指數</h2><span class="dst a">官方</span><span class="asof">${last[0]}</span></div>
+   <p class="n">期交所用臺指選擇權報價、依美國 VIX 同一套公式算出「市場預期未來 30 天台股波動多大」。數字越高，代表大家越擔心、越願意花錢買保險。</p>
+   <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="臺指 VIX 與美國 VIX 走勢">${band}${gl}${xl}${ln(uu,'#8ec5ff',1.4)}${ln(tw,'#ffb15c',2.2)}${oddPts}<circle cx="${X(mi)}" cy="${Y(mx)}" r="3.5" fill="#ff5a6e"/><text x="${X(mi)}" y="${Y(mx)-7}" text-anchor="middle" font-size="10" fill="#ffb8c2">高點 ${mx.toFixed(1)}（${d[mi].slice(5).replace('-','/')}）</text></svg>
+   <div class="lgd"><span><i style="background:#ffb15c"></i>臺指 VIX</span><span><i style="background:#8ec5ff"></i>美國 VIX（FRED）</span><span><i style="background:rgba(255,90,110,.35)"></i>40 以上</span><span><i style="background:rgba(255,177,92,.3)"></i>30～40</span></div>
+   <p class="n">色帶是市場慣用的參考區間（20 以下平靜、20～30 偏高、30 以上恐慌、40 以上極度恐慌），<b>未經本站歷史驗證</b>。期交所只免費提供最近 4 個月，本站從 ${R[0][0]} 開始累積（目前 ${R.length} 天），累積滿 200 天後再做歷史檢驗。${oddN?`空心點 ${oddN} 個是官方數字與前後交易日差異過大（例如 ${d[odd.indexOf(true)]} 為 ${tw0[odd.indexOf(true)]}），線圖略過但保留原值。`:''}</p>
+   <p class="calm-src">來源：臺灣期貨交易所「臺指選擇權波動率指數」每日收盤（A 類）；美國 VIX：FRED VIXCLS。只描述市場情緒，不是買賣訊號。</p></div>`}
+{const _rl7=renderLive;renderLive=function(){const r=_rl7.apply(this,arguments);try{renderTwVix()}catch(e){console.log(e)}return r}}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
