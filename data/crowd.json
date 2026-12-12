@@ -1,0 +1,171 @@
+{
+ "generated_at": "2026-12-12T11:21+08:00",
+ "grade": "A（官方原始值計算衍生）",
+ "source": "證交所 MI_QFIIS、MI_INDEX（data/qfii.json）、加權指數月底收盤（data/taiex_hist.json）",
+ "formula": {
+  "C1": "當月持股比 − 前 12 個月平均",
+  "C2": "當月持股比 − 12 個月前",
+  "C3": "當月持股比在含當月 36 個月中的百分位"
+ },
+ "rule": "前 60% 定方向；後 40% 等級相關同方向且 |值| ≥ 0.05、月數 ≥ 120 才通過",
+ "note": "研究用，不是買賣建議。報酬為價格指數，未含息。",
+ "tests": {
+  "C1 持股比偏離 12 個月平均（百分點）": {
+   "1個月": {
+    "n": 130,
+    "range": [
+     "2016-01",
+     "2026-10"
+    ],
+    "ic_is": 0.052,
+    "ic_oos": 0.118,
+    "direction": "順向",
+    "stable": true,
+    "pass": true,
+    "why": "通過",
+    "oos_top30_mean_pct": 2.7,
+    "oos_all_mean_pct": 2.17
+   },
+   "3個月": {
+    "n": 128,
+    "range": [
+     "2016-01",
+     "2026-08"
+    ],
+    "ic_is": 0.195,
+    "ic_oos": 0.127,
+    "direction": "順向",
+    "stable": true,
+    "pass": true,
+    "why": "通過",
+    "oos_top30_mean_pct": 6.41,
+    "oos_all_mean_pct": 6.85
+   },
+   "6個月": {
+    "n": 125,
+    "range": [
+     "2016-01",
+     "2026-05"
+    ],
+    "ic_is": 0.334,
+    "ic_oos": 0.077,
+    "direction": "順向",
+    "stable": true,
+    "pass": true,
+    "why": "通過",
+    "oos_top30_mean_pct": 13.49,
+    "oos_all_mean_pct": 15.23
+   }
+  },
+  "C2 持股比 12 個月變化（百分點）": {
+   "1個月": {
+    "n": 130,
+    "range": [
+     "2016-01",
+     "2026-10"
+    ],
+    "ic_is": 0.06,
+    "ic_oos": 0.107,
+    "direction": "順向",
+    "stable": true,
+    "pass": true,
+    "why": "通過",
+    "oos_top30_mean_pct": 2.39,
+    "oos_all_mean_pct": 2.17
+   },
+   "3個月": {
+    "n": 128,
+    "range": [
+     "2016-01",
+     "2026-08"
+    ],
+    "ic_is": 0.188,
+    "ic_oos": 0.054,
+    "direction": "順向",
+    "stable": true,
+    "pass": true,
+    "why": "通過",
+    "oos_top30_mean_pct": 6.6,
+    "oos_all_mean_pct": 6.85
+   },
+   "6個月": {
+    "n": 125,
+    "range": [
+     "2016-01",
+     "2026-05"
+    ],
+    "ic_is": 0.378,
+    "ic_oos": 0.05,
+    "direction": "順向",
+    "stable": true,
+    "pass": true,
+    "why": "通過",
+    "oos_top30_mean_pct": 9.73,
+    "oos_all_mean_pct": 15.23
+   }
+  },
+  "C3 持股比 36 個月百分位（%）": {
+   "1個月": {
+    "n": 107,
+    "range": [
+     "2017-12",
+     "2026-10"
+    ],
+    "ic_is": 0.02,
+    "ic_oos": 0.036,
+    "direction": "順向",
+    "stable": true,
+    "pass": false,
+    "why": "月數 107 < 120（資料不足）",
+    "oos_top30_mean_pct": 2.91,
+    "oos_all_mean_pct": 2.48
+   },
+   "3個月": {
+    "n": 105,
+    "range": [
+     "2017-12",
+     "2026-08"
+    ],
+    "ic_is": 0.016,
+    "ic_oos": 0.038,
+    "direction": "順向",
+    "stable": true,
+    "pass": false,
+    "why": "月數 105 < 120（資料不足）",
+    "oos_top30_mean_pct": 9.26,
+    "oos_all_mean_pct": 8.15
+   },
+   "6個月": {
+    "n": 102,
+    "range": [
+     "2017-12",
+     "2026-05"
+    ],
+    "ic_is": 0.092,
+    "ic_oos": 0.017,
+    "direction": "順向",
+    "stable": true,
+    "pass": false,
+    "why": "月數 102 < 120（資料不足）",
+    "oos_top30_mean_pct": 17.86,
+    "oos_all_mean_pct": 17.69
+   }
+  }
+ },
+ "latest": {
+  "C1 持股比偏離 12 個月平均（百分點）": {
+   "month": "2026-11",
+   "value": -1.03
+  },
+  "C2 持股比 12 個月變化（百分點）": {
+   "month": "2026-11",
+   "value": 0.28
+  },
+  "C3 持股比 36 個月百分位（%）": {
+   "month": "2026-11",
+   "value": 69.44
+  }
+ },
+ "as_of": "2026-11",
+ "status": []
+}
