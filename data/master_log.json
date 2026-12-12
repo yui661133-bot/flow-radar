@@ -287,6 +287,22 @@
    "summary": "派工：無（各角色待辦 1～10 件、無閒置、無逾期）；新增角色：無；等你拍板：長線風險分數是否只用景氣燈號 docs/decisions/risk-long-weights.md",
    "result": "ops.py：fetch 12/11 success、資料日 2026-12-11（週六無新交易日）；bfi82u、marginfill、r2old、r6 回補 Actions 進行中",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T09:40+08:00",
+   "issue": null,
+   "role": "AI 應用與自動化工程師（主控代做）",
+   "summary": "R4 新開戶數第 1 步：r4_accounts.py＋r4acc.yml 由 Actions 探測證交所開戶統計報表下載位置；定期定額官方月表 2021-08 起不足 120 個月，先列資料不足",
+   "result": "未改網站；探測結果下輪讀 data/r4/accounts_probe.json",
+   "ok": true
+  },
+  {
+   "at": "2026-12-12T09:40+08:00",
+   "issue": null,
+   "role": "研究主管／團隊總控",
+   "summary": "派工：無（各角色待辦 1～10 件、無閒置、無逾期）；新增角色：無",
+   "result": "ops.py：9 個排程全部 success、資料日 2026-12-11（週六無新交易日）；r2old、r6 回補 Actions 進行中；issue #9 等 r6 第 3 輪",
+   "ok": true
   }
  ],
  "current": null,
