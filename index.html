@@ -1693,6 +1693,15 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#ecd49
 .r1-c{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--ln);font-size:14px;line-height:1.7;color:var(--dim)}.r1-c.main{border-color:rgba(236,212,150,.6);background:rgba(236,212,150,.06)}
 .r1-c h3{margin:0 0 4px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.r1-c .tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--dim);font-weight:600}.r1-c .tag.on{border-color:var(--gold);color:var(--gold)}
 .r1-c p{margin:4px 0 0}.r1-c b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* 區域資金地圖移到總經頁（12/12）：地圖縮小、左右排列，右側只留國旗＋數據 */
+.map-split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);gap:18px;align-items:start}
+#map-sec .map-split .mapfig{aspect-ratio:1.9/1}
+.map-side .rg-head{margin-top:0}.map-side .rg-sum{display:none}
+.map-side .rglist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.map-side .rgi{padding:7px 10px;min-height:0;grid-template-columns:minmax(0,1fr) auto}
+.map-side .rgn,.map-side .rgb,.map-side .rg-hf{display:none!important}
+.map-side .rgt b{display:flex;align-items:center;gap:6px;font-size:14px}.map-side .rgi em{font-size:15px}
+@media(max-width:860px){.map-split{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121b42"></head>
@@ -1796,21 +1805,6 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
       <div class="five" id="fiveN"></div><ul class="fivel" id="fiveL"></ul><p class="fivev" id="fiveV"></p></div>
   </div>
 </section>
-<section data-view="flow" class="band sec-div-w"><h2 class="sec-div">全球與區域資金<small>月資料為主，注意資料月份</small></h2></section>
-<section data-view="flow" class="band reveal" id="map-sec" style="padding-top:0">
-  <div class="panel sheet">
-    <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><h2>區域資金地圖</h2></div>
-    <p class="n">近一週跨區域股市淨流量，單位：億美元｜光點大小＝流量規模｜滑過光點或下方排行可互相對照</p>
-    <div class="fig map well mapfig" id="mapBox"><canvas id="map"></canvas><div class="mapctl"><button type="button" data-z="out" aria-label="縮小">−</button><b id="mapZ">100%</b><button type="button" data-z="in" aria-label="放大">＋</button><button type="button" data-z="reset">重設</button></div><span class="maphint">滾輪縮放・拖曳平移・雙擊重設</span></div>
-    <div class="rg-head"><h3>區域排行</h3><div class="rg-sum" id="regSum"></div></div>
-    <ol class="rglist" id="regRank"></ol>
-  </div>
-  <div class="panel sheet" style="margin-top:14px">
-    <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 17l3-8h10l3 8zM8 9l1-3h6l1 3"/></svg><h2>跨資產資金</h2></div>
-    <p class="n">近一週淨流量，單位：億美元｜條紋往右為流入、往左為流出</p>
-    <div class="assets stag" id="assets"></div>
-  </div>
-</section>
 <section data-view="flow" class="band sec-div-w"><h2 class="sec-div">原始資料與研究<small>官方數字表、歷史事件研究（事後研究）</small></h2></section>
 <section data-view="flow" class="band reveal" id="bfi-sec" style="padding-top:0"><div class="panel sheet" id="bfiBox"></div></section>
 <section data-view="flow" class="band reveal" id="fxev-sec" style="padding-top:0"><div class="panel sheet" id="fxEvPanel"></div></section>
@@ -1840,6 +1834,21 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
    <div class="dsum dsum-top" data-sum></div><div class="clockwrap"><svg id="bizClock" class="isosvg" viewBox="0 0 460 340" role="img" aria-label="景氣象限圖"></svg><div id="clockNote" class="note"></div></div></div>
   <div class="mgrid stag" id="macroGrid"></div>
   <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>各國總經對照</h2></div><p class="n">事後實質利率＝政策利率 − 最新 CPI 年增（非以通膨預期計算的事前實質利率；為負不必然代表寬鬆）｜資料不足＝未查得最新官方數據｜查證至 2026/12/1</p><div class="scroll"><table id="cmp"></table></div></div>
+</section>
+<section data-view="macro" class="band sec-div-w" hidden><h2 class="sec-div">全球與區域資金<small>月資料為主，注意資料月份</small></h2></section>
+<section data-view="macro" class="band" id="map-sec" hidden style="padding-top:0">
+  <div class="panel sheet">
+    <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><h2>區域資金地圖</h2></div>
+    <p class="n">近一週跨區域股市淨流量，單位：億美元｜光點大小＝流量規模｜滑過光點或下方排行可互相對照</p>
+    <div class="map-split"><div class="fig map well mapfig" id="mapBox"><canvas id="map"></canvas><div class="mapctl"><button type="button" data-z="out" aria-label="縮小">−</button><b id="mapZ">100%</b><button type="button" data-z="in" aria-label="放大">＋</button><button type="button" data-z="reset">重設</button></div><span class="maphint">滾輪縮放・拖曳平移・雙擊重設</span></div>
+    <div class="map-side"><div class="rg-head"><h3>區域排行</h3><div class="rg-sum" id="regSum"></div></div>
+    <ol class="rglist" id="regRank"></ol></div></div>
+  </div>
+  <div class="panel sheet" style="margin-top:14px">
+    <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 17l3-8h10l3 8zM8 9l1-3h6l1 3"/></svg><h2>跨資產資金</h2></div>
+    <p class="n">近一週淨流量，單位：億美元｜條紋往右為流入、往左為流出</p>
+    <div class="assets stag" id="assets"></div>
+  </div>
 </section>
 <section data-view="macro" class="band mg-sub" hidden>
   <h2 class="vh vh2">各國央行</h2><p class="sub">2026 年下半年，主要央行從降息轉向升息；利率方向決定全球資金的成本與去向。</p>
@@ -1985,7 +1994,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.22';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.23';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -3096,7 +3105,7 @@ function route(){let v=location.hash.slice(1);const AL={trump:'news',cb:'macro'}
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.vtabs a, .vg-menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   G.views=G.views||{};if(!G.views[v]){G.views[v]=1;saveG();renderGame()}
-  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='lab')renderLab();if(v==='cycle')renderCycle();if(v==='news')try{renderTrump()}catch(e){console.log(e)};if(v==='ind')renderInd();if(v==='picks')renderPicks();if(v==='macro')try{renderCB()}catch(e){console.log(e)};if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
+  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='lab')renderLab();if(v==='cycle')renderCycle();if(v==='news')try{renderTrump()}catch(e){console.log(e)};if(v==='ind')renderInd();if(v==='picks')renderPicks();if(v==='macro'){try{renderCB()}catch(e){console.log(e)};setTimeout(()=>{try{initMap();drawMap(0,0)}catch(e){}},60)}if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
   document.querySelectorAll('[data-view="'+v+'"] .reveal').forEach(el=>el.classList.add('in'));scrollTo({top:0})}
 addEventListener('hashchange',route);
 function setMarket(m){document.body.classList.toggle('mk-us',m==='us');setTimeout(()=>{if(typeof renderLive==='function')renderLive()},0);setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
