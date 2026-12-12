@@ -51,7 +51,7 @@ def main():
     except Exception as e:
         log.append(f'清單失敗 {e!r}'[:200])
     now = dt.datetime.now(TZ)
-    for y in range(now.year - 1, 2002, -1):
+    for y in range(now.year - 1, 2021, -1):  # 2021 以前無此檔（12/12 確認）
         files.append(f'/staticFiles/inspection/inspection/02/012/{y}12_C02012.xlsx')
     merged, src, conflicts = {}, {}, []
     for f in files:  # 新到舊
@@ -68,6 +68,25 @@ def main():
             if k not in merged: merged[k], src[k] = v, name
             elif merged[k][0] != v[0]: conflicts.append([k, src[k], merged[k][0], name, v[0]])
         time.sleep(1.5)
+    # 第 4 步探測：C02012 只從 2022 起；2021 以前改看「證券市場統計概要」月報（02/001，含累計開戶數、有交易戶數），先下載原檔確認格式與起始年
+    p199 = []
+    try:
+        l199 = json.loads(get(B + '/rwd/zh/statistics/list?subType=199&response=json'))['data']
+        p199.append(l199[0][1]); log.append(f'199 清單 {len(l199)} 筆 {l199[-1][0]}～{l199[0][0]}')
+    except Exception as e:
+        log.append(f'199 清單失敗 {e!r}'[:160])
+    for y in (2021, 2016, 2011, 2006, 2001):
+        for ext in ('xlsx', 'xls'):
+            p199.append(f'/staticFiles/inspection/inspection/02/001/{y}12_C02001.{ext}')
+    for f in p199:
+        name = f.rsplit('/', 1)[-1]
+        try:
+            body = get(B + f)
+            if body[:2] in (b'PK', b'\xd0\xcf'): open(os.path.join(RAW, name), 'wb').write(body); log.append(f'199 {name} {len(body)} bytes')
+            else: log.append(f'199 {name} 非試算表')
+        except Exception as e:
+            log.append(f'199 {name} {e!r}'[:120])
+        time.sleep(1)
     ks = sorted(merged)
     gaps = []
     if ks:

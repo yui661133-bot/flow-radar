@@ -121,8 +121,28 @@ for k in ('jcic_n', 'loan_pl_n', 'settle'):
     out['monthly'][nm] = res
 S = json.load(open('data/social.json'))
 out['insufficient'].append({'name': 'PTT 股票版情緒', 'periods': len(S['days']), 'freq': 'D', 'why': '只有近期資料，未達 200 交易日'})
-out['insufficient'] += [{'name': '定期定額投資戶數', 'periods': 0, 'freq': 'M', 'why': '尚未抓取（BACKLOG 每日數據）'}, {'name': '證券新開戶數', 'periods': 0, 'freq': 'M', 'why': '尚未抓取（BACKLOG 每日數據）'}]
+out['insufficient'].append({'name': '定期定額投資戶數', 'periods': 0, 'freq': 'M', 'why': '證交所官方排行月報表 2021-08 起，最多約 64 個月，未達 120 個月門檻'})
+# M6 證券新開戶人數年增率（證交所 C02012，月；每月第 1 個營業日公布 → 延後 1 個月）← data/r4/accounts.json
+try: AC = json.load(open('data/r4/accounts.json'))['m']
+except Exception: AC = {}
+ob = {m: v[0] for m, v in AC.items() if v and v[0]}
+yoy = {m: (v / ob[madd(m, -12)] - 1) * 100 for m, v in ob.items() if madd(m, -12) in ob and ob[madd(m, -12)] > 0}
+sig = {madd(m, 1): v for m, v in yoy.items() if madd(m, 1) < cur}
+span = (lambda a: (int(a[-1][:4]) - int(a[0][:4])) * 12 + int(a[-1][5:]) - int(a[0][5:]) + 1)(sorted(sig)) if sig else 0
+if span < 120:
+    out['insufficient'].append({'name': '證券新開戶人數', 'periods': len(ob), 'freq': 'M', 'why': f'證交所 C02012 已取得 {len(ob)} 個月，年增率可檢驗跨度 {span} 個月，未達 120 個月'})
+else:
+    res = {}
+    for h in (1, 3, 6):
+        ms = [m for m in sorted(sig) if mret(m, h) is not None]; n = len(ms); c = int(n * 0.6)
+        a = sp([sig[m] for m in ms[:c]], [mret(m, h) for m in ms[:c]]); b = sp([sig[m] for m in ms[c:]], [mret(m, h) for m in ms[c:]])
+        sp_ = span if h == 1 else span - h
+        ok = sp_ >= 120 and b is not None and b <= -0.05 and a is not None and a < 0
+        res[f'{h}個月'] = {'n': n, 'span_months': sp_, 'range': [ms[0], ms[-1]] if ms else None, 'ic_is': a, 'ic_oos': b, 'pass': ok,
+                         'why': '通過（反向且方向穩定）' if ok else ('跨度不足 120 個月' if sp_ < 120 else '樣本外不是反向或方向不穩')}
+    out['monthly']['證券新開戶人數年增率（%，延後 1 個月）'] = res
 out['latest'] = {'M1': [max(m1), round(m1[max(m1)], 1)], 'M2': [max(m2), round(m2[max(m2)], 1)]}
-out['source'] = '證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）、央行／金管會銀行局／聯徵中心（data/retail_money_hist.json）'
+if yoy: out['latest']['M6'] = [max(yoy), round(yoy[max(yoy)], 1)]
+out['source'] = '證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）、央行／金管會銀行局／聯徵中心（data/retail_money_hist.json）、證交所投資人開戶人數變動統計表 C02012（data/r4/accounts.json）'
 json.dump(out, open('data/r4_retail.json', 'w'), ensure_ascii=False, indent=1)
 print(json.dumps({k: out[k] for k in ('monthly', 'daily', 'latest')}, ensure_ascii=False, indent=0))
