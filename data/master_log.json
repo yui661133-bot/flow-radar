@@ -359,6 +359,14 @@
    "summary": "法人擁擠度第 2 步：cot_hist.py＋cot.yml 由 Actions 回補 CFTC COT（S&P 500、Nasdaq 100 E-mini）全歷史，crowd.py 加 C4／C5 檢驗（公布日＋3 日歸月，缺資料寫資料不足）",
    "result": "未改網站；本機以 market.json 160 週資料試跑程式路徑正常，正式結果待 Actions",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T11:29+08:00",
+   "issue": null,
+   "role": "量化研究員（主控代做）",
+   "summary": "法人擁擠度第 2 版：CFTC COT 全歷史到齊，Nasdaq 100 E-mini 淨部位偏離 12 個月平均之後 1 個月反向通過（317 個月，樣本外 −0.083，最擁擠 30% 報酬 0.76% 對 1.44%）；S&P 500 資料不足；頁名與呈現等你拍板",
+   "result": "未改網站；docs/research/crowding.md、docs/decisions/crowding-page.md",
+   "ok": true
   }
  ],
  "current": null,
