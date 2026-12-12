@@ -1,4 +1,4 @@
-"""R4 第三版第 1 步：探測證交所「投資人開戶人數變動統計表」「投資人開戶數年齡分布統計表」
+"""R4 第三版第 1～2 步：探測證交所「投資人開戶人數變動統計表」「投資人開戶數年齡分布統計表」
 「定期定額交易戶數統計排行月報表」的官方下載位置（AI 應用與自動化工程師；主控代做 2026-12-12）
 
 本機連不到證交所，由 Actions（r4acc.yml）執行。這一步只探測、不產生任何數值：
@@ -35,7 +35,7 @@ def get(url):
 
 def main():
     os.makedirs(RAW, exist_ok=True)
-    res, links = [], []
+    res, links, ids, apis = [], [], [], []
     for b in BASES:
         for p in PATHS:
             u = b + p
@@ -49,12 +49,37 @@ def main():
                     if full not in links: links.append(full)
                 kw = [k for k in ('開戶', '定期定額', '年齡') if k in txt]
                 r['keywords'] = kw
+                if kw:  # 第 2 輪：有關鍵字的回應存全文，供下輪找頁面內的資料介面與報表 Id
+                    fn = re.sub(r'[^\w]', '_', p)[:90] + '.txt'
+                    open(os.path.join(RAW, fn), 'w').write(txt); r['saved'] = fn
+                    try:
+                        for row in json.loads(txt).get('data', []):
+                            if any(k in ''.join(map(str, row)) for k in ('開戶', '定期定額')): ids.append(row)
+                    except ValueError:
+                        for m in re.findall(r'''["']((?:/rwd)?/[\w/]*(?:statistics|staticFiles)[^"'\s]*)["']''', txt):
+                            if m not in apis: apis.append(m)
             except urllib.error.HTTPError as e:
                 r.update(status=e.code, error=str(e))
             except Exception as e:  # 連線失敗也記錄
                 r.update(status=None, error=repr(e)[:200])
             res.append(r)
             time.sleep(2)
+    # 第 2 輪：用報表 Id 試清單介面（格式未知，逐一試，只記錄不解析）
+    for row in ids[:6]:
+        rid = str(row[-1])
+        for f in (f'/rwd/zh/statistics/statisticsList?type=02&subType={rid}&response=json',
+                  f'/rwd/zh/statistics/list?subType={rid}&response=json',
+                  f'/rwd/zh/statistics/{rid}?response=json'):
+            u = BASES[0] + f; r = {'url': u, 'report': row[0]}
+            try:
+                s, ct, body = get(u); txt = body.decode('utf-8', 'replace')
+                r.update(status=s, bytes=len(body), head=txt[:600])
+                for m in EXT.findall(txt):
+                    full = urllib.parse.urljoin(u, m.replace('\\/', '/'))
+                    if full not in links: links.append(full)
+            except Exception as e:
+                r.update(status=None, error=repr(e)[:200])
+            res.append(r); time.sleep(2)
     got = []
     rel = [l for l in links if any(k in urllib.parse.unquote(l) for k in ('開戶', '定期', 'account', 'dca', '264', '265'))] or links
     for l in rel[:3]:
@@ -69,7 +94,7 @@ def main():
     ok = any(r.get('status') == 200 and r.get('keywords') for r in res)
     out = {'as_of': dt.datetime.now(TZ).isoformat(timespec='minutes'), 'source': '證交所統計報表（探測）',
            'status': 'ok' if ok else '全部候選網址無可用內容，R4 開戶數維持資料不足',
-           'probes': res, 'links': links[:60], 'downloaded': got}
+           'reports': ids, 'page_apis': apis[:60], 'probes': res, 'links': links[:60], 'downloaded': got}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)
     print(out['status'], len(links), 'links', len(got), 'downloaded')
 
