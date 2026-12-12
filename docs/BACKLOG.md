@@ -88,4 +88,4 @@
 - [ ] 機構觀點改為「法人擁擠度」頁 → docs/decisions/inst-direction.md（R6 之後）— 第 1 步 2026-12-12（主控代量化研究員）：外資持股比偏離 12 個月平均、12 個月變化通過月門檻但方向是順向，「擁擠＝反向」不成立；36 個月百分位資料不足 → docs/research/crowding.md、data/crowd.json；第 2 步 2026-12-12：CFTC COT 全歷史回補，Nasdaq 100 E-mini 淨部位偏離 12 個月平均之後 1 個月反向通過（317 個月，樣本外 −0.083），S&P 500 資料不足；下一步：版面規劃（全端工程師），頁名是否改需產品負責人拍板（docs/decisions/crowding-page.md）
 - [ ] 精選股：之後優化，先放著
 
-- [ ] 星盤觀點一頁 PDF（docs/houseview/<週>.pdf，沿用 daily_pdf.py 版型）（負責：研究主管）（12/13）
+- [x] 星盤觀點一頁 PDF（docs/houseview/<週>.pdf，沿用 daily_pdf.py 版型）（負責：研究主管）（12/13）— v39.31 完成 2026-12-12：houseview_pdf.py → docs/houseview/2026-W50.pdf，星盤觀點頁加連結；每週更新 houseview.json 後重跑

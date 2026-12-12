@@ -2020,7 +2020,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.30';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.31';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -6111,7 +6111,7 @@ function renderHV(){const el=$('hvWrap');if(!el)return;const V=LIVE.hvw,R=LIVE.d
     ['中期風險分數',mid!=null?mid+' 分':'資料不足',mid!=null?(mid>=70?'高風險':mid>=50?'風險偏高':mid>=30?'中性':'低風險'):'',mid==null?'#8f88b8':mid>=70?'#ff5a6e':mid>=50?'#ffb15c':mid>=30?'#b6beff':'#8ec5ff','#retail']];
   const items=(a)=>(a||[]).map(x=>`<li><span class="ty ${/推論/.test(x.type)?'inf':'fact'}">${esc(x.type||'')}</span>${esc(x.t)}${x.priced?`<span class="pr ${PC[x.priced]||'p-na'}">股價：${esc(x.priced)}</span>`:''}<small>${esc(x.src||'')}${x.d?'・'+esc(x.d.slice(5).replace('-','/')):''}${x.url?` <a href="${esc(x.url)}" target="_blank" rel="noopener">來源</a>`:''}</small>${x.pbasis?`<em>${esc(x.pbasis)}</em>`:''}</li>`).join('');
   const M=R&&R.macro||{},I=R&&R.industry&&R.industry.items||[];
-  el.innerHTML=`<div class="panel sheet hvw"><div class="ph"><h2>${esc(V.week)} 星盤觀點</h2><span class="asof">更新 ${esc(V.as_of)}・${esc(V.by)}</span></div>
+  el.innerHTML=`<div class="panel sheet hvw"><div class="ph"><h2>${esc(V.week)} 星盤觀點</h2><span class="asof">更新 ${esc(V.as_of)}・${esc(V.by)}・<a href="docs/houseview/${esc(V.week)}.pdf" target="_blank" rel="noopener">一頁 PDF ↓</a></span></div>
     <p class="hvw-head">${esc(V.headline)}</p>
     <div class="hvw-now">${now.map(([t,v,s,c,h])=>`<a class="hvw-k" href="${h}" style="--c:${c}"><small>${t}</small><b>${esc(v)}</b><em>${esc(s)}</em></a>`).join('')}</div>
     <div class="hvw-st">${(V.stance||[]).map(x=>`<div class="hvw-s" style="--c:${col[x.c]||'#b6beff'}"><h3>${esc(x.h)}</h3><b>${esc(x.view)}</b><p>${esc(x.t)}</p></div>`).join('')}</div>

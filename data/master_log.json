@@ -407,6 +407,22 @@
    "summary": "#14 第 1 步：fin_tw.py（公開資訊觀測站 t21sc03 全市場月營收 2010 起，含產業別，可續跑，每家一檔 data/fin/tw/）＋fin_us.py（SEC companyfacts 30 家起始名單：營收季／年、存貨原料／在製品／製成品／淨額）＋fin.yml 自動接續",
    "result": "未改網站；本機無對外網路，解析邏輯以樣本測試通過，正式資料待 Actions（推送即觸發）",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T13:50+08:00",
+   "issue": null,
+   "role": "研究主管／團隊總控",
+   "summary": "星盤觀點一頁 PDF：houseview_pdf.py 沿用日報版型產出 docs/houseview/2026-W50.pdf，星盤觀點頁加 PDF 連結（v39.31）",
+   "result": "smoke PASS；PDF 一頁確認；1366／390 截圖確認",
+   "ok": true
+  },
+  {
+   "at": "2026-12-12T13:51+08:00",
+   "issue": null,
+   "role": "研究主管／團隊總控",
+   "summary": "派工：資料工程師→ETF 規模與折溢價序列（#13 後續）；AI 應用與自動化工程師→集保受益人數週變化歷史紀錄卡；全端工程師→#14 第 2 步公司財報頁（plan）；新增角色：無",
+   "result": "本輪無閒置角色、無待辦 > 10 件者、排程全部成功；新項目來自 #13 收尾缺口與 #14 下一步",
+   "ok": true
   }
  ],
  "current": null,
