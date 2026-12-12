@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-11T19:23:21+08:00",
+"generated_at": "2026-12-12T11:09:19+08:00",
 "source": "證交所 開（休）市日期 OpenAPI",
 "url": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule",
 "rule": "列出的日期中，說明含「開始交易」「最後交易」視為交易日，其餘為休市；週六日休市",
