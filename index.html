@@ -1833,7 +1833,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </section>
 <section data-view="macro" class="band" hidden>
   <h1 class="vh"><span class="mktName">台股</span>總經儀表</h1><p class="sub">景氣在哪個階段、利率與通膨往哪走，決定資金願不願意冒險。</p>
-  <div class="lagnote"><b>為什麼有些數據還是 10 月？</b>月資料都有公布時差：11 月 PMI 已於 12/1 公布並更新；11 月 CPI、出口要到 12 月上旬，景氣對策信號約 12 月下旬才出爐。每張卡片的「資料期間」就是該數字所屬月份。</div>
+  <div class="lagnote"><b>為什麼有些數據不是上個月？</b>月資料都有公布時差（約略時程）：製造業 PMI 每月第 1 個工作日、CPI 約每月 5–7 日、出口約每月 7–9 日、景氣對策信號約每月 27 日前後公布「上個月」。每張卡片的「資料期間」就是該數字所屬月份。</div>
   <div id="mcCyc" class="twc"></div>
   <div class="panel sheet is-auto" id="usCyc" style="margin-bottom:16px"></div>
   <div class="panel sheet"><div class="ph"><h2>景氣象限：成長 × 通膨</h2></div><p class="n">美林投資時鐘：橫軸成長動能、縱軸通膨動能，四個象限對應不同的資產表現</p>
@@ -1985,7 +1985,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.20';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.21';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#ff8fb1',DN='#86b6ff',AC='#86b6ff';
@@ -2041,7 +2041,7 @@ const MK={
   foreign20:[-42,-18,25,61,-9,-77,-120,34,58,12,-31,88,104,-15,47,76,-22,93,141,186.4],
   fx:{k:'新台幣（兌美元）',v:30.12,note:'▼ 0.08　升值 0.27%'},
   events:[['08:30','美國 PCE 物價指數公布，年增 2.6% 符合預期','總經',0],['09:00','台股開盤，外資台指期空單減少 3,214 口','籌碼',0],['10:15','台積電 ADR 溢價擴大至 18.4%','個股',0],['11:40','新台幣升破 30.15，熱錢回流','匯率',0],['13:30','台股收盤','盤勢',0],['15:00','三大法人買賣超公布','籌碼',0],['16:30','融資融券餘額公布','籌碼',0],['21:30','美國初領失業金人數','總經',0],['23:00','聯準會官員談話','總經',0]],
-  macro:{phase:1,pos:.82,note:'AI 出口動能強勁：10 月出口年增 58.9%、景氣燈號連 10 紅（41 分）；通膨連 6 個月高於 2%，央行利率連 10 凍但操作偏緊。',
+  macro:{phase:1,pos:.82,noteAsof:'2026/12/01',note:'AI 出口動能強勁：10 月出口年增 58.9%、景氣燈號連 10 紅（41 分）；通膨連 6 個月高於 2%，央行利率連 10 凍但操作偏緊。',
    traj:[['3月',.18,-.32],['4月',.3,-.22],['5月',.42,-.12],['6月',.55,0],['7月',.64,.14],['8月',.74,.3],['9月',.82,.46],['10月',.76,.36]],
    ind:[
     {k:'景氣對策信號',v:'41 分',prev:'40 分',tr:[33,35,37,38,40,41],st:'紅燈・連 10 紅',c:1,pr:97,z:2.1,nx:'每月下旬',src:'國發會',asof:'2026/9',real:1,what:'國發會用 9 項指標打分（9–45 分）。38 分以上為紅燈，代表景氣熱絡。',imp:'紅燈期間企業獲利佳、外資偏愛電子股；但長期紅燈也代表景氣過熱、後續基期偏高。'},
@@ -2541,7 +2541,7 @@ const WHY_EX={"小台散戶多空比":"小台散戶多空比 +18.6%，代表散�
 function why(t1,t2,k='',src=''){return `<button type="button" class="qi" aria-label="${esc(k)}：這代表什麼？" data-k="${esc(k)}" data-w="${esc(t1)}" data-i="${esc(t2||'')}" data-e="${esc(WHY_EX[k]||'')}" data-s="${esc(src)}">?</button>`}
 function sparkSvg(arr,col){const mn=Math.min(...arr),mx=Math.max(...arr),sp=mx-mn||1;const pts=arr.map((v,i)=>`${(i/(arr.length-1)*96+2).toFixed(1)},${(28-(v-mn)/sp*24).toFixed(1)}`).join(' ');
   return `<svg class="spk" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>${arr.map((v,i)=>i===arr.length-1?`<circle cx="${(i/(arr.length-1)*96+2).toFixed(1)}" cy="${(28-(v-mn)/sp*24).toFixed(1)}" r="2.2" fill="${col}"/>`:'').join('')}</svg>`}
-const CMP=[['台灣','2.000%',2.0,'2.33%',2.33,'10月','62.5（10月）','11.48%（央行 2026 預測）','擴張','中央銀行、主計總處、中經院'],
+const CMP=[['台灣','2.000%',2.0,'2.33%',2.33,'10月','58.6（11月）','11.48%（央行 2026 預測）','擴張','中央銀行、主計總處、中經院'],
 ['美國','3.75–4.00%',3.875,'3.7%',3.7,'9月','55.5（ISM）','3.4%（Q3 年化）','擴張偏熱','Fed、BLS、ISM、BEA'],
 ['歐元區','2.50%（存款）',2.5,'4.0%',4.0,'10月初值','52.7（10月）','+1.3% 年增（Q3）','通膨升溫','ECB、Eurostat、S&P Global'],
 ['日本','1.25%',1.25,'2.1%',2.1,'9月','53.3（10月）','0.0% 季增（Q3）','成長停滯','BOJ、總務省、內閣府、S&P Global'],
@@ -2581,14 +2581,35 @@ function isoChart(M){const W=460,H=340,x0=50,x1=440,y0=22,y1=302,X=u=>x0+(u+1)/2
   {const [x,y,m]=pts[n-1];s+=`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="none" stroke="#f3d38c" stroke-width="1.5"/><g transform="translate(${x} ${y})"><path d="M0 -12 Q0 0 12 0 Q0 0 0 12 Q0 0 -12 0 Q0 0 0 -12Z" fill="#fff4d8" class="tstar"/></g><circle cx="${x}" cy="${y}" r="3" fill="#fff"/><text x="${x>x1-110?x-16:x+16}" y="${y-14}" font-size="12" font-weight="700" fill="#fff4d8" text-anchor="${x>x1-110?'end':'start'}">${m}（最新）</text>`}
   return s}
 function phaseStrip(M){return `<div class="pstrip">${M.traj.map(([m,u,v])=>{const q=u>=0&&v<0?0:u>=0?1:v>=0?2:3;return `<span class="ps q${q}" title="${m}：${PH[q]}"><i></i><small>${m}</small></span>`}).join('')}</div>`}
-function renderMacro(){const M=D.macro;
+/* v39.21 修改（總經研究員 12/12）：台股總經卡片原本全部人工寫死（燈號 41 分 2026/9、CPI 2.33% 2026/10、M1B 7.2% 2026/9），
+   已落後官方資料。改為有自動序列的卡片（國發會 ndc.json：燈號、出口、M1B；主計總處 macro_ip.json：CPI、核心 CPI）直接讀官方最新值，
+   10 年位階與 Z 分數改由真實序列近 120 個月計算；沒有序列的卡片（PMI、NMI、重貼現率、GDP 預測）剔除手填的位階與 Z 分數，顯示「—」。 */
+function mcLiveInd(ind){if(MKT!=='tw')return ind.map(x=>Object.assign({},x,{pr:null,z:null}));/* 美股卡片目前全為人工，同樣剔除手填位階與 Z 分數 */
+  const ym=d=>{const [y,m]=String(d).split('-');return `${y}/${+m}`},yoy=a=>{const m=Object.fromEntries(a);return a.map(([d,v])=>{const p=(+d.slice(0,4)-1)+d.slice(4);return m[p]?[d,(v/m[p]-1)*100]:null}).filter(Boolean)};
+  const st10=(a,v)=>{const S=tcStats(a.slice(-120).map(x=>x[1]),v);return {pr:S.pr??null,z:S.z??null}};
+  const nd=k=>typeof ndcS==='function'?ndcS(k):[],TW=LIVE.mip&&LIVE.mip.tw||{};
+  const mk=(x,a,dg,unit,stf,src,nx)=>{if(!a||a.length<13)return null;const L=a[a.length-1],P=a[a.length-2],fm=v=>(unit==='%'&&v>=0&&/出口/.test(x.k)?'+':'')+(+v).toFixed(dg)+unit;const S=st10(a,L[1]);
+    return Object.assign({},x,{v:fm(L[1]),prev:fm(P[1]),tr:a.slice(-6).map(y=>+(+y[1]).toFixed(2)),st:stf(L[1],P[1]),c:L[1]>=P[1]?1:-1,pr:S.pr,z:S.z,asof:ym(L[0]),src,nx,real:1,live:1,
+      imp:`數值由官方序列自動更新（${ym(L[0])}）；10 年位階與 Z 分數＝近 120 個月真實資料計算。`})};
+  const LT={'紅':'紅燈','黃紅':'黃紅燈','綠':'綠燈','黃藍':'黃藍燈','藍':'藍燈'};
+  const lightOf=v=>v>=38?'紅燈':v>=32?'黃紅燈':v>=23?'綠燈':v>=17?'黃藍燈':'藍燈';
+  const run=(a,f)=>{let n=0;for(let i=a.length-1;i>=0&&f(a[i][1]);i--)n++;return n};
+  return ind.map(x=>{let y=null;
+    if(x.k==='景氣對策信號'){const a=nd('景氣對策信號綜合分數');y=mk(x,a,0,' 分',(v)=>{const l=lightOf(v),n=run(a,z=>lightOf(z)===l);return `${l}${n>1?`・連 ${n} 個月`:''}`},'國發會（data.gov.tw 6099）','每月 27 日前後')}
+    else if(x.k==='出口年增率'){const a=yoy(nd('海關出口值'));y=mk(Object.assign({},x,{k:'出口年增率（新台幣計價）'}),a,1,'%',(v,p)=>v>=0?(v>=p?'成長加速':'成長放緩'):'衰退','國發會轉載海關出口值（新台幣）','每月 7–9 日')}
+    else if(x.k==='CPI 年增率'){y=mk(x,TW.cpi,2,'%',v=>v>2?'高於 2%':'2% 以內','行政院主計總處','每月 5–7 日')}
+    else if(x.k==='核心 CPI'){y=mk(x,TW.core,2,'%',v=>v>2?'高於 2%':'2% 以內','行政院主計總處','每月 5–7 日')}
+    else if(x.k==='M1B 年增率'){const a=yoy(nd('貨幣總計數M1B'));y=mk(x,a,2,'%',(v,p)=>v>=p?'回升':'下滑','國發會轉載中央銀行 M1B','每月 25 日前後')}
+    return y||Object.assign({},x,{pr:null,z:null})})}
+function renderMacro(){const M0=D.macro,M=Object.assign({},M0,{ind:mcLiveInd(M0.ind)});
   $('bizClock').innerHTML=isoChart(M);
   const sig=M.ind.filter(x=>x.real).slice(0,6);
-  $('clockNote').innerHTML=`<p class="big"><span class="up">目前：${PH[M.phase]}</span><small>階段內位置 ${(M.pos*100).toFixed(0)}%</small></p>${phaseStrip(M)}<p>${esc(M.note)}</p><p class="fav"><b>這個階段相對受惠</b>${esc(PHF[M.phase])}</p><div class="fav"><b>關鍵訊號（實際數據）</b><ul class="sigl">${sig.map(x=>`<li><span>${esc(x.k)}</span><b class="${x.c>0?'up':x.c<0?'dn':'gold'}">${esc(x.v)}</b><small>${esc(x.asof)}</small></li>`).join('')}</ul></div><p class="n">金色彗星軌跡＝近 8 個月移動方向，越亮越新｜點任一象限看特徵</p>`;
-  $('macroGrid').innerHTML=M.ind.map(x=>{const col=x.c>0?UP:x.c<0?DN:'#f3d38c';return `<article class="mcard sheet"><div class="mc-h"><span class="mk">${esc(x.k)}${why(x.what,x.imp,x.k,x.src)}</span><span class="chip2" style="--c:${col}">${esc(x.st)}</span></div><b class="mc-v">${esc(x.v)}</b><div class="mc-p">前期 ${esc(x.prev)}　<span>${zfmt(x.z)}</span></div>${sparkSvg(x.tr,col)}<div class="mc-row"><span>10 年位階<em class="est">研究推估</em></span>${pctBar(x.pr,true,'近 10 年（研究推估）')}</div><div class="mc-row"><span>資料時間</span><b>${esc(x.asof)}${x.real?'<i class="real">實際</i>':'<i class="demo">示範</i>'}</b></div><div class="mc-row"><span>下次公布</span><b>${esc(x.nx)}</b></div></article>`}).join('');
+  $('clockNote').innerHTML=`<p class="big"><span class="up">目前：${PH[M.phase]}</span><small>階段內位置 ${(M.pos*100).toFixed(0)}%</small></p>${phaseStrip(M)}<p>${M.noteAsof?`<small class="dimc">人工判讀・${esc(M.noteAsof)}（象限位置與這段文字未自動更新；最新數值見下方卡片）</small><br>`:''}${esc(M.note)}</p><p class="fav"><b>這個階段相對受惠</b>${esc(PHF[M.phase])}</p><div class="fav"><b>關鍵訊號（實際數據）</b><ul class="sigl">${sig.map(x=>`<li><span>${esc(x.k)}</span><b class="${x.c>0?'up':x.c<0?'dn':'gold'}">${esc(x.v)}</b><small>${esc(x.asof)}</small></li>`).join('')}</ul></div><p class="n">金色彗星軌跡＝近 8 個月移動方向，越亮越新｜點任一象限看特徵</p>`;
+  $('macroGrid').innerHTML=M.ind.map(x=>{const col=x.c>0?UP:x.c<0?DN:'#f3d38c';return `<article class="mcard sheet"><div class="mc-h"><span class="mk">${esc(x.k)}${why(x.what,x.imp,x.k,x.src)}</span><span class="chip2" style="--c:${col}">${esc(x.st)}</span></div><b class="mc-v">${esc(x.v)}</b><div class="mc-p">前期 ${esc(x.prev)}　<span>${x.z==null?'Z —':zfmt(x.z)}</span></div>${sparkSvg(x.tr,col)}<div class="mc-row"><span>10 年位階${x.live?'<em class="est">近 120 個月</em>':'<em class="est">無歷史序列</em>'}</span>${x.pr==null?'<b class="dimc">—</b>':pctBar(x.pr,true,'近 120 個月')}</div><div class="mc-row"><span>資料時間</span><b>${esc(x.asof)}${x.live?'<i class="real">自動</i>':x.real?'<i class="real">人工</i>':'<i class="demo">示範</i>'}</b></div><div class="mc-row"><span>來源</span><b>${esc(x.src||'—')}</b></div><div class="mc-row"><span>下次公布</span><b>${esc(x.nx)}</b></div></article>`}).join('');
   $('cmp').innerHTML=`<caption class="cmp-cap">人工整理（政策利率、CPI、GDP、景氣位置，2026 年 11 月整理，各格附資料月份）；美國列的政策利率與 CPI 由 FRED 自動更新；製造業 PMI 除台灣（中經院）與中國（國家統計局）外多為 S&P Global／ISM 授權資料，不在本站顯示。</caption><thead><tr><th>國家／地區</th><th style="text-align:right">政策利率</th><th style="text-align:right">CPI 年增</th><th class="hide-s">通膨 vs 2% 目標</th><th style="text-align:right" class="hide-s">實質利率</th><th style="text-align:right">製造業 PMI</th><th class="hide-s">GDP</th><th>景氣位置</th></tr></thead><tbody>`+CMP.map(([n,r,rn,c,cn,cm,pmi,g,ph,src])=>{
     /* v37 P0-4：PMI 多為 S&P Global／ISM 授權資料，不自行重發；美國列的政策利率與 CPI 改用 FRED 自動更新 */
     if(!/^(台灣|中國)$/.test(n)&&pmi&&!/資料不足/.test(pmi))pmi='授權資料・不顯示';
+    if(n==='台灣'){try{const ci=LIVE.mip&&LIVE.mip.tw&&LIVE.mip.tw.cpi;if(ci&&ci.length){const a=ci[ci.length-1];cn=+(+a[1]).toFixed(2);c=cn.toFixed(2)+'%';cm=+a[0].slice(5,7)+'月（主計總處自動）'}}catch(e){}}/* v39.21 修改：台灣 CPI 改讀主計總處自動資料 */
     if(n==='美國'){try{const u=lr('DFEDTARU'),ci=lr('CPIAUCSL');if(u&&u.length){const v=u[u.length-1][1];r=`${(v-.25).toFixed(2)}–${v.toFixed(2)}%`;rn=v-.125}if(ci&&ci.length>12){const a=ci[ci.length-1],b=ci[ci.length-13];cn=+((a[1]/b[1]-1)*100).toFixed(1);c=cn+'%';cm=+a[0].slice(5,7)+'月（FRED 自動）'}}catch(e){}}
     const real=rn!==null&&cn!==null?rn-cn:null,w=cn!==null?Math.min(100,cn/5*100):0;
     return `<tr><td><b>${flagSvg(n)}${n}</b><small class="srcn">${esc(src||'')}</small></td><td class="num ${/資料不足/.test(r)?'nod':''}">${esc(r)}</td><td class="num ${cn>2.5?'up':''}">${esc(c)}<small class="srcn">${esc(cm)}</small></td><td class="hide-s"><span class="cpib">${cn!==null?`<i style="width:${w}%"></i><em style="left:40%"></em>`:''}</span></td><td class="num hide-s ${real!==null&&real<0?'dn':''}">${real===null?'—':(real>=0?'+':'')+real.toFixed(2)+'%'}</td><td class="num">${esc(pmi)}</td><td class="hide-s dimc">${esc(g)}</td><td>${esc(ph)}</td></tr>`}).join('')+'</tbody>'}
@@ -2904,12 +2925,19 @@ const CB=[
  ['瑞士央行 SNB','SNB','0.00%',0,'近期無動作',0,28,'12 月','預期維持 0%','https://www.snb.ch'],
  ['印度央行 RBI','RBI','5.50%',5.5,'10/7 升息 1 碼，2023 年來首度',1,62,'12 月','轉為「校準式緊縮」立場','https://www.rbi.org.in'],
  ['中國人民銀行 PBoC','PBOC','寬鬆',null,'延續寬鬆貨幣政策',-1,14,'每月 LPR','與主要央行方向相反','http://www.pbc.gov.cn']];
-function renderCB(){const up=CB.filter(x=>x[5]>0).length,hold=CB.filter(x=>x[5]===0).length,ease=CB.filter(x=>x[5]<0).length,spr=(3.875-2).toFixed(3);
-  $('cbKpi').innerHTML=`<div class="kpi sheet"><small>升息循環中</small><b class="up">${up} 家</b><em>按兵 ${hold}・寬鬆 ${ease}</em></div><div class="kpi sheet"><small>台美政策利差</small><b class="dn">−${spr} pp</b><em>Fed 中值 3.875% − 台灣 2.000%</em></div><div class="kpi sheet"><small>全球貨幣政策方向</small><b class="up">轉向緊縮</b><em>中東衝突推升油價與通膨</em></div>`;
-  const rows=CB.filter(x=>x[3]!==null).sort((a,b)=>b[3]-a[3]),mx=5;
+/* v39.21 修改（總經研究員 12/12）：央行表為人工整理（至 2026/11 初）。①Fed 利率改讀 FRED DFEDTARU（目標區間上限）自動更新，台美利差跟著算；
+   ②已過的會議日期標「已過・結果待人工更新」，不再把過期的「市場預期」當成未來事件；③表頭顯示人工整理距今天數。 */
+const CB_ASOF='2026-11-05';
+function cbLive(){const L=CB.map(x=>x.slice());let fd=null;try{const u=typeof lr==='function'?lr('DFEDTARU'):null;if(u&&u.length){const [d,v]=u[u.length-1];fd=d;const f=L.find(x=>x[1]==='FED');if(f){f[2]=`${(v-.25).toFixed(2)}–${v.toFixed(2)}%`;f[3]=v-.125}}}catch(e){}
+  const now=new Date(),y=now.getFullYear();
+  L.forEach(x=>{const m=String(x[7]).match(/^(\d{1,2})\/(\d{1,2})(?:–(\d{1,2}))?$/);if(m){const end=new Date(y,+m[1]-1,+(m[3]||m[2]),23,59);if(end<now){x[7]+='（已過・結果待人工更新）';x[8]='（會前預期，已過期）'+x[8]}}});
+  return {L,fd,age:Math.floor((now-new Date(CB_ASOF))/864e5)}}
+function renderCB(){const {L:CBL,fd,age}=cbLive(),fed=CBL.find(x=>x[1]==='FED'),tw=CBL.find(x=>x[1]==='CBC'),up=CBL.filter(x=>x[5]>0).length,hold=CBL.filter(x=>x[5]===0).length,ease=CBL.filter(x=>x[5]<0).length,spr=(fed[3]-tw[3]).toFixed(3);
+  $('cbKpi').innerHTML=`<div class="kpi sheet"><small>升息循環中</small><b class="up">${up} 家</b><em>按兵 ${hold}・寬鬆 ${ease}</em></div><div class="kpi sheet"><small>台美政策利差</small><b class="dn">−${spr} pp</b><em>Fed 中值 ${fed[3].toFixed(3)}%${fd?`（FRED ${fd.slice(0,7)}）`:''} − 台灣 ${tw[2]}</em></div><div class="kpi sheet"><small>全球貨幣政策方向</small><b class="up">轉向緊縮</b><em>中東衝突推升油價與通膨</em></div>`;
+  const rows=CBL.filter(x=>x[3]!==null).sort((a,b)=>b[3]-a[3]),mx=5;
   $('cbLadder').innerHTML=rows.map(x=>`<div class="lad"><span class="ln">${esc(x[0])}</span><span class="lb"><i class="${x[5]>0?'h':x[5]<0?'e':'z'}" style="width:${Math.max(1.5,x[3]/mx*100)}%"></i></span><b>${esc(x[2])}</b></div>`).join('');
-  $('cbSpec').innerHTML=`<div class="sp-t"><span>鴿派・寬鬆</span><span>中性</span><span>鷹派・緊縮</span></div>`+[...CB].sort((a,b)=>b[6]-a[6]).map((x,i)=>`<div class="spr"><span>${esc(x[1])}</span><span class="sp-b"><i class="sp-m" style="left:${x[6]}%;--d:${i*.06}s"></i></span><b>${x[6]}</b></div>`).join('');
-  $('cbT').innerHTML=`<thead><tr><th>央行</th><th style="text-align:right">利率</th><th class="hide-s">最近動作</th><th>下次會議</th><th class="hide-s">市場預期</th><th>官網</th></tr></thead><tbody>`+CB.map(x=>`<tr><td><b>${esc(x[0])}</b><small class="srcn show-s">${esc(x[4])}</small></td><td class="num ${x[5]>0?'up':x[5]<0?'dn':''}">${esc(x[2])}</td><td class="hide-s dimc">${esc(x[4])}</td><td>${esc(x[7])}</td><td class="hide-s dimc">${esc(x[8])}</td><td><a class="src" href="${x[9]}" target="_blank" rel="noopener">官網</a></td></tr>`).join('')+'</tbody>'}
+  $('cbSpec').innerHTML=`<div class="sp-t"><span>鴿派・寬鬆</span><span>中性</span><span>鷹派・緊縮</span></div>`+[...CBL].sort((a,b)=>b[6]-a[6]).map((x,i)=>`<div class="spr"><span>${esc(x[1])}</span><span class="sp-b"><i class="sp-m" style="left:${x[6]}%;--d:${i*.06}s"></i></span><b>${x[6]}</b></div>`).join('');
+  $('cbT').innerHTML=`<caption class="cmp-cap">人工整理至 ${CB_ASOF.replace(/-/g,'/')}，距今 ${age} 天${age>30?'：12 月會議結果尚未更新，請以各央行官網為準':''}｜Fed 利率由 FRED 自動更新</caption><thead><tr><th>央行</th><th style="text-align:right">利率</th><th class="hide-s">最近動作</th><th>下次會議</th><th class="hide-s">市場預期</th><th>官網</th></tr></thead><tbody>`+CBL.map(x=>`<tr><td><b>${esc(x[0])}</b><small class="srcn show-s">${esc(x[4])}</small></td><td class="num ${x[5]>0?'up':x[5]<0?'dn':''}">${esc(x[2])}</td><td class="hide-s dimc">${esc(x[4])}</td><td>${esc(x[7])}</td><td class="hide-s dimc">${esc(x[8])}</td><td><a class="src" href="${x[9]}" target="_blank" rel="noopener">官網</a></td></tr>`).join('')+'</tbody>'}
 
 /* ---------- institutional positioning / analyst consensus / risk lights (sample values; free sources) ---------- */
 const FMS=[['現金水位','3.6%','10 月 3.9%；低於 4% 屬美銀「賣出訊號」區（反向指標）',null],['科技股淨超配','12%','10 月 37%，單月減幅為 2006 年以來最大',null],['預期經濟衰退','3%','只有 3% 受訪者預期衰退，樂觀一致',null],['新興市場淨超配','28%','10 月 34%',null]];
@@ -4483,7 +4511,9 @@ function tcEvidence(D,which){const n=D.n-1,c=D.c[n],f=(x,d=1)=>x==null?'—':(x>
     if(f20!=null)(f20>=0?P:N).push(`外資 20 日 ${f(f20,0)} 億（上市官方 BFI82U）`);if(f60!=null)(f60>=0?P:N).push(`外資 60 日 ${f(f60,0)} 億（上市官方 BFI82U）`);else N.push('外資 60 日官方合計：資料累積中');
     const M=LIVE.mkt&&LIVE.mkt.margin;if(M&&M.margin_amt&&M.margin_amt_prev){const g=(M.margin_amt/M.margin_amt_prev-1)*100;(g<=0.3?P:N).push(`融資餘額日變化 ${f(g,2)}%`)}
     if(D.dev[60][n]!=null&&f20!=null&&(D.dev[60][n]>0)!==(f20>0))N.push('價格與外資方向背離')}
-  if(which===2){(D.dev[240][n]>=0?P:N).push(`240 日年線乖離 ${f(D.dev[240][n])}%`);if(D.hi52[n]!=null)(D.hi52[n]>-10?P:N).push(`距 52 週高點 ${f(D.hi52[n])}%`);(D.ddAll[n]>-10?P:N).push(`距歷史高點 ${f(D.ddAll[n])}%`);N.push('景氣對策信號、領先指標、PMI：尚未自動串接（資料不足）')}
+  if(which===2){(D.dev[240][n]>=0?P:N).push(`240 日年線乖離 ${f(D.dev[240][n])}%`);if(D.hi52[n]!=null)(D.hi52[n]>-10?P:N).push(`距 52 週高點 ${f(D.hi52[n])}%`);(D.ddAll[n]>-10?P:N).push(`距歷史高點 ${f(D.ddAll[n])}%`);/* v39.21 修改：國發會景氣指標已串接（ndc.json），改列實際數值；PMI 仍未串接 */
+    {const sc=typeof ndcS==='function'?ndcS('景氣對策信號綜合分數'):[],ld=typeof ndcS==='function'?ndcS('領先指標不含趨勢指數'):[],a=sc[sc.length-1],l=ld[ld.length-1],l6=ld[ld.length-7];
+     if(a)(a[1]>=23?P:N).push(`景氣對策信號 ${a[1]} 分（${a[0]}，國發會）`);if(l&&l6)(l[1]>=l6[1]?P:N).push(`領先指標 6 個月 ${f(l[1]-l6[1])}（${l[0]}）`);if(!a)N.push('國發會景氣指標讀取中（資料不足）');N.push('製造業 PMI：尚未自動串接')}}
   return {P,N}}
 function tcNext(h,s){return s==='多頭'?`收盤跌破 ${h[2][1]} 日線且 ${h[2][1]} 日線轉為下彎 → 轉為整理`:s==='空頭'?`收盤站回 ${h[2][1]} 日線且 ${h[2][1]} 日線轉為上彎 → 轉為整理`:`${h[2][0]} 日線與收盤同時站上（跌破）${h[2][1]} 日線且 ${h[2][1]} 日線同向 → 確認多頭（空頭）`}
 /* ---- 位階指標清單：分組，不跨組平均 ---- */
@@ -4522,7 +4552,7 @@ async function renderTwCycle(){const host=$('twCyc');if(!host)return;const D=tcD
   <div class="panel sheet"><div class="ph"><h2>加權指數・均線・回撤</h2><div class="seg2" id="tcRng" role="group" aria-label="期間" style="margin-left:auto">${[['1y','1 年'],['3y','3 年'],['5y','5 年'],['10y','10 年'],['all','全部']].map(([k,l])=>{const ok=k==='all'||TC_WIN.find(w=>w[0]===k)[2]<=yrs;return `<button type="button" data-r="${k}" aria-pressed="${TC.rng===k}" ${ok?'':'disabled'}>${l}</button>`}).join('')}</div></div>
    <p class="n">白線收盤、粉線 60 日季線、金線 240 日年線；下方為距歷史高點回撤｜滑過看當日數值</p><div class="chtw"><svg id="tcCh" class="oich" role="img" aria-label="加權指數與均線"></svg><div class="tip chtip" id="tcTip" hidden></div></div></div>
   <div class="panel sheet"><div class="ph"><h2>四組位階</h2><span class="dst c"><b>C</b>計算衍生</span></div><p class="n">各組獨立呈現、不合併成單一「貴不貴」分數｜PR＝目前值在所選期間的歷史百分位（中位排名法：小於的筆數 + 相同筆數 ÷ 2，除以樣本數）｜點指標看明細</p>
-   <div class="tc-g4">${val}<div class="tcg"><h3>B 價格與趨勢</h3>${grp('價格').map(bar).join('')}</div><div class="tcg"><h3>C 籌碼擁擠</h3>${grp('籌碼').map(bar).join('')}<p class="tcg-n">融資餘額歷史尚未累積，僅顯示最新變化（見中期卡片）</p></div><div class="tcg"><h3>D 市場情緒</h3>${grp('情緒').map(bar).join('')}<p class="tcg-n">市場廣度、新高新低家數：尚未串接</p></div></div>
+   <div class="tc-g4">${val}<div class="tcg"><h3>B 價格與趨勢</h3>${grp('價格').map(bar).join('')}</div><div class="tcg"><h3>C 籌碼擁擠</h3>${grp('籌碼').map(bar).join('')}<p class="tcg-n">融資餘額月底歷史（證交所 MI_MARGN，2001 起）見上方「六大循環」槓桿循環與總經頁市場鐘擺；本組只放每日期貨籌碼</p></div><div class="tcg"><h3>D 市場情緒</h3>${grp('情緒').map(bar).join('')}<p class="tcg-n">市場廣度（漲跌家數、騰落線）見下方「市場廣度」卡；52 週新高新低家數尚未串接</p></div></div>
    <p class="n">E 系統性風險請見「系統風險」頁，不在此重複計分。</p></div>
   <div class="panel sheet"><div class="ph"><h2>指標明細</h2><div class="seg2" id="tcWin" role="group" aria-label="百分位期間" style="margin-left:auto">${TC_WIN.map(([k,l,y])=>`<button type="button" data-w="${k}" aria-pressed="${TC.win===k}" ${y<99&&y>yrs?'disabled title="歷史資料不足"':''}>${l}</button>`).join('')}</div></div>
    <div class="tscroll"><table class="cht oit tct"><thead><tr><th>指標</th><th>目前值</th><th>百分位</th><th>中位數</th><th>平均</th><th>Z 分數</th><th>資料起訖</th><th>有效筆數</th><th>頻率</th></tr></thead><tbody>${R.map(r=>`<tr data-id="${r.it[1]}"><td><button type="button" class="tc-lk" data-id="${r.it[1]}">${esc(r.it[2])}</button><small>${r.it[0]}</small></td><td class="num">${r.cur==null?'—':fmtU(r.cur,r.it[3])}</td><td class="num">${r.S.pr==null?'—':r.S.pr}</td><td class="num">${r.S.med==null?'—':fmtU(r.S.med,r.it[3])}</td><td class="num">${r.S.mean==null?'—':fmtU(r.S.mean,r.it[3])}</td><td class="num">${r.S.z==null?'—':r.S.z.toFixed(2)}</td><td>${r.from?r.from.replace(/-/g,'/')+'–'+r.to.slice(2).replace(/-/g,'/'):'—'}</td><td class="num">${nf(r.S.n||0)}</td><td>日</td></tr>`).join('')}</tbody></table></div>
@@ -4530,7 +4560,7 @@ async function renderTwCycle(){const host=$('twCyc');if(!host)return;const D=tcD
   ${brPanel()}
   ${seaHtml}
   <div class="panel sheet">${tcEvents(D)}</div>
-  <div class="panel sheet"><div class="ph"><h2>資料來源與尚未串接</h2></div><ul class="tc-src"><li>加權指數：證交所 FMTQIK（收盤、成交金額，1990 起）、MI_5MINS_HIST（開高低，1999 起）</li><li>期貨籌碼：期交所三大法人、大額交易人（約近 3 年）</li><li>外資現貨：證交所 T86＋櫃買中心三大法人（估算金額）</li><li class="dn">未串接：大盤本益比／淨值比／殖利率歷史、景氣對策信號、領先指標、PMI、市場廣度、含息報酬指數</li></ul></div>
+  <div class="panel sheet"><div class="ph"><h2>資料來源與尚未串接</h2></div><ul class="tc-src"><li>加權指數：證交所 FMTQIK（收盤、成交金額，1990 起）、MI_5MINS_HIST（開高低，1999 起）</li><li>期貨籌碼：期交所三大法人、大額交易人（約近 3 年）</li><li>外資現貨：證交所 T86＋櫃買中心三大法人（估算金額）</li><li>景氣指標：國發會景氣對策信號、領先／同時指標、M1B、放款與投資（ndc.json，1982 起）；CPI：主計總處（macro_ip.json）；市場廣度：證交所 MI_INDEX（2004 起）；融資：證交所 MI_MARGN（2001 起）</li><li class="dn">未串接：大盤市值加權本益比／淨值比／殖利率長歷史（目前自 2026-12-02 起每日累積）、製造業 PMI、M2、52 週新高新低家數、含息報酬指數</li></ul></div>
   <div class="tc-drawer" id="tcDr" hidden></div>`;
   tcChart(D);}
 function fmtU(v,u){return u==='口'?(v>=0?'+':'−')+nf(Math.abs(v),0):u==='%v'?v.toFixed(1)+'%':u==='%'?(v>0?'+':'')+v.toFixed(1)+'%':u==='倍'?v.toFixed(2)+' 倍':v.toFixed(1)}
@@ -4744,10 +4774,14 @@ async function sxBuild(){const nd=await sxLoad(),D=tcData(),f=(x,d=1)=>x==null?'
   {const s=sxStage(lead,6,PH),sc=score&&score[score.length-1],lt=light&&light[light.length-1];
    C.push({k:'景氣循環',src:'國發會領先指標（不含趨勢）、景氣對策信號',s,basis:s?[`領先指標 ${s.val.toFixed(2)}（${s.d}），6 個月 ${f(s.speed,2)}`,sc?`景氣對策信號 ${sc[1]} 分${lt?'・'+lt[1]:''}（${sc[0]}）`:'']:[],
     anti:s?(s.speed>=0&&sc&&sc[1]>=32?['燈號已在偏熱區（≥32 分），歷史上常接近景氣高峰']:s.speed<0&&sc&&sc[1]>=23?['領先指標下降但燈號仍在綠燈以上，可能只是放緩']:[]):[],next:s?(s.speed>=0?'領先指標 6 個月變化轉負 → 轉為放緩':'領先指標 6 個月變化轉正 → 轉為復甦'):''})}
-  C.push({k:'通膨循環',src:'主計總處 CPI（尚未串接）',s:null,why:'台灣 CPI、核心 CPI 尚未自動串接'});
+  /* v39.21 修改（總經研究員 12/12）：主計總處 CPI 已由 macro_ip.json 自動串接（通膨與生產力卡在用），通膨循環改用同一份資料判讀，不再顯示「尚未串接」 */
+  {const cpi=LIVE.mip&&LIVE.mip.tw&&LIVE.mip.tw.cpi,core=LIVE.mip&&LIVE.mip.tw&&LIVE.mip.tw.core,s=sxStage(cpi,6,['通膨回升・低檔','通膨升溫・高檔','通膨降溫・高檔回落','通膨低迷']),cl=core&&core.length?core[core.length-1]:null;
+   C.push({k:'通膨循環',src:'行政院主計總處 消費者物價指數年增率（macro_ip.json）',s,why:'主計總處 CPI 讀取中或歷史不足',basis:s?[`CPI 年增 ${s.val.toFixed(2)}%（${s.d}），6 個月 ${f(s.speed,2)} 個百分點`,cl?`核心 CPI 年增 ${(+cl[1]).toFixed(2)}%（${cl[0]}）`:'']:[],anti:s&&s.val>2?['CPI 年增高於 2%（央行常用警戒線）']:[],next:s?(s.speed>=0?'CPI 年增率 6 個月變化轉負 → 通膨降溫':'CPI 年增率 6 個月變化轉正 → 通膨回升'):''})}
   {const s=sxStage(loan,6,['信用擴張・低檔回升','信用擴張・高檔','信用收縮・高檔回落','信用收縮・低檔']);C.push({k:'信用循環',src:'國發會：全體金融機構放款與投資（年增率）',s,basis:s?[`放款與投資年增 ${s.val.toFixed(1)}%（${s.d}），6 個月 ${f(s.speed,2)} 個百分點`]:[],anti:[],next:s?(s.speed>=0?'年增率 6 個月變化轉負 → 信用轉向收縮':'年增率回升 → 信用重新擴張'):''})}
   {const s=sxStage(m1b,6,['資金回溫','資金充沛','資金動能放緩','資金動能偏弱']);C.push({k:'流動性循環',src:'國發會：貨幣總計數 M1B（年增率）',s,basis:s?[`M1B 年增 ${s.val.toFixed(1)}%（${s.d}），6 個月 ${f(s.speed,2)} 個百分點`]:[],anti:['M2 尚未串接，無法判斷 M1B／M2 黃金或死亡交叉'],next:s?(s.speed>=0?'M1B 年增率 6 個月變化轉負 → 資金動能減弱':'M1B 年增率回升 → 資金動能轉強'):''})}
-  C.push({k:'槓桿循環',src:'證交所融資餘額（歷史累積中）',s:null,why:'融資餘額歷史尚未累積，只有最新值'});
+  /* v39.21 修改：融資餘額月底歷史已回補（twhist.json margin，2001 起，證交所 MI_MARGN），槓桿循環改用年增率判讀 */
+  {const m=typeof twM==='function'?twM('margin',1):[],r=m.map((x,i)=>i>=12&&m[i-12][1]?[x[0],(x[1]/m[i-12][1]-1)*100]:null).filter(Boolean),s=sxStage(r,6,['槓桿回升・低檔','槓桿擴張・高檔','槓桿收斂・高檔回落','去槓桿・低檔']);
+   C.push({k:'槓桿循環',src:'證交所 MI_MARGN 上市融資餘額（月底，年增率）',s,why:m.length?`融資月資料不足（${m.length} 個月）`:'融資歷史讀取中',basis:s?[`融資餘額年增 ${f(s.val)}%（${s.d}${s.d===new Date().toISOString().slice(0,7)?'，當月至今最新一日':''}），6 個月 ${f(s.speed,1)} 個百分點`]:[],anti:[],next:s?(s.speed>=0?'融資年增率 6 個月變化轉負 → 槓桿收斂':'融資年增率回升 → 槓桿重新擴張'):''})}
   {const h=TC_HZ[2],x=D?tcHz(D,h):null;C.push({k:'市場趨勢循環',src:'證交所加權指數（120／240 日線）',s:x&&x.cur?{cur:x.cur,prev:x.prev,chg:x.chg,val:D.dev[240][D.n-1],d:D.d[D.n-1],speed:D.dev[240][D.n-1]-D.dev[240][D.n-21],n:D.n}:null,
     basis:x&&x.cur?[`240 日年線乖離 ${f(D.dev[240][D.n-1])}%，20 日變化 ${f(D.dev[240][D.n-1]-D.dev[240][D.n-21])} 個百分點`]:[],anti:x&&D.hi52[D.n-1]<-10?[`距 52 週高點 ${f(D.hi52[D.n-1])}%`]:[],next:x?tcNext(h,x.cur):''})}
   return {C,nd}}
