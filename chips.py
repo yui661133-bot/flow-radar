@@ -160,7 +160,8 @@ def month(y, m):
             ok = inst is not None and oi and oi > 0
             v[k] = {'inst_net': inst, 'oi': oi, 'who': got,
                     'noninst_net': -inst if ok else None,
-                    'ratio': round(-inst / oi * 100, 2) if ok else None}
+                    'ratio': round(-inst / oi * 100, 2) if ok else None,
+                    'f_net': (o['外資'][0] - o['外資'][1]) if '外資' in o else None}  # 外資淨未平倉（口），12/12 起供「外資大小台折算」
     return D, fails, empty
 
 def valid(x):

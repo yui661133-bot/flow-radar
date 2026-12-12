@@ -1,0 +1,23 @@
+name: chips-fnet
+# 一次性：回補小台／微台外資淨未平倉（chips_fnet.py），供「外資大小台折算」
+on:
+  workflow_dispatch:
+    inputs:
+      months: { description: "往回幾個月", default: "36" }
+permissions: { contents: write }
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  fnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python chips_fnet.py
+        env: { CHIPS_FNET_MONTHS: "${{ inputs.months }}" }
+      - run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/chips
+          git diff --cached --quiet || git commit -m "chips: 小台微台外資淨部位回補 $(date -u +%FT%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
