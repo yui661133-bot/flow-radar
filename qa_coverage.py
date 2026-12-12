@@ -46,6 +46,11 @@ for p in R.get('parts') or []:
         add('風險', f'風險成分：{nm}', '有卡', f"data/risk_parts.json（{t['status']}，樣本外自 {t['oos']['from']}）＋風險區單一成分表")
     else:
         add('風險', f'風險成分：{nm}', '無', '只在合成分數內回測，單一成分沒有歷史紀錄卡')
+R4 = j('data/r4_retail.json') or {}
+for k, w in (R4.get('monthly') or {}).items():
+    if k.startswith('M1'):
+        ok = any((x or {}).get('n') for x in w.values()) and has('散戶行為是反向指標嗎（R4）')
+        add('散戶（R4）', '融資餘額年增率（反向）', '有卡' if ok else '無', 'data/r4_retail.json＋恐慌指數頁 R4 卡')
 F = j('data/five.json') or {}
 for c in F.get('conditions') or []:
     ok = c.get('status') in ('pass', 'fail') and c.get('split')

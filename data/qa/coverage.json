@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-12T08:26+08:00",
- "total": 32,
- "covered": 30,
- "pct": 93.8,
+ "generated_at": "2026-12-12T08:28+08:00",
+ "total": 33,
+ "covered": 31,
+ "pct": 93.9,
  "target": {
   "pct": 80,
   "by": "2027-03"
@@ -128,6 +128,12 @@
    "name": "風險成分：美國失業率薩姆指標",
    "status": "有卡",
    "evidence": "data/risk_parts.json（未通過，樣本外自 2018-04-18）＋風險區單一成分表"
+  },
+  {
+   "group": "散戶（R4）",
+   "name": "融資餘額年增率（反向）",
+   "status": "有卡",
+   "evidence": "data/r4_retail.json＋恐慌指數頁 R4 卡"
   },
   {
    "group": "五條件進場",

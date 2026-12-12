@@ -5439,6 +5439,25 @@ function renderSocial(){let el=$('socBox');const host=document.querySelector('[d
     <div><h3 class="tc-eh">排除明細</h3><ul class="soc-ex">${Object.entries(ex).map(([k,v])=>`<li><span>${esc(k)}</span><b>${v}</b></li>`).join('')||'<li>無</li>'}</ul></div></div>
    <details class="tc-rule"><summary>怎麼看、有什麼限制</summary><p>情緒指數高代表 PTT 上偏多的人變多，散戶追價時常出現在短線高點；極低則常見於恐慌賣壓後。它是反向參考，不是買賣訊號。${esc(S.limits)}。帳號一天只算一票，避免少數帳號刷量。</p></details>`}
 {const _rr3=renderRetail;renderRetail=function(){const r=_rr3.apply(this,arguments);try{renderSocial()}catch(e){console.log(e)}return r}}
+/* R4 散戶行為反向指標歷史紀錄卡（AI 應用與自動化工程師／量化研究員；docs/research/R4.md；資料 data/r4_retail.json，retailmoney.yml 每天更新） */
+let R4J=null,R4L=0;
+function renderR4(){const host=$('rmPanel');if(!host)return;let el=$('r4Box');
+  if(!el){el=document.createElement('div');el.className='panel sheet is-auto';el.id='r4Box';el.style.marginBottom='16px';host.after(el)}
+  if(MKT!=='tw'){el.hidden=true;return}el.hidden=false;
+  if(!R4J){el.innerHTML='<div class="ph"><h2>散戶行為是反向指標嗎（R4）</h2></div><div class="insuf"><b>讀取中</b>data/r4_retail.json</div>';
+    if(!R4L){R4L=1;fetch('data/r4_retail.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{R4J=j||{};renderR4()}).catch(()=>{R4J={};renderR4()})}return}
+  if(!R4J.monthly){el.innerHTML='<div class="ph"><h2>散戶行為是反向指標嗎（R4）</h2></div><div class="insuf"><b>資料不足</b>data/r4_retail.json 尚未產生。</div>';return}
+  const f=v=>v==null?'—':(v>0?'+':'')+Number(v).toFixed(2),p=v=>v==null?'—':(v>0?'+':'')+v+'%',ok=x=>x.pass?'<b style="color:#f3d38c">通過</b>':'<span style="color:var(--dim)">未通過</span>';
+  const M=R4J.monthly,K=Object.keys(M),m1k=K.find(k=>k.startsWith('M1')),m1=m1k&&M[m1k],L=(R4J.latest||{}).M1,thr=m1&&m1['6個月']&&m1['6個月'].hi_threshold_pct;
+  const rowsM=K.map(k=>Object.entries(M[k]).map(([w,x],i)=>`<tr><td>${i?'':esc(k)}</td><td>${esc(w)}</td><td>${esc((x.range||[])[0]||'—')}～${esc((x.range||[])[1]||'—')}<small>${x.n} 個月</small></td><td class="num">${f(x.ic_is)}</td><td class="num">${f(x.ic_oos)}</td><td class="num">${x.oos_hi_mean_pct!=null?p(x.oos_hi_mean_pct)+' vs '+p(x.oos_all_mean_pct)+'<small>（'+x.oos_hi_months+' 個月）</small>':'—'}</td><td>${ok(x)}<small>${esc(x.why||'')}</small></td></tr>`).join('')).join('');
+  const Dd=R4J.daily||{},rowsD=Object.keys(Dd).map(k=>Object.entries(Dd[k]).map(([w,x],i)=>`<tr><td>${i?'':esc(k)}</td><td>${esc(w)}</td><td>${esc((x.range||[])[0]||'—')}～${esc((x.range||[])[1]||'—')}<small>${x.n} 交易日</small></td><td class="num">${f(x.ic_is)}</td><td class="num">${f(x.ic_oos)}</td><td class="num">觸發 ${esc(x.rule||'')}：較平均 ${p(x.oos_gap_pct)}<small>（${x.oos_on_days} 日）</small></td><td>${ok(x)}<small>${esc(x.why||'')}</small></td></tr>`).join('')).join('');
+  const ins=(R4J.insufficient||[]).map(x=>`<li>${esc(x.name)}：資料不足（${esc(x.why||'')}）</li>`).join('');
+  const now=L&&thr!=null?`<p class="n">目前：融資餘額年增率 <b>${p(L[1])}</b>（${esc(L[0])}），${L[1]>=thr?'<b class="hyp">高於</b>':'低於'}高檔門檻 ${thr}%。歷史上高於門檻後 6 個月加權平均報酬 ${p(m1['6個月'].oos_hi_mean_pct)}，全部月份平均 ${p(m1['6個月'].oos_all_mean_pct)}（樣本外）。只描述歷史，不是買賣建議。</p>`:'<p class="n">目前值：資料不足</p>';
+  el.innerHTML=`<div class="ph"><h2>散戶行為是反向指標嗎（R4）</h2>${stChip('C')}<span class="sig-asof">更新 ${esc((R4J.generated_at||'').slice(0,10))}</span></div>${now}
+   <details class="tc-rule"><summary>歷史紀錄明細（${K.length+Object.keys(Dd).length} 項候選、樣本內外結果）</summary><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="rk-t rk-bt rkp-t" style="min-width:680px"><thead><tr><th>候選</th><th>視窗</th><th>樣本</th><th>樣本內相關</th><th>樣本外相關</th><th>樣本外高檔之後報酬 vs 全部</th><th>結果</th></tr></thead><tbody>${rowsM}${rowsD}</tbody></table></div></details>
+   ${ins?`<ul class="tc-src">${ins}</ul>`:''}
+   <p class="n">方法：等級相關＝指標與之後加權指數報酬（反向指標應為負）；月資料前 60% 樣本內、後 40% 樣本外，門檻樣本外 ≤ −0.05、樣本內外同號、≥ 120 個月；日資料前 60% 挑門檻、後 40% 觸發後報酬須低於平均且觸發 ≥ 20 日。月資料依公布延遲平移；視窗重疊，相關顯著性被高估。來源：${esc(R4J.source||'')}。<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/research/R4.md" target="_blank" rel="noopener">研究報告 ↗</a></p>`}
+{const _rr4=renderRetail;renderRetail=function(){const r=_rr4.apply(this,arguments);try{renderR4()}catch(e){console.log(e)}return r}}
 
 /* ===================== v39 研究助理（新聞過濾、企業體檢、隱含成長、ETF 工具箱與 HRP） ===================== */
 const LAB_DEF=['0050','00878','00713','00646','00679B','00635U'];
