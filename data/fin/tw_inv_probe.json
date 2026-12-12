@@ -1,25 +1,46 @@
 {
- "generated_at": "2026-12-12T14:23+08:00",
+ "generated_at": "2026-12-12T14:27+08:00",
  "tests": [
   {
-   "name": "A t164sb01 2330 2025Q3",
+   "name": "A2 mopsov.twse.com.tw t164sb01 2330 2025Q3",
+   "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2025&SSEASON=3&REPORT_ID=C",
+   "ok": true,
+   "status": 200,
+   "bytes": 400000,
+   "hits": {
+    "存貨": 2,
+    "原料": 0,
+    "在製品": 0,
+    "製成品": 0,
+    "商品存貨": 0
+   },
+   "snippets": []
+  },
+  {
+   "name": "A2 mops.twse.com.tw t164sb01 2330 2025Q3",
    "url": "https://mops.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2025&SSEASON=3&REPORT_ID=C",
    "ok": false,
    "error": "HTTP Error 404: "
   },
   {
-   "name": "A t164sb01 2330 2024Q4",
-   "url": "https://mops.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2024&SSEASON=4&REPORT_ID=C",
+   "name": "B2 mopsov XBRL zip 2025Q3",
+   "url": "https://mopsov.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2025Q3.zip&filePath=/home/html/nas/ifrs/2025/",
+   "ok": true,
+   "status": 200,
+   "is_zip": true,
+   "head": "PK\u0003\u0004\u0014\u0000\b\b\b\u0000�\u0013r]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000#\u0000\u0000\u0000tifrs-fr1-m1-ci-ir-4205-2025Q3.html��yw�F�8�w��\u000el�̯�9�Ep��x��u{^����tϛ3�\u000fD�\u0012&\u0014�\u0006@ٚ~s�d"
+  },
+  {
+   "name": "B3 mops XBRL zip 2025Q3（讀檔頭）",
+   "url": "https://mops.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2025Q3.zip&filePath=/home/html/nas/ifrs/2025/",
    "ok": false,
    "error": "HTTP Error 404: "
   },
   {
-   "name": "B XBRL zip 2025Q3",
-   "url": "https://mops.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2025Q3.zip&filePath=/home/html/nas/ifrs/2025/",
-   "ok": true,
-   "status": 200,
-   "length": null,
-   "type": "text/html; charset=UTF-8"
+   "name": "A t164sb01 2330 2025Q3",
+   "url": "https://mops.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2025&SSEASON=3&REPORT_ID=C",
+   "ok": false,
+   "error": "HTTP Error 404: "
   },
   {
    "name": "B XBRL zip 2024Q4",
