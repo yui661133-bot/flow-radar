@@ -35,7 +35,7 @@ def chg(obs, k, days):
     return (a - b) * 100 if k == 'bp' else (a - b) if k == 'pt' else (a / b - 1) * 100
 
 
-def taiex_svg(n=60, W=520, H=150):
+def taiex_svg(n=60, W=560, H=120):
     r = ROWS[-n:]
     if len(r) < 10: return ''
     cl = [x[4] for x in r]; lo, hi = min(cl), max(cl); pad = (hi - lo) * .08 or 1; lo -= pad; hi += pad
@@ -86,7 +86,7 @@ def risk_block():
     return cards, pr
 
 
-def news_rows(n=6):
+def news_rows(n=5):
     pick = [x for x in NW if x.get('topic') in ('總經', '台股', '產業', '政策')]
     pick.sort(key=lambda x: ({'系統': 0, '結構': 1}.get(x.get('k'), 2), x.get('time', '')[::-1]))
     pick = sorted(pick[:n], key=lambda x: x.get('time', ''), reverse=True)
@@ -158,6 +158,7 @@ def build():
          '<h2>加權指數近 60 個交易日<small>證交所</small></h2>' + taiex_svg(),
          '<div class="g2"><div><h2>全球股市<small>收盤漲跌</small></h2><table><tr><th>市場</th><th>指數</th><th class="r">收盤</th><th class="r">漲跌</th><th class="r">日期</th></tr>' + world_rows() + '</table></div>'
          '<div><h2>債券・匯率・商品<small>FRED／證交所</small></h2><table><tr><th>項目</th><th class="r">最新</th><th class="r">1 日</th><th class="r">1 週</th><th class="r">日期</th></tr>' + xasset_rows() + '</table></div></div>',
+         '<h2>新聞焦點<small>標題與來源，詳細內容請見原文</small></h2><ul class="news">' + news_rows() + '</ul>',
          '<div class="pb"></div>',
          research_block(),
          '<div class="pb"></div>',
@@ -166,7 +167,6 @@ def build():
          f'<h2>風險指標<small>本站風險分數（0～100，越高越危險），資料日 {md(RK.get("as_of"))}</small></h2><div class="rks">{cards}</div>'
          '<table><tr><th>風險最高的分項</th><th class="r">數值</th><th class="r">風險分</th><th class="r">日期</th><th>意義</th></tr>' + pr + '</table>',
          '<div class="g2"><div><h2>散戶與情緒</h2>' + blk('散戶與情緒') + '</div><div><h2>明日觀察</h2>' + blk('明日觀察') + '</div></div>',
-         '<h2>新聞焦點<small>標題與來源，詳細內容請見原文</small></h2><ul class="news">' + news_rows() + '</ul>',
          f'<div class="ft">研究員觀點引用公開機構與媒體資料並改寫，標明事實與推論。資料來源：證交所、期交所、FRED（美國聯準會經濟資料庫）、各國交易所收盤（Yahoo Finance 彙整，B 級）、本站計算之風險分數；新聞為各媒體標題。'
          f'各數據旁標示資料日；週末、休市與各國時差可能使日期不同。本報告由資金星盤自動整理，只描述市場數據與歷史位置，不構成任何投資建議或買賣推薦。</div></body>']
     return ''.join(h)
