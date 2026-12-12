@@ -1,7 +1,33 @@
 {
- "as_of": "2026-12-12T09:21+08:00",
+ "as_of": "2026-12-12T09:25+08:00",
  "source": "證交所統計報表（探測）",
  "status": "ok",
+ "reports": [
+  [
+   "證券市場統計概要與市場總市值、投資報酬率、本益比、殖利率一覽表",
+   "當月份集中市場總成交金額，各類有價證券之上市家數(種類)、資本額、上市股數(單位數)、市值、成交量值等彙總資料，股票成交量週轉率、大盤指數之年月平均數、本益比、殖利率及股價淨值比，證券經紀商總分公司家數，投資人累計開戶數(開戶人數)、有交易戶數(人數)，及投資人類別交易比重等。(資本額、上市股數、市值、本益比、殖利率及股價淨值比為當期統計推計資料且不回溯推計編製)\r<br>另列入集中市場總市值、投資報酬率、本益比、殖利率一覽表。\r<br>※投資報酬率採用大盤指數漲跌幅為計算基礎。\r<br>※105年10月起投資人類別交易比重之買賣成交金額係依T+4日調帳後資料統計，之前資料統計依原始買賣成交資料買賣合計，並未經證券商申報錯帳、投資人違約及更正帳號...等資料之調整，且拍賣、標購金額未列入統計。\r<br>※大盤本益比、殖利率及股價淨值比計算方式如下:\r<br>大盤本益比 = 大盤採樣股票市值推計總額 / 大盤採樣股票純益推計總額\r<br>大盤股價淨值比 = 大盤採樣股票市值推計總額 / 大盤採樣股票淨值推計總額\r<br>大盤殖利率 = 大盤採樣股票股利推計總額 / 大盤採樣股票市值推計總額 *100\r<br>大盤現金殖利率 = 大盤採樣股票現金股利推計總額 / 大盤採樣股票市值推計總額 *100\r<br>採樣股票所採用之股利資料範圍同個股殖利率所採用之股利資料範圍。\r<br>大盤殖利率其中每股股利採用該公司近期每股配發之盈餘分配之現金股利(元/股) + 法定盈餘公積、資本公積發放之現金 (元/股) + 盈餘轉增資股票股利(元/股)為計算基礎。 \r<br>大盤現金殖利率其中每股現金股利採用該公司近期每股配發之盈餘分配之現金股利(元/股) + 法定盈餘公積、資本公積發放之現金 (元/股) 為計算基礎。\r<br>(大盤是指發行量加權股價指數，採樣股票指發行量加權股價指數之採樣股票。)",
+   199
+  ],
+  [
+   "當月投資人開戶數之年齡分布情形",
+   "1.本報表更新日期為每月第1個營業交易日。 \r<br>2.本網頁所載內容如與本公司正式公告內容有別，悉以公告內容為準。 \r<br>3.本網頁資料僅供研究參考用途，任何資料均不應視為對買賣證券之投資建議。",
+   264
+  ],
+  [
+   "投資人開戶人數變動統計表",
+   "當月份投資人新開戶人數、註銷人數、開戶人數變動及期末累計開戶人數。",
+   265
+  ],
+  [
+   "證券經紀商投資人開戶統計表",
+   "歷年來證券經紀商投資人新開戶數、註銷戶數及累計開戶數統計。\r<br>附註:有關本統計表之投資人累計開戶數，僅為彙總各證券商申報投資人開戶數之統計上每年(月)底彙總淨額，各期淨額如有變動較大之情況出現，其主要差異來自於證券商註銷投資人帳戶(例如有些月份證券商結束營業、合併...等因素)，致使該期淨額有變動較大情況出現，未必是期初開戶數加新開戶數減註銷戶數等於期末開戶數。新開戶數及註銷戶數亦可能因上述因素，致使該期有變動較大情況出現。\r<br>",
+   261
+  ]
+ ],
+ "page_apis": [
+  "/zh/trading/statistics/index02.html",
+  "/statistics/list"
+ ],
  "probes": [
   {
    "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=02&subType=265&response=json",
@@ -52,7 +78,8 @@
    "keywords": [
     "開戶",
     "年齡"
-   ]
+   ],
+   "saved": "_zh_statistics_statisticsList_type_02_subType_264.txt"
   },
   {
    "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=07&subType=264&response=json",
@@ -111,7 +138,8 @@
    "keywords": [
     "開戶",
     "年齡"
-   ]
+   ],
+   "saved": "_rwd_zh_statistics_index_02_response_json.txt"
   },
   {
    "url": "https://www.twse.com.tw/zh/statistics/index/02",
@@ -129,7 +157,8 @@
    "head": "{\"stat\":\"OK\",\"title\":\"股價指數月報\",\"fields\":[\"報表名稱\",\"報表說明\",\"報表Id\"],\"data\":[[\"歷年股票市場概況表\",\"歷年來之上市公司家數、上市總股數、上市市值、成交總股數、成交總金額、增資總金額及發行量加權股價指數之年平均、最高(低)指數及其日期。\\r<br>ps.所載上市公司家數是於集中市場上市股票公司家數，包括各類股之普通股股票，其中包括第一上市之股票公司(KY公司)，不包括第二上市之存託憑證公司(DR公司)。\",232],[\"歷年證券交易量值總表\",\"歷年來上市有價證券(包括股票、存託憑證、權證、受益憑證及債券)之成交股數(或單位數)、成交金額及全體市場之總成交金額、筆數等彙整資料。\",233],[\"年度證券交易總量值統計表\",\"當年度上市有價證券(包括股票、存託憑證、權證、受益憑證及債券)每月之成交股數(或單位數)、成交金額及全體市場之總成交金額、平均每日成交金額、成交總筆數及營業天數等彙整資料。\",234],[\"年度股票交易量值統計表\",\"當年度各上市股票之成交值、成交量、收盤平均價及週轉率等明細資料。\",235],[\"年度台灣存託憑證交易量值統計表\",\"當年度各上市台灣存託憑證之成交金額、成交單位數明細資料。\",236],[\"年度權證交易量值統計表\",\"年度各上市權證之成交金額、成交單位數明細資料。\",237],[\"年度受益憑證及受益證券交易量值統計表\",\"當年度各上市受益憑證及受益證券之成交值、成交量、收盤平均價及週轉率等明細資料。\\r<br>註1：ETF如有以外幣(含人民幣)交易者，其成交值以外幣(含人民幣)金額表列。\\r<br>註2：ETF合計數成交值以新台幣金額表列。\",238],[\"年度債券交易量值統計表\",\"當年度各上市債券之成交金額、成交面額明細資料。\",239],[\"臺灣證券交易所發行量加權股價",
    "keywords": [
     "開戶"
-   ]
+   ],
+   "saved": "_rwd_zh_statistics_index_07_response_json.txt"
   },
   {
    "url": "https://www.twse.com.tw/zh/statistics/index/07",
@@ -162,8 +191,123 @@
    "bytes": 752,
    "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
    "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=02&subType=199&response=json",
+   "report": "證券市場統計概要與市場總市值、投資報酬率、本益比、殖利率一覽表",
+   "status": 200,
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/list?subType=199&response=json",
+   "report": "證券市場統計概要與市場總市值、投資報酬率、本益比、殖利率一覽表",
+   "status": 200,
+   "bytes": 976,
+   "head": "{\"stat\":\"OK\",\"title\":\"【證券市場統計概要與市場總市值、投資報酬率、本益比、殖利率一覽表】月報\",\"fields\":[\"資料範圍\",\"下載\"],\"data\":[[\"115/11\",\"/staticFiles/inspection/inspection/02/001/202611_C02001.zip\"],[\"115/10\",\"/staticFiles/inspection/inspection/02/001/202610_C02001.zip\"],[\"115/09\",\"/staticFiles/inspection/inspection/02/001/202609_C02001.zip\"],[\"115/08\",\"/staticFiles/inspection/inspection/02/001/202608_C02001.zip\"],[\"115/07\",\"/staticFiles/inspection/inspection/02/001/202607_C02001.zip\"],[\"115/06\",\"/staticFiles/inspection/inspection/02/001/202606_C02001.zip\"],[\"115/05\",\"/staticFiles/inspection/inspection/02/001/202605_C02001.zip\"]"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/199?response=json",
+   "report": "證券市場統計概要與市場總市值、投資報酬率、本益比、殖利率一覽表",
+   "status": 200,
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=02&subType=264&response=json",
+   "report": "當月投資人開戶數之年齡分布情形",
+   "status": 200,
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/list?subType=264&response=json",
+   "report": "當月投資人開戶數之年齡分布情形",
+   "status": 200,
+   "bytes": 126,
+   "head": "{\"stat\":\"OK\",\"title\":\"【當月投資人開戶數之年齡分布情形】月報\",\"fields\":[\"資料範圍\",\"下載\"],\"data\":[]}"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/264?response=json",
+   "report": "當月投資人開戶數之年齡分布情形",
+   "status": 200,
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=02&subType=265&response=json",
+   "report": "投資人開戶人數變動統計表",
+   "status": 200,
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/list?subType=265&response=json",
+   "report": "投資人開戶人數變動統計表",
+   "status": 200,
+   "bytes": 930,
+   "head": "{\"stat\":\"OK\",\"title\":\"【投資人開戶人數變動統計表】月報\",\"fields\":[\"資料範圍\",\"下載\"],\"data\":[[\"115/11\",\"/staticFiles/inspection/inspection/02/012/202611_C02012.xlsx\"],[\"115/10\",\"/staticFiles/inspection/inspection/02/012/202610_C02012.xlsx\"],[\"115/09\",\"/staticFiles/inspection/inspection/02/012/202609_C02012.xlsx\"],[\"115/08\",\"/staticFiles/inspection/inspection/02/012/202608_C02012.xlsx\"],[\"115/07\",\"/staticFiles/inspection/inspection/02/012/202607_C02012.xlsx\"],[\"115/06\",\"/staticFiles/inspection/inspection/02/012/202606_C02012.xlsx\"],[\"115/05\",\"/staticFiles/inspection/inspection/02/012/202605_C02012.xlsx\"],[\"115/04\",\""
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/265?response=json",
+   "report": "投資人開戶人數變動統計表",
+   "status": 200,
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=02&subType=261&response=json",
+   "report": "證券經紀商投資人開戶統計表",
+   "status": 200,
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/list?subType=261&response=json",
+   "report": "證券經紀商投資人開戶統計表",
+   "status": 200,
+   "bytes": 120,
+   "head": "{\"stat\":\"OK\",\"title\":\"【證券經紀商投資人開戶統計表】年報\",\"fields\":[\"資料範圍\",\"下載\"],\"data\":[]}"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/261?response=json",
+   "report": "證券經紀商投資人開戶統計表",
+   "status": 200,
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en"
   }
  ],
- "links": [],
- "downloaded": []
+ "links": [
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202611_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202610_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202609_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202608_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202607_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202606_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202605_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202604_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202603_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202602_C02012.xlsx",
+  "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202601_C02012.xlsx"
+ ],
+ "downloaded": [
+  {
+   "url": "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202611_C02012.xlsx",
+   "file": "202611_C02012.xlsx",
+   "bytes": 117430,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "url": "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202610_C02012.xlsx",
+   "file": "202610_C02012.xlsx",
+   "bytes": 117378,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  {
+   "url": "https://www.twse.com.tw/staticFiles/inspection/inspection/02/012/202609_C02012.xlsx",
+   "file": "202609_C02012.xlsx",
+   "bytes": 14851,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  }
+ ]
 }
