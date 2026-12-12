@@ -1802,6 +1802,9 @@ body.nav2 .vtabs{align-items:center;padding-top:6px;padding-bottom:6px}body.nav2
 @media(max-width:900px){body.nav2 .vbrand .upd{display:none}body.nav2 .vg-btn{font-size:13.5px;padding:8px 7px}}
 /* 首頁優先順序與手機閱讀（12/12） */
 body:not(.hp-open) .hp-more{display:none!important}
+/* #32 分頁手機優先（12/12）：各分頁只留結論＋關鍵數字，其餘收進「更多」（只在手機） */
+.hp-tg.pm-tg{display:none}.pm-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media(max-width:760px){body:not(.pm-o-retail) .pm-more[data-pm="retail"],body:not(.pm-o-chips) .pm-more[data-pm="chips"]{display:none!important}.hp-tg.pm-tg{display:flex;margin:6px 0 14px}}
 .hp-tg{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:12px 16px;border-radius:14px;border:1px dashed rgba(182,190,255,.35);background:rgba(255,255,255,.03);cursor:pointer}
 .hp-tg small{font-size:12px;font-weight:400;color:var(--dim)}.hp-tg svg{transition:transform .2s}body.hp-open .hp-tg svg{transform:rotate(180deg)}
 .g-open{display:none}.hd-tg{display:none}
@@ -2127,7 +2130,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.42';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.43';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -4533,6 +4536,21 @@ addEventListener('hashchange',()=>setTimeout(noteClamp,500));
 [1200,3000,6000].forEach(t=>setTimeout(()=>{try{hpLayout()}catch(e){}},t));addEventListener('hashchange',()=>setTimeout(()=>{try{hpLayout()}catch(e){}},80));
 /* 手機盤勢體檢：細項預設收起 */
 (function(){const sc=$('hScore');if(!sc)return;const b=document.createElement('button');b.type='button';b.className='hd-tg';b.textContent='看五個面向與 A／B／C 細項';b.onclick=()=>{const o=document.body.classList.toggle('hd-open');b.textContent=o?'收起細項':'看五個面向與 A／B／C 細項'};const w=sc.closest('.hwrap');(w||sc).after(b)})();
+/* ===== #32 分頁手機優先精簡（12/12，AGENTS 5.0.5）=====
+   每頁最上面留結論＋關鍵數字，其餘標 .pm-more，手機預設收起、點「更多」展開；桌機照常全部顯示。 */
+const PM_CFG={
+  retail:{main:()=>$('panicTop')&&$('panicTop').closest('section'),keep:sec=>[sec.querySelector('h1.vh'),sec.querySelector('p.sub'),$('panicTop'),$('calmCard')],
+    label:'更多散戶資料',sub:'臺指 VIX 走勢、散戶資金流向、R4 研究、散戶情緒儀表、PTT 社群、六項散戶指標'},
+  chips:{main:()=>$('chipsSum')&&$('chipsSum').closest('section'),keep:sec=>[sec.querySelector('h1.vh'),sec.querySelector('p.sub'),$('chipsSum')&&$('chipsSum').closest('.panel'),$('ddWrap')],
+    order:true,label:'更多籌碼分析',sub:'外資成本模型、指標走勢 K 線、籌碼歷史表、外資極端買賣超研究、三大法人官方金額'}};
+function pmLayout(){Object.entries(PM_CFG).forEach(([v,c])=>{const sec=c.main();if(!sec)return;const keep=c.keep(sec).filter(x=>x&&x.parentElement===sec);if(!keep.length)return;
+  if(c.order&&!sec.dataset.pmOrd){let a=keep[0];keep.slice(1).forEach(x=>{a.after(x);a=x});sec.dataset.pmOrd='1';/* 搬動 DOM 會把橫向捲動歸零：日期列捲回最新一天 */keep.forEach(k=>k.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX)&&!e.closest('.tscroll'))e.scrollLeft=e.scrollWidth}))}
+  let w=$('pmTg-'+v);if(!w){w=document.createElement('div');w.id='pmTg-'+v;w.innerHTML=`<button type="button" class="hp-tg pm-tg" aria-expanded="false">${c.label}<small>${c.sub}</small><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`;
+    w.firstChild.onclick=()=>{const o=document.body.classList.toggle('pm-o-'+v);w.firstChild.setAttribute('aria-expanded',o);if(!o)w.scrollIntoView({block:'center'})}}
+  const last=keep[keep.length-1];if(last.nextElementSibling!==w)last.after(w);
+  [...sec.children].forEach(x=>{if(x===w||keep.includes(x))return;x.classList.add('pm-more');x.dataset.pm=v});
+  document.querySelectorAll(`section[data-view="${v}"]`).forEach(x=>{if(x!==sec){x.classList.add('pm-more');x.dataset.pm=v}})})}
+[1300,3200,6500].forEach(t=>setTimeout(()=>{try{pmLayout()}catch(e){console.log(e)}},t));addEventListener('hashchange',()=>setTimeout(()=>{try{pmLayout()}catch(e){}},120));
 /* 手機地球：預設收起，點按鈕再開 */
 (function(){const gb=$('globeBox');if(!gb)return;const b=document.createElement('button');b.type='button';b.className='g-open';b.textContent='🌏 打開資金地球';b.onclick=()=>{document.body.classList.toggle('g-show');b.textContent=document.body.classList.contains('g-show')?'收起地球':'🌏 打開資金地球';setTimeout(()=>{try{dispatchEvent(new Event('resize'))}catch(e){}},60)};gb.before(b)})();
 /* ---------- 資料狀態說明：收進選單列右側的「?」 ---------- */
