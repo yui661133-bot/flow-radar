@@ -1793,6 +1793,13 @@ body.nav2 .vtabs{align-items:center;padding-top:6px;padding-bottom:6px}body.nav2
 @media(max-width:760px){.vtabs{display:none!important}.vsub{top:0!important}.vsub-g{display:flex;flex:none;align-items:center;gap:4px;font:inherit;font-size:13px;font-weight:600;color:#121b42;background:var(--holo);background-size:200% 100%;border:0;border-radius:99px;padding:6px 12px;margin-right:6px;white-space:nowrap}}
 /* 12/12 兩列導覽：上方跑馬燈行情收起（各國指數見首頁地球，台股數據見下方資料列） */
 .tape{display:none!important}
+/* 12/12：不要出現橫向捲軸——選單列依寬度收合，橫向捲動區一律隱藏捲軸（仍可滑動） */
+.vtabs,.vsub,.dd-strip,.dd-usd,.dd-ind,.xc,.tblw,.tw-scroll,.tscroll{scrollbar-width:none}
+.vtabs::-webkit-scrollbar,.vsub::-webkit-scrollbar,.dd-strip::-webkit-scrollbar,.dd-usd::-webkit-scrollbar,.dd-ind::-webkit-scrollbar{display:none;height:0;width:0}
+*::-webkit-scrollbar:horizontal{height:0;display:none}
+@media(max-width:1280px){body.nav2 .vg-btn{padding:8px 8px 8px 10px;font-size:14px}body.nav2 .vbrand{margin-right:6px;gap:6px}body.nav2 .vbrand .upd span{display:none}}
+@media(max-width:1100px){body.nav2 .vbrand .logo{font-size:0;gap:0}body.nav2 .vbrand .logo svg{width:30px;height:30px}body.nav2 .vg-cw{display:none}body.nav2 .vg-btn{padding:8px 9px}body.nav2 .vtabs{gap:2px;padding-left:12px;padding-right:12px}}
+@media(max-width:900px){body.nav2 .vbrand .upd{display:none}body.nav2 .vg-btn{font-size:13.5px;padding:8px 7px}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121b42"></head>
@@ -2098,7 +2105,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.38';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.39';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
