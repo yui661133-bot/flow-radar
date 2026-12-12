@@ -18,6 +18,7 @@ jobs:
       - run: python flows.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - run: python etf.py || true   # ETF 專區（讀 data/t86、data/tdcc，不另抓；#13）
       - run: python rotation.py || true   # 族群輪動（讀 flows.json，不另抓資料）
       - run: python market.py
         env:
