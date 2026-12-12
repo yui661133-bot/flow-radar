@@ -1740,6 +1740,30 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#ecd49
 .dd-trl{font-size:11px;color:var(--dim);margin:2px 0 0 46px}.dd-ind{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto}.dd-ig{display:flex;flex-wrap:wrap;gap:5px}.dd-ig small{width:100%;font-size:11px;color:var(--gold)}
 .dd-sel{display:none;font-size:13px;color:var(--dim)}.dd-sel select{margin-left:8px;font:inherit;font-size:13px;background:#14204f;color:var(--ink);border:1px solid rgba(182,190,255,.3);border-radius:8px;padding:4px 8px;max-width:230px}
 @media(max-width:860px){.dd-tr{grid-template-columns:minmax(0,1fr)}.dd-ig{display:none}.dd-sel{display:block}.dd-ind{order:-1;max-height:none}}
+/* 恐慌時刻：全息投影警示（12/12，參考產品負責人提供的警示牌設計）——底板低透明、邊緣羽化、色塊不超過 70% 不透明 */
+.cw{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.cw-holo{position:relative;display:flex;align-items:center;justify-content:center;min-height:150px;padding:30px 120px;text-decoration:none;color:#dedbe6;overflow:hidden;isolation:isolate;
+ background:radial-gradient(120% 140% at 50% 50%,rgba(255,150,60,.16),rgba(255,120,60,.06) 60%,transparent 85%),repeating-linear-gradient(135deg,rgba(255,170,70,.07) 0 16px,transparent 16px 32px);
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.cw-holo::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,196,120,.22) .8px,transparent 1.1px);background-size:5px 5px;opacity:.7}
+.cw-holo::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(100deg,transparent 30%,rgba(255,210,150,.10) 45%,transparent 60%);background-size:auto,240% 100%;animation:cwSweep 5.5s linear infinite}
+@keyframes cwSweep{from{background-position:0 0,120% 0}to{background-position:0 0,-120% 0}}
+.cw-bar{position:absolute;left:7%;right:7%;height:9px;background:repeating-linear-gradient(90deg,rgba(255,184,77,.62) 0 38px,transparent 38px 64px);transform:skewX(-28deg);filter:drop-shadow(0 0 6px rgba(255,170,70,.45))}.cw-bar.t{top:12px}.cw-bar.b{bottom:12px}
+.cw-c{position:absolute;width:18px;height:18px;border:2px solid rgba(255,196,110,.55)}.cw-c.tl{top:28px;left:9%;border-right:0;border-bottom:0}.cw-c.tr{top:28px;right:9%;border-left:0;border-bottom:0}.cw-c.bl{bottom:28px;left:9%;border-right:0;border-top:0}.cw-c.br{bottom:28px;right:9%;border-left:0;border-top:0}
+.cw-tri{position:absolute;top:50%;width:78px;height:70px;transform:translateY(-50%);filter:drop-shadow(0 0 10px rgba(255,170,70,.55));animation:cwPulse 2.2s ease-in-out infinite}.cw-tri.l{left:12%}.cw-tri.r{right:12%}
+@keyframes cwPulse{0%,100%{opacity:.95}50%{opacity:.55}}
+.cw-mid{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;max-width:560px}
+.cw-tag{display:flex;align-items:center;gap:8px;font:600 10.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:rgba(255,206,140,.8)}.cw-tag em{font-style:normal;padding:3px 7px;background:rgba(230,70,80,.55);color:#f1edf5;letter-spacing:.2em}
+.cw-h{font-size:clamp(30px,4.4vw,46px);font-weight:900;letter-spacing:.32em;margin-right:-.32em;color:#dedbe6;text-shadow:0 0 14px rgba(255,170,80,.55),0 0 2px rgba(255,220,180,.6);animation:cwFlick 6s steps(1) infinite}
+@keyframes cwFlick{0%,100%{opacity:1}91%{opacity:1}92%{opacity:.55}93%{opacity:1}96%{opacity:.8}97%{opacity:1}}
+.cw-why{font-size:14px;color:#cfccd8}.cw-why i{font-style:normal;color:rgba(255,196,110,.6);margin:0 6px}
+.cw-go{font-size:13px;color:rgba(255,212,150,.92);padding:3px 12px;border:1px solid rgba(255,196,110,.4);background:rgba(255,170,70,.10)}
+.cw-holo:hover .cw-go{background:rgba(255,170,70,.22)}
+.cw-blk{position:absolute;pointer-events:none}.cw-blk.a{left:18%;bottom:30px;width:46px;height:6px;background:rgba(230,70,80,.55)}.cw-blk.b{right:18%;top:30px;width:28px;height:6px;background:rgba(255,184,77,.6);box-shadow:36px 0 0 rgba(255,184,77,.3)}
+.cw-code{position:absolute;right:10%;bottom:30px;font:500 9.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:rgba(255,206,140,.55)}
+.cw-x{align-self:flex-end;font-size:12px;opacity:.75}
+@media(max-width:760px){.cw-holo{padding:44px 18px 34px;min-height:180px}.cw-tri{width:34px;height:31px;top:30px;transform:none}.cw-tri.l{left:4%}.cw-tri.r{right:4%}.cw-c,.cw-code{display:none}.cw-bar{left:3%;right:3%}.cw-h{letter-spacing:.2em;margin-right:-.2em}.cw-blk.a{left:8%}.cw-blk.b{right:8%}}
+@media(prefers-reduced-motion:reduce){.cw-holo::after,.cw-tri,.cw-h{animation:none!important}}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121b42"></head>
@@ -2045,7 +2069,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.36';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.37';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -5934,7 +5958,7 @@ function calmData(){if(MKT!=='tw')return null;const D=tcData();if(!D||D.n<300)re
 function renderCalm(){const sec=$('calm-sec'),el=$('calmCard');let T=null,C=null;try{T=calmData();calmData.force=1;C=calmData()}catch(e){console.log(e)}finally{calmData.force=0}
   let dis=null;try{dis=localStorage.getItem('flowradar_calm_off')}catch(_){}
   /* 首頁只留一行提醒，冷靜卡本體放在「恐慌指數」頁（產品負責人 12/12） */
-  if(sec){const b=$('calmBan');if(T&&dis!==T.date){b.innerHTML=`<div class="calm-ban"><a href="#retail"><b>⚠ 恐慌時刻</b>${T.why.join('；')}<span>先到「恐慌指數」頁看冷靜卡 →</span></a><button type="button" class="btn calm-x" id="calmOff">今天先收起</button></div>`;sec.classList.add('on')}else{sec.classList.remove('on');b.innerHTML=''}}
+  if(sec){const b=$('calmBan');if(T&&dis!==T.date){b.innerHTML=`<div class="cw" role="alert"><a class="cw-holo" href="#retail" aria-label="恐慌時刻：${T.why.join('；')}，前往恐慌指數頁"><i class="cw-bar t"></i><i class="cw-bar b"></i><i class="cw-c tl"></i><i class="cw-c tr"></i><i class="cw-c bl"></i><i class="cw-c br"></i><svg class="cw-tri l" viewBox="0 0 100 90" aria-hidden="true"><polygon points="50,6 95,84 5,84" fill="rgba(255,170,70,.10)" stroke="rgba(255,196,110,.85)" stroke-width="4" stroke-linejoin="round"/><polygon points="50,22 81,77 19,77" fill="none" stroke="rgba(255,196,110,.35)" stroke-width="1.5"/><rect x="45.5" y="36" width="9" height="26" rx="2" fill="rgba(236,232,240,.92)"/><rect x="45.5" y="66" width="9" height="8" rx="2" fill="rgba(236,232,240,.92)"/></svg><svg class="cw-tri r" viewBox="0 0 100 90" aria-hidden="true"><polygon points="50,6 95,84 5,84" fill="rgba(255,170,70,.10)" stroke="rgba(255,196,110,.85)" stroke-width="4" stroke-linejoin="round"/><polygon points="50,22 81,77 19,77" fill="none" stroke="rgba(255,196,110,.35)" stroke-width="1.5"/><rect x="45.5" y="36" width="9" height="26" rx="2" fill="rgba(236,232,240,.92)"/><rect x="45.5" y="66" width="9" height="8" rx="2" fill="rgba(236,232,240,.92)"/></svg><span class="cw-mid"><span class="cw-tag"><em>ALERT</em>MARKET PANIC・LV.${T.why.length>1?'2':'1'}</span><b class="cw-h">恐慌時刻</b><span class="cw-why">${T.why.join('<i>／</i>')}</span><span class="cw-go">先停一下 → 到「恐慌指數」頁看冷靜卡</span></span><span class="cw-blk a"></span><span class="cw-blk b"></span><span class="cw-code">TW-VOL / ${T.date.replace(/-/g,'')} / CALM-PROTOCOL</span></a><button type="button" class="btn calm-x cw-x" id="calmOff">今天先收起</button></div>`;sec.classList.add('on')}else{sec.classList.remove('on');b.innerHTML=''}}
   if(!el)return;if(!C){el.innerHTML='';return}
   if(T)C=T;
   const f=x=>x==null?'—':(x>=0?'+':'')+x.toFixed(1)+'%',cl=x=>x>=0?'up':'dn';
