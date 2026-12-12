@@ -2045,7 +2045,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.35';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.36';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -6111,7 +6111,7 @@ async function renderETF(){const el=$('etfWrap');if(!el)return;
  el.querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>{ETF.k=b.dataset.ek;renderETF()});const so=$('etfSort');if(so)so.onchange=()=>{ETF.sort=so.value;renderETF()}}
 
 /* ===== v39.32 #14 第 2 步 公司財報頁（全端工程師，主控 12/12）：data/fin/tw_index.json＋data/fin/tw/<代號>.json（fin_tw.py，公開資訊觀測站 A 級）；美股 data/fin/us_index.json（SEC） ===== */
-const FIN={idx:undefined,us:undefined,c:{},code:'2330',win:60};
+const FIN={idx:undefined,us:undefined,c:{},inv:{},iq:{},code:'2330',win:60};
 async function finJ(u){try{const r=await fetch(u,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}}
 async function renderFin(){const el=$('finWrap');if(!el)return;
  const pc=v=>v==null?'<span class="rv-na">—</span>':`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${(+v).toFixed(2)}%</span>`,yi=v=>v==null?'—':(v/1e5).toLocaleString(undefined,{maximumFractionDigits:v>=1e7?0:2});
@@ -6138,11 +6138,31 @@ async function renderFin(){const el=$('finWrap');if(!el)return;
   <div class="mc-bf"><div class="fcc"><small>同業單月年增率中位數</small><b>${pc(med)}</b><em>${ys.length} 家有年增率</em></div><div class="fcc"><small>年增為正的家數</small><b>${up}／${ys.length}</b><em>${ys.length?Math.round(up/ys.length*100):'—'}%</em></div><div class="fcc"><small>${esc(row[1])}單月年增</small><b>${pc(row[ix('last_month')]===latest?row[ix('last_yoy')]:null)}</b><em>${row[ix('last_month')]===latest?'':'本月尚未公布或已下市'}</em></div></div>
   <div class="tscroll"><table class="vf-t"><thead><tr><th>代號・名稱</th><th>月營收（億）</th><th>單月年增</th><th>今年累計年增</th></tr></thead><tbody>${top.map(r=>`<tr${r[0]===FIN.code?' style="background:rgba(236,212,150,.12)"':''}><td><button type="button" class="linkb" data-fc="${esc(r[0])}" style="all:unset;cursor:pointer"><b>${esc(r[0])}</b> ${esc(r[1])}</button></td><td class="num">${yi(r[ix('last_rev')])}</td><td class="num">${pc(r[ix('last_yoy')])}</td><td class="num">${pc(r[ix('ytd_yoy')])}</td></tr>`).join('')}</tbody></table></div>
   <p class="n">依營收由大到小列前 20 家，點名稱可切換公司。同業＝公開資訊觀測站月營收彙總表的官方產業別；只比最新月份 ${esc(latest)} 已公布者。</p></div>`:'<div class="panel sheet"><div class="insuf"><b>資料不足</b>這家公司沒有官方產業別。</div></div>';
+ /* v39.36 #14 第 3 步 存貨總額季序列（產業研究員＋全端工程師，主控 12/12）：data/fin/tw_inv/<代號>.json、data/fin/tw_inv_q/<季>.json（fin_tw_inv.py，XBRL ifrs-full:Inventories，A 級） */
+ if(FIN.inv[FIN.code]===undefined)FIN.inv[FIN.code]=await finJ(`data/fin/tw_inv/${encodeURIComponent(FIN.code)}.json`);const IV=FIN.inv[FIN.code];
+ const qEnd=q=>`${q.slice(0,4)}-${String(+q.slice(5)*3).padStart(2,'0')}`,qPrev=q=>`${+q.slice(0,4)-1}${q.slice(4)}`;
+ let inv=`<div class="panel sheet"><div class="ph"><h2>存貨（季底餘額）</h2><span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>這家公司沒有存貨季資料</b>XBRL 季報未標記 ifrs-full:Inventories（金融、保險、服務業常見），不以 0 或估算補。</div></div>`;
+ if(IV&&IV.q&&IV.q.length){const Q=IV.q.filter(x=>x[1]!=null),qm=Object.fromEntries(Q.map(x=>[x[0],x[1]])),mp=C&&C.m?Object.fromEntries(C.m.map(x=>[x[0],x[1]])):{};
+  const mos=Q.map(x=>{const y=+x[0].slice(0,4),e=+x[0].slice(5)*3;let s=0;for(let i=0;i<3;i++){const v=mp[`${y}-${String(e-i).padStart(2,'0')}`];if(v==null||!(v>0))return[qEnd(x[0]),null];s+=v}return[qEnd(x[0]),+(x[1]/(s/3)).toFixed(2)]}).filter(x=>x[1]!=null);
+  const yoy=Q.map(x=>{const p=qm[qPrev(x[0])];return[qEnd(x[0]),p>0?+((x[1]/p-1)*100).toFixed(2):null]}).filter(x=>x[1]!=null);
+  const L=Q[Q.length-1],P1=Q.length>1?Q[Q.length-2]:null,ly=qm[qPrev(L[0])],lm=mos.length&&mos[mos.length-1][0]===qEnd(L[0])?mos[mos.length-1][1]:null,lm4=mos.length>4&&mos[mos.length-5][0]===qEnd(qPrev(L[0]))?mos[mos.length-5][1]:null;
+  if(FIN.iq[L[0]]===undefined)FIN.iq[L[0]]=await finJ(`data/fin/tw_inv_q/${L[0]}.json`);if(FIN.iq[qPrev(L[0])]===undefined)FIN.iq[qPrev(L[0])]=await finJ(`data/fin/tw_inv_q/${qPrev(L[0])}.json`);
+  const A=FIN.iq[L[0]],B=FIN.iq[qPrev(L[0])],ind2=row[ix('industry')];let pv=[];
+  if(A&&B&&ind2)pv=I.rows.filter(r=>r[ix('industry')]===ind2&&A[r[0]]>0&&B[r[0]]>0).map(r=>(A[r[0]]/B[r[0]]-1)*100).sort((a,b)=>a-b);
+  const pmed=pv.length?(pv.length%2?pv[(pv.length-1)/2]:(pv[pv.length/2-1]+pv[pv.length/2])/2):null,pup=pv.filter(v=>v>0).length;
+  inv=`<div class="panel sheet"><div class="ph"><h2>存貨（季底餘額）</h2><span class="dst a"><b>A</b>官方數據</span></div>
+  <div class="mc-bf"><div class="fcc"><small>${esc(L[0])} 存貨總額</small><b>${yi(L[1])} 億</b><em>季增 ${pc(P1&&P1[1]>0?+((L[1]/P1[1]-1)*100).toFixed(2):null)}・年增 ${pc(ly>0?+((L[1]/ly-1)*100).toFixed(2):null)}</em></div>
+  <div class="fcc"><small>存貨月數（計算衍生）</small><b>${lm==null?'—':lm.toFixed(2)+' 個月'}</b><em>一年前 ${lm4==null?'—':lm4.toFixed(2)+' 個月'}</em></div>
+  <div class="fcc"><small>同業存貨年增中位數（${esc(ind2||'—')}）</small><b>${pc(pmed==null?null:+pmed.toFixed(2))}</b><em>${pv.length?`年增為正 ${pup}／${pv.length} 家`:'資料不足'}</em></div></div>
+  <h3 class="tc-eh">存貨總額（億元）</h3>${mcMulti([{n:'存貨總額',c:'#ecd496',a:Q.map(x=>[qEnd(x[0]),+(x[1]/1e5).toFixed(2)])}],150,'',true)}
+  ${yoy.length?`<h3 class="tc-eh">存貨年增率（%）</h3>${mcMulti([{n:'存貨年增率',c:'#f5a3c8',a:yoy}],140,'%')}`:''}
+  ${mos.length?`<h3 class="tc-eh">存貨月數（存貨 ÷ 該季月均營收，個月）</h3>${mcMulti([{n:'存貨月數',c:'#8ec5ff',a:mos}],140,'')}`:''}
+  <p class="n">期間 ${esc(Q[0][0])}～${esc(L[0])}（${Q.length} 季）。存貨月數為計算衍生：季底存貨 ÷（該季 3 個月營收合計 ÷ 3）；存貨以成本計、營收以售價計，只看自身趨勢與同業相對，不是正式週轉天數；任一月營收缺值不畫。同業＝同官方產業別、兩季都有資料者。原料／在製品／製成品只在財報附註 PDF，官方結構化資料不提供，列資料不足、不估算。來源：${esc(IV.source||'')}</p></div>`}
  el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>${esc(row[0])} ${esc(row[1])}<small style="color:var(--dim);font-weight:400">　${esc(ind||'產業別資料不足')}</small></h2><span class="dst a"><b>A</b>官方數據</span></div>
   <label class="n" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">搜尋公司 <input id="finQ" list="finL" placeholder="代號或名稱，例如 2330、聯發科" style="flex:1;min-width:180px;max-width:320px;padding:6px 10px;border-radius:8px;border:1px solid rgba(182,190,255,.3);background:rgba(20,18,50,.6);color:inherit"></label>
   <datalist id="finL">${I.rows.map(r=>`<option value="${esc(r[0])} ${esc(r[1])}">`).join('')}</datalist><p class="n" id="finMsg"></p>
   ${tiles}${chart}</div>${peer}
-  <div class="panel sheet"><div class="ph"><h2>存貨結構（原料／在製品／製成品）</h2><span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>官方免費結構化資料只有存貨總額</b>公開資訊觀測站 XBRL 季報只標記存貨總額，原料／在製品／製成品只在財報附註 PDF，不以估算補；下一步先上線存貨總額季序列與存貨／營收比。</div></div>
+  ${inv}
   <p class="n">來源：${esc(I.source||'')}・資料產生 ${esc(I.generated_at||'')}｜月營收單位為千元，頁面換算為億元｜只作公司基本面背景，不進任何分數</p>`;
  const go=v=>{const q=(v||'').trim();if(!q)return;const k=q.split(/\s+/)[0],hit=I.rows.find(r=>r[0]===k)||I.rows.find(r=>r[1]===q)||I.rows.find(r=>r[1].includes(q));if(hit){FIN.code=hit[0];renderFin()}else{const m=$('finMsg');if(m)m.textContent=`找不到「${q}」`}};
  const q=$('finQ');if(q){q.onchange=()=>go(q.value);q.onkeydown=e=>{if(e.key==='Enter')go(q.value)}}
