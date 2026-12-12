@@ -1,9 +1,0 @@
-name: probe-vix
-on: workflow_dispatch
-permissions: {contents: read}
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install requests && python tools/probe_vix.py

@@ -1,0 +1,26 @@
+name: twvix
+# 台灣版恐慌指數：期交所臺指選擇權波動率指數（twvix.py）；台北 14:13、18:13（平日），收盤 13:45 後
+on:
+  schedule:
+    - cron: "13 6 * * 1-5"
+    - cron: "13 10 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  twvix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests && python twvix.py
+      - name: commit
+        run: |
+          git config user.name "flow-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/twvix.json
+          git diff --cached --quiet || git commit -m "twvix: $(date -u +%FT%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
