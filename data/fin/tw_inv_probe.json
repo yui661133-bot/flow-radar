@@ -1,0 +1,42 @@
+{
+ "generated_at": "2026-12-12T14:23+08:00",
+ "tests": [
+  {
+   "name": "A t164sb01 2330 2025Q3",
+   "url": "https://mops.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2025&SSEASON=3&REPORT_ID=C",
+   "ok": false,
+   "error": "HTTP Error 404: "
+  },
+  {
+   "name": "A t164sb01 2330 2024Q4",
+   "url": "https://mops.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2024&SSEASON=4&REPORT_ID=C",
+   "ok": false,
+   "error": "HTTP Error 404: "
+  },
+  {
+   "name": "B XBRL zip 2025Q3",
+   "url": "https://mops.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2025Q3.zip&filePath=/home/html/nas/ifrs/2025/",
+   "ok": true,
+   "status": 200,
+   "length": null,
+   "type": "text/html; charset=UTF-8"
+  },
+  {
+   "name": "B XBRL zip 2024Q4",
+   "url": "https://mops.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2024Q4.zip&filePath=/home/html/nas/ifrs/2024/",
+   "ok": true,
+   "status": 200,
+   "length": null,
+   "type": "text/html; charset=UTF-8"
+  },
+  {
+   "name": "C OpenAPI 資產負債表 一般業",
+   "url": "https://openapi.twse.com.tw/v1/opendata/t187ap07_L_ci",
+   "ok": true,
+   "status": 200,
+   "rows": 1053,
+   "inventory_keys": [],
+   "n_keys": 26
+  }
+ ]
+}
