@@ -44,6 +44,8 @@ jobs:
         continue-on-error: true
       - run: python risk.py
         continue-on-error: true
+      - run: python risk_parts.py   # 風險 12 成分單一樣本外檢驗（docs/research/risk-parts.md）
+        continue-on-error: true
       - run: timeout 6m python twhist.py
         continue-on-error: true
         env: { TWH_MAX: "30" }

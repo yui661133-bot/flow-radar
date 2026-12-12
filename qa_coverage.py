@@ -38,9 +38,14 @@ for k in ('資金面', '總經面', '位階', '情緒', '風險', '位階_長線
 add('盤勢體檢', 'A 趨勢分數', '有卡' if (H.get('A_test') and has('樣本外')) else '無', 'data/health.json A_test')
 R = j('data/risk.json') or {}
 add('風險', '短中長期風險分數（合成）', '有卡' if (R.get('backtest') or {}).get('short') else '無', 'data/risk.json backtest')
+RP = {x['name']: x for x in (j('data/risk_parts.json') or {}).get('parts') or []}
 for p in R.get('parts') or []:
     nm = p.get('name') if isinstance(p, dict) else str(p)
-    add('風險', f'風險成分：{nm}', '無', '只在合成分數內回測，單一成分沒有歷史紀錄卡')
+    t = RP.get(nm)
+    if t and (t.get('oos') or {}).get('n') and has('單一成分樣本外檢驗'):
+        add('風險', f'風險成分：{nm}', '有卡', f"data/risk_parts.json（{t['status']}，樣本外自 {t['oos']['from']}）＋風險區單一成分表")
+    else:
+        add('風險', f'風險成分：{nm}', '無', '只在合成分數內回測，單一成分沒有歷史紀錄卡')
 F = j('data/five.json') or {}
 for c in F.get('conditions') or []:
     ok = c.get('status') in ('pass', 'fail') and c.get('split')

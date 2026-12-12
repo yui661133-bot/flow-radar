@@ -1557,7 +1557,7 @@ background:linear-gradient(100deg,transparent 10%,rgba(110,255,210,.10) 30%,rgba
 .rk-t td{padding:7px 8px;border-bottom:1px solid #2a2458;vertical-align:middle}.rk-t td small{display:block;font-size:11.5px;color:#b9b4d4}.rk-t .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rk-t td:nth-child(3){display:flex;gap:8px;align-items:center}.rk-mini{flex:1;min-width:70px;height:7px;background:#221c4d;border-radius:4px;overflow:hidden}.rk-mini i{display:block;height:100%;border-radius:4px}
 .rk-mini i.hi{background:#ff5c7a}.rk-mini i.mh{background:#ffb066}.rk-mini i.md{background:#f3d38c}.rk-mini i.lo{background:#46d08c}.rk-mini i.na{background:#555}
-.rk-gh td{background:#211b4e;color:#f3d38c;font-weight:600;font-size:12.5px}.rk-src{font-size:12px;color:#b9b4d4}.rk-bt td:nth-child(3){display:table-cell}
+.rk-gh td{background:#211b4e;color:#f3d38c;font-weight:600;font-size:12.5px}.rk-src{font-size:12px;color:#b9b4d4}.rk-bt td:nth-child(3){display:table-cell}table.rk-t{display:table}.rkp-t td:nth-child(3){display:table-cell}.rkp-t td{vertical-align:top}
 .soc-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px;margin:10px 0}
 .soc-main{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(200,178,253,.2);display:flex;flex-direction:column;gap:4px}
 .soc-main small{font-size:12.5px;color:#c2bddf}.soc-main b{font:700 40px "Inter Tight",sans-serif}.soc-main span{font-weight:600}.soc-main em{font-style:normal;font-size:12px;color:#b9b4d4}
@@ -5410,7 +5410,16 @@ function renderRiskHz(){let el=$('rkHz');const hs=$('health-sec');if(!hs)return;
    <div class="rk-ch"><h3 class="tc-eh">歷史走勢（每週）<small>70 以上＝高風險區</small></h3>${mcMulti([{n:'短線（4 週平均）',c:'#ff8fb1',a:since.map((x,i)=>[x[0],(()=>{const w=since.slice(Math.max(0,i-3),i+1).map(y=>y[1]).filter(v=>v!=null);return w.length?Math.round(w.reduce((a,b)=>a+b,0)/w.length):null})()]).filter(x=>x[1]!=null)},{n:'中線',c:'#f3d38c',a:since.map(x=>[x[0],x[2]])},{n:'長線',c:'#c8b2fd',a:since.map(x=>[x[0],x[3]])}],170,'',false)}</div>
    <div class="rk-cols">${['short','mid','long'].map(k=>`<div class="rk-col"><div class="rk-gh">${RK_H[k][0]}（${RK_H[k][1]}）分項</div><div class="rk-hd"><span>分項</span><span>目前值</span><span>風險分數</span></div>${rows(k)}</div>`).join('')}</div>
    <details class="tc-rule"><summary>回測明細與限制</summary><table class="rk-t rk-bt"><thead><tr><th>期限</th><th>分數區間</th><th>樣本</th><th>之後平均最大跌幅</th><th>跌超過 10% 比例</th></tr></thead><tbody>${['short','mid','long'].map(k=>R.backtest[k].groups.map((g,i)=>`<tr><td>${i?'':RK_H[k][0]+'（'+R.backtest[k].horizon_days+' 日）'}</td><td>${g.band}</td><td class="num">${g.n}</td><td class="num">${g.avg_mdd??'—'}%</td><td class="num">${g.p_drop10??'—'}%</td></tr>`).join('')).join('')}</tbody></table>
-    <p>樣本為 2007 年起每週一筆，相鄰樣本的未來區間重疊，實際獨立樣本較少；分數只描述歷史上的風險高低，不是買賣訊號。月資料已依公布時差延後，避免使用當時還沒公布的數字。</p></details>`}
+    <p>樣本為 2007 年起每週一筆，相鄰樣本的未來區間重疊，實際獨立樣本較少；分數只描述歷史上的風險高低，不是買賣訊號。月資料已依公布時差延後，避免使用當時還沒公布的數字。</p></details>${rkPartsHtml()}`}
+/* 風險 12 成分單一成分樣本外檢驗（量化研究員；docs/research/risk-parts.md；資料 data/risk_parts.json，收盤後 risk_parts.py 更新） */
+let RKP=null,RKPL=0;
+function rkPartsHtml(){if(!RKPL){RKPL=1;fetch('data/risk_parts.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{RKP=j||{};try{renderRiskHz()}catch(e){console.log(e)}}).catch(()=>{RKP={};try{renderRiskHz()}catch(e){}})}
+  const head='<details class="tc-rule"><summary>單一成分樣本外檢驗（12 項）</summary>';
+  if(!RKP)return head+'<div class="insuf"><b>讀取中</b>data/risk_parts.json</div></details>';
+  if(!RKP.parts||!RKP.parts.length)return head+'<div class="insuf"><b>資料不足</b>data/risk_parts.json 尚未產生。</div></details>';
+  const f=v=>v==null?'資料不足':(v>0?'+':'')+v.toFixed(2),m=v=>v==null?'—':v+'%',tag=x=>x.pass?(x.fragile?'<span class="hyp">通過（切點敏感）</span>':'<b style="color:#f3d38c">通過</b>'):'<span style="color:var(--dim)">未通過</span>';
+  return head+`<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="rk-t rk-bt rkp-t" style="min-width:640px"><thead><tr><th>分項</th><th>樣本外期間</th><th>樣本內相關</th><th>樣本外相關</th><th>高風險組（≥70）之後平均最大跌幅</th><th>低風險組（&lt;30）</th><th>結果</th></tr></thead><tbody>${RKP.parts.map(x=>`<tr><td>${RK_H[x.h][0]}｜${esc(x.name)}</td><td>${esc(x.oos.from||'—')}～${esc(x.oos.to||'—')}<br><small>${x.oos.n||0} 筆，${x.horizon_days} 日</small></td><td class="num">${f(x.in.rho)}</td><td class="num">${f(x.oos.rho)}</td><td class="num">${m(x.oos.hi_mdd)}<small>（${x.oos.hi_n||0}）</small></td><td class="num">${m(x.oos.lo_mdd)}<small>（${x.oos.lo_n||0}）</small></td><td>${tag(x)}${x.why_fail&&x.why_fail.length?'<br><small>'+x.why_fail.map(esc).join('；')+'</small>':''}</td></tr>`).join('')}</tbody></table></div>
+    <p>通過 ${RKP.passed}／${RKP.total} 項。方法：沿用上方分項與方向（事先固定），每 5 個交易日一筆，前 60% 只確認方向、後 40% 樣本外；相關＝風險分數與之後最大跌幅深度的等級相關（正＝分數越高跌越深）。門檻：${esc(RKP.threshold||'')}。切點改 50%／70% 任一未達 0.05 標「切點敏感」。未通過的分項仍留在合成分數內（等權為研究假設），結果照實公開。資料日 ${esc(RKP.as_of||'')}。<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/research/risk-parts.md" target="_blank" rel="noopener">研究報告 ↗</a></p></details>`}
 {const _rl2=renderLive;renderLive=function(){const r=_rl2.apply(this,arguments);try{renderRiskHz()}catch(e){console.log(e)}return r}}
 
 /* v38.12 散戶溫度：PTT 社群情緒（data/social.json） */

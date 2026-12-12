@@ -40,7 +40,8 @@ class Pct:
         return bisect.bisect_right(vals, cur) / len(vals) * 100, cur, cur_d
 
 
-def build():
+def components():
+    """回傳 (交易日, 收盤, 分項清單 C)；risk_parts.py 也用這份做單一成分檢驗。"""
     T = [r for r in J('data/taiex_hist.json')['rows'] if r[4] is not None]
     td = [r[0] for r in T]; close = [r[4] for r in T]
     S = J('data/series.json')['series']; N = J('data/ndc.json')['series']; W = J('data/twhist.json')
@@ -97,6 +98,11 @@ def build():
         ('long', '國發會景氣燈號分數', sc2, 1, '分', '景氣過熱常出現在循環後段（已延後 2 個月）', '國發會', 60),
         ('long', '美國失業率薩姆指標', sahm, 1, '百分點', '3 個月均值較 12 個月低點上升 0.5 以上常代表衰退開始', 'FRED UNRATE（計算）', 60),
     ]
+    return td, close, C
+
+
+def build():
+    td, close, C = components()
     P = [(h, n, Pct(o, 3650 if m >= 260 else 36500, m), s, u, why, src) for h, n, o, s, u, why, src, m in C]
 
     def score(d):
