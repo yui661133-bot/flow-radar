@@ -637,6 +637,15 @@
    "why": null,
    "done": true,
    "issue": 14
+  },
+  {
+   "date": "2026-12-12",
+   "role": "UI/UX 設計師＋全端工程師",
+   "t": "#36 資料狀態說明（?）手機版跑版修正",
+   "due": "2026-12-12",
+   "why": null,
+   "done": false,
+   "issue": 36
   }
  ]
 }
