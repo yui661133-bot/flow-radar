@@ -92,7 +92,7 @@ def summary(emb):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(ROOT, 'dist', 'artifact.html'))
-    ap.add_argument('--chip-months', type=int, default=14)
+    ap.add_argument('--chip-months', type=int, default=150)  # 全部月份都嵌入，claude.ai 版才能回看任一月（12/12）
     a = ap.parse_args()
     html, emb, missing = build(a.chip_months)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)

@@ -1,0 +1,28 @@
+name: mabreadth
+# 均線排列多空比（ma_breadth.py）：證交所每日全部收盤行情；台北 17:07（平日）；回補時手動派送並調高 MAB_MAX_NEW
+on:
+  schedule:
+    - cron: "7 9 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      max_new: { description: "本輪最多抓幾天", default: "40" }
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  mab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python ma_breadth.py
+        env: { MAB_MAX_NEW: "${{ github.event.inputs.max_new || '40' }}" }
+      - name: commit
+        run: |
+          git config user.name "flow-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/stk_close.json data/ma_breadth.json
+          git diff --cached --quiet || git commit -m "mabreadth: $(date -u +%FT%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
