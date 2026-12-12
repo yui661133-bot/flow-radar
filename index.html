@@ -1211,7 +1211,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .hc-h{display:flex;justify-content:space-between;gap:8px}.hc-h span{font-size:12.5px;color:var(--dim)}.hc dl{display:grid;grid-template-columns:5.5em 1fr;gap:2px 10px;font-size:12.5px;margin:8px 0 0}.hc dt{color:var(--dim)}.hc dd{margin:0}
 .hc-正常 b{color:#9fe7c4}.hc-延遲 b,.hc-歷史不足 b{color:#f0c27a}.hc-失敗 b{color:#ff9a93}
 .hc-foot{display:block;margin:24px auto 0;font:inherit;font-size:13px;color:var(--dim);background:none;border:1px solid var(--ln);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}.hc-foot:hover{color:var(--ink)}
-.vhelp-pop .hc-open{margin-top:10px;width:100%}.vsub .vhelp-m{display:none}@media(max-width:760px){.vsub .vhelp-m{display:block;position:sticky;right:0;margin-left:auto;width:30px;height:30px;background:rgba(16,24,59,.95)}.vhelp-pop{max-height:calc(100vh - 80px);overflow-y:auto}}
+.vhelp-pop .hc-open{margin-top:10px;width:100%}.rankt .dim{color:var(--dim)}.vsub .vhelp-m{display:none}@media(max-width:760px){.vsub .vhelp-m{display:block;position:sticky;right:0;margin-left:auto;width:30px;height:30px;background:rgba(16,24,59,.95)}.vhelp-pop{max-height:calc(100vh - 80px);overflow-y:auto}}
 .mc-pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:center}@media(max-width:900px){.mc-pg{grid-template-columns:minmax(0,1fr)}}
 .mc-pend{width:100%;max-width:520px;display:block;margin:auto}.mc-pl{text-align:center;font-size:18px;margin:4px 0}.mc-pl b{color:#ecd496}
 .mc-t td small{color:var(--dim);font-size:11.5px}.mc-t tr.na td{color:var(--dim)}.mc-tag{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(242,244,255,.06);white-space:nowrap}.mc-tag.g{color:#ffc0d3;background:rgba(245,163,200,.14)}.mc-tag.f{color:#b9d2ff;background:rgba(142,197,255,.14)}
@@ -2130,7 +2130,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.47';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.48';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -2538,16 +2538,19 @@ function spark(arr){const mn=Math.min(...arr,0),mx=Math.max(...arr,0),sp=mx-mn||
 const hsh=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7);
 /* ---------- extended sector positioning ---------- */
 const RKX={tw:{groups:{'電子':['半導體','AI伺服器','電子零組件','記憶體','PCB／ABF 載板','光通訊／CPO','被動元件','散熱','IC 設計'],'金融':['金融','壽險','銀行'],'傳產':['傳產','鋼鐵','塑化','紡織','營建'],'內需／其他':['航運','生技','觀光餐飲','電力重電']},
-  extra:{'記憶體':[18.4,52.1,166.3,5,88],'PCB／ABF 載板':[12.2,36.8,121.5,4,84],'光通訊／CPO':[9.6,31.2,108.4,6,91],'被動元件':[6.1,14.9,48.2,3,72],'散熱':[5.4,12.6,39.8,2,69],'IC 設計':[-2.8,8.4,22.6,-1,58],'壽險':[-4.2,-11.6,-28.4,-3,36],'銀行':[1.1,3.4,6.2,1,51],'鋼鐵':[-1.9,-6.2,-14.7,-2,33],'塑化':[-2.4,-8.8,-22.1,-4,24],'紡織':[.6,-1.2,-3.9,1,42],'營建':[2.2,5.1,11.8,2,55],'觀光餐飲':[1.4,3.9,8.6,3,57],'電力重電':[8.8,27.5,92.3,7,93]}},
+  extra:{}/* BACKLOG：移除寫死數字（12/12）——沒有 T86 產業別資料的族群不列 */},
  us:{groups:{'科技':['半導體','軟體科技','通訊服務','AI 電力'],'景氣循環':['工業','原物料','能源','非必需消費'],'防禦':['必需消費','醫療保健','公用事業','不動產'],'金融':['金融','區域銀行']},
   extra:{'AI 電力':[6.8,21.4,74.6,6,92],'工業':[4.2,11.8,36.4,3,74],'原物料':[2.1,5.6,14.2,2,61],'非必需消費':[-3.4,-6.9,-12.8,-2,41],'公用事業':[-1.6,2.2,9.8,1,56],'不動產':[-2.9,-8.4,-21.3,-3,28],'區域銀行':[-1.1,-4.6,-9.9,-2,38]}}};
 let rkG='全部';
-function renderRank(){const X=RKX[MKT],dyn={};rankRows().forEach((r,j)=>{let st=0;const h=hist[j]||[r.t],sg=Math.sign(h[h.length-1]);for(let i=h.length-1;i>=0&&Math.sign(h[i])===sg;i--)st++;if(st===h.length)st+=hsh(r.n)%4;dyn[r.n]={t:r.t,d5:r.d5,d20:r.d20,st:st*sg,j}});
-  const mx=Math.max(...Object.values(dyn).map(x=>Math.abs(x.d20)))||1;Object.values(dyn).forEach(x=>x.pr=Math.round(50+46*Math.tanh(x.d20/(mx*.55))));
+function renderRank(){const X=RKX[MKT],dyn={};
+  /* BACKLOG（12/12）：台股只用證交所 T86 每日序列；資料未到（示範亂數）時整表顯示「資料不足」，不拿隨機數或寫死數字充數 */
+  if(MKT==='tw'&&!TW_APPLIED){$('rkChips').innerHTML='';document.getElementById('rank').innerHTML='<tr><td colspan="6" class="dim">資料不足：等待證交所 T86 每日產業資料</td></tr>';return}
+  rankRows().forEach((r,j)=>{const h=(hist[j]||[]).filter(v=>v!=null);let st=null,full=false;if(h.length){const sg=Math.sign(h[h.length-1]);let k=0;for(let i=h.length-1;i>=0&&Math.sign(h[i])===sg;i--)k++;full=k===h.length;st=sg?k*sg:0}dyn[r.n]={t:r.t,d5:r.d5,d20:r.d20,st,full,hn:h.length,j}});
+  const mx=Math.max(...Object.values(dyn).map(x=>Math.abs(x.d20||0)))||1;Object.values(dyn).forEach(x=>x.pr=x.d20==null?null:Math.round(50+46*Math.tanh(x.d20/(mx*.55))));
   const rows=[];Object.entries(X.groups).forEach(([g,list])=>list.forEach(n=>{const d=dyn[n];if(d)rows.push({g,n,...d,dyn:1});else if(X.extra[n]){const [t,d5,d20,st,pr]=X.extra[n];rows.push({g,n,t,d5,d20,st,pr})}}));
   $('rkChips').innerHTML=['全部',...Object.keys(X.groups)].map(g=>`<button type="button" class="rkc" aria-pressed="${g===rkG}" data-g="${g}">${g}<small>${g==='全部'?rows.length:rows.filter(r=>r.g===g).length}</small></button>`).join('');
   const show=rows.filter(r=>rkG==='全部'||r.g===rkG).sort((a,b)=>b.t-a.t);
-  document.getElementById('rank').innerHTML=show.map(r=>`<tr class="${r.dyn?'dynr':''}" ${r.dyn?`data-j="${r.j}" tabindex="0"`:''}><td class="nm">${svgI(IC[r.n]?r.n:(r.g==='金融'?'金融':r.g==='電子'||r.g==='科技'?'半導體':'傳產'))}<span>${esc(r.n)}<small class="gtag">${esc(r.g)}</small></span></td><td class="num ${r.t>=0?'up':'dn'}">${fmt(r.t)}</td><td class="num hide-s ${r.d5>=0?'up':'dn'}">${fmt(r.d5)}</td><td class="num ${r.d20>=0?'up':'dn'}">${fmt(r.d20)}</td><td class="num ${r.st>=0?'up':'dn'}">${r.st>=0?'連買':'連賣'} ${Math.abs(r.st)}</td><td>${pctBar(r.pr,true,'近 1 年')}</td></tr>`).join('')}
+  document.getElementById('rank').innerHTML=show.map(r=>`<tr class="${r.dyn?'dynr':''}" ${r.dyn?`data-j="${r.j}" tabindex="0"`:''}><td class="nm">${svgI(IC[r.n]?r.n:(r.g==='金融'?'金融':r.g==='電子'||r.g==='科技'?'半導體':'傳產'))}<span>${esc(r.n)}<small class="gtag">${esc(r.g)}</small></span></td><td class="num ${r.t>=0?'up':'dn'}">${fmt(r.t)}</td>${r.d5==null?'<td class="num hide-s dim">—</td>':`<td class="num hide-s ${r.d5>=0?'up':'dn'}">${fmt(r.d5)}</td>`}${r.d20==null?'<td class="num dim">—</td>':`<td class="num ${r.d20>=0?'up':'dn'}">${fmt(r.d20)}</td>`}${r.st==null||r.st===0?'<td class="num dim">—</td>':`<td class="num ${r.st>0?'up':'dn'}" title="${r.full?`近 ${r.hn} 個交易日全部同向，實際可能更長`:''}">${r.st>0?'連買':'連賣'} ${r.full?'≥':''}${Math.abs(r.st)}</td>`}<td>${r.pr==null?'<span class="dim">—</span>':pctBar(r.pr,false,'近 20 日相對強度（非百分位）')}</td></tr>`).join('')}
 document.getElementById('rkChips').addEventListener('click',e=>{const b=e.target.closest('.rkc');if(!b)return;rkG=b.dataset.g;renderRank()});
 document.getElementById('rank').addEventListener('click',e=>{const tr=e.target.closest('tr.dynr');if(!tr)return;const j=+tr.dataset.j,el=fbEl.querySelector(`.fr[data-j="${j}"]`);if(!el)return;
   el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{el.classList.remove('focusr');void el.offsetWidth;el.classList.add('focusr');fbFlash(j,0,1)},450)});
@@ -3012,7 +3015,9 @@ function renderTrump(){const imp=TR.imp[MKT];
 
 /* ---------- auto reports ---------- */
 let repKind='d';
-function rankRows(){const rows=D.sectors.map((s,j)=>{const h=hist[j]||[secTot(s)],t=secTot(s),d5=h.reduce((a,b)=>a+b,0),k=hsh(s.name+MKT),d20=d5*(2.6+(k%13)/10)+t*.4;return {n:s.name,t,d5,d20}});return rows}
+function rankRows(){/* BACKLOG（12/12）：5 日、20 日改為 T86 每日序列實際加總，不足天數顯示「—」（原本 20 日為雜湊倍數推估） */
+  const sumN=(h,n)=>h.length>=n?h.slice(-n).reduce((a,b)=>a+b,0):null;
+  return D.sectors.map((s,j)=>{const h=(hist[j]||[]).filter(v=>v!=null),t=secTot(s);return {n:s.name,t,d5:sumN(h,5),d20:sumN(h,20)}})}
 function genReport(kind){const now=new Date(),ds=`${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`,f=D.foreign20,per=kind==='d'?1:kind==='w'?5:20,pn={d:'今日',w:'本週',m:'本月'}[kind];
   try{posLive()}catch(e){}const HS=healthScores(),all=HS.all,F=fiveCond(),ok=F?F.filter(x=>x[2]).length:null,M=D.macro,C=CY[MKT];
   const inv=x=>/殖利率|ERP/.test(x[0]),posAuto=MKT==='us'?(C.pos.length&&/自動/.test(C.pos[0][5]||'')):TWPOS_AUTO!=null,pavg=posAuto?Math.round(C.pos.reduce((a,x)=>a+(inv(x)?100-x[2]:x[2]),0)/C.pos.length):null;
@@ -4202,7 +4207,7 @@ const _fc=fiveCond;fiveCond=function(){return twFiveLive()||usFiveLive()||null};
 const _rh=renderHealth;renderHealth=function(){_rh();if(!(twHealthLive()||usHealthLive())||!fiveCond())return;
   try{retag({'盤勢體檢':'C','五條件進場檢核':'C'})}catch(e){}}
 /* ---------- 資金流向頁：台股族群、時間軸、異動改用真實資料 ---------- */
-let TW_APPLIED=false;
+var TW_APPLIED=false;/* var：renderRank 在此行之前就會被呼叫（避免 TDZ） */
 function applyTwLive(){const FI=LIVE.flows&&LIVE.flows.foreign;if(MKT!=='tw'||!FI||!FI.industries||FI.industries[0].t1===undefined)return false;
   const inds=FI.industries.filter(g=>!/ETF|其他/.test(g.ind)).sort((a,b)=>(Math.abs(b.f1)+Math.abs(b.t1)+Math.abs(b.d1||0))-(Math.abs(a.f1)+Math.abs(a.t1)+Math.abs(a.d1||0))).slice(0,10);
   MK.tw.sectors=inds.map(g=>({name:g.ind,v:[g.f1,g.t1,g.d1,0],live:1,d5:nsumAll(g.f5,g.t5),d20:nsumAll(g.f20,g.t20)}));D=MK.tw;
