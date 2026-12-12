@@ -455,6 +455,14 @@
    "summary": "#14 來源確認：SEC（www.sec.gov 與 data.sec.gov）對 Actions 全部 403→寫 docs/decisions/sec-403.md 等你拍板，fin_us.py 遇 403 不重試；台股 mopsov XBRL 季檔可下載但只有存貨總額，明細列資料不足，頁面說明同步更新",
    "result": "smoke PASS；1366／390 截圖確認",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T14:45+08:00",
+   "issue": 14,
+   "role": "產業研究員（主控）",
+   "summary": "#14 第 3 步：fin_tw_inv.py（XBRL ifrs-full:Inventories，季底無維度 context，千元）＋fininv.yml 自動接續回補 2019Q1 起全市場存貨總額季序列",
+   "result": "未改網站；解析以樣本測試通過（維度、去年同期 context 排除），正式資料待 Actions",
+   "ok": true
   }
  ],
  "current": null,
