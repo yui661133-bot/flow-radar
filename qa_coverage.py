@@ -60,7 +60,10 @@ for nm, key in (('防守', '防守還是持有'), ('破底', '破底<span class=
     add('市場狀態（R1）', nm, '有卡' if (S.get('A') and has(key)) else '無', 'data/r1_states.json＋首頁市場狀態卡')
 add('景氣情境（R3）', '景氣情境卡', '有卡' if has('樣本外檢驗，情境順序') else '無', 'index.html renderR3（前端計算，樣本外等級相關）')
 add('組合', 'HRP 階層風險平價', '有卡' if has('樣本外回測') else '無', 'index.html 研究助理 HRP 樣本外回測')
-add('事後研究', '崩盤前預警檢驗', '事後研究' if has('崩盤前預警檢驗') else '無', '頁面標「事後研究」：未做樣本外')
+if has('cwOOSHtml'):
+    add('事件研究', '崩盤前預警檢驗', '有卡', 'index.html cwOOSHtml（前 60%／後 40% 樣本外切分，提升倍數判定）')
+else:
+    add('事後研究', '崩盤前預警檢驗', '事後研究' if has('崩盤前預警檢驗') else '無', '頁面標「事後研究」：未做樣本外')
 if has('fxeOOSHtml'):
     add('事件研究', '外資極端買賣超之後大盤', '有卡', 'index.html fxeOOSHtml（前 60%／後 40% 樣本外切分，20 日超額報酬同方向判定）')
 else:

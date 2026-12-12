@@ -3347,13 +3347,19 @@ function cwBuild(){const D=cwData();if(!D)return null;const {dates,level,ind}=D,
   const series=ind.map((s,j)=>({n:s.n,desc:s.desc,lit:lit[j],pr:pr[j]})).concat([{n:`綜合：${CW.k} 項以上同時亮`,desc:'至少 4 項有資料才計算',lit:comp,pr:null,comp:true}]);
   const inEp=new Array(N).fill(false);E.forEach(e=>{for(let i=e.p+1;i<=e.end;i++)inEp[i]=true});
   const peakSoon=dates.map((_,t)=>E.some(e=>e.p>=t&&e.p<=t+12));
-  const first=series.reduce((m,s)=>Math.min(m,s.lit.findIndex(v=>v!=null)),N);
+  const first=series.reduce((m,s)=>{const f=s.lit.findIndex(v=>v!=null);return f<0?m:Math.min(m,f)},N),spl=first+Math.floor(Math.max(0,N-12-first)*.6);
   const Ev=E.filter(e=>e.p-12>=0&&series.some(s=>s.lit.slice(Math.max(0,e.p-12),e.p+1).some(v=>v!=null)));
   series.forEach(s=>{s.cells=Ev.map(e=>{const w=s.lit.slice(Math.max(0,e.p-24),e.p+1);if(!w.some(v=>v!=null))return {na:true};let L=null,near=null;for(let k=24;k>=0;k--){const i=e.p-k;if(i>=0&&s.lit[i]){if(L==null)L=k;near=k}}return {L,near}});
     const ok=s.cells.filter(c=>!c.na);s.ev=ok.length;[3,6,12].forEach(h=>s['h'+h]=ok.filter(c=>c.near!=null&&c.near<=h).length);
     let S=0,hit=0,B=0,Bh=0;for(let t=0;t<N-12;t++){if(s.lit[t]==null||inEp[t])continue;B++;if(peakSoon[t])Bh++;if(s.lit[t]){S++;if(peakSoon[t])hit++}}
-    s.sig=S;s.prec=S?hit/S*100:null;s.base=B?Bh/B*100:null;s.lift=s.prec!=null&&s.base?s.prec/s.base:null;s.now=null;s.nowPR=null;s.nowAt=null;for(let i=N-1;i>=Math.max(0,N-3);i--){if(s.lit[i]!=null){s.now=s.lit[i];s.nowPR=s.pr?s.pr[i]:null;s.nowAt=i;break}}});
-  return {D,E,Ev,series,N}}
+    s.sig=S;s.prec=S?hit/S*100:null;s.base=B?Bh/B*100:null;s.lift=s.prec!=null&&s.base?s.prec/s.base:null;
+    /* 樣本外切分（2026-12-12 主控）：可計算期間前 60% 樣本內、後 40% 樣本外，分別算提升倍數 */
+    s.oos=[[first,spl],[spl,N-12]].map(([a0,a1])=>{let S2=0,h2=0,B2=0,Bh2=0;for(let t=Math.max(0,a0);t<a1;t++){if(s.lit[t]==null||inEp[t])continue;B2++;if(peakSoon[t])Bh2++;if(s.lit[t]){S2++;if(peakSoon[t])h2++}}const pr2=S2?h2/S2*100:null,b2=B2?Bh2/B2*100:null;return {sig:S2,months:B2,prec:pr2,base:b2,lift:pr2!=null&&b2?pr2/b2:null}});s.now=null;s.nowPR=null;s.nowAt=null;for(let i=N-1;i>=Math.max(0,N-3);i--){if(s.lit[i]!=null){s.now=s.lit[i];s.nowPR=s.pr?s.pr[i]:null;s.nowAt=i;break}}});
+  return {D,E,Ev,series,N,first,spl}}
+function cwOOSHtml(A){const {D,series,first,spl,N}=A;if(first>=N||spl>=N-12)return '';const ym=i=>D.dates[i].replace('-','/'),x=v=>v==null?'—':v.toFixed(1)+'×';
+  const res=s=>{const [i,o]=s.oos;if(i.sig<12)return ['資料不足','樣本內亮燈不足 12 個月'];if(o.sig<12||o.base==null||!o.base)return ['資料不足',o.base?'樣本外亮燈不足 12 個月':'樣本外期間沒有崩盤事件'];return i.lift!=null&&i.lift>1&&o.lift>1?['通過','樣本內外提升倍數都 > 1']:['未通過',i.lift!=null&&i.lift<=1?'樣本內就沒有區辨力':'樣本外提升倍數 ≤ 1']};
+  return `<h3 class="an-h">樣本外檢驗（跌 ${CW.x}%、PR ${CW.pr}）</h3><div class="tscroll"><table class="ant"><thead><tr><th>預警指標</th><th>樣本內提升倍數<small>${ym(first)}～${ym(spl-1)}</small></th><th>樣本外提升倍數<small>${ym(spl)}～${ym(N-13)}</small></th><th>結果</th></tr></thead><tbody>${series.map(s=>{const [i,o]=s.oos,[v,w]=res(s);return `<tr${s.comp?' class="cw-comp"':''}><th>${esc(s.n)}</th><td>${x(i.lift)}<small class="cw-sm">亮燈 ${i.sig} 個月</small></td><td>${x(o.lift)}<small class="cw-sm">亮燈 ${o.sig} 個月、基準 ${o.base==null?'—':o.base.toFixed(0)+'%'}</small></td><td>${v==='通過'?'<b style="color:#f3d38c">通過</b>':'<span style="color:var(--dim)">'+v+'</span>'}<small class="cw-sm">${w}</small></td></tr>`}).join('')}</tbody></table></div>
+   <p class="n">可計算期間前 60% 為樣本內、後 40% 為樣本外（最後 12 個月尚無結果不計）；門檻與崩盤定義事先固定；樣本內外各需亮燈 ≥ 12 個月且提升倍數 > 1 才算通過。崩盤事件少，樣本外常只有 1～2 次下跌，提升倍數誤差很大；可切換的 27 組參數會增加碰巧通過的機會，以預設（跌 20%、PR 80、3 項）為主。</p>`}
 function renderCW(){const el=$('cwPanel');if(!el)return;const A=cwBuild();
   const ctl=`<div class="cw-ctl"><div class="seg2" role="group" aria-label="崩盤定義">${[15,20,30].map(v=>`<button type="button" data-cwx="${v}" aria-pressed="${CW.x===v}">跌 ${v}%</button>`).join('')}</div>
    <div class="seg2" role="group" aria-label="亮燈門檻">${[75,80,90].map(v=>`<button type="button" data-cwp="${v}" aria-pressed="${CW.pr===v}">PR ${v}</button>`).join('')}</div>
@@ -3370,10 +3376,11 @@ function renderCW(){const el=$('cwPanel');if(!el)return;const A=cwBuild();
   const good=series.filter(s=>!s.comp&&s.lift!=null&&s.sig>=12&&s.ev>=2).sort((a,b)=>b.lift-a.lift);
   const nowLit=series.filter(s=>!s.comp&&s.now),C=series.find(s=>s.comp),base=series.find(s=>s.base!=null);
   const miss=series.filter(s=>!s.comp&&s.ev>=2&&s.h12/s.ev<.34).map(s=>s.n);
-  el.innerHTML=`<div class="ph"><h2>崩盤前預警檢驗</h2>${stChip('C')}<span class="post-tag" title="只用歷史資料回頭檢驗；未做樣本外驗證、未使用當時公布版本，不是有效的交易策略">事後研究</span><span class="sig-asof">資料至 ${ym(N-1)}</span></div>
+  el.innerHTML=`<div class="ph"><h2>崩盤前預警檢驗</h2>${stChip('C')}<span class="post-tag" title="前 60% 樣本內、後 40% 樣本外切分；總經數據為修訂後版本，不是交易策略">已做樣本外切分</span><span class="sig-asof">資料至 ${ym(N-1)}</span></div>
    <p class="n">把每次「${D.idx}從過去 24 個月高點下跌 ≥${CW.x}%」的高點當作事件，回頭看各指標在高點<b>前 3／6／12 個月</b>有沒有亮燈（亮燈＝只用當時以前資料算的百分位 ≥ PR${CW.pr}）。同時統計<b>亮燈後 12 個月內沒有出現崩盤</b>的比例（誤報率），避免只挑成功的案例。</p>
    ${ctl}
    <div class="tscroll"><table class="ant cw-t"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+   ${cwOOSHtml(A)}
    <div class="an-out"><div class="an-box"><small>歷史上最有區辨力的預警</small><b>${good.length?good.slice(0,3).map(s=>`${s.n}（${s.lift.toFixed(1)}×）`).join('、'):'樣本不足'}</b><em>提升倍數＝亮燈後 12 個月內出現崩盤的機率 ÷ 任一個月的基準機率（${base?pct(base.base):'—'}）</em></div>
     <div class="an-box"><small>目前亮燈的指標</small><b>${nowLit.length?nowLit.map(s=>s.n).join('、'):'無'}</b><em>綜合訊號（${CW.k} 項以上）：${C.now==null?'資料不足':C.now?'<b class="dn">亮燈</b>':'未亮'}${C.prec!=null?`；歷史上綜合亮燈後 12 個月內崩盤的比例 ${pct(C.prec)}，誤報率 ${pct(100-C.prec)}`:''}</em></div>
     <div class="an-box"><small>常常來不及的指標</small><b>${miss.length?miss.join('、'):'無'}</b><em>12 個月內命中不到三分之一的事件；這類指標較適合當「確認」而不是「預警」</em></div>
@@ -3692,7 +3699,7 @@ const META={
  fx:{t:'外資布局（產業估算）',src:['證交所 T86','https://www.twse.com.tw/zh/trading/foreign/t86.html'],kind:'估算值',f:'個股買賣超股數 × 當日收盤價；期間加總缺任一天該股不列入',u:'億元（估算）',scope:'上市＋上櫃個股與 ETF',pub:'交易日約 16:30 後',dd:()=>LIVE.flows&&LIVE.flows.foreign&&LIVE.flows.foreign.dates[0],cov:()=>{const c=LIVE.flows&&LIVE.flows.foreign&&LIVE.flows.foreign.coverage;return c?`${c.days}/${c.need_days} 日${c.complete?`；20 日完整 ${c.complete[20]??c.complete['20']}/${c.stocks} 檔`:''}`:'—'},ver:'V3'},
  fxe:{t:'外資極端事件研究',src:['證交所 BFI82U＋FMTQIK','https://www.twse.com.tw/zh/trading/foreign/bfi82u.html'],kind:'計算值（前 60%／後 40% 樣本外切分）',f:'外資淨額 ÷ 當日成交金額，擴張視窗百分位（≥250 日）；事件 10 日內只算一次',u:'%、指數報酬 %',scope:'上市',pub:'—',dd:()=>LIVE.bfh&&LIVE.bfh.range&&LIVE.bfh.range[1],cov:()=>LIVE.bfh?`${LIVE.bfh.n} 日（${LIVE.bfh.range[0]} 起）`:'回補中',ver:'V7'},
  td:{t:'集保千張大戶',src:['TDCC 集保戶股權分散表','https://opendata.tdcc.com.tw/getOD.ashx?id=1-5'],kind:'直接觀測值＋計算值',f:'千張大戶＝級距 15（≥1,000,001 股）；全市場＝Σ大戶股數÷Σ集保股數',u:'%、人',scope:'上市櫃（排除 00 開頭）',pub:'每週五',dd:()=>LIVE.tdi&&LIVE.tdi.latest,cov:()=>LIVE.tdi&&LIVE.tdi.weeks?`${Object.keys(LIVE.tdi.weeks).length} 週`:'—',ver:'級距加總驗證'},
- cw:{t:'崩盤前預警檢驗',src:null,kind:'計算值（事後研究）',f:'擴張視窗百分位 ≥ 門檻＝亮燈；事件＝距 24 個月高點跌幅 ≥ X%',u:'次數、%',scope:'月資料',pub:'國發會、CPI 等往後移 1 個月',dd:()=>null,cov:()=>'見表',ver:'未做樣本外驗證；非 ALFRED 當時版本'}};
+ cw:{t:'崩盤前預警檢驗',src:null,kind:'計算值（前 60%／後 40% 樣本外切分）',f:'擴張視窗百分位 ≥ 門檻＝亮燈；事件＝距 24 個月高點跌幅 ≥ X%',u:'次數、%',scope:'月資料',pub:'國發會、CPI 等往後移 1 個月',dd:()=>null,cov:()=>'見表',ver:'未做樣本外驗證；非 ALFRED 當時版本'}};
 function metaFoot(k){const m0=META[k];if(!m0)return '';const m=k==='cw'?{...m0,src:MKT==='us'?['FRED 長期月資料','https://fred.stlouisfed.org/']:['國發會景氣指標、證交所','https://index.ndc.gov.tw/']}:m0;const dd=m.dd&&m.dd(),fx=LIVE.snap&&LIVE.snap.generated_at?LIVE.snap.generated_at.slice(0,16).replace('T',' '):'—',g=vGate(),vr=typeof m.ver==='string'&&/^V\d/.test(m.ver)?(()=>{const R=(LIVE.vf&&LIVE.vf.rows||[]).filter(r=>r.item.startsWith(m.ver)&&r.pass!=null);return R.length?`${m.ver}：${R.filter(r=>r.pass).length}/${R.length} 通過${m.ver==='V3'?'（估算參考）':''}`:`${m.ver}：尚未核對`})():m.ver;
   return `<details class="mf"><summary>資料說明｜${esc(m.kind)}｜資料日 ${dd||'—'}</summary><dl><dt>資料日期</dt><dd>${dd||'—'}</dd><dt>公布時間</dt><dd>${esc(m.pub)}</dd><dt>擷取時間</dt><dd>${fx}（台北）</dd><dt>來源</dt><dd><a href="${m.src[1]}" target="_blank" rel="noopener">${esc(m.src[0])} ↗</a></dd><dt>類型</dt><dd>${esc(m.kind)}</dd><dt>公式</dt><dd>${esc(m.f)}</dd><dt>單位</dt><dd>${esc(m.u)}</dd><dt>統計範圍</dt><dd>${esc(m.scope)}</dd><dt>覆蓋率</dt><dd>${esc(m.cov?m.cov():'—')}</dd><dt>驗證狀態</dt><dd>${esc(vr||'—')}</dd></dl></details>`}
 /* v36 首頁：主要指數小卡（收盤資料；紅漲綠跌依網站色票）。台股模式先台股、美股模式先美股 */
