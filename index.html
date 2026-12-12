@@ -1994,7 +1994,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.23';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.24';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -5808,7 +5808,7 @@ function renderPosLT(){const el=$('posLT'),H=LIVE.health;if(!el)return;if(MKT!==
 /* 星盤日報（日報編輯，每天 20:47 排程產出 data/daily_report.json）：顯示在報告頁最上方；舊於 3 天不顯示 */
 function renderEdDaily(){const el=$('edDaily'),R=LIVE.edr;if(!el)return;if(!R||!R.date){el.hidden=true;return}
   const age=(Date.now()-new Date(R.date+'T20:00:00+08:00'))/864e5;if(age>3){el.hidden=true;return}
-  el.hidden=false;el.innerHTML=`<h2>${esc(R.title||'星盤日報')}</h2><div class="ed-m">${esc(R.date)}・日報編輯・資料截至 ${esc(R.data_as_of||R.date)}｜<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/daily/${esc(R.date)}.md" target="_blank" rel="noopener">全文</a></div>`+
+  el.hidden=false;el.innerHTML=`<h2>${esc(R.title||'星盤日報')}</h2><div class="ed-m">${esc(R.date)}・日報編輯・資料截至 ${esc(R.data_as_of||R.date)}｜<a href="https://github.com/yui661133-bot/flow-radar/blob/main/docs/daily/${esc(R.date)}.md" target="_blank" rel="noopener">全文</a>｜<a href="https://yui661133-bot.github.io/flow-radar/docs/daily/pdf/latest.pdf" target="_blank" rel="noopener">📄 每日市場報告 PDF</a></div>`+
    (R.lead?`<p class="ed-lead">${esc(R.lead)}</p>`:'')+(R.sections||[]).map(x=>`<div class="ed-s"><h3>${esc(x.h)}</h3><ul>${(x.items||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-v="report"],a[href="#report"]'))setTimeout(renderEdDaily,50)});
 addEventListener('hashchange',()=>{if(location.hash==='#report')renderEdDaily()});setTimeout(()=>{try{renderEdDaily()}catch(e){}},4000);
