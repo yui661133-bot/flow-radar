@@ -1,21 +1,22 @@
 name: r4-accounts-probe
-# R4 第三版第 1 步：探測證交所開戶數、定期定額統計報表下載位置（本機連不到證交所，由 Actions 執行）。只探測不產生數值
+# R4 第三版第 1 步：探測證交所開戶數、定期定額統計報表下載位置（本機連不到證交所，由 Actions 執行）。第 3 步起回補 C02012 新開戶人數（A 級）
 on:
   push:
     branches: [main]
-    paths: [r4_accounts.py]
+    paths: [r4_accounts.py, r4_accounts_hist.py]
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: r4-acc, cancel-in-progress: false }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: timeout 15m python r4_accounts.py || true
+      - run: pip install -q openpyxl
+      - run: timeout 20m python r4_accounts_hist.py || true
       - if: always()
         run: |
           git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
