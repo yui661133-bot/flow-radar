@@ -136,6 +136,36 @@ def commits_today():
     except Exception: return []
 
 
+def daily_log(ML, days=14):
+    """每日進度紀錄（產品負責人 12/12）：近 14 天每天完成了什麼——關閉的需求、主控完成紀錄、當日排程完成項、上線的程式修改（排除資料機器人）。"""
+    since = (NOW.date() - dt.timedelta(days=days - 1)).isoformat(); D = {}
+    add = lambda d, t, k, tm='': D.setdefault(d, []).append({'t': t, 'k': k, 'tm': tm})
+    seen = set()
+    cl = gh(f'repos/{REPO}/issues?state=closed&since={since}T00:00:00Z&per_page=100&sort=updated') or []
+    for x in cl:
+        if 'pull_request' in x or not x.get('closed_at'): continue
+        c = dt.datetime.fromisoformat(x['closed_at'].replace('Z', '+00:00')).astimezone(dt.timezone(dt.timedelta(hours=8)))
+        if c.date().isoformat() < since: continue
+        add(c.date().isoformat(), f"#{x['number']} {x['title']}", '需求', c.strftime('%H:%M')); seen.add(f"#{x['number']}")
+    for r in ML.get('runs', []):
+        a = r.get('at') or ''
+        if a[:10] < since: continue
+        t = (f"#{r['issue']} " if r.get('issue') else '') + (r.get('summary') or '')
+        if r.get('issue') and f"#{r['issue']}" in seen: continue
+        add(a[:10], t, '主控' if r.get('ok') is not False else '未通過', a[11:16])
+    for x in ML.get('plan', []):
+        if x.get('done') and (x.get('date') or '') >= since and not x.get('issue'): add(x['date'], x.get('t', ''), '排程')
+    try:
+        out = subprocess.run(['git', 'log', f'--since={since}T00:00:00+08:00', '--format=%ad\t%an\t%s', '--date=iso-strict'], capture_output=True, text=True, timeout=30).stdout
+        for l in out.splitlines():
+            a, au, sj = (l.split('\t', 2) + ['', ''])[:3]
+            if 'bot' in au.lower() or re.match(r'^(data|ops|news|health|twvix|mabreadth|chips|margin|bfi82u|breadth|retail|r6|fetch)\b', sj, re.I) or sj.startswith('主控：'): continue
+            add(a[:10], sj.split('\n')[0][:120], '上線', a[11:16])
+    except Exception: pass
+    from collections import Counter
+    return [{'d': d, 'n': len(v), 'ks': dict(Counter(z['k'] for z in v)), 'items': sorted(v, key=lambda z: z['tm'], reverse=True)[:40]} for d, v in sorted(D.items(), reverse=True)]
+
+
 def gh(path):
     try:
         out = subprocess.run(['gh', 'api', path], capture_output=True, text=True, timeout=60)
@@ -223,7 +253,7 @@ def main():
         if 'needs-decision' in x['labels']: return '等你拍板'
         return '待修改'
     REQ = [dict(x, status=stat(x)) for x in allq]
-    o_master = {'requests': REQ, 'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
+    o_master = {'daily': daily_log(ML), 'requests': REQ, 'queue': Q, 'runs': ML.get('runs', [])[-15:], 'new_issue': f'https://github.com/{REPO}/issues/new?labels=queue'}
     WK = week_block(items, ML)
     for d in WK['days']:
         if d['d'] > TODAY: d['sched'] = sum(1 for p in P for x in p['list'] if x.get('plan') == d['d'])

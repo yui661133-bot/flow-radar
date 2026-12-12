@@ -51,6 +51,13 @@ h2{font-size:11.5px;margin:0 0 4px;display:flex;align-items:center;gap:8px}h2 sm
 .wr{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:3px 0;font-size:10px}.wr .who{display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wr em{font-style:normal;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
 .wr.none .bar{opacity:.4}.why{color:var(--blue);font-size:9.5px}
 @media(max-width:820px){.wk-top{grid-template-columns:minmax(0,1fr)}.wk-r{grid-template-columns:minmax(0,1fr)}.wr{grid-template-columns:120px minmax(0,1fr) 40px}}
+/* 每日進度紀錄 */
+.dl{margin-top:12px}.dl details{border-top:1px solid var(--line)}.dl details:first-child{border-top:0}
+.dl summary{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;list-style:none}.dl summary::-webkit-details-marker{display:none}
+.dl summary b{min-width:86px;font-variant-numeric:tabular-nums}.dl summary .cnt{color:var(--gold);font-weight:700;min-width:46px}.dl summary .ks{display:flex;gap:5px;flex-wrap:wrap}.dl summary .ks span{font-size:10.5px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--mute)}
+.dl summary .bar{flex:1;max-width:220px;margin-left:auto}.dl ul{list-style:none;margin:0 0 8px;padding:0 0 0 96px}.dl li{display:flex;gap:8px;font-size:11.5px;padding:2px 0;color:var(--dim)}.dl li em{font-style:normal;color:var(--mute);min-width:36px;font-variant-numeric:tabular-nums}.dl li i{font-style:normal;font-size:10px;padding:0 6px;border-radius:4px;background:rgba(255,255,255,.06);white-space:nowrap}
+.dl li i.k-需求{color:var(--mint)}.dl li i.k-主控{color:var(--lav)}.dl li i.k-上線{color:var(--gold)}.dl li i.k-未通過{color:var(--pink)}
+@media(max-width:820px){.dl ul{padding-left:0}.dl summary .bar{display:none}}
 @media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}
   .pr{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.pr.hd{display:none}.pr .nx{grid-column:1/-1;white-space:normal}.pr .du,.pr .ct{display:none}.more{margin-left:0}.ask label{display:none}}
 /* 任務清單（#12/12：不分層、不分角色，逐列依狀態排序） */
@@ -78,6 +85,8 @@ h2{font-size:11.5px;margin:0 0 4px;display:flex;align-items:center;gap:8px}h2 sm
   <div class="box wk"><h2>本週進度 <small id="wkR"></small><small class="wk-n" style="margin-left:auto">完成／本週排定</small></h2>
     <div class="wk-top"><div class="wk-all" id="wkAll"></div><div class="days" id="wkD" aria-label="每天完成件數"></div></div>
   </div>
+
+  <div class="box dl"><h2>每日進度紀錄 <small>近 14 天每天完成了什麼（需求、主控、排程、上線修改）</small></h2><div id="dlog"></div></div>
 
   <div class="box tk"><h2>任務 <small>已完成 → 修改中 → 等你拍板 → 未執行（主控自動排定執行日，逾期自動順延）</small><span class="sys" id="sys"></span></h2>
     <div id="tasks"></div>
@@ -111,6 +120,9 @@ function draw(O){const M=O.master||{queue:{doing:[],queue:[]},runs:[],requests:[
     $('wkAll').innerHTML=`<div><b>${W.done}／${W.total}</b> <span>件完成・${pc}%</span></div><div class="bar" style="height:10px"><i style="width:${pc}%"></i></div><span>今天 ${md(O.today)}：${(W.roles||[]).reduce((a,r)=>a+(r.today||[]).length,0)} 件當日排程</span>`;
     $('wkD').innerHTML=W.days.map((d,i)=>`<div class="${d.d===O.today?'td':d.d>O.today?'fu':''}" title="${md(d.d)} 完成 ${d.done} 件${d.plan+(d.sched||0)?'／排定 '+(d.plan+(d.sched||0)):''}"><span>${d.done||(d.sched?'·'+d.sched:'')}</span><i style="height:${Math.round(Math.max(d.done,d.d>O.today?d.plan+(d.sched||0):0)/mx*38)}px"></i>${WD[i]}</div>`).join('');
 }
+  /* 每日進度紀錄 */
+  {const DL=(O.master&&O.master.daily)||[],mx=Math.max(1,...DL.map(x=>x.n));$('dlog').innerHTML=DL.length?DL.map((x,i)=>{const kc=x.ks||{};if(!x.ks)x.items.forEach(z=>kc[z.k]=(kc[z.k]||0)+1);
+    return `<details ${i===0?'open':''}><summary><b>${md(x.d)}（${'日一二三四五六'[new Date(x.d).getDay()]}）</b><span class="cnt">${x.n} 件</span><span class="ks">${Object.entries(kc).map(([k,v])=>`<span>${k} ${v}</span>`).join('')}</span><div class="bar"><i style="width:${Math.round(x.n/mx*100)}%"></i></div></summary><ul>${x.items.map(z=>`<li><em>${z.tm||''}</em><i class="k-${z.k}">${z.k}</i><span>${esc(z.t)}</span></li>`).join('')}${x.n>x.items.length?`<li><span>…另有 ${x.n-x.items.length} 件，見 GitHub 修改紀錄</span></li>`:''}</ul></details>`}).join(''):'<div class="empty">尚無紀錄</div>'}
   /* 任務：全部攤平成一列一件，依狀態排序；不分層、不分角色 */
   const wf=W?W.from:'',T=[],seen=new Set(),add=(st,t,d,extra={})=>{const k=String(t).replace(/\s+/g,'').slice(0,28);if(!t||seen.has(k))return;seen.add(k);T.push(Object.assign({st,t,d},extra))};
   R.slice().sort((a,b)=>(b.at||'').localeCompare(a.at||'')).filter(r=>!wf||(r.at||'')>=wf).forEach(r=>add(r.ok===false?'未通過':'已完成',(r.issue?'#'+r.issue+' ':'')+(r.summary||''),(r.at||'').slice(0,10),{tm:(r.at||'').slice(11,16),k:(r.at||'').slice(0,16)}));
