@@ -42,7 +42,10 @@ JOBS = [('fetch.yml', '市場資料（收盤後）', '平日 17:50 起，18:35�
 def role_of(text, default):
     m = re.search(r'（負責：([^）]+)）', text)
     if m:
-        r = m.group(1).strip()
+        r = re.split(r'[；;，,]', m.group(1).strip())[0].strip()  # 「總經研究員；規格 …」只取第一段
+        if r in ROLES: return r
+        for x in ROLES:
+            if r.startswith(x): return x
         for k, v in ALIAS.items():
             if k in r: return v
         return r if r in ROLES else default
