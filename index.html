@@ -2020,7 +2020,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.28';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.29';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -5058,7 +5058,7 @@ async function renderInd(){
   <p class="n">資料截至 ${esc(D.as_of)}｜B 級：公開報導與逐字稿人工整理｜三種角色：${Object.values(RO).map(esc).join('、')}</p>
   <div class="kpis ind-k">${kp.map(([n,l,v])=>`<div class="kpi sheet ${v?'ind-v'+v:''}"><small>${esc(l)}</small><b style="${v?'color:var(--vc)':''}">${n}</b></div>`).join('')}</div>
   <div class="ind-leg">${[1,2,3,4].map(v=>`<span><i class="ind-dot ind-v${v}" style="background:var(--vc)"></i>${esc(VN[v])}</span>`).join('')}</div></div>
- ${IND.m!=='US'?'<div class="panel sheet" style="margin-top:16px" id="rvBox"></div>':''}
+ ${IND.m!=='US'?'<div class="panel sheet" style="margin-top:16px" id="rvBox"></div><div class="panel sheet" style="margin-top:16px" id="aiMood"></div>':''}
  ${IND.m!=='TW'?'<div class="panel sheet" style="margin-top:16px" id="vfBox"></div>':''}
  <div class="panel sheet" style="margin-top:16px"><div class="ph"><h2>AI 價值鏈：錢流到哪一層？</h2></div><p class="n">愈上游，獲利證據愈清楚；愈下游，愈多停在「說得多、數字少」</p>
   <div class="ind-chain">${D.chain.map(x=>`<div class="ind-lay ind-v${x.v}"><b>${esc(x.t)}</b><br>${pill(x.v,x.vt)}<ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div></div>
@@ -6075,6 +6075,23 @@ async function renderETF(){const el=$('etfWrap');if(!el)return;
   <div class="insuf"><b>資料不足</b>${Object.entries(D.missing||{}).map(([k,v])=>esc(k)+'：'+esc(v)).join('；')}</div>
   <p class="n">研究中：受益人數變化是否為反向指標尚未做歷史紀錄卡（集保官方只提供最新一週，歷史自 ${esc((D.status||[]).join('、'))} 起累積），不進任何分數｜分類方法：${esc(D.method||'')}｜來源：${esc(D.source||'')}</p></div>`;
  el.querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>{ETF.k=b.dataset.ek;renderETF()});const so=$('etfSort');if(so)so.onchange=()=>{ETF.sort=so.value;renderETF()}}
+
+/* ===== v39.29 #13 第 3 步 AI 樂悲觀（產業研究員，主控 12/12，研究中）：data/ai_mood.json（ai_mood.py 讀 data/t86） ===== */
+const AIM={d:undefined};
+async function renderAIMood(){const el=$('aiMood');if(!el)return;
+ if(AIM.d===undefined){try{const r=await fetch('data/ai_mood.json',{cache:'no-cache'});AIM.d=r.ok?await r.json():null}catch(e){AIM.d=null}}
+ const D=AIM.d,head='<div class="ph"><h2>AI 樂悲觀：AI 供應鏈相對全市場</h2>';
+ if(!D||!D.series||D.series.length<5){el.innerHTML=head+'<span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>data/ai_mood.json 尚未產生或交易日不足</b>由收盤後排程（ai_mood.py）產生。</div>';return}
+ const W=D.win||{},S=D.series,pc=v=>v==null?'—':`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${v.toFixed(2)}%</span>`,yi=v=>v==null?'—':`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${Math.round(v).toLocaleString()} 億</span>`,md=d=>d.slice(5).replace('-','/');
+ const tile=(n,w)=>w?`<div class="fcc"><small>${n}：AI 籃子相對全市場（÷ − 1）</small><b>${pc(w.rel)}</b><em>AI ${pc(w.ai_ret)}・全市場 ${pc(w.mkt_ret)}<br>外資＋投信 AI ${yi(w.ai_flow)}／全市場 ${yi(w.mkt_flow)}</em></div>`:`<div class="fcc"><small>${n}</small><b>—</b><em>資料不足</em></div>`;
+ let ca=0;const cf=S.map(x=>[x[0],+(ca+=x[3]).toFixed(1)]);
+ el.innerHTML=`${head}<span class="dst c"><b>C</b>計算衍生・研究中</span></div>
+  <p class="n">把 25 家 AI 供應鏈（與上方月營收同一份名單）當成一籃子，看市場對 AI 是樂觀還是悲觀：<b>價格</b>＝籃子等權報酬減全市場普通股等權報酬；<b>資金</b>＝外資＋投信買賣超金額（股數 × 收盤）。相對強弱上升＝市場偏樂觀。</p>
+  <div class="mc-bf">${tile('近 5 日',W.w5)}${tile('近 20 日',W.w20)}${tile(`全期 ${S.length} 日`,W.w_all)}</div>
+  <h3 class="tc-eh">累積相對強弱（AI 籃子 ÷ 全市場 − 1）</h3>${mcMulti([{n:'累積相對強弱',c:'#ecd496',a:D.rel_cum}],150,'%')}
+  <h3 class="tc-eh">AI 籃子外資＋投信累積買賣超（億元）</h3>${mcMulti([{n:'累積買賣超',c:'#f5a3c8',a:cf}],150,'')}
+  <p class="n">期間 ${md(S[0][0])}～${md(S[S.length-1][0])}（${S.length} 個交易日）｜${esc(D.note||'')}｜方法：${esc(D.method||'')}｜來源：${esc(D.source||'')}</p>`}
+{const _rr=renderRev;renderRev=function(){const r=_rr.apply(this,arguments);renderAIMood().catch(e=>console.error('AIM',e));return r}}
 /* ===== #12 星盤觀點 House View（研究主管，12/12）：data/houseview.json（每週）＋ daily_research.json（每日）＋景氣時鐘／情境卡／風險分數 ===== */
 function renderHV(){const el=$('hvWrap');if(!el)return;const V=LIVE.hvw,R=LIVE.drs,K=LIVE.risk;
   if(!V||!V.week){el.innerHTML='<div class="panel sheet"><div class="insuf"><b>本週觀點尚未產出</b>研究主管每週六彙整。</div></div>';return}
