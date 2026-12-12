@@ -5,6 +5,10 @@
 自營商買賣超含造市與避險部位，不納入。規模、折溢價尚未串接 → 資料不足。缺值為 null，不補 0。"""
 import glob, json, os, re, datetime as dt
 
+# 主題專區（#13 第 4 步）：名單依 ETF 名稱人工選定，之後新上市的同主題 ETF 要補進來；核能目前台股無專屬 ETF
+THEMES = {'國防軍工・太空': ['00965', '00910'], '電力・能源基建': ['009805', '009819', '009831', '00920', '00899'], '核能': []}
+CRYPTO = {'CBBTCUSD': '比特幣', 'CBETHUSD': '以太幣'}
+
 TZ = dt.timezone(dt.timedelta(hours=8))
 NOW = dt.datetime.now(TZ)
 
@@ -66,11 +70,27 @@ def main():
     for k in kinds.values():
         k['chg'] = k['h1'] - k['h0'] if k['n_both'] else None
         k['chg_pct'] = round((k['h1'] / k['h0'] - 1) * 100, 2) if k['h0'] else None
+    by = {r['code']: r for r in rows}
+    themes = []
+    for t, codes in THEMES.items():
+        mem = [by[c] for c in codes if c in by]
+        themes.append({'name': t, 'codes': codes, 'rows': [{k: r[k] for k in ('code', 'name', 'close', 'ret20', 'holders', 'holders_chg', 'f20', 't20')} for r in mem],
+                       'why': None if mem else ('台股目前沒有核能主題 ETF；美股鈾礦／核能 ETF 需第三方報價，未串接' if t == '核能' else '名單 ETF 本週無資料')})
+    crypto = []
+    try:
+        X = json.load(open('data/xasset.json', encoding='utf-8'))['daily']
+        for sid, nm in CRYPTO.items():
+            o = (X.get(sid) or {}).get('obs') or []
+            if len(o) > 30:
+                last, p30 = o[-1], o[-31]
+                crypto.append({'sid': sid, 'name': nm, 'date': last[0], 'v': last[1], 'chg30': round((last[1] / p30[1] - 1) * 100, 2), 'p30_date': p30[0],
+                               'hi': max(x[1] for x in o), 'lo': min(x[1] for x in o), 'since': o[0][0]})
+    except Exception as e: status.append(f'加密貨幣讀取失敗：{e}')
     out = {'generated_at': NOW.isoformat(timespec='seconds'), 'as_of': as_of, 'tdcc_week': fmt(w1), 'tdcc_prev_week': fmt(w0), 'grade': 'A',
            'source': '證交所 T86／MI_INDEX、櫃買中心三大法人與收盤行情（data/t86）；集保結算所股權分散表 opendata 1-5（data/tdcc，股東人數＝受益人數）',
            'method': '分類依名稱與代號後綴（L 槓桿、R 反向、B 債券、A 主動、名稱含高股息／高息／股息）；20 日漲跌＝收盤價對 20 個交易日前（未含配息）；外資、投信 5／20 日合計買賣超（張），任一日缺值即為 null；自營商含造市避險不納入',
            'missing': {'規模（資產淨值）': '尚未串接（投信投顧公會／各投信公告）', '折溢價': '尚未串接（證交所 ETF 即時淨值揭露非歷史檔）'},
-           'status': status, 'kinds': kinds, 'rows': rows}
+           'status': status, 'themes': themes, 'crypto': crypto, 'crypto_src': 'FRED CBBTCUSD、CBETHUSD（Coinbase 報價，B 級第三方，經 data/xasset.json）', 'kinds': kinds, 'rows': rows}
     json.dump(out, open('data/etf.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(as_of, w1, w0, len(rows), {k: (v['n'], v['holders'], v['chg']) for k, v in kinds.items()})
 

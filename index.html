@@ -2020,7 +2020,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.29';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.30';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -6054,6 +6054,13 @@ function renderClock(){const el=$('clkWrap');if(!el)return;el.hidden=MKT!=='tw';
 
 /* ===== v39.28 #13 第 2 步 ETF 專區（資料工程師＋全端工程師，主控 12/12）：data/etf.json（etf.py 讀 data/t86 與 data/tdcc，官方 A 級） ===== */
 const ETF={d:undefined,k:'all',sort:'holders'};
+function etfThemes(D,n0,sg,pc){const T=D.themes||[],C=D.crypto||[];if(!T.length&&!C.length)return'';
+ const md=d=>d?d.slice(5).replace('-','/'):'';
+ return `<div class="panel sheet"><div class="ph"><h2>主題專區：國防軍工、電力能源、核能、加密貨幣</h2><span class="dst a"><b>A</b>ETF 官方・<b>B</b>加密貨幣</span></div>
+  <p class="n">各主題用台股掛牌的代表 ETF 觀察價格、受益人數與法人資金；名單依 ETF 名稱人工選定。加密貨幣用 FRED 收錄的 Coinbase 報價。</p>
+  ${T.map(t=>`<h3 class="tc-eh">${esc(t.name)}</h3>${t.rows.length?`<div class="tscroll"><table class="vf-t"><thead><tr><th>代號・名稱</th><th>收盤</th><th>20 日漲跌</th><th>受益人數</th><th>週增減</th><th>外資 20 日（張）</th><th>投信 20 日（張）</th></tr></thead><tbody>${t.rows.map(r=>`<tr><td><b>${esc(r.code)}</b> ${esc(r.name)}</td><td class="num">${r.close??'—'}</td><td class="num">${pc(r.ret20)}</td><td class="num">${n0(r.holders)}</td><td class="num">${sg(r.holders_chg)}</td><td class="num">${sg(r.f20)}</td><td class="num">${sg(r.t20)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="insuf"><b>資料不足</b>${esc(t.why||'')}</div>`}`).join('')}
+  <h3 class="tc-eh">加密貨幣</h3>${C.length?`<div class="mc-bf">${C.map(c=>`<div class="fcc"><small>${esc(c.name)}（美元）</small><b>${Math.round(c.v).toLocaleString()}</b><em>${md(c.date)}・近 30 日 ${pc(c.chg30)}（對 ${md(c.p30_date)}）<br>${esc(c.since.slice(0,7).replace('-','/'))} 以來高 ${Math.round(c.hi).toLocaleString()}／低 ${Math.round(c.lo).toLocaleString()}</em></div>`).join('')}</div>`:'<div class="insuf"><b>資料不足</b>data/xasset.json 無加密貨幣序列</div>'}
+  <p class="n">研究中：主題資料只作背景，不進任何分數｜來源：${esc(D.source||'')}；${esc(D.crypto_src||'')}</p></div>`}
 async function renderETF(){const el=$('etfWrap');if(!el)return;
  if(MKT==='us'){el.innerHTML='<div class="panel sheet"><div class="insuf"><b>本頁僅台股</b>ETF 專區目前只有台股官方資料（證交所、櫃買中心、集保結算所），請切回台股模式。</div></div>';return}
  if(ETF.d===undefined){try{const r=await fetch('data/etf.json',{cache:'no-cache'});ETF.d=r.ok?await r.json():null}catch(e){ETF.d=null}}
@@ -6067,6 +6074,7 @@ async function renderETF(){const el=$('etfWrap');if(!el)return;
  let R=D.rows.filter(r=>ETF.k==='all'||r.kind===ETF.k);R=[...R].sort((a,b)=>(b[ETF.sort]??-Infinity)-(a[ETF.sort]??-Infinity)).slice(0,30);
  el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>受益人數：散戶往哪類 ETF 去</h2><span class="dst a"><b>A</b>官方數據</span></div>
   <p class="n">受益人數＝集保結算所股權分散表的股東人數（每週五資料）。週增減只計兩週都有資料的 ETF。人數增加多半代表散戶與定期定額持續進場。</p>${kt}${kb}</div>
+  ${etfThemes(D,n0,sg,pc)}
   <div class="panel sheet"><div class="ph"><h2>ETF 排行</h2><span class="asof">收盤 ${esc(D.as_of||'')}・集保 ${esc(D.tdcc_week||'')}</span></div>
   <div class="seg" role="group" aria-label="類型" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${kinds.map(k=>`<button type="button" class="chip${ETF.k===k?' on':''}" aria-pressed="${ETF.k===k}" data-ek="${esc(k)}">${k==='all'?'全部':esc(k)}</button>`).join('')}</div>
   <label class="n">排序 <select id="etfSort">${srt.map(([k,n])=>`<option value="${k}"${ETF.sort===k?' selected':''}>${n}</option>`).join('')}</select></label>
