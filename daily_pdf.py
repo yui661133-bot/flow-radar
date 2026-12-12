@@ -18,7 +18,7 @@ OUT = 'docs/daily/pdf'
 
 TX = J('taiex_hist.json'); ROWS = TX.get('rows', []); DATE = ROWS[-1][0] if ROWS else NOW.date().isoformat()
 DR = J('daily_report.json'); WI = J('world_idx.json').get('markets', {}); XA = J('xasset.json').get('daily', {})
-RK = J('risk.json'); NW = J('news.json').get('items', []); RS = J('daily_research.json')
+RK = J('risk.json'); NW = J('news.json').get('items', []); RS = J('daily_research.json'); MG = J('margin_hist.json')
 
 
 def sign(v, d=2, suf='%'):
@@ -119,6 +119,15 @@ def research_block():
     return h
 
 
+def margin_line():
+    k = [k for k in MG if isinstance(MG[k], list) and MG[k] and isinstance(MG[k][0], list)]
+    if not k: return ''
+    d, pv, v = MG[k[0]][-1]
+    if v is None: return ''
+    tag = '' if d == DATE else f'（非本日，最新為 {md(d)}）'
+    return f'<p class="mg">上市融資餘額 <b>{v:,.1f} 億</b>，較前一日 {sign(v - pv, 1, " 億") if pv is not None else "資料不足"}（證交所，資料日 {md(d)}）{tag}</p>'
+
+
 def dr_section(h):
     for s in DR.get('sections', []):
         if s.get('h') == h: return [re.sub(r'（[^（）]*\.(?:json|py)[^（）]*）', '', t) for t in s.get('items', [])]
@@ -143,6 +152,7 @@ ul{margin:0;padding-left:16px}li{margin:2px 0}
 .news{list-style:none;padding:0}.news li{padding:4px 0;border-bottom:1px solid #ebe8f3}.news li b{font-weight:500;display:block}.news li span{color:#8a84a3;font-size:8pt}
 .ft{margin-top:12px;font-size:7.5pt;color:#8a84a3;border-top:1px solid #ebe8f3;padding-top:6px;line-height:1.5}
 .pb{break-before:page}
+.mg{margin:0 0 4px;padding:4px 8px;background:#f4f2fa;border-radius:4px;font-size:8.8pt}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rc{border:1px solid #e6e2f2;border-radius:6px;padding:6px 9px}.rc h3{margin:0 0 4px;font-size:9.5pt;color:#1c2a6e}.rc p{margin:0 0 5px;font-size:8.6pt;line-height:1.55}
 .ty{display:inline-block;font-size:7pt;padding:0 5px;border-radius:3px;margin-right:4px;vertical-align:1px}.ty.fact{background:#e7eefc;color:#2f4aa8}.ty.inf{background:#fbefd9;color:#9a5a00}
 .pr{display:inline-block;font-size:7pt;font-weight:700;padding:0 5px;border-radius:3px;margin:2px 4px 0 0}.p-in{background:#e9e7ef;color:#5c5776}.p-part{background:#fbefd9;color:#9a5a00}.p-not{background:#dcf3ea;color:#16704f}.p-na{background:#f1f0f5;color:#9a95ad}.pb2{font-size:7.4pt;color:#5c5776}
@@ -170,7 +180,7 @@ def build():
          research_block(),
          '<div class="pb"></div>',
          dr_note,
-         '<div class="g2"><div><h2>台股盤勢</h2>' + blk('今日盤勢') + '</div><div><h2>資金與籌碼</h2>' + blk('資金與籌碼') + '</div></div>',
+         '<div class="g2"><div><h2>台股盤勢</h2>' + blk('今日盤勢') + '</div><div><h2>資金與籌碼</h2>' + margin_line() + blk('資金與籌碼') + '</div></div>',
          f'<h2>風險指標<small>本站風險分數（0～100，越高越危險），資料日 {md(RK.get("as_of"))}</small></h2><div class="rks">{cards}</div>'
          '<table><tr><th>風險最高的分項</th><th class="r">數值</th><th class="r">風險分</th><th class="r">日期</th><th>意義</th></tr>' + pr + '</table>',
          '<div class="g2"><div><h2>散戶與情緒</h2>' + blk('散戶與情緒') + '</div><div><h2>明日觀察</h2>' + blk('明日觀察') + '</div></div>',
