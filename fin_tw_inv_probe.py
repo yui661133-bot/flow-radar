@@ -44,6 +44,24 @@ def main():
         keys = list(J[0].keys()) if J else []
         return {'ok': st == 200 and bool(J), 'status': st, 'rows': len(J), 'inventory_keys': [k for k in keys if '存貨' in k], 'n_keys': len(keys)}
     rec('C OpenAPI 資產負債表 一般業', 'https://openapi.twse.com.tw/v1/opendata/t187ap07_L_ci', c)
+    # 第 3 次（12/12）：mopsov XBRL 全市場季檔可下載（PK 檔頭）→ 下載 2025Q3，看 2330 檔內存貨相關標籤（只記標籤名稱與筆數，不寫數值資料）
+    try:
+        import zipfile, io
+        req = urllib.request.Request('https://mopsov.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2025Q3.zip&filePath=/home/html/nas/ifrs/2025/', headers=UA)
+        with urllib.request.urlopen(req, timeout=300, context=ssl.create_default_context()) as r: zb = r.read()
+        Z = zipfile.ZipFile(io.BytesIO(zb)); names = Z.namelist()
+        tsmc = [n for n in names if '-2330-' in n]
+        info = {'name': 'D XBRL 2025Q3 內容', 'ok': bool(tsmc), 'zip_mb': round(len(zb) / 1e6, 1), 'files': len(names), 'sample_names': names[:5], 'tsmc_files': tsmc}
+        if tsmc:
+            t = Z.read(tsmc[0]).decode('utf-8', 'replace')
+            tags = re.findall(r'name="([^"]+)"', t)
+            inv = sorted({x for x in tags if re.search(r'Inventor|RawMaterial|WorkInProgress|FinishedGoods|Merchandise|Supplies', x)})
+            info['inventory_tags'] = inv[:40]
+            info['n_tags'] = len(set(tags))
+            info['zh_hits'] = {k: t.count(k) for k in ('原料', '在製品', '製成品', '存貨')}
+        out['tests'].append(info)
+    except Exception as e:
+        out['tests'].append({'name': 'D XBRL 2025Q3 內容', 'ok': False, 'error': str(e)[:200]})
     json.dump(out, open('data/fin/tw_inv_probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False)[:1500])
 
