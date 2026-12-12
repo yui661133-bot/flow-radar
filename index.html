@@ -1837,7 +1837,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <button class="btn icb ticon" id="cmdBtn" type="button" aria-label="搜尋（Ctrl+K）" title="搜尋（Ctrl+K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button><button class="btn ticon" id="healthBtn" type="button" aria-label="資料健檢" title="資料健檢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></button><button class="btn ticon" id="pause" type="button" aria-pressed="false" aria-label="暫停動畫" title="暫停動畫"></button>
 </header>
 <div class="tape is-demo-tape" aria-label="收盤行情跑馬燈（非即時報價）"><span class="tape-l">收盤行情・非即時</span><div id="tape"></div></div>
-<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">新聞・川普</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經・央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">恐慌指數</a><a href="#etf">ETF 專區</a><a href="#risk">系統風險</a><a href="#ind">產業決策</a><a href="#fin">公司財報</a><a href="#picks">精選股（待優化）</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#hv">星盤觀點</a><a href="#report">報告</a></nav>
+<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">新聞・川普</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經・央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">恐慌指數</a><a href="#etf">ETF 專區</a><a href="#risk">系統風險</a><a href="#ind">產業決策</a><a href="#fin">公司財報</a><a href="#picks">精選股（待優化）</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#hv">星盤觀點</a><a href="#us">美股專區</a><a href="#report">報告</a></nav>
 
 <main>
 <section data-view="flow" class="band" id="calm-sec" aria-live="polite"><div id="calmBan"></div></section>
@@ -2089,6 +2089,10 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <h1 class="vh">星盤觀點 <small style="font-size:.5em;color:var(--dim)">House View</small></h1><p class="sub">研究團隊每週整理的看法：現在在哪裡、短中長期怎麼看、市場反映了多少、什麼證據會讓我們改變判斷。</p>
   <div id="hvWrap"></div>
 </section>
+<section data-view="us" class="band" hidden>
+  <h1 class="vh">美股專區</h1><p class="sub">美股指數、恐慌情緒、利率美元與美國景氣，一頁看完。資料：FRED、CFTC。</p>
+  <div id="usWrap"></div>
+</section>
 <section data-view="report" class="band" hidden>
   <h1 class="vh">自動報告</h1><p class="sub">依目前<span class="mktName">台股</span>數據自動產生日報、週報、月報，可一鍵複製貼到筆記或社群。</p>
   <div class="panel edd" id="edDaily" hidden></div>
@@ -2123,7 +2127,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.41';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.42';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -3231,12 +3235,12 @@ $('cmd').addEventListener('click',e=>{if(e.target.id==='cmd')closeCmd()});
 $('cmdBtn').addEventListener('click',openCmd);
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('cmd').hidden?openCmd():closeCmd()}if(e.key==='Escape'){closeDlg();closeCmd()}});
 /* router + market */
-const VIEWS=['flow','news','chips','cycle','macro','cb','inst','whale','retail','risk','trump','ind','picks','lab','bt','report','hv','etf','fin'];
+const VIEWS=['flow','news','chips','cycle','macro','cb','inst','whale','retail','risk','trump','ind','picks','lab','bt','report','hv','etf','fin','us'];
 function route(){let v=location.hash.slice(1);const AL={trump:'news',cb:'macro'};if(AL[v]){v=AL[v];try{history.replaceState(null,'','#'+v)}catch(_){}}if(!VIEWS.includes(v))v='flow';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.vtabs a, .vg-menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   G.views=G.views||{};if(!G.views[v]){G.views[v]=1;saveG();renderGame()}
-  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='lab')renderLab();if(v==='cycle')renderCycle();if(v==='news')try{renderTrump()}catch(e){console.log(e)};if(v==='ind')renderInd();if(v==='picks')renderPicks();if(v==='macro'){try{renderCB()}catch(e){console.log(e)};setTimeout(()=>{try{initMap();drawMap(0,0)}catch(e){}},60)}if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='hv')try{renderHV()}catch(e){console.log(e)};if(v==='etf')renderETF().catch(e=>console.log(e));if(v==='fin')renderFin().catch(e=>console.log(e));if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
+  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='lab')renderLab();if(v==='cycle')renderCycle();if(v==='news')try{renderTrump()}catch(e){console.log(e)};if(v==='ind')renderInd();if(v==='picks')renderPicks();if(v==='macro'){try{renderCB()}catch(e){console.log(e)};setTimeout(()=>{try{initMap();drawMap(0,0)}catch(e){}},60)}if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='hv')try{renderHV()}catch(e){console.log(e)};if(v==='us')try{renderUSZ()}catch(e){console.log(e)};if(v==='etf')renderETF().catch(e=>console.log(e));if(v==='fin')renderFin().catch(e=>console.log(e));if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
   document.querySelectorAll('[data-view="'+v+'"] .reveal').forEach(el=>el.classList.add('in'));scrollTo({top:0})}
 addEventListener('hashchange',route);
 function setMarket(m){document.body.classList.toggle('mk-us',m==='us');setTimeout(()=>{if(typeof renderLive==='function')renderLive()},0);setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
@@ -4451,7 +4455,7 @@ addEventListener('hashchange',()=>setTimeout(applyGate,60));setTimeout(applyGate
 tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cloneNode(true);nb.removeAttribute('title');nb.setAttribute('aria-pressed','false');nb.disabled=true;b.replaceWith(nb)}}
 /* ---------- 上方選單分組：新聞／籌碼／總經／研究工具 為下拉 ---------- */
 (function(){const nav=document.querySelector('nav.vtabs');if(!nav)return;const LK={};nav.querySelectorAll('a[href^="#"]').forEach(a=>LK[a.getAttribute('href').slice(1)]=a);const A=h=>LK[h]||null;
-  const G=[{k:'總覽',it:['flow','hv','news','report']},{k:'景氣總經',it:['cycle','macro','risk']},{k:'籌碼情緒',it:['chips','retail','whale','inst']},{k:'產業標的',it:['ind','fin','etf','picks']},{k:'研究工具',it:['lab','bt']}];/* 12/12 重新分類：總覽／景氣總經（基本面）／籌碼情緒（交易面與情緒面）／產業標的／研究工具 *//* #10（12/12）：川普併入即時新聞、各國央行併入總經；兩組合併為「總經與風險」；研究工作台依使用順序排 */
+  const G=[{k:'總覽',it:['flow','hv','news','report']},{k:'景氣總經',it:['cycle','macro','risk']},{k:'籌碼情緒',it:['chips','retail','whale','inst']},{k:'產業標的',it:['ind','fin','etf','picks']},{k:'研究工具',it:['lab','bt']},{k:'美股',it:['us']}];/* 12/12 重新分類：總覽／景氣總經（基本面）／籌碼情緒（交易面與情緒面）／產業標的／研究工具 *//* #10（12/12）：川普併入即時新聞、各國央行併入總經；兩組合併為「總經與風險」；研究工作台依使用順序排 */
   const frag=document.createDocumentFragment(),grps=[];
   G.forEach(g=>{if(Array.isArray(g)){const a=A(g[0]);if(a)frag.appendChild(a);return}
     const w=document.createElement('div');w.className='vg';const b=document.createElement('button');b.type='button';b.className='vg-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','true');
@@ -6523,6 +6527,33 @@ async function renderDaily(){const el=$('ddWrap');if(!el)return;if(MKT!=='tw'||!
   el.querySelectorAll('[data-di]').forEach(b=>b.onclick=()=>{DD.ind=b.dataset.di;renderDaily()});el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{DD.rng=+b.dataset.dr;renderDaily()});const ss=$('ddIndSel');if(ss)ss.onchange=()=>{DD.ind=ss.value;renderDaily()};
   const st=el.querySelector('.dd-strip .on');if(st&&st.scrollIntoView)st.parentNode.scrollLeft=st.offsetLeft-st.parentNode.clientWidth/2}
 {const _rl8=renderLive;renderLive=function(){const r=_rl8.apply(this,arguments);try{renderDaily()}catch(e){console.log(e)}return r}}
+/* ===== 美股專區（12/12，產品負責人：台美切換內容重複，改為獨立分頁）===== */
+function renderUSZ(){const el=$('usWrap');if(!el)return;const X=LIVE.xa&&LIVE.xa.daily||{},L=LIVE.long&&(LIVE.long.series||LIVE.long)||{};
+  const ob=k=>X[k]&&X[k].obs||[],last=k=>ob(k).slice(-1)[0],back=(k,n)=>{const o=ob(k);return o.length>n?o[o.length-1-n]:null};
+  const pct=(k,n)=>{const a=last(k),b=back(k,n);return a&&b?(a[1]/b[1]-1)*100:null},bp=(k,n)=>{const a=last(k),b=back(k,n);return a&&b?(a[1]-b[1])*100:null};
+  const sg=(v,d=2,u='%')=>v==null?'—':`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${v.toFixed(d)}${u}</span>`;
+  const card=(t,k,fmt,chg,note)=>{const a=last(k);const v=ob(k).slice(-60).map(x=>x[1]);return `<div class="dd-c"><small>${t}</small><b>${a?fmt(a[1]):'—'}</b><em>${chg}</em>${ddSpark(v,v.length-1,'#8ec5ff')}<span class="dd-src">${a?a[0].slice(5).replace('-','/'):''}・${note||'FRED'}</span></div>`};
+  const n2=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});
+  const idx=[['S&P 500','SP500'],['那斯達克','NASDAQCOM'],['道瓊','DJIA']].map(([t,k])=>card(t,k,n2,`1 日 ${sg(pct(k,1))}｜1 月 ${sg(pct(k,21),1)}`)).join('');
+  const vx=last('VIXCLS'),vl=vx?(vx[1]>=30?['恐慌','#ff5a6e']:vx[1]>=20?['偏高','#ffb15c']:['平靜','#8fd9bb']):null;
+  const cot=LIVE.mkt&&LIVE.mkt.cot&&LIVE.mkt.cot['13874A'],co=cot&&cot.obs.slice(-1)[0],cp=cot&&cot.obs.slice(-2)[0];
+  const fear=`<div class="dd-c"><small>VIX 恐慌指數</small><b style="color:${vl?vl[1]:''}">${vx?vx[1].toFixed(2):'—'}</b><em>${vl?vl[0]:''}｜1 週 ${sg(vx?(()=>{const b=back('VIXCLS',5);return b?vx[1]-b[1]:null})():null,2,'')}</em>${ddSpark(ob('VIXCLS').slice(-60).map(x=>x[1]),59,vl?vl[1]:'#b6beff')}<span class="dd-src">${vx?vx[0].slice(5).replace('-','/'):''}・FRED</span></div>`
+   +card('高收益債利差','BAMLH0A0HYM2',v=>v.toFixed(2)+'%',`1 週 ${sg(bp('BAMLH0A0HYM2',5),0,'bp')}`,'FRED')
+   +`<div class="dd-c"><small>S&P 500 期貨非商業淨部位</small><b>${co?co[1].toLocaleString():'—'}<i>口</i></b><em>較前週 ${co&&cp?sg(co[1]-cp[1],0,' 口'):'—'}</em>${ddSpark((cot?cot.obs.slice(-26):[]).map(x=>x[1]),25,'#ecd496')}<span class="dd-src">${co?co[0].slice(5).replace('-','/'):''}・CFTC COT（每週）</span></div>`;
+  const rate=card('美債 10 年','DGS10',v=>v.toFixed(2)+'%',`1 週 ${sg(bp('DGS10',5),0,'bp')}`)+card('美債 2 年','DGS2',v=>v.toFixed(2)+'%',`1 週 ${sg(bp('DGS2',5),0,'bp')}`)+card('美元指數（廣義）','DTWEXBGS',v=>v.toFixed(2),`1 月 ${sg(pct('DTWEXBGS',21))}`);
+  const ms=k=>{const o=L[k]&&L[k].obs;return o||[]},yoy=k=>{const o=ms(k);if(o.length<13)return null;return {d:o[o.length-1][0],v:(o[o.length-1][1]/o[o.length-13][1]-1)*100,s:o.slice(-37).map((x,i,a)=>i>=12?(x[1]/a[i-12][1]-1)*100:null).slice(12)}};
+  const lv=k=>{const o=ms(k);return o.length?{d:o[o.length-1][0],v:o[o.length-1][1],s:o.slice(-24).map(x=>x[1])}:null};
+  const mc=(t,x,fmt,note)=>`<div class="dd-c"><small>${t}</small><b>${x?fmt(x.v):'—'}</b><em>${x?x.d.slice(0,7):''}</em>${x?ddSpark(x.s,x.s.length-1,'#b6beff'):''}<span class="dd-src">${note}</span></div>`;
+  const nf=(()=>{const o=ms('PAYEMS');if(o.length<25)return null;return {d:o[o.length-1][0],v:o[o.length-1][1]-o[o.length-2][1],s:o.slice(-24).map((x,i,a)=>i?x[1]-a[i-1][1]:null).slice(1)}})();
+  const macro=mc('CPI 年增率',yoy('CPIAUCSL'),v=>v.toFixed(1)+'%','FRED・月')+mc('核心 CPI 年增率',yoy('CPILFESL'),v=>v.toFixed(1)+'%','FRED・月')+mc('失業率',lv('UNRATE'),v=>v.toFixed(1)+'%','FRED・月')
+   +mc('非農就業月增',nf,v=>(v>0?'+':'')+Math.round(v)+'k','FRED・月')+mc('聯邦基金利率',lv('FEDFUNDS'),v=>v.toFixed(2)+'%','FRED・月均')+mc('實質 GDP 季增年率',lv('A191RL1Q225SBEA'),v=>v.toFixed(1)+'%','FRED・季');
+  const today=new Date().toISOString().slice(0,10),ev=FOMC26.filter(d=>d>=today).slice(0,2).map(d=>({d,t:'FOMC 利率決議'})).concat(((LIVE.mkt&&LIVE.mkt.calendar)||[]).filter(e=>e.date>=today).slice(0,8).map(e=>({d:e.date,t:e.name}))).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,8);
+  el.innerHTML=`<div class="panel sheet dd"><div class="ph"><h2>美股指數</h2></div><div class="dd-g">${idx}</div>
+   <h3>恐慌與部位</h3><div class="dd-g">${fear}</div>
+   <h3>利率與美元</h3><div class="dd-g">${rate}</div><p class="n">美元與美債四象限、殖利率曲線型態，見「籌碼歷史 → 每日市場數據 → 美元美債」。</p>
+   <h3>美國景氣</h3><div class="dd-g">${macro}</div>
+   <h3>接下來的重要事件</h3><ul class="dd-ev">${ev.map(e=>`<li><span>${e.d.slice(5).replace('-','/')}</span><i class="${/FOMC/.test(e.t)?'fed':''}"></i>${esc(e.t)}</li>`).join('')||'<li class="na">—</li>'}</ul>
+   <p class="calm-src">資料：FRED（聯準會經濟資料庫）、CFTC 期貨持倉報告。美國資料日期比台股晚一天。美股盤勢體檢、族群資金等第 2 版排在待辦。</p></div>`}
 /* ---------- 新聞閱讀器：摘要、翻譯、他報怎麼說、站內相關 ---------- */
 const CAT_VIEW={'晶片管制':['#risk','系統風險・風險訊號'],'AI 與半導體':['#whale','大戶・外資布局'],'美股結構':['#inst','機構觀點'],'總經數據':['#macro','總經'],'供應鏈地緣':['#trump','川普專區'],'社會統計':['#news','即時新聞']};
 const catIdx=c=>Math.max(0,INTEL_CATS.indexOf(c));
