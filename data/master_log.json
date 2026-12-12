@@ -447,6 +447,14 @@
    "summary": "#14 第 3 步第 1 次：台股存貨明細來源探測 fin_tw_inv_probe.py＋finprobe.yml（t164sb01／XBRL 季檔／OpenAPI 三來源，只記可行性不產生數值）",
    "result": "未改網站；本機無對外網路，語法檢查通過，結果待 Actions 寫入 data/fin/tw_inv_probe.json",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T14:40+08:00",
+   "issue": 14,
+   "role": "資料工程師＋產業研究員（主控）",
+   "summary": "#14 來源確認：SEC（www.sec.gov 與 data.sec.gov）對 Actions 全部 403→寫 docs/decisions/sec-403.md 等你拍板，fin_us.py 遇 403 不重試；台股 mopsov XBRL 季檔可下載但只有存貨總額，明細列資料不足，頁面說明同步更新",
+   "result": "smoke PASS；1366／390 截圖確認",
+   "ok": true
   }
  ],
  "current": null,
@@ -461,6 +469,12 @@
    "issue": null,
    "file": "docs/decisions/R3.md",
    "title": "景氣情境卡擺放：維持週期位階／首頁一行摘要／與風險分數並列",
+   "status": "等你拍板"
+  },
+  {
+   "issue": 14,
+   "file": "docs/decisions/sec-403.md",
+   "title": "美股財報資料來源：你的電腦每週抓 SEC／美股先不做／內部用資料庫不公開",
    "status": "等你拍板"
   }
  ],

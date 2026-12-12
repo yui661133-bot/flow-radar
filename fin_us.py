@@ -26,7 +26,9 @@ def jget(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r: return json.loads(r.read())
         except Exception as e:
-            err = e; time.sleep(2 + i * 3)
+            err = e
+            if getattr(e, 'code', None) == 403: break  # SEC 封鎖時不重試（12/12 雲端 IP 被擋）
+            time.sleep(2 + i * 3)
     raise err
 
 
