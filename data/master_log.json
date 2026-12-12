@@ -345,11 +345,19 @@
    "ok": true
   },
   {
-   "at": "2026-12-12T11:31+08:00",
+   "at": "2026-12-12T11:22+08:00",
    "issue": null,
    "role": "量化研究員（主控代做）",
    "summary": "法人擁擠度第 1 步：外資持股比偏離 12 個月平均（C1）、12 個月變化（C2）130 個月檢驗通過但為順向，「擁擠＝反向」不成立；36 個月百分位 107 個月資料不足",
    "result": "未改網站；crowd.py → data/crowd.json、docs/research/crowding.md",
+   "ok": true
+  },
+  {
+   "at": "2026-12-12T11:27+08:00",
+   "issue": null,
+   "role": "資料工程師（主控代做）",
+   "summary": "法人擁擠度第 2 步：cot_hist.py＋cot.yml 由 Actions 回補 CFTC COT（S&P 500、Nasdaq 100 E-mini）全歷史，crowd.py 加 C4／C5 檢驗（公布日＋3 日歸月，缺資料寫資料不足）",
+   "result": "未改網站；本機以 market.json 160 週資料試跑程式路徑正常，正式結果待 Actions",
    "ok": true
   }
  ],

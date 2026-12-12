@@ -1,0 +1,23 @@
+name: cot-hist
+# 法人擁擠度第 2 步：CFTC COT 歷史回補（本機連不到 CFTC，由 Actions 執行），抓完自動重跑 crowd.py
+on:
+  push:
+    branches: [main]
+    paths: [cot_hist.py]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: cot-hist, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 10m python cot_hist.py || true
+      - run: python crowd.py || true
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/cot_hist.json data/crowd.json; git diff --cached --quiet || git commit -m "cot: history $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done

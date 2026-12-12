@@ -61,13 +61,47 @@ for i, m in enumerate(qm):
         win = [R[qm[j]] for j in range(i - 35, i + 1)]
         sig['C3 持股比 36 個月百分位（%）'][m] = sum(1 for v in win if v <= R[m]) / len(win) * 100
 
+# 第 2 步：CFTC COT 非商業淨部位占未平倉（data/cot_hist.json，cot_hist.py 由 Actions 回補）對美股指數（FRED 月底值，data/longrun.json）
+import os
+RET = {k: mret for k in sig}
+SIGNOTE = {}
+if os.path.exists('data/cot_hist.json'):
+    C = json.load(open('data/cot_hist.json')).get('series', {})
+    L = json.load(open('data/longrun.json'))['series']
+    for code, idx, nm in (('209742', 'NASDAQCOM', 'Nasdaq 100 E-mini → 那斯達克指數'), ('13874A', 'SP500', 'S&P 500 E-mini → S&P 500')):
+        obs = (C.get(code) or {}).get('obs') or []
+        px = {o[0][:7]: o[1] for o in (L.get(idx) or {}).get('obs', []) if o[1] is not None and o[0][:7] < today_m}
+        if not obs or not px: continue
+        pm = sorted(px)
+        # 月底已公布的最後一筆（報告日週二＋3 日週五公布）
+        mv = {}
+        for d, net, oi in obs:
+            pub = (dt.date.fromisoformat(d) + dt.timedelta(days=3)).isoformat()[:7]
+            mv[pub] = net / oi * 100
+        cm = sorted(m for m in mv if m < today_m)
+        a, b = f'C4 COT 淨部位占未平倉 36 個月百分位（{nm}）', f'C5 COT 淨部位占未平倉偏離 12 個月平均（{nm}）'
+        sig[a], sig[b] = {}, {}
+        for i, m in enumerate(cm):
+            if i >= 12: sig[b][m] = mv[m] - sum(mv[cm[j]] for j in range(i - 12, i)) / 12
+            if i >= 35:
+                w = [mv[cm[j]] for j in range(i - 35, i + 1)]; sig[a][m] = sum(1 for v in w if v <= mv[m]) / len(w) * 100
+
+        def r_(m, k, px=px, pm=pm):
+            if m not in px: return None
+            i = pm.index(m)
+            return px[pm[i + k]] / px[m] - 1 if i + k < len(pm) else None
+        RET[a] = RET[b] = r_
+        SIGNOTE[a] = SIGNOTE[b] = f'{idx} 為 FRED 月底值（價格指數）；COT 以公布日（報告日＋3 日）所在月份歸月'
+else:
+    SIGNOTE['C4/C5'] = '資料不足：data/cot_hist.json 尚未回補（cot_hist.py 由 Actions 執行）'
+
 out = {'generated_at': dt.datetime.now(TZ).isoformat(timespec='minutes'), 'grade': 'A（官方原始值計算衍生）',
        'source': '證交所 MI_QFIIS、MI_INDEX（data/qfii.json）、加權指數月底收盤（data/taiex_hist.json）',
        'formula': {'C1': '當月持股比 − 前 12 個月平均', 'C2': '當月持股比 − 12 個月前', 'C3': '當月持股比在含當月 36 個月中的百分位'},
        'rule': '前 60% 定方向；後 40% 等級相關同方向且 |值| ≥ 0.05、月數 ≥ 120 才通過',
        'note': '研究用，不是買賣建議。報酬為價格指數，未含息。', 'tests': {}, 'latest': {}}
 for k, s in sig.items():
-    res = {}
+    mret = RET.get(k, mret); res = {}
     for h in (1, 3, 6):
         ms = [m for m in sorted(s) if mret(m, h) is not None]
         n = len(ms); cut = int(n * 0.6); IS, OS = ms[:cut], ms[cut:]
@@ -85,6 +119,7 @@ for k, s in sig.items():
                          'oos_all_mean_pct': round(sum(mret(m, h) for m in OS) / len(OS) * 100, 2) if OS else None}
     out['tests'][k] = res
     m = max(s); out['latest'][k] = {'month': m, 'value': round(s[m], 2)}
+out['notes'] = SIGNOTE
 out['as_of'] = qm[-1]
 out['status'] = []
 json.dump(out, open('data/crowd.json', 'w'), ensure_ascii=False, indent=1)

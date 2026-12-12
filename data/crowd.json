@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T11:21+08:00",
+ "generated_at": "2026-12-12T11:23+08:00",
  "grade": "A（官方原始值計算衍生）",
  "source": "證交所 MI_QFIIS、MI_INDEX（data/qfii.json）、加權指數月底收盤（data/taiex_hist.json）",
  "formula": {
@@ -165,6 +165,9 @@
    "month": "2026-11",
    "value": 69.44
   }
+ },
+ "notes": {
+  "C4/C5": "資料不足：data/cot_hist.json 尚未回補（cot_hist.py 由 Actions 執行）"
  },
  "as_of": "2026-11",
  "status": []

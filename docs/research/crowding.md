@@ -50,8 +50,9 @@
 ## 下一步
 
 - 外資臺指期淨未平倉百分位（R2 F1c）已在 R2 研究中，擁擠度頁直接引用，不重做。
-- CFTC COT：本站尚未抓取，需資料工程師新增（免費官方），再做同樣檢驗。
+- CFTC COT：market.json 只有最近 160 週；第 2 步 cot_hist.py＋cot.yml 由 Actions 回補 S&P 500、Nasdaq 100 E-mini 全部歷史，crowd.py 自動加 C4（淨部位占未平倉 36 個月百分位）、C5（偏離 12 個月平均）對 FRED 月底指數檢驗；S&P 500 在 FRED 只有 2017 起，預期資料不足。
 
 ## 進度紀錄
 
 - 2026-12-12 第 1 步：C1／C2 通過（順向），C3 資料不足；「擁擠＝反向」不成立。
+- 2026-12-12 第 2 步：cot_hist.py＋cot.yml 推上 main，由 Actions 回補 COT 歷史後自動重跑 crowd.py（結果下一輪讀 data/crowd.json）。
