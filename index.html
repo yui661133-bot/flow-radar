@@ -1780,6 +1780,19 @@ tr.mc-slow td{opacity:.62}.mc-daily{margin-left:auto;font-size:12px;color:#ecd49
 .cw-x{align-self:flex-end;font-size:12px;opacity:.75}
 @media(max-width:760px){.cw-holo{padding:44px 18px 34px;min-height:180px}.cw-tri{width:34px;height:31px;top:30px;transform:none}.cw-tri.l{left:4%}.cw-tri.r{right:4%}.cw-c,.cw-code{display:none}.cw-bar{left:3%;right:3%}.cw-h{letter-spacing:.2em;margin-right:-.2em}.cw-blk.a{left:8%}.cw-blk.b{right:8%}}
 @media(prefers-reduced-motion:reduce){.cw-holo::after,.cw-tri,.cw-h{animation:none!important}}
+/* 兩列導覽（12/12） */
+body.nav2 header.top{display:none}
+.vbrand{flex:none;display:flex;align-items:center;gap:10px;margin-right:14px}.vbrand .logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;white-space:nowrap;color:var(--ink)}.vbrand .logo svg{width:28px;height:28px}
+.vbrand .upd{font-size:12px;padding:4px 10px;min-height:30px}
+body.nav2 .mkt-mini{opacity:1;pointer-events:auto;transform:none;box-shadow:none;background:transparent;position:static}
+.vtools{flex:none;display:flex;align-items:center;order:99;margin-left:6px}.vtools #cmdBtn{min-height:34px;width:36px;padding:0;justify-content:center}.vtools #cmdBtn span,.vtools #cmdBtn kbd{display:none}
+body.nav2 .vtabs{align-items:center;padding-top:6px;padding-bottom:6px}body.nav2 .vtabs .vhelp{order:100}
+.vsub-g{display:none}
+.vsub-pop{position:fixed;z-index:60;min-width:220px;max-width:calc(100vw - 16px);max-height:70vh;overflow:auto;padding:8px;border-radius:14px;background:rgba(14,22,58,.97);border:1px solid rgba(182,190,255,.25);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.vsub-pg{padding:4px 2px 6px}.vsub-pg small{display:block;font-size:11px;color:var(--gold);margin:4px 8px}.vsub-pg a{display:inline-block;padding:7px 10px;margin:1px;border-radius:8px;color:#c3c9e6;text-decoration:none;font-size:14px}.vsub-pg a[aria-current=page]{color:#121b42;background:#ecd496;font-weight:600}
+@media(max-width:760px){.vtabs{display:none!important}.vsub{top:0!important}.vsub-g{display:flex;flex:none;align-items:center;gap:4px;font:inherit;font-size:13px;font-weight:600;color:#121b42;background:var(--holo);background-size:200% 100%;border:0;border-radius:99px;padding:6px 12px;margin-right:6px;white-space:nowrap}}
+/* 12/12 兩列導覽：上方跑馬燈行情收起（各國指數見首頁地球，台股數據見下方資料列） */
+.tape{display:none!important}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121b42"></head>
@@ -2085,7 +2098,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.37';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.38';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -4411,7 +4424,7 @@ addEventListener('hashchange',()=>setTimeout(applyGate,60));setTimeout(applyGate
 tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cloneNode(true);nb.removeAttribute('title');nb.setAttribute('aria-pressed','false');nb.disabled=true;b.replaceWith(nb)}}
 /* ---------- 上方選單分組：新聞／籌碼／總經／研究工具 為下拉 ---------- */
 (function(){const nav=document.querySelector('nav.vtabs');if(!nav)return;const LK={};nav.querySelectorAll('a[href^="#"]').forEach(a=>LK[a.getAttribute('href').slice(1)]=a);const A=h=>LK[h]||null;
-  const G=[{k:'市場總覽',it:['flow','news','cycle']},{k:'籌碼與資金',it:['chips','whale','retail','etf','inst']},{k:'總經與風險',it:['macro','risk']},{k:'研究工作台',it:['hv','report','lab','ind','fin','bt','picks']}];/* #10（12/12）：川普併入即時新聞、各國央行併入總經；兩組合併為「總經與風險」；研究工作台依使用順序排 */
+  const G=[{k:'總覽',it:['flow','hv','news','report']},{k:'景氣總經',it:['cycle','macro','risk']},{k:'籌碼情緒',it:['chips','retail','whale','inst']},{k:'產業標的',it:['ind','fin','etf','picks']},{k:'研究工具',it:['lab','bt']}];/* 12/12 重新分類：總覽／景氣總經（基本面）／籌碼情緒（交易面與情緒面）／產業標的／研究工具 *//* #10（12/12）：川普併入即時新聞、各國央行併入總經；兩組合併為「總經與風險」；研究工作台依使用順序排 */
   const frag=document.createDocumentFragment(),grps=[];
   G.forEach(g=>{if(Array.isArray(g)){const a=A(g[0]);if(a)frag.appendChild(a);return}
     const w=document.createElement('div');w.className='vg';const b=document.createElement('button');b.type='button';b.className='vg-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','true');
@@ -4422,7 +4435,10 @@ tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cl
   /* v39.2：第二列子分頁：顯示目前分組的所有頁面，一鍵切換、看得到自己在哪一頁 */
   {const sub=document.createElement('nav');sub.className='vsub';sub.setAttribute('aria-label','子分頁');nav.after(sub);
    const upd=()=>{const cur=location.hash.slice(1)||'flow',g=G.find(x=>x.it.includes(cur));if(!g){sub.hidden=true;return}sub.hidden=false;
-     sub.innerHTML=`<span class="vsub-k">${g.k}</span>`+g.it.map(h=>`<a href="#${h}"${h===cur?' aria-current="page"':''}>${NM[h]||h}</a>`).join('');sub.style.top=nav.offsetHeight+'px'};
+     sub.innerHTML=`<span class="vsub-k">${g.k}</span><button type="button" class="vsub-g" aria-haspopup="true" aria-expanded="false">${g.k}<svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`+g.it.map(h=>`<a href="#${h}"${h===cur?' aria-current="page"':''}>${NM[h]||h}</a>`).join('');sub.style.top=nav.offsetHeight+'px';
+     const gb=sub.querySelector('.vsub-g');if(gb)gb.onclick=e=>{e.stopPropagation();let pp=document.getElementById('vsubPop');if(pp){pp.remove();gb.setAttribute('aria-expanded','false');return}pp=document.createElement('div');pp.id='vsubPop';pp.className='vsub-pop';pp.setAttribute('role','menu');
+       pp.innerHTML=G.map(x=>`<div class="vsub-pg"><small>${x.k}</small>${x.it.map(h=>`<a href="#${h}" role="menuitem"${h===cur?' aria-current="page"':''}>${NM[h]||h}</a>`).join('')}</div>`).join('');document.body.appendChild(pp);const r=gb.getBoundingClientRect();pp.style.top=(r.bottom+6)+'px';pp.style.left=Math.max(8,r.left)+'px';gb.setAttribute('aria-expanded','true');
+       const cl=ev=>{if(!ev.target.closest('#vsubPop')){pp.remove();gb.setAttribute('aria-expanded','false');removeEventListener('click',cl)}};setTimeout(()=>addEventListener('click',cl),0);pp.addEventListener('click',ev=>{if(ev.target.closest('a'))pp.remove()})}};
    addEventListener('hashchange',upd);addEventListener('resize',()=>{sub.style.top=nav.offsetHeight+'px'});setTimeout(upd,0)}
   /* v35.1：選單列右側固定一組台股／美股切換，往下捲動、原本頁首的切換鈕看不到時出現 */
   const mm=document.createElement('div');mm.className='mkt mkt-mini';mm.setAttribute('role','group');mm.setAttribute('aria-label','市場（固定）');
@@ -4446,6 +4462,19 @@ tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cl
     x.b.querySelector('.vg-cur').textContent=on&&a&&a.firstChild?'・'+a.firstChild.textContent.trim():''})};
   addEventListener('hashchange',()=>setTimeout(sync,0));sync();
 })();
+/* ---------- 12/12：上方三列整併為兩列 ----------
+   桌機：Logo＋資料日搬進選單列（第一列：Logo｜分組｜台股美股・搜尋・?），第二列是子分頁；原頁首隱藏。
+   手機：保留頁首一列，分組改為子分頁列最前面的下拉鈕（第二列）。 */
+(function(){const nav=document.querySelector('nav.vtabs'),hd=document.querySelector('header.top');if(!nav||!hd)return;
+  const logo=hd.querySelector('.logo'),upd=document.getElementById('updBtn'),cmd=document.getElementById('cmdBtn'),mk=hd.querySelector('.mkt:not(.mkt-mini)');
+  const ph={logo:document.createComment('logo'),upd:document.createComment('upd'),cmd:document.createComment('cmd')};
+  if(logo)logo.before(ph.logo);if(upd)upd.before(ph.upd);if(cmd)cmd.before(ph.cmd);
+  const brand=document.createElement('div');brand.className='vbrand';const tools=document.createElement('div');tools.className='vtools';
+  const mq=matchMedia('(min-width:761px)');
+  const lay=()=>{if(mq.matches){if(logo)brand.append(logo);if(upd)brand.append(upd);nav.prepend(brand);const mm=nav.querySelector('.mkt-mini');if(cmd){tools.append(cmd);mm?mm.after(tools):nav.append(tools)}document.body.classList.add('nav2')}
+    else{if(logo)ph.logo.after(logo);if(upd)ph.upd.after(upd);if(cmd)ph.cmd.after(cmd);brand.remove();tools.remove();document.body.classList.remove('nav2')}
+    const sb=document.querySelector('nav.vsub');if(sb)sb.style.top=(getComputedStyle(nav).display==='none'?0:nav.offsetHeight)+'px'};
+  (mq.addEventListener?mq.addEventListener('change',lay):mq.addListener(lay));lay();setTimeout(lay,300)})();
 /* ---------- 資料狀態說明：收進選單列右側的「?」 ---------- */
 (function(){const b=document.getElementById('vHelp');if(!b)return;const p=document.createElement('div');p.className='vhelp-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label','資料狀態說明');
   p.innerHTML=`<b>分頁小圓點</b><ul><li><i class="vst auto"></i>自動更新</li><li><i class="vst manual"></i>人工查證</li><li><i class="vst mix"></i>部分自動</li><li><i class="vst demo"></i>示範／資料不足（畫面偏灰）</li></ul>
