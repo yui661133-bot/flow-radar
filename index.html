@@ -1126,7 +1126,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .vhelp-pop{position:fixed;z-index:40;width:min(280px,calc(100vw - 16px));padding:14px 16px;border-radius:14px;background:rgba(16,24,59,.97);border:1px solid rgba(236,212,150,.25);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:13px;color:var(--dim);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s}
 .vhelp-pop.open{opacity:1;visibility:visible;transform:none}.vhelp-pop b{display:block;color:var(--ink);font-size:13px;margin:2px 0 6px}
 .vhelp-pop ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.vhelp-pop li{display:flex;align-items:center;gap:6px}
-.vhelp-pop .vh2 em{font-style:normal;font-weight:700;color:var(--ink);width:16px}.vhelp-pop p{margin:4px 0 0;font-size:12px;line-height:1.6}
+.vhelp-pop .vh-tags{font-size:13px;gap:6px 8px}.vhelp-pop .vh-tags .dst{font-size:12px;cursor:default}.vhelp-pop .vh-tags .dst b{display:grid;margin:0;font-size:10px}.vhelp-pop p{margin:4px 0 0;font-size:12px;line-height:1.6}
 .oich{width:100%;display:block;touch-action:pan-y}.oi-chip{display:inline-flex;align-items:center;gap:6px}.oi-chip i{width:10px;height:10px;border-radius:50%;display:inline-block}.oi-chip b{font:600 12px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}.oi-chip em{font-style:normal;font-size:11px}.oi-chip em.up{color:#ff9ec7}.oi-chip em.dn{color:#8ec5ff}.oi-chip[aria-pressed=false]{opacity:.55}@media(max-width:600px){#oiSel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#oiSel .oi-chip{font-size:12px;padding:5px 8px;justify-content:flex-start}#oiSel .oi-chip em{display:none}}.oi-chip[aria-pressed=false] i{background:transparent!important;border:1.5px solid var(--c)}.chtip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 .oit td small{display:block;font-size:11px;color:var(--dim);margin-top:2px}.oit td.num,.oit th{text-align:right}.oit td:first-child,.oit th:first-child{text-align:left}
 .fck{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 6px}.fcc{padding:10px 12px;border-radius:12px;background:rgba(6,10,34,.35)}
@@ -1211,7 +1211,7 @@ body.has-live .demo-whale{display:none!important}body.has-live.mk-us #whaleSum{d
 .hc-h{display:flex;justify-content:space-between;gap:8px}.hc-h span{font-size:12.5px;color:var(--dim)}.hc dl{display:grid;grid-template-columns:5.5em 1fr;gap:2px 10px;font-size:12.5px;margin:8px 0 0}.hc dt{color:var(--dim)}.hc dd{margin:0}
 .hc-正常 b{color:#9fe7c4}.hc-延遲 b,.hc-歷史不足 b{color:#f0c27a}.hc-失敗 b{color:#ff9a93}
 .hc-foot{display:block;margin:24px auto 0;font:inherit;font-size:13px;color:var(--dim);background:none;border:1px solid var(--ln);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}.hc-foot:hover{color:var(--ink)}
-.vhelp-pop .hc-open{margin-top:10px;width:100%}
+.vhelp-pop .hc-open{margin-top:10px;width:100%}.vsub .vhelp-m{display:none}@media(max-width:760px){.vsub .vhelp-m{display:block;position:sticky;right:0;margin-left:auto;width:30px;height:30px;background:rgba(16,24,59,.95)}.vhelp-pop{max-height:calc(100vh - 80px);overflow-y:auto}}
 .mc-pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:center}@media(max-width:900px){.mc-pg{grid-template-columns:minmax(0,1fr)}}
 .mc-pend{width:100%;max-width:520px;display:block;margin:auto}.mc-pl{text-align:center;font-size:18px;margin:4px 0}.mc-pl b{color:#ecd496}
 .mc-t td small{color:var(--dim);font-size:11.5px}.mc-t tr.na td{color:var(--dim)}.mc-tag{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(242,244,255,.06);white-space:nowrap}.mc-tag.g{color:#ffc0d3;background:rgba(245,163,200,.14)}.mc-tag.f{color:#b9d2ff;background:rgba(142,197,255,.14)}
@@ -2130,7 +2130,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.46';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.47';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -4469,7 +4469,7 @@ tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cl
   /* v39.2：第二列子分頁：顯示目前分組的所有頁面，一鍵切換、看得到自己在哪一頁 */
   {const sub=document.createElement('nav');sub.className='vsub';sub.setAttribute('aria-label','子分頁');nav.after(sub);
    const upd=()=>{const cur=location.hash.slice(1)||'flow',g=G.find(x=>x.it.includes(cur));if(!g){sub.hidden=true;return}sub.hidden=false;
-     sub.innerHTML=`<span class="vsub-k">${g.k}</span><button type="button" class="vsub-g" aria-haspopup="true" aria-expanded="false">${g.k}<svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`+g.it.map(h=>`<a href="#${h}"${h===cur?' aria-current="page"':''}>${NM[h]||h}</a>`).join('');sub.style.top=nav.offsetHeight+'px';
+     sub.innerHTML=`<span class="vsub-k">${g.k}</span><button type="button" class="vsub-g" aria-haspopup="true" aria-expanded="false">${g.k}<svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`+g.it.map(h=>`<a href="#${h}"${h===cur?' aria-current="page"':''}>${NM[h]||h}</a>`).join('')+'<button type="button" class="vhelp vhelp-m" aria-label="資料狀態說明" aria-expanded="false">?</button>';sub.style.top=nav.offsetHeight+'px';
      const gb=sub.querySelector('.vsub-g');if(gb)gb.onclick=e=>{e.stopPropagation();let pp=document.getElementById('vsubPop');if(pp){pp.remove();gb.setAttribute('aria-expanded','false');return}pp=document.createElement('div');pp.id='vsubPop';pp.className='vsub-pop';pp.setAttribute('role','menu');
        pp.innerHTML=G.map(x=>`<div class="vsub-pg"><small>${x.k}</small>${x.it.map(h=>`<a href="#${h}" role="menuitem"${h===cur?' aria-current="page"':''}>${NM[h]||h}</a>`).join('')}</div>`).join('');document.body.appendChild(pp);const r=gb.getBoundingClientRect();pp.style.top=(r.bottom+6)+'px';pp.style.left=Math.max(8,r.left)+'px';gb.setAttribute('aria-expanded','true');
        const cl=ev=>{if(!ev.target.closest('#vsubPop')){pp.remove();gb.setAttribute('aria-expanded','false');removeEventListener('click',cl)}};setTimeout(()=>addEventListener('click',cl),0);pp.addEventListener('click',ev=>{if(ev.target.closest('a'))pp.remove()})}};
@@ -4570,10 +4570,11 @@ function pmLayout(){Object.entries(PM_CFG).forEach(([v,c])=>{const sec=c.main();
 /* ---------- 資料狀態說明：收進選單列右側的「?」 ---------- */
 (function(){const b=document.getElementById('vHelp');if(!b)return;const p=document.createElement('div');p.className='vhelp-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label','資料狀態說明');
   p.innerHTML=`<b>分頁小圓點</b><ul><li><i class="vst auto"></i>自動更新</li><li><i class="vst manual"></i>人工查證</li><li><i class="vst mix"></i>部分自動</li><li><i class="vst demo"></i>示範／資料不足（畫面偏灰）</li></ul>
-  <b>面板標籤</b><ul class="vh2"><li><em>A</em>官方數據</li><li><em>B</em>第三方／新聞</li><li><em>C</em>計算衍生</li><li><em>D</em>研究判讀</li><li><em>E</em>代理指標</li><li><em>G</em>過期</li><li><em>H</em>資料不足</li></ul><p>行情為收盤資料，每天 08:00、18:00 更新，非盤中即時。</p><button type="button" class="hc-open btn">開啟資料健康中心</button>`;
-  document.body.appendChild(p);const place=()=>{const r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right-p.offsetWidth))+'px'};
-  const set=o=>{p.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o)place()};
-  b.addEventListener('click',e=>{e.stopPropagation();set(!p.classList.contains('open'))});document.addEventListener('click',e=>{if(!e.target.closest('.vhelp-pop'))set(false)});
+  <b>面板標籤</b><ul class="vh-tags"><li><span class="dst ok"><b>A</b>官方</span></li><li><span class="dst b"><b>B</b>第三方／新聞</span></li><li><span class="dst c"><b>C</b>計算衍生</span></li><li><span class="dst d"><b>D</b>研究判讀</span></li><li><span class="dst e"><b>E</b>代理指標</span></li><li><span class="dst g"><b>G</b>過期</span></li><li><span class="dst h"><b>H</b>資料不足</span></li></ul><p>行情為收盤資料，每天 08:00、18:00 更新，非即時。</p><button type="button" class="hc-open btn">開啟資料健康中心</button>`;
+  document.body.appendChild(p);let ab=b;const place=()=>{const r=ab.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right-p.offsetWidth))+'px'};
+  const set=o=>{p.classList.toggle('open',o);document.querySelectorAll('.vhelp').forEach(x=>x.setAttribute('aria-expanded',o&&x===ab));if(o)place()};
+  /* #36：手機（≤760px）選單列隱藏，「?」改放在子分頁列右側（.vhelp-m）；兩顆按鈕共用同一個視窗，依點的那顆定位 */
+  document.addEventListener('click',e=>{const t=e.target.closest('.vhelp');if(t){e.stopPropagation();const o=!(p.classList.contains('open')&&ab===t);ab=t;set(o);return}if(!e.target.closest('.vhelp-pop'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>set(false));document.querySelector('nav.vtabs').addEventListener('scroll',()=>set(false),{passive:true})})();
 /* ---------- 期貨留倉：三大法人、前五／前十大、特定法人 疊圖＋明細 ---------- */
 const OI={rng:60,sel:['f','t','b10s'],geo:null};
