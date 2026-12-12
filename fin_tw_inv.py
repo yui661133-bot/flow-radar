@@ -14,8 +14,8 @@ LIMIT = float(os.environ.get('FIN_MINUTES', '38')) * 60
 T0 = time.time()
 UA = {'User-Agent': 'Mozilla/5.0 (flow-radar research; +https://github.com/yui661133-bot/flow-radar)'}
 QEND = {1: '03-31', 2: '06-30', 3: '09-30', 4: '12-31'}
-CTX = re.compile(r'<xbrli:context\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</xbrli:context>', re.S)
-FACT = re.compile(r'<ix:nonFraction\b([^>]*\bname="ifrs-full:Inventories"[^>]*)>(.*?)</ix:nonFraction>', re.S)
+CTX = re.compile(r'<xbrli:context\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</xbrli:context>', re.S | re.I)
+FACT = re.compile(r'<ix:nonFraction\b([^>]*\bname="ifrs-full:Inventories"[^>]*)>(.*?)</ix:nonFraction>', re.S | re.I)
 ATTR = re.compile(r'(\w+)="([^"]*)"')
 CODE = re.compile(r'-(\w{4,6})-(\d{4})Q(\d)\.html$')
 

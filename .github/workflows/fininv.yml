@@ -1,0 +1,34 @@
+name: fin-inventory
+# #14 第 3 步：台股存貨總額季序列（公開資訊觀測站 XBRL 全市場季檔，2019Q1 起，可續跑，最多 round 5）；每月 16 日更新新公布季別
+on:
+  push:
+    branches: [main]
+    paths: [fin_tw_inv.py]
+  schedule:
+    - cron: "41 2 16 * *"
+  workflow_dispatch:
+    inputs:
+      round: { description: "第幾輪（自動接續用）", default: "1" }
+permissions: { contents: write, actions: write }
+concurrency: { group: fin-inventory, cancel-in-progress: false }
+jobs:
+  inv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 42m python fin_tw_inv.py || true
+        env: { FIN_MINUTES: "36" }
+      - if: always()
+        run: |
+          git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/fin; git diff --cached --quiet || git commit -m "fin: inventory round ${{ inputs.round || '1' }} $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+      - name: 未完成則自動接續下一輪
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          DONE=$(python -c "import json;print(int(json.load(open('data/fin/tw_inv_status.json'))['complete']))" 2>/dev/null || echo 0)
+          R=${{ inputs.round || '1' }}
+          if [ "$DONE" != "1" ] && [ "$R" -lt 5 ]; then gh workflow run fininv.yml -R ${{ github.repository }} -f round=$((R+1)); fi
