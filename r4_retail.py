@@ -119,6 +119,39 @@ for k in ('jcic_n', 'loan_pl_n', 'settle'):
         res[f'{h}個月'] = {'n': n, 'span_months': sp_, 'range': [ms[0], ms[-1]] if ms else None, 'ic_is': a, 'ic_oos': b, 'pass': ok,
                          'why': '通過（反向且方向穩定）' if ok else ('跨度不足 120 個月' if sp_ < 120 else '樣本外不是反向或方向不穩')}
     out['monthly'][nm] = res
+# M7 有交易人數年增率、M8 本國自然人交易比重（證交所 C02001 統計概要，月；次月初公布 → 延後 1 個月）← data/r4/activity.json
+try: AV = json.load(open('data/r4/activity.json'))['m']
+except Exception: AV = {}
+
+
+def mtest(sig, span):
+    res = {}
+    for h in (1, 3, 6):
+        ms = [m for m in sorted(sig) if mret(m, h) is not None]; n = len(ms); c = int(n * 0.6)
+        a = sp([sig[m] for m in ms[:c]], [mret(m, h) for m in ms[:c]]); b = sp([sig[m] for m in ms[c:]], [mret(m, h) for m in ms[c:]])
+        sp_ = span if h == 1 else span - h
+        th = sorted(sig[m] for m in ms[:c])[int(c * 0.8)] if c else None
+        hi_o = [mret(m, h) for m in ms[c:] if th is not None and sig[m] >= th]
+        ok = sp_ >= 120 and b is not None and b <= -0.05 and a is not None and a < 0
+        res[f'{h}個月'] = {'n': n, 'span_months': sp_, 'range': [ms[0], ms[-1]] if ms else None, 'ic_is': a, 'ic_oos': b,
+                         'hi_threshold': round(th, 2) if th is not None else None, 'oos_hi_months': len(hi_o),
+                         'oos_hi_mean_pct': round(mean(hi_o) * 100, 2) if hi_o else None,
+                         'oos_all_mean_pct': round(mean([mret(m, h) for m in ms[c:]]) * 100, 2) if ms[c:] else None, 'pass': ok,
+                         'why': '通過（反向且方向穩定）' if ok else ('跨度不足 120 個月' if sp_ < 120 else '樣本外不是反向或方向不穩')}
+    return res
+
+
+spanf = lambda a: (int(a[-1][:4]) - int(a[0][:4])) * 12 + int(a[-1][5:]) - int(a[0][5:]) + 1 if a else 0
+tp = {m: v[3] for m, v in AV.items() if v and v[3]}
+m7 = {m: (v / tp[madd(m, -12)] - 1) * 100 for m, v in tp.items() if madd(m, -12) in tp}
+s7 = {madd(m, 1): v for m, v in m7.items() if madd(m, 1) < cur}
+s8 = {madd(m, 1): v[4] for m, v in AV.items() if v and v[4] is not None and madd(m, 1) < cur}
+s9 = {m: v - s8[madd(m, -12)] for m, v in s8.items() if madd(m, -12) in s8}  # 去除長期下降趨勢：12 個月變化（百分點）
+for nm, sg in (('有交易人數年增率（%，延後 1 個月）', s7), ('本國自然人成交比重（%，延後 1 個月）', s8), ('本國自然人成交比重 12 個月變化（百分點，延後 1 個月）', s9)):
+    if spanf(sorted(sg)) < 120:
+        out['insufficient'].append({'name': nm, 'periods': len(sg), 'freq': 'M', 'why': f'證交所 C02001 可檢驗跨度 {spanf(sorted(sg))} 個月，未達 120 個月'})
+    else:
+        out['monthly'][nm] = mtest(sg, spanf(sorted(sg)))
 S = json.load(open('data/social.json'))
 out['insufficient'].append({'name': 'PTT 股票版情緒', 'periods': len(S['days']), 'freq': 'D', 'why': '只有近期資料，未達 200 交易日'})
 out['insufficient'].append({'name': '定期定額投資戶數', 'periods': 0, 'freq': 'M', 'why': '證交所官方排行月報表 2021-08 起，最多約 64 個月，未達 120 個月門檻'})
@@ -143,6 +176,8 @@ else:
     out['monthly']['證券新開戶人數年增率（%，延後 1 個月）'] = res
 out['latest'] = {'M1': [max(m1), round(m1[max(m1)], 1)], 'M2': [max(m2), round(m2[max(m2)], 1)]}
 if yoy: out['latest']['M6'] = [max(yoy), round(yoy[max(yoy)], 1)]
-out['source'] = '證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）、央行／金管會銀行局／聯徵中心（data/retail_money_hist.json）、證交所投資人開戶人數變動統計表 C02012（data/r4/accounts.json）'
+if m7: out['latest']['M7'] = [max(m7), round(m7[max(m7)], 1)]
+if AV: out['latest']['M8'] = [max(AV), AV[max(AV)][4]]
+out['source'] = '證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）、央行／金管會銀行局／聯徵中心（data/retail_money_hist.json）、證交所投資人開戶人數變動統計表 C02012（data/r4/accounts.json）、證交所證券市場統計概要 C02001（data/r4/activity.json）'
 json.dump(out, open('data/r4_retail.json', 'w'), ensure_ascii=False, indent=1)
 print(json.dumps({k: out[k] for k in ('monthly', 'daily', 'latest')}, ensure_ascii=False, indent=0))

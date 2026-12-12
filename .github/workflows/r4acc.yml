@@ -18,7 +18,8 @@ jobs:
       - run: pip install -q openpyxl xlrd
       - run: timeout 10m python r4_accounts_hist.py || true
       - run: timeout 12m python r4_activity_hist.py || true
+      - run: python r4_retail.py || true
       - if: always()
         run: |
           git config user.name "flow-radar-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/r4; git diff --cached --quiet || git commit -m "r4: accounts probe $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done
+          git add data/r4 data/r4_retail.json; git diff --cached --quiet || git commit -m "r4: accounts probe $(date -u +%F)"; for i in 1 2 3; do git pull --rebase -X theirs -q origin main && git push && break; sleep 5; done

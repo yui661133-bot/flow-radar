@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T09:30+08:00",
+ "generated_at": "2026-12-12T09:35+08:00",
  "monthly": {
   "M1 融資餘額年增率（%）": {
    "1個月": {
@@ -161,6 +161,156 @@
     "pass": false,
     "why": "樣本外不是反向或方向不穩"
    }
+  },
+  "有交易人數年增率（%，延後 1 個月）": {
+   "1個月": {
+    "n": 273,
+    "span_months": 274,
+    "range": [
+     "2004-02",
+     "2026-10"
+    ],
+    "ic_is": -0.097,
+    "ic_oos": 0.008,
+    "hi_threshold": 18.62,
+    "oos_hi_months": 56,
+    "oos_hi_mean_pct": 1.84,
+    "oos_all_mean_pct": 1.42,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   },
+   "3個月": {
+    "n": 271,
+    "span_months": 271,
+    "range": [
+     "2004-02",
+     "2026-08"
+    ],
+    "ic_is": -0.076,
+    "ic_oos": 0.07,
+    "hi_threshold": 18.62,
+    "oos_hi_months": 54,
+    "oos_hi_mean_pct": 5.96,
+    "oos_all_mean_pct": 4.51,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   },
+   "6個月": {
+    "n": 268,
+    "span_months": 268,
+    "range": [
+     "2004-02",
+     "2026-05"
+    ],
+    "ic_is": -0.043,
+    "ic_oos": 0.051,
+    "hi_threshold": 18.62,
+    "oos_hi_months": 52,
+    "oos_hi_mean_pct": 11.32,
+    "oos_all_mean_pct": 9.55,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   }
+  },
+  "本國自然人成交比重（%，延後 1 個月）": {
+   "1個月": {
+    "n": 285,
+    "span_months": 286,
+    "range": [
+     "2003-02",
+     "2026-10"
+    ],
+    "ic_is": 0.098,
+    "ic_oos": -0.101,
+    "hi_threshold": 71.42,
+    "oos_hi_months": 2,
+    "oos_hi_mean_pct": -0.88,
+    "oos_all_mean_pct": 1.4,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   },
+   "3個月": {
+    "n": 283,
+    "span_months": 283,
+    "range": [
+     "2003-02",
+     "2026-08"
+    ],
+    "ic_is": 0.194,
+    "ic_oos": -0.218,
+    "hi_threshold": 71.96,
+    "oos_hi_months": 2,
+    "oos_hi_mean_pct": -0.93,
+    "oos_all_mean_pct": 4.49,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   },
+   "6個月": {
+    "n": 280,
+    "span_months": 280,
+    "range": [
+     "2003-02",
+     "2026-05"
+    ],
+    "ic_is": 0.172,
+    "ic_oos": -0.317,
+    "hi_threshold": 71.96,
+    "oos_hi_months": 2,
+    "oos_hi_mean_pct": 1.7,
+    "oos_all_mean_pct": 9.46,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   }
+  },
+  "本國自然人成交比重 12 個月變化（百分點，延後 1 個月）": {
+   "1個月": {
+    "n": 273,
+    "span_months": 274,
+    "range": [
+     "2004-02",
+     "2026-10"
+    ],
+    "ic_is": 0.083,
+    "ic_oos": 0.084,
+    "hi_threshold": 2.93,
+    "oos_hi_months": 30,
+    "oos_hi_mean_pct": 0.88,
+    "oos_all_mean_pct": 1.42,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   },
+   "3個月": {
+    "n": 271,
+    "span_months": 271,
+    "range": [
+     "2004-02",
+     "2026-08"
+    ],
+    "ic_is": 0.187,
+    "ic_oos": -0.012,
+    "hi_threshold": 2.88,
+    "oos_hi_months": 31,
+    "oos_hi_mean_pct": 4.44,
+    "oos_all_mean_pct": 4.51,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   },
+   "6個月": {
+    "n": 268,
+    "span_months": 268,
+    "range": [
+     "2004-02",
+     "2026-05"
+    ],
+    "ic_is": 0.228,
+    "ic_oos": -0.071,
+    "hi_threshold": 2.85,
+    "oos_hi_months": 31,
+    "oos_hi_mean_pct": 7.51,
+    "oos_all_mean_pct": 9.55,
+    "pass": false,
+    "why": "樣本外不是反向或方向不穩"
+   }
   }
  },
  "daily": {
@@ -229,7 +379,15 @@
   "M6": [
    "2026-11",
    35.6
+  ],
+  "M7": [
+   "2026-11",
+   50.9
+  ],
+  "M8": [
+   "2026-11",
+   45.11
   ]
  },
- "source": "證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）、央行／金管會銀行局／聯徵中心（data/retail_money_hist.json）、證交所投資人開戶人數變動統計表 C02012（data/r4/accounts.json）"
+ "source": "證交所 MI_MARGN（data/twhist.json、data/margin_hist.json）、加權指數（data/taiex_hist.json）、央行／金管會銀行局／聯徵中心（data/retail_money_hist.json）、證交所投資人開戶人數變動統計表 C02012（data/r4/accounts.json）、證交所證券市場統計概要 C02001（data/r4/activity.json）"
 }
