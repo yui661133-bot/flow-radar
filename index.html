@@ -1804,7 +1804,7 @@ body.nav2 .vtabs{align-items:center;padding-top:6px;padding-bottom:6px}body.nav2
 body:not(.hp-open) .hp-more{display:none!important}
 /* #32 分頁手機優先（12/12）：各分頁只留結論＋關鍵數字，其餘收進「更多」（只在手機） */
 .hp-tg.pm-tg{display:none}.pm-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
-@media(max-width:760px){body:not(.pm-o-retail) .pm-more[data-pm="retail"],body:not(.pm-o-chips) .pm-more[data-pm="chips"]{display:none!important}.hp-tg.pm-tg{display:flex;margin:6px 0 14px}}
+@media(max-width:760px){body:not(.pm-o-retail) .pm-more[data-pm="retail"],body:not(.pm-o-chips) .pm-more[data-pm="chips"],body:not(.pm-o-cycle) .pm-more[data-pm="cycle"],body:not(.pm-o-macro) .pm-more[data-pm="macro"]{display:none!important}body:not(.pm-o-macro) #macroGrid>article:not(:nth-child(1)):not(:nth-child(3)):not(:nth-child(5)){display:none!important}.hp-tg.pm-tg{display:flex;margin:6px 0 14px}}
 .hp-tg{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:12px 16px;border-radius:14px;border:1px dashed rgba(182,190,255,.35);background:rgba(255,255,255,.03);cursor:pointer}
 .hp-tg small{font-size:12px;font-weight:400;color:var(--dim)}.hp-tg svg{transition:transform .2s}body.hp-open .hp-tg svg{transform:rotate(180deg)}
 .g-open{display:none}.hd-tg{display:none}
@@ -2130,7 +2130,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.43';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.44';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -4542,7 +4542,11 @@ const PM_CFG={
   retail:{main:()=>$('panicTop')&&$('panicTop').closest('section'),keep:sec=>[sec.querySelector('h1.vh'),sec.querySelector('p.sub'),$('panicTop'),$('calmCard')],
     label:'更多散戶資料',sub:'臺指 VIX 走勢、散戶資金流向、R4 研究、散戶情緒儀表、PTT 社群、六項散戶指標'},
   chips:{main:()=>$('chipsSum')&&$('chipsSum').closest('section'),keep:sec=>[sec.querySelector('h1.vh'),sec.querySelector('p.sub'),$('chipsSum')&&$('chipsSum').closest('.panel'),$('ddWrap')],
-    order:true,label:'更多籌碼分析',sub:'外資成本模型、指標走勢 K 線、籌碼歷史表、外資極端買賣超研究、三大法人官方金額'}};
+    order:true,label:'更多籌碼分析',sub:'外資成本模型、指標走勢 K 線、籌碼歷史表、外資極端買賣超研究、三大法人官方金額'},
+  cycle:{main:()=>$('clkWrap')&&$('clkWrap').closest('section'),keep:sec=>[sec.querySelector('h1.vh'),sec.querySelector('p.sub'),$('clkWrap'),$('r3Wrap')],
+    label:'更多週期與位階',sub:'台股綜合判讀、六大循環交叉、均線回撤、四組位階、市場廣度、季節性、事件研究、位階長線檢驗'},
+  macro:{main:()=>$('macroGrid')&&$('macroGrid').closest('section'),keep:sec=>[sec.querySelector('h1.vh'),sec.querySelector('p.sub'),$('macroGrid')],
+    order:true,label:'更多總經與央行',sub:'其餘 6 項總經數字、景氣轉折、市場鐘擺、巴菲特指標、通膨與美債、台灣景氣循環、景氣象限、各國對照、區域資金、各國央行'}};
 function pmLayout(){Object.entries(PM_CFG).forEach(([v,c])=>{const sec=c.main();if(!sec)return;const keep=c.keep(sec).filter(x=>x&&x.parentElement===sec);if(!keep.length)return;
   if(c.order&&!sec.dataset.pmOrd){let a=keep[0];keep.slice(1).forEach(x=>{a.after(x);a=x});sec.dataset.pmOrd='1';/* 搬動 DOM 會把橫向捲動歸零：日期列捲回最新一天 */keep.forEach(k=>k.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX)&&!e.closest('.tscroll'))e.scrollLeft=e.scrollWidth}))}
   let w=$('pmTg-'+v);if(!w){w=document.createElement('div');w.id='pmTg-'+v;w.innerHTML=`<button type="button" class="hp-tg pm-tg" aria-expanded="false">${c.label}<small>${c.sub}</small><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`;
