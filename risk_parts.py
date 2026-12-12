@@ -51,6 +51,34 @@ def stats(rows):
     return o
 
 
+def combos(td, close, C, samp, out, fwd_mdd):
+    """合成分數對照：全部 12 項等權（現行） vs 只用「樣本內」等級相關 ≥ 0.05 的成分（選擇只看前 60%，不偷看樣本外）。
+    另列「用樣本外結果挑的成分」僅供參考：挑選用到樣本外，結果偏樂觀，不可作為改權重依據。"""
+    info = {x['name']: x for x in out}
+    P = [(h, n, Pct(o, 3650 if mn >= 260 else 36500, mn), sgn) for h, n, o, sgn, *_r, mn in C]
+    res = {}
+    for h, n in HZ.items():
+        sets = {'all': [x for x in P if x[0] == h],
+                'in_sel': [x for x in P if x[0] == h and (info[x[1]]['in'].get('rho') or 0) >= 0.05],
+                'oos_sel': [x for x in P if x[0] == h and info[x[1]]['pass']]}
+        rows = {k: [] for k in sets}
+        for i in samp:
+            m = fwd_mdd(i, n)
+            if m is None: continue
+            for k, ps in sets.items():
+                v = []
+                for _, _, p, sgn in ps:
+                    pr, _, _ = p.at(td[i])
+                    if pr is not None: v.append(pr if sgn > 0 else 100 - pr)
+                if v: rows[k].append((td[i], mean(v), m))
+        split = rows['all'][int(len(rows['all']) * .6)][0]
+        res[h] = {'horizon_days': n, 'split': split}
+        for k, ps in sets.items():
+            r = rows[k]
+            res[h][k] = {'parts': [x[1] for x in ps], 'in': stats([x for x in r if x[0] < split]), 'oos': stats([x for x in r if x[0] >= split])}
+    return res
+
+
 def build():
     td, close, C = components()
     idx = {d: i for i, d in enumerate(td)}
@@ -97,7 +125,8 @@ def build():
                     'fragile': (not reasons) and any(v is None or v < 0.05 for v in sens.values()),
                     'pass': not reasons, 'why_fail': reasons})
         x = out[-1]; x['status'] = '未通過' if reasons else ('通過（切點敏感）' if x['fragile'] else '通過')
-    return {'generated_at': dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec='minutes'),
+    combo = combos(td, close, C, samp, out, fwd_mdd)
+    return {'combo': combo, 'generated_at': dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec='minutes'),
             'as_of': td[-1], 'grade': 'C', 'kind': '計算衍生（研究）',
             'method': '沿用 risk.py 分項與方向；每 5 交易日取樣，前 60% 確認方向、後 40% 樣本外；未來最大跌幅（短 20／中 120／長 250 交易日）；視窗重疊，有效樣本較少',
             'threshold': '樣本外等級相關 ≥ 0.05、樣本內同方向、樣本外高（≥70）低（<30）風險組跌幅差距為正；日資料樣本外 ≥ 200 交易日，月資料總樣本 ≥ 120 個月',
@@ -111,3 +140,6 @@ if __name__ == '__main__':
         print(x['h'], x['name'], x['samples'], x['months'], x['oos_days'], 'in', x['in'].get('rho'), 'oos', x['oos'].get('rho'),
               x['oos'].get('hi_n'), x['oos'].get('hi_mdd'), x['oos'].get('lo_n'), x['oos'].get('lo_mdd'), x['status'], x['why_fail'])
     print('通過', o['passed'], '/', o['total'])
+    for h, c in o['combo'].items():
+        for k in ('all', 'in_sel', 'oos_sel'):
+            x = c[k]; print(h, c['split'], k, len(x['parts']), 'in', x['in'].get('rho'), 'oos', x['oos'].get('rho'), x['oos'].get('n'), 'hi', x['oos'].get('hi_n'), x['oos'].get('hi_mdd'), x['oos'].get('hi_p10'), 'lo', x['oos'].get('lo_n'), x['oos'].get('lo_mdd'), x['oos'].get('lo_p10'))
