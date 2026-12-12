@@ -30,8 +30,7 @@ async def run():
             pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
             pg.on('response', lambda r: bad.append(r.url) if r.status >= 400 and f'localhost:{PORT}' in r.url else None)
             await pg.goto(f'http://localhost:{PORT}/index.html', wait_until='domcontentloaded'); await pg.wait_for_timeout(5000)
-            for mk in ('tw', 'us'):
-                await pg.click(f'button[data-m="{mk}"]:visible', timeout=3000, no_wait_after=True); await pg.wait_for_timeout(700)
+            for mk in ('tw',):  # 12/12 起本站只做台股（美股另做網站），切換鈕已隱藏
                 for v in V:
                     await pg.evaluate(f"location.hash='{v}'"); await pg.wait_for_timeout(500)
                     if await pg.evaluate('document.documentElement.scrollWidth>window.innerWidth+1'): errs.append(f'overflow {mk} {v} @{W}')

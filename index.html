@@ -1816,6 +1816,8 @@ body:not(.hp-open) .hp-more{display:none!important}
  .hd-tg{display:block;width:100%;margin-top:8px;font:inherit;font-size:13px;color:var(--gold);background:none;border:1px solid rgba(236,212,150,.35);border-radius:10px;padding:8px}
  .panel{line-height:1.6}.panel p{font-size:14px}
 }
+/* 12/12：本站專注台股，隱藏台股／美股切換（美股之後另做網站） */
+.mkt,.mkt-mini{display:none!important}
 </style>
 
 <link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="資金星盤"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#121b42"></head>
@@ -2121,7 +2123,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.40';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.41';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -2223,7 +2225,7 @@ const MK={
    str:[['權值集中','七巨頭權重約 33%',82],['政府債務','聯邦債務/GDP 約 122%',78],['AI 資本支出依賴','科技巨頭 CapEx',72],['去全球化','關稅與供應鏈',60],['人口高齡','社福支出攀升',48]]},
   cmp:{rate:'3.75–4.00%',cpi:'3.7%',pmi:'48.7',phase:'放緩',fx:'DXY 104.36'}}
 };
-let MKT='tw';try{const m=localStorage.getItem('flowradar_mkt');if(m==='us')MKT='us'}catch(e){}document.body.classList.toggle('mk-us',MKT==='us');
+let MKT='tw';/* 12/12 產品負責人：本站先專注台股，美股之後另做一個網站；不再讀取舊的美股偏好 */try{localStorage.setItem('flowradar_mkt','tw')}catch(e){}document.body.classList.toggle('mk-us',MKT==='us');
 let D=MK[MKT];const U=()=>D.unit;
 const TAPE=[['加權指數','23,412','▲',1.24],['櫃買指數','268.4','▲',0.86],['台積電','1,185','▲',2.16],['費城半導體','6,214','▲',1.42],['那斯達克','21,870','▲',0.58],['日經225','41,306','▼',-0.31],['韓國綜合','2,912','▲',0.44],['美元/台幣','30.12','▼',-0.27],['黃金','2,684','▲',0.72],['美10年債','4.58%','▲',0.03],['布蘭特原油','92.4','▲',1.36]];
 
