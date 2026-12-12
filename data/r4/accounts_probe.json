@@ -1,0 +1,169 @@
+{
+ "as_of": "2026-12-12T09:21+08:00",
+ "source": "證交所統計報表（探測）",
+ "status": "ok",
+ "probes": [
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=02&subType=265&response=json",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/statistics/statisticsList?type=02&subType=265",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=07&subType=265&response=json",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/statistics/statisticsList?type=07&subType=265",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=02&subType=264&response=json",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/statistics/statisticsList?type=02&subType=264",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 12568,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <title>投資人開戶數年齡分布統計表 - TWSE 臺灣證券交易所</title>\n  <link rel=\"shortcut icon\" href=\"/favicon.ico\">\n  <meta name=\"description\" content=\"臺灣證券交易所全球資訊網介紹公司組織、沿革外，並分為「交易資訊」、「上市公司」、 「產品與服務」、「結算服務」、「市場公告」、「法令規章」、「投資人教育」、「統計報表」等，期能提供投資大眾即時完整之訊息，使投資大眾對本公司業務及市場動態有更深一層的瞭解。\">\n  <meta name=\"keywords\" content=\"證券,上市,大盤,國際股市指數,匯率,個股行情等,年報,投資,期貨,台灣50,ETF\">\n  <meta name=\"author\" content=\"TWSE\">\n  \n  <link href=\"/res/css/web.css\" rel=\"stylesheet\">\n    <meta name=\"path\" content=\"/zh/trading/statistics/index02.html\">\n<meta name=\"layout\" content=\"web\"/>\n  <link",
+   "keywords": [
+    "開戶",
+    "年齡"
+   ]
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=07&subType=264&response=json",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/statistics/statisticsList?type=07&subType=264",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=02&subType=261&response=json",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/statistics/statisticsList?type=02&subType=261",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/statisticsList?type=07&subType=261&response=json",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/statistics/statisticsList?type=07&subType=261",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/index/02?response=json",
+   "status": 200,
+   "type": "application/json;charset=UTF-8",
+   "bytes": 5379,
+   "head": "{\"stat\":\"OK\",\"title\":\"股價指數月報\",\"fields\":[\"報表名稱\",\"報表說明\",\"報表Id\"],\"data\":[[\"證券市場統計概要與市場總市值、投資報酬率、本益比、殖利率一覽表\",\"當月份集中市場總成交金額，各類有價證券之上市家數(種類)、資本額、上市股數(單位數)、市值、成交量值等彙總資料，股票成交量週轉率、大盤指數之年月平均數、本益比、殖利率及股價淨值比，證券經紀商總分公司家數，投資人累計開戶數(開戶人數)、有交易戶數(人數)，及投資人類別交易比重等。(資本額、上市股數、市值、本益比、殖利率及股價淨值比為當期統計推計資料且不回溯推計編製)\\r<br>另列入集中市場總市值、投資報酬率、本益比、殖利率一覽表。\\r<br>※投資報酬率採用大盤指數漲跌幅為計算基礎。\\r<br>※105年10月起投資人類別交易比重之買賣成交金額係依T+4日調帳後資料統計，之前資料統計依原始買賣成交資料買賣合計，並未經證券商申報錯帳、投資人違約及更正帳號...等資料之調整，且拍賣、標購金額未列入統計。\\r<br>※大盤本益比、殖利率及股價淨值比計算方式如下:\\r<br>大盤本益比 = 大盤採樣股票市值推計總額 / 大盤採樣股票純益推計總額\\r<br>大盤股價淨值比 = 大盤採樣股票市值推計總額 / 大盤採樣股票淨值推計總額\\r<br>大盤殖利率 = 大盤採樣股票股利推計總額 / 大盤採樣股票市值推計總額 *100\\r<br>大盤現金殖利率 = 大盤採樣股票現金股利推計總額 / 大盤採樣股票市值推計總額 *100\\r<br>採樣股票所採用之股利資料範圍同個股殖利率所採用之股利資料範圍。\\r<br>大盤殖利率其中每股股利採用該公司近期每股配發之盈餘分配之現金股利(元/股) + 法定盈餘公積、資本公積發放之現金 (元/股) + 盈餘轉增資股票股利(元/股)為計算基礎。 \\r",
+   "keywords": [
+    "開戶",
+    "年齡"
+   ]
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/statistics/index/02",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 12001,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <title>市場交易月報 - TWSE 臺灣證券交易所</title>\n  <link rel=\"shortcut icon\" href=\"/favicon.ico\">\n  <meta name=\"description\" content=\"臺灣證券交易所全球資訊網介紹公司組織、沿革外，並分為「交易資訊」、「上市公司」、 「產品與服務」、「結算服務」、「市場公告」、「法令規章」、「投資人教育」、「統計報表」等，期能提供投資大眾即時完整之訊息，使投資大眾對本公司業務及市場動態有更深一層的瞭解。\">\n  <meta name=\"keywords\" content=\"證券,上市,大盤,國際股市指數,匯率,個股行情等,年報,投資,期貨,台灣50,ETF\">\n  <meta name=\"author\" content=\"TWSE\">\n  \n  <link href=\"/res/css/web.css\" rel=\"stylesheet\">\n  <meta name=\"layout\" content=\"web\"/>\n  <link href=\"/res/css/web-report.css\" rel=\"stylesheet\">\n  <style>\n    .rwd-table",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/statistics/index/07?response=json",
+   "status": 200,
+   "type": "application/json;charset=UTF-8",
+   "bytes": 8645,
+   "head": "{\"stat\":\"OK\",\"title\":\"股價指數月報\",\"fields\":[\"報表名稱\",\"報表說明\",\"報表Id\"],\"data\":[[\"歷年股票市場概況表\",\"歷年來之上市公司家數、上市總股數、上市市值、成交總股數、成交總金額、增資總金額及發行量加權股價指數之年平均、最高(低)指數及其日期。\\r<br>ps.所載上市公司家數是於集中市場上市股票公司家數，包括各類股之普通股股票，其中包括第一上市之股票公司(KY公司)，不包括第二上市之存託憑證公司(DR公司)。\",232],[\"歷年證券交易量值總表\",\"歷年來上市有價證券(包括股票、存託憑證、權證、受益憑證及債券)之成交股數(或單位數)、成交金額及全體市場之總成交金額、筆數等彙整資料。\",233],[\"年度證券交易總量值統計表\",\"當年度上市有價證券(包括股票、存託憑證、權證、受益憑證及債券)每月之成交股數(或單位數)、成交金額及全體市場之總成交金額、平均每日成交金額、成交總筆數及營業天數等彙整資料。\",234],[\"年度股票交易量值統計表\",\"當年度各上市股票之成交值、成交量、收盤平均價及週轉率等明細資料。\",235],[\"年度台灣存託憑證交易量值統計表\",\"當年度各上市台灣存託憑證之成交金額、成交單位數明細資料。\",236],[\"年度權證交易量值統計表\",\"年度各上市權證之成交金額、成交單位數明細資料。\",237],[\"年度受益憑證及受益證券交易量值統計表\",\"當年度各上市受益憑證及受益證券之成交值、成交量、收盤平均價及週轉率等明細資料。\\r<br>註1：ETF如有以外幣(含人民幣)交易者，其成交值以外幣(含人民幣)金額表列。\\r<br>註2：ETF合計數成交值以新台幣金額表列。\",238],[\"年度債券交易量值統計表\",\"當年度各上市債券之成交金額、成交面額明細資料。\",239],[\"臺灣證券交易所發行量加權股價",
+   "keywords": [
+    "開戶"
+   ]
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/statistics/index/07",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 11909,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <title>證券統計資料年報 - TWSE 臺灣證券交易所</title>\n  <link rel=\"shortcut icon\" href=\"/favicon.ico\">\n  <meta name=\"description\" content=\"臺灣證券交易所全球資訊網介紹公司組織、沿革外，並分為「交易資訊」、「上市公司」、 「產品與服務」、「結算服務」、「市場公告」、「法令規章」、「投資人教育」、「統計報表」等，期能提供投資大眾即時完整之訊息，使投資大眾對本公司業務及市場動態有更深一層的瞭解。\">\n  <meta name=\"keywords\" content=\"證券,上市,大盤,國際股市指數,匯率,個股行情等,年報,投資,期貨,台灣50,ETF\">\n  <meta name=\"author\" content=\"TWSE\">\n  \n  <link href=\"/res/css/web.css\" rel=\"stylesheet\">\n  <meta name=\"layout\" content=\"web\"/>\n  <link href=\"/res/css/web-report.css\" rel=\"stylesheet\">\n  <style>\n    .rwd-tab",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/products/broker/dca",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/ReportIndex/reportIndex?keyword=%E9%96%8B%E6%88%B6&response=json",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  },
+  {
+   "url": "https://www.twse.com.tw/zh/ReportIndex/reportIndex?keyword=%E5%AE%9A%E6%9C%9F%E5%AE%9A%E9%A1%8D&response=json",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 752,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-Hant-tw\">\n<head>\n\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>404</title>\n<meta name=\"layout\" content=\"blank\"/>\n  <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\">\n</head>\n<body class=\"\">\n\n  <article class=\"error-box\">\n    <h1 class=\"twse-logo\">\n        <i class=\"font-icon font-icon-title2-zh\" style=\"font-size:1.5rem\"></i>\n    </h1>\n    <div class=\"text\">\n        <p>\n            此網頁不存在 請回到本公司 <a href=\"/zh\">首頁</a>,查找您所需要的資訊 <br><br>\n            This page does not exist. Please return to our <a href=\"/en\">homepage</a> to find the information you need.\n        </p>\n    </div>\n  </article>\n  \n\n\n</body>\n</html>",
+   "keywords": []
+  }
+ ],
+ "links": [],
+ "downloaded": []
+}
