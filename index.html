@@ -1738,7 +1738,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <button class="btn icb ticon" id="cmdBtn" type="button" aria-label="搜尋（Ctrl+K）" title="搜尋（Ctrl+K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button><button class="btn ticon" id="healthBtn" type="button" aria-label="資料健檢" title="資料健檢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></button><button class="btn ticon" id="pause" type="button" aria-pressed="false" aria-label="暫停動畫" title="暫停動畫"></button>
 </header>
 <div class="tape is-demo-tape" aria-label="收盤行情跑馬燈（非即時報價）"><span class="tape-l">收盤行情・非即時</span><div id="tape"></div></div>
-<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">新聞・川普</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經・央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">恐慌指數</a><a href="#etf">ETF 專區</a><a href="#risk">系統風險</a><a href="#ind">產業決策</a><a href="#picks">精選股（待優化）</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#hv">星盤觀點</a><a href="#report">報告</a></nav>
+<nav class="vtabs" aria-label="分頁"><button type="button" class="vhelp" id="vHelp" aria-label="資料狀態說明" aria-expanded="false">?</button><a href="#flow">資金流向</a><a href="#news">新聞・川普</a><a href="#chips">籌碼歷史</a><a href="#cycle">週期位階</a><a href="#macro">總經・央行</a><a href="#inst">機構觀點</a><a href="#whale">大戶</a><a href="#retail">恐慌指數</a><a href="#etf">ETF 專區</a><a href="#risk">系統風險</a><a href="#ind">產業決策</a><a href="#fin">公司財報</a><a href="#picks">精選股（待優化）</a><a href="#lab">研究助理</a><a href="#bt">回測</a><a href="#hv">星盤觀點</a><a href="#report">報告</a></nav>
 
 <main>
 <section data-view="flow" class="band" id="calm-sec" aria-live="polite"><div id="calmBan"></div></section>
@@ -1982,6 +1982,10 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
   <h1 class="vh">ETF 專區</h1><p class="sub">台股 ETF 的受益人數（集保每週）、外資與投信買賣超、近 20 日漲跌，依類型看散戶與法人資金往哪裡去。</p>
   <div id="etfWrap"></div>
 </section>
+<section data-view="fin" class="band" hidden>
+  <h1 class="vh">公司財報</h1><p class="sub">輸入股票代號或名稱，看公司月營收與年增率的長期走勢，並和官方同產業別的公司比較。</p>
+  <div id="finWrap"></div>
+</section>
 <section data-view="hv" class="band" hidden>
   <h1 class="vh">星盤觀點 <small style="font-size:.5em;color:var(--dim)">House View</small></h1><p class="sub">研究團隊每週整理的看法：現在在哪裡、短中長期怎麼看、市場反映了多少、什麼證據會讓我們改變判斷。</p>
   <div id="hvWrap"></div>
@@ -2020,7 +2024,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.31';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.32';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -3109,7 +3113,7 @@ $('btLagBars').addEventListener('click',e=>{const b=e.target.closest('.lagb');if
 $('btThr').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){BT.thr=v;renderBT()}});
 
 /* ---------- command palette ---------- */
-function cmdItems(){const v=[['flow','資金流向','族群資金天秤、地球、區域地圖'],['cycle','週期位階','短中長期週期、康波、位階溫度計'],['macro','總經','景氣象限、總經指標、各國對照'],['cb','各國央行（在總經頁）','利率階梯、鷹鴿光譜'],['inst','機構觀點','基金倉位、COT、分析師共識'],['whale','大戶','鯨魚雷達、個股大戶'],['retail','恐慌指數','市場鐘擺、散戶情緒、冷靜卡、散戶指標'],['etf','ETF 專區','受益人數、外資投信買賣超、高股息與債券 ETF'],['risk','系統風險','風險燈號、雷達'],['trump','川普與美國政策（在新聞頁）','關稅追蹤、產業影響'],['ind','產業決策','AI 導入：法說會證據、誰真的靠 AI 獲利'],['picks','精選股','每月 2 檔量化精選、績效追蹤、評等警示'],['bt','回測','年增圖、比較圖、條件回測'],['report','報告','日報、週報、月報']];
+function cmdItems(){const v=[['flow','資金流向','族群資金天秤、地球、區域地圖'],['cycle','週期位階','短中長期週期、康波、位階溫度計'],['macro','總經','景氣象限、總經指標、各國對照'],['cb','各國央行（在總經頁）','利率階梯、鷹鴿光譜'],['inst','機構觀點','基金倉位、COT、分析師共識'],['whale','大戶','鯨魚雷達、個股大戶'],['retail','恐慌指數','市場鐘擺、散戶情緒、冷靜卡、散戶指標'],['etf','ETF 專區','受益人數、外資投信買賣超、高股息與債券 ETF'],['risk','系統風險','風險燈號、雷達'],['trump','川普與美國政策（在新聞頁）','關稅追蹤、產業影響'],['ind','產業決策','AI 導入：法說會證據、誰真的靠 AI 獲利'],['fin','公司財報','月營收、年增率、同業比較'],['picks','精選股','每月 2 檔量化精選、績效追蹤、評等警示'],['bt','回測','年增圖、比較圖、條件回測'],['report','報告','日報、週報、月報']];
   const it=v.map(([h,n,d])=>({t:n,d,go:()=>{location.hash=h}}));
   ['tw','us'].forEach(m=>MK[m].macro.ind.forEach(x=>it.push({t:`${x.k}（${MK[m].label}）`,d:`${x.v}｜${x.st}`,go:()=>{if(MKT!==m)setMarket(m);location.hash='macro'}})));
   it.push({t:'切換台股／美股',d:'目前：'+D.label,go:()=>setMarket(MKT==='tw'?'us':'tw')},{t:'資料健檢',d:'檢查哪些數據是實際、哪些是示範',go:openHealth},{t:'暫停／播放動畫',d:'',go:()=>$('pause').click()});return it}
@@ -3126,12 +3130,12 @@ $('cmd').addEventListener('click',e=>{if(e.target.id==='cmd')closeCmd()});
 $('cmdBtn').addEventListener('click',openCmd);
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('cmd').hidden?openCmd():closeCmd()}if(e.key==='Escape'){closeDlg();closeCmd()}});
 /* router + market */
-const VIEWS=['flow','news','chips','cycle','macro','cb','inst','whale','retail','risk','trump','ind','picks','lab','bt','report','hv','etf'];
+const VIEWS=['flow','news','chips','cycle','macro','cb','inst','whale','retail','risk','trump','ind','picks','lab','bt','report','hv','etf','fin'];
 function route(){let v=location.hash.slice(1);const AL={trump:'news',cb:'macro'};if(AL[v]){v=AL[v];try{history.replaceState(null,'','#'+v)}catch(_){}}if(!VIEWS.includes(v))v='flow';
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==v});
   document.querySelectorAll('.vtabs a, .vg-menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
   G.views=G.views||{};if(!G.views[v]){G.views[v]=1;saveG();renderGame()}
-  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='lab')renderLab();if(v==='cycle')renderCycle();if(v==='news')try{renderTrump()}catch(e){console.log(e)};if(v==='ind')renderInd();if(v==='picks')renderPicks();if(v==='macro'){try{renderCB()}catch(e){console.log(e)};setTimeout(()=>{try{initMap();drawMap(0,0)}catch(e){}},60)}if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='hv')try{renderHV()}catch(e){console.log(e)};if(v==='etf')renderETF().catch(e=>console.log(e));if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
+  if(v==='chips')(CH.idx?renderChips():loadChips());if(v==='news')renderIntel();if(v==='macro'){renderMacro();renderUSCycle()}if(v==='whale'){renderWhale();renderFX()}if(v==='retail'){renderRetail();requestAnimationFrame(renderK)}if(v==='risk'){renderRisk();renderLights();renderSig();try{renderAnalog()}catch(e){console.log(e)}}if(v==='academy')renderAcademy();if(v==='lab')renderLab();if(v==='cycle')renderCycle();if(v==='news')try{renderTrump()}catch(e){console.log(e)};if(v==='ind')renderInd();if(v==='picks')renderPicks();if(v==='macro'){try{renderCB()}catch(e){console.log(e)};setTimeout(()=>{try{initMap();drawMap(0,0)}catch(e){}},60)}if(v==='bt')renderBT();if(v==='inst')renderInst();if(v==='hv')try{renderHV()}catch(e){console.log(e)};if(v==='etf')renderETF().catch(e=>console.log(e));if(v==='fin')renderFin().catch(e=>console.log(e));if(v==='report'){renderReport();if(!CH.idx)loadChips().then(renderReport)}
   document.querySelectorAll('[data-view="'+v+'"] .reveal').forEach(el=>el.classList.add('in'));scrollTo({top:0})}
 addEventListener('hashchange',route);
 function setMarket(m){document.body.classList.toggle('mk-us',m==='us');setTimeout(()=>{if(typeof renderLive==='function')renderLive()},0);setTimeout(()=>{if(typeof renderDSum==='function')renderDSum()},0);MKT=m;D=MK[m];try{localStorage.setItem('flowradar_mkt',m)}catch(e){}
@@ -4346,7 +4350,7 @@ addEventListener('hashchange',()=>setTimeout(applyGate,60));setTimeout(applyGate
 tick=function(){};{const b=document.getElementById('simBtn');if(b){const nb=b.cloneNode(true);nb.removeAttribute('title');nb.setAttribute('aria-pressed','false');nb.disabled=true;b.replaceWith(nb)}}
 /* ---------- 上方選單分組：新聞／籌碼／總經／研究工具 為下拉 ---------- */
 (function(){const nav=document.querySelector('nav.vtabs');if(!nav)return;const LK={};nav.querySelectorAll('a[href^="#"]').forEach(a=>LK[a.getAttribute('href').slice(1)]=a);const A=h=>LK[h]||null;
-  const G=[{k:'市場總覽',it:['flow','news','cycle']},{k:'籌碼與資金',it:['chips','whale','retail','etf','inst']},{k:'總經與風險',it:['macro','risk']},{k:'研究工作台',it:['hv','report','lab','ind','bt','picks']}];/* #10（12/12）：川普併入即時新聞、各國央行併入總經；兩組合併為「總經與風險」；研究工作台依使用順序排 */
+  const G=[{k:'市場總覽',it:['flow','news','cycle']},{k:'籌碼與資金',it:['chips','whale','retail','etf','inst']},{k:'總經與風險',it:['macro','risk']},{k:'研究工作台',it:['hv','report','lab','ind','fin','bt','picks']}];/* #10（12/12）：川普併入即時新聞、各國央行併入總經；兩組合併為「總經與風險」；研究工作台依使用順序排 */
   const frag=document.createDocumentFragment(),grps=[];
   G.forEach(g=>{if(Array.isArray(g)){const a=A(g[0]);if(a)frag.appendChild(a);return}
     const w=document.createElement('div');w.className='vg';const b=document.createElement('button');b.type='button';b.className='vg-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','true');
@@ -6083,6 +6087,44 @@ async function renderETF(){const el=$('etfWrap');if(!el)return;
   <div class="insuf"><b>資料不足</b>${Object.entries(D.missing||{}).map(([k,v])=>esc(k)+'：'+esc(v)).join('；')}</div>
   <p class="n">研究中：受益人數變化是否為反向指標尚未做歷史紀錄卡（集保官方只提供最新一週，歷史自 ${esc((D.status||[]).join('、'))} 起累積），不進任何分數｜分類方法：${esc(D.method||'')}｜來源：${esc(D.source||'')}</p></div>`;
  el.querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>{ETF.k=b.dataset.ek;renderETF()});const so=$('etfSort');if(so)so.onchange=()=>{ETF.sort=so.value;renderETF()}}
+
+/* ===== v39.32 #14 第 2 步 公司財報頁（全端工程師，主控 12/12）：data/fin/tw_index.json＋data/fin/tw/<代號>.json（fin_tw.py，公開資訊觀測站 A 級）；美股 data/fin/us_index.json（SEC） ===== */
+const FIN={idx:undefined,us:undefined,c:{},code:'2330',win:60};
+async function finJ(u){try{const r=await fetch(u,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}}
+async function renderFin(){const el=$('finWrap');if(!el)return;
+ const pc=v=>v==null?'<span class="rv-na">—</span>':`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${(+v).toFixed(2)}%</span>`,yi=v=>v==null?'—':(v/1e5).toLocaleString(undefined,{maximumFractionDigits:v>=1e7?0:2});
+ if(MKT==='us'){if(FIN.us===undefined)FIN.us=await finJ('data/fin/us_index.json');const U=FIN.us;
+  if(!U||!U.rows||!U.rows.length){el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>美股公司財報</h2><span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>SEC EDGAR 資料尚未取得</b>${esc(((U&&U.status)||['data/fin/us_index.json 尚未產生']).slice(0,2).join('；'))}。抓取程式已修正，由 Actions（fin.yml）重新抓取；營收、存貨三分類（原料／在製品／製成品）到齊後在此顯示。</div></div>`;return}
+  el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>美股公司財報：已取得的公司</h2><span class="dst a"><b>A</b>SEC 官方</span></div><div class="tscroll"><table class="vf-t"><thead><tr><th>代號・名稱</th><th>最新季</th><th>季資料筆數</th><th>存貨（原料／在製品／製成品／淨額）筆數</th></tr></thead><tbody>${U.rows.map(r=>`<tr><td><b>${esc(r[0])}</b> ${esc(r[1]||'')}</td><td>${esc(r[3]||'—')}</td><td class="num">${r[4]}</td><td class="num">${r[6]?[r[6].raw,r[6].wip,r[6].fg,r[6].net].join('／'):'—'}</td></tr>`).join('')}</tbody></table></div><p class="n">圖表下一步上線｜來源：${esc(U.source||'')}・${esc(U.generated_at||'')}</p></div>`;return}
+ if(FIN.idx===undefined)FIN.idx=await finJ('data/fin/tw_index.json');const I=FIN.idx;
+ if(!I||!I.rows||!I.rows.length){el.innerHTML='<div class="panel sheet"><div class="ph"><h2>公司財報</h2><span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>data/fin/tw_index.json 尚未產生</b>由 fin.yml 排程（fin_tw.py）產生。</div></div>';return}
+ const F=I.fields,ix=k=>F.indexOf(k),row=I.rows.find(r=>r[0]===FIN.code)||I.rows.find(r=>r[0]==='2330')||I.rows[0];FIN.code=row[0];
+ if(FIN.c[FIN.code]===undefined)FIN.c[FIN.code]=await finJ(`data/fin/tw/${encodeURIComponent(FIN.code)}.json`);const C=FIN.c[FIN.code];
+ const latest=I.rows.reduce((a,r)=>r[ix('last_month')]>a?r[ix('last_month')]:a,'');
+ let chart='<div class="insuf"><b>資料不足</b>這家公司的月營收檔尚未產生。</div>',tiles='';
+ if(C&&C.m&&C.m.length){const M=C.m,mp=Object.fromEntries(M.map(x=>[x[0],x[1]])),W=FIN.win?M.slice(-FIN.win):M;
+  const r12=W.map(x=>{const[y,m]=x[0].split('-').map(Number);let a=0,b=0;for(let i=0;i<12;i++){let mm=m-i,yy=y;while(mm<1){mm+=12;yy--}const c=mp[`${yy}-${String(mm).padStart(2,'0')}`],p=mp[`${yy-1}-${String(mm).padStart(2,'0')}`];if(c==null||p==null)return[x[0],null];a+=c;b+=p}return[x[0],b>0?+((a/b-1)*100).toFixed(2):null]}).filter(x=>x[1]!=null);
+  const L=M[M.length-1],yt=row[ix('ytd_yoy')];
+  tiles=`<div class="mc-bf"><div class="fcc"><small>${esc(L[0].replace('-','/'))} 月營收</small><b>${yi(L[1])} 億</b><em>單月年增 ${pc(L[2])}</em></div><div class="fcc"><small>${esc(L[0].slice(0,4))} 年累計年增</small><b>${pc(yt)}</b><em>1～${+L[0].slice(5)} 月合計對去年同期</em></div><div class="fcc"><small>近 12 個月累計年增</small><b>${pc(r12.length?r12[r12.length-1][1]:null)}</b><em>平滑單月波動（由月營收計算）</em></div></div>`;
+  chart=`<div class="seg" role="group" aria-label="期間" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${[[36,'3 年'],[60,'5 年'],[120,'10 年'],[0,'2010 起']].map(([w,n])=>`<button type="button" class="chip${FIN.win===w?' on':''}" aria-pressed="${FIN.win===w}" data-fw="${w}">${n}</button>`).join('')}</div>
+  <h3 class="tc-eh">月營收（億元）</h3>${mcMulti([{n:'月營收',c:'#ecd496',a:W.map(x=>[x[0],x[1]==null?null:+(x[1]/1e5).toFixed(2)]).filter(x=>x[1]!=null)}],160,'',true)}
+  <h3 class="tc-eh">年增率（%）</h3>${mcMulti([{n:'單月年增率',c:'#f5a3c8',a:W.filter(x=>x[2]!=null).map(x=>[x[0],x[2]])},{n:'近 12 個月累計年增',c:'#8ec5ff',a:r12}],160,'%')}
+  <p class="n">單月年增率取公開資訊觀測站公告值；近 12 個月累計年增＝最近 12 個月營收合計對前一年同期，任一月缺值不畫。期間 ${esc(M[0][0])}～${esc(L[0])}（${M.length} 個月）。</p>`}
+ const ind=row[ix('industry')],P=I.rows.filter(r=>r[ix('industry')]===ind&&r[ix('last_month')]===latest),ys=P.map(r=>r[ix('last_yoy')]).filter(v=>v!=null).sort((a,b)=>a-b),med=ys.length?(ys.length%2?ys[(ys.length-1)/2]:(ys[ys.length/2-1]+ys[ys.length/2])/2):null,up=ys.filter(v=>v>0).length;
+ const PS=[...P].sort((a,b)=>(b[ix('last_rev')]??-1)-(a[ix('last_rev')]??-1)),top=PS.slice(0,20);if(!top.some(r=>r[0]===FIN.code)){const me=PS.find(r=>r[0]===FIN.code);if(me)top.push(me)}
+ const peer=ind?`<div class="panel sheet"><div class="ph"><h2>同業比較：${esc(ind)}</h2><span class="asof">${esc(latest.replace('-','/'))}・${P.length} 家</span></div>
+  <div class="mc-bf"><div class="fcc"><small>同業單月年增率中位數</small><b>${pc(med)}</b><em>${ys.length} 家有年增率</em></div><div class="fcc"><small>年增為正的家數</small><b>${up}／${ys.length}</b><em>${ys.length?Math.round(up/ys.length*100):'—'}%</em></div><div class="fcc"><small>${esc(row[1])}單月年增</small><b>${pc(row[ix('last_month')]===latest?row[ix('last_yoy')]:null)}</b><em>${row[ix('last_month')]===latest?'':'本月尚未公布或已下市'}</em></div></div>
+  <div class="tscroll"><table class="vf-t"><thead><tr><th>代號・名稱</th><th>月營收（億）</th><th>單月年增</th><th>今年累計年增</th></tr></thead><tbody>${top.map(r=>`<tr${r[0]===FIN.code?' style="background:rgba(236,212,150,.12)"':''}><td><button type="button" class="linkb" data-fc="${esc(r[0])}" style="all:unset;cursor:pointer"><b>${esc(r[0])}</b> ${esc(r[1])}</button></td><td class="num">${yi(r[ix('last_rev')])}</td><td class="num">${pc(r[ix('last_yoy')])}</td><td class="num">${pc(r[ix('ytd_yoy')])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="n">依營收由大到小列前 20 家，點名稱可切換公司。同業＝公開資訊觀測站月營收彙總表的官方產業別；只比最新月份 ${esc(latest)} 已公布者。</p></div>`:'<div class="panel sheet"><div class="insuf"><b>資料不足</b>這家公司沒有官方產業別。</div></div>';
+ el.innerHTML=`<div class="panel sheet"><div class="ph"><h2>${esc(row[0])} ${esc(row[1])}<small style="color:var(--dim);font-weight:400">　${esc(ind||'產業別資料不足')}</small></h2><span class="dst a"><b>A</b>官方數據</span></div>
+  <label class="n" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">搜尋公司 <input id="finQ" list="finL" placeholder="代號或名稱，例如 2330、聯發科" style="flex:1;min-width:180px;max-width:320px;padding:6px 10px;border-radius:8px;border:1px solid rgba(182,190,255,.3);background:rgba(20,18,50,.6);color:inherit"></label>
+  <datalist id="finL">${I.rows.map(r=>`<option value="${esc(r[0])} ${esc(r[1])}">`).join('')}</datalist><p class="n" id="finMsg"></p>
+  ${tiles}${chart}</div>${peer}
+  <div class="panel sheet"><div class="ph"><h2>存貨結構（原料／在製品／製成品）</h2><span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>台股季報 XBRL 存貨明細尚未抓取</b>下一步由資料工程師從公開資訊觀測站季報取得；美股存貨三分類見美股模式（SEC）。</div></div>
+  <p class="n">來源：${esc(I.source||'')}・資料產生 ${esc(I.generated_at||'')}｜月營收單位為千元，頁面換算為億元｜只作公司基本面背景，不進任何分數</p>`;
+ const go=v=>{const q=(v||'').trim();if(!q)return;const k=q.split(/\s+/)[0],hit=I.rows.find(r=>r[0]===k)||I.rows.find(r=>r[1]===q)||I.rows.find(r=>r[1].includes(q));if(hit){FIN.code=hit[0];renderFin()}else{const m=$('finMsg');if(m)m.textContent=`找不到「${q}」`}};
+ const q=$('finQ');if(q){q.onchange=()=>go(q.value);q.onkeydown=e=>{if(e.key==='Enter')go(q.value)}}
+ el.querySelectorAll('[data-fw]').forEach(b=>b.onclick=()=>{FIN.win=+b.dataset.fw;renderFin()});el.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{FIN.code=b.dataset.fc;renderFin()})}
 
 /* ===== v39.29 #13 第 3 步 AI 樂悲觀（產業研究員，主控 12/12，研究中）：data/ai_mood.json（ai_mood.py 讀 data/t86） ===== */
 const AIM={d:undefined};

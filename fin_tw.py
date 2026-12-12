@@ -36,6 +36,17 @@ def month(y, m, kind):
     raise last or RuntimeError('MOPS 無資料')
 
 
+def ytd(m):
+    """累計營收年增率（%）：最新月所在年度 1 月起，對去年同期；任一月缺值回 null，不補"""
+    if not m: return None
+    d = {k: v for k, v, _ in m}
+    y, mm = int(m[-1][0][:4]), int(m[-1][0][5:7])
+    cur = [d.get(f'{y}-{i:02d}') for i in range(1, mm + 1)]
+    pre = [d.get(f'{y - 1}-{i:02d}') for i in range(1, mm + 1)]
+    if any(v is None for v in cur + pre) or sum(pre) <= 0: return None
+    return round((sum(cur) / sum(pre) - 1) * 100, 2)
+
+
 def build():
     files = sorted(glob.glob(f'{D}/*.json'))
     per = {}
@@ -50,8 +61,9 @@ def build():
     for code, p in per.items():
         p['source'] = '公開資訊觀測站 t21sc03 月營收彙總表'; p['unit'] = '千元'; p['as_of'] = p['m'][-1][0]
         json.dump(p, open(f'data/fin/tw/{code}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-        idx.append([code, p['name'], p['industry'], p['m'][-1][0], p['m'][-1][2], len(p['m'])])
-    json.dump({'generated_at': NOW.isoformat(timespec='minutes'), 'fields': ['code', 'name', 'industry', 'last_month', 'last_yoy', 'n_months'],
+        idx.append([code, p['name'], p['industry'], p['m'][-1][0], p['m'][-1][2], len(p['m']), p['m'][-1][1], ytd(p['m'])])
+    json.dump({'generated_at': NOW.isoformat(timespec='minutes'), 'fields': ['code', 'name', 'industry', 'last_month', 'last_yoy', 'n_months', 'last_rev', 'ytd_yoy'],
+               'note': 'last_rev 單位千元；ytd_yoy＝最新月所在年度 1 月起累計營收對去年同期（兩年同月份都有值才算，否則 null）',
                'source': '公開資訊觀測站 t21sc03 月營收彙總表（上市、上櫃）', 'rows': sorted(idx)},
               open('data/fin/tw_index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     return len(idx)

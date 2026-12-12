@@ -9,7 +9,8 @@ import json, os, time, datetime as dt, urllib.request
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 NOW = dt.datetime.now(TZ)
-UA = {'User-Agent': 'flow-radar research bot (github.com/yui661133-bot/flow-radar) bot@users.noreply.github.com', 'Accept-Encoding': 'identity'}
+# SEC 公平存取規則：User-Agent 需為「名稱 聯絡信箱」；12/12 第 1 輪用含 bot 與網址的字串被 403，改為標準格式
+UA = {'User-Agent': 'FlowRadar Research yui661133-bot@users.noreply.github.com', 'Accept-Encoding': 'identity', 'Accept': 'application/json,text/plain'}
 START = ['NVDA', 'AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META', 'AVGO', 'TSLA', 'AMD', 'MU', 'INTC', 'QCOM', 'TXN', 'AMAT', 'LRCX', 'KLAC',
          'ORCL', 'CSCO', 'DELL', 'SMCI', 'HPE', 'ANET', 'MRVL', 'WDC', 'STX', 'CAT', 'WMT', 'COST', 'NKE', 'JPM']
 REV = ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax']
@@ -60,6 +61,13 @@ def main():
         cik = {v['ticker']: (int(v['cik_str']), v['title']) for v in T.values()}
     except Exception as e:
         st.append(f'company_tickers 失敗：{e}'); cik = {}
+        try:  # 備援：SEC 官方 ticker.txt（代號\tCIK），名稱改由 companyfacts entityName 取得
+            with urllib.request.urlopen(urllib.request.Request('https://www.sec.gov/include/ticker.txt', headers=UA), timeout=60) as r:
+                for ln in r.read().decode().splitlines():
+                    t, c = ln.split('\t'); cik[t.upper()] = (int(c), None)
+            st.append(f'改用 ticker.txt：{len(cik)} 檔')
+        except Exception as e2:
+            st.append(f'ticker.txt 也失敗：{e2}')
     for t in START:
         if t not in cik: st.append(f'{t}：找不到 CIK'); continue
         c, title = cik[t]

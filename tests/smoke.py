@@ -4,7 +4,7 @@
 import asyncio, subprocess, sys, time, os, re
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = ['flow', 'news', 'chips', 'cycle', 'macro', 'cb', 'inst', 'whale', 'retail', 'risk', 'trump', 'ind', 'picks', 'lab', 'bt', 'report', 'etf']
+V = ['flow', 'news', 'chips', 'cycle', 'macro', 'cb', 'inst', 'whale', 'retail', 'risk', 'trump', 'ind', 'picks', 'lab', 'bt', 'report', 'etf', 'fin']
 PORT = 8799
 # --shots：同時把台股各頁 1366／390 截圖存到 /tmp/smoke_shots/<頁面>_<寬>.png，給主控看圖驗收（不另開伺服器）
 SHOTS = '--shots' in sys.argv
