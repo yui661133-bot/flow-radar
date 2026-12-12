@@ -61,7 +61,9 @@ for f in sorted(glob.glob('data/chips/20*.json')):
 FUT_OLD = None
 try:
     _o = json.load(open('data/r2/fut_old.json'))
-    if _o.get('verified') and _o.get('complete'):
+    if _o.get('blocked'):
+        FUT_OLD = '未併入：期交所網頁查詢只開放近 3 年（2023-12-12 以後），2020-01～2023-11 官方免費來源無法回補'
+    elif _o.get('verified') and _o.get('complete') and _o.get('d'):
         for d, v in _o['d'].items():
             if d not in fut and v and v[2] is not None: fut[d] = v[2]
         FUT_OLD = {'days': len(_o['d']), 'range': _o.get('range'), 'missing': sorted(d for d, k in _o.get('fail', {}).items() if k >= 3 and d not in _o['d'])}

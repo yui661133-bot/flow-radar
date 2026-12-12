@@ -7,6 +7,7 @@
 自我檢查（不通過就不採用任何舊資料）：先抓 5 個 data/chips 已有 tx_f 的日期（2024 起），
 網頁解析值必須與 CSV 值完全一致，才開始回補；不一致或解析失敗時把回應片段寫進 status，complete 標 false。
 可續跑；R2_MINUTES 控制本輪時間。輸出 data/r2/fut_old.json：{"verified": bool, "d": {"YYYY-MM-DD": [多, 空, 淨]}, ...}
+2026-12-12 結果：網頁查詢也只開放近 3 年（2023/12/12 以前回應「無法查詢」），953 日全部失敗，標 blocked；舊樣本無法由期交所免費來源回補。
 缺值不補 0；交易日取自 data/taiex_hist.json（證交所），與期交所交易日相同。
 """
 import glob, html, json, os, re, time, urllib.error, urllib.parse, urllib.request, datetime as dt
@@ -92,6 +93,10 @@ def main():
             time.sleep(4)
         need = len(tdays); done = sum(1 for d in tdays if d in c['d'])
         c.update(days=need, days_done=done, complete=done + sum(1 for d in tdays if c['fail'].get(d, 0) >= 3 and d not in c['d']) >= need)
+        # 期交所網頁查詢同樣只開放近 3 年（回應「無法查詢YYYY/MM/DD日以前資料」）：標 blocked，complete 不代表回補成功
+        lim = next((re.search(r'無法查詢([\d\\/]+)日以前', w) for w in why.values() if '無法查詢' in w), None)
+        c['blocked'] = bool(lim) and done == 0
+        if c['blocked']: st.append('官方限制：期交所網頁查詢只開放 ' + lim.group(1).replace('\\', '') + ' 以後資料，2020-01～2023-11 無法由此回補')
     else:
         c['complete'] = False
     c.update(generated_at=NOW.isoformat(timespec='minutes'), grade='A', source='期交所 三大法人－區分各期貨契約（網頁查詢 futContractsDate，臺股期貨外資未平倉口數）',
