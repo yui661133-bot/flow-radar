@@ -13,6 +13,10 @@ NOW = dt.datetime.now(TZ)
 UA = {'User-Agent': 'FlowRadar Research yui661133-bot@users.noreply.github.com', 'Accept-Encoding': 'identity', 'Accept': 'application/json,text/plain'}
 START = ['NVDA', 'AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META', 'AVGO', 'TSLA', 'AMD', 'MU', 'INTC', 'QCOM', 'TXN', 'AMAT', 'LRCX', 'KLAC',
          'ORCL', 'CSCO', 'DELL', 'SMCI', 'HPE', 'ANET', 'MRVL', 'WDC', 'STX', 'CAT', 'WMT', 'COST', 'NKE', 'JPM']
+CIK0 = {'NVDA': 1045810, 'AAPL': 320193, 'MSFT': 789019, 'AMZN': 1018724, 'GOOGL': 1652044, 'META': 1326801, 'AVGO': 1730168, 'TSLA': 1318605,
+        'AMD': 2488, 'MU': 723125, 'INTC': 50863, 'QCOM': 804328, 'TXN': 97476, 'AMAT': 6951, 'LRCX': 707549, 'KLAC': 319201, 'ORCL': 1341439,
+        'CSCO': 858877, 'DELL': 1571996, 'SMCI': 1375365, 'HPE': 1645590, 'ANET': 1596532, 'MRVL': 1835632, 'WDC': 106040, 'STX': 1137789,
+        'CAT': 18230, 'WMT': 104169, 'COST': 909832, 'NKE': 320187, 'JPM': 19617}
 REV = ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax']
 INV = {'raw': 'InventoryRawMaterials', 'wip': 'InventoryWorkInProcess', 'fg': 'InventoryFinishedGoods', 'net': 'InventoryNet'}
 
@@ -68,6 +72,16 @@ def main():
             st.append(f'改用 ticker.txt：{len(cik)} 檔')
         except Exception as e2:
             st.append(f'ticker.txt 也失敗：{e2}')
+    if not cik:
+        # 第 2 備援（12/12 第 2 輪）：內建起始名單 CIK，逐家用 submissions API 的 tickers 驗證，代號不符就不採用
+        for t, c in CIK0.items():
+            try:
+                S = jget(f'https://data.sec.gov/submissions/CIK{c:010d}.json')
+                if t in [x.upper() for x in S.get('tickers', [])]: cik[t] = (c, S.get('name'))
+                else: st.append(f'{t}：內建 CIK {c} 驗證不符（{S.get("tickers")}），不採用')
+            except Exception as e:
+                st.append(f'{t}：submissions 失敗 {str(e)[:60]}')
+            time.sleep(0.3)
     for t in START:
         if t not in cik: st.append(f'{t}：找不到 CIK'); continue
         c, title = cik[t]

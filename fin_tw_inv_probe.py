@@ -27,11 +27,17 @@ def main():
         hits = {k: len(re.findall(k, t)) for k in ('存貨', '原料', '在製品', '製成品', '商品存貨')}
         snip = [m.group(0) for m in re.finditer(r'.{0,30}(在製品|製成品).{0,60}', t)][:6]
         return {'ok': st == 200 and hits['存貨'] > 0, 'status': st, 'bytes': len(b), 'hits': hits, 'snippets': snip}
-    for y, q in ((2025, 3), (2024, 4)):
+    for host in ('mopsov.twse.com.tw', 'mops.twse.com.tw'):  # 第 2 次：舊版觀測站搬到 mopsov
+        rec(f'A2 {host} t164sb01 2330 2025Q3', f'https://{host}/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2025&SSEASON=3&REPORT_ID=C', a)
+    def z(url):
+        st, h, bb = fetch(url, n=2000); return {'ok': st == 200 and bb[:2] == b'PK', 'status': st, 'is_zip': bb[:2] == b'PK', 'head': bb[:120].decode('utf-8', 'replace')}
+    rec('B2 mopsov XBRL zip 2025Q3', 'https://mopsov.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2025Q3.zip&filePath=/home/html/nas/ifrs/2025/', z)
+    rec('B3 mops XBRL zip 2025Q3（讀檔頭）', 'https://mops.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2025Q3.zip&filePath=/home/html/nas/ifrs/2025/', z)
+    for y, q in ((2025, 3),):
         rec(f'A t164sb01 2330 {y}Q{q}', f'https://mops.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR={y}&SSEASON={q}&REPORT_ID=C', a)
     def b(url):
         st, h, _ = fetch(url, 'HEAD'); return {'ok': st == 200, 'status': st, 'length': h.get('Content-Length'), 'type': h.get('Content-Type')}
-    for y, q in ((2025, 3), (2024, 4)):
+    for y, q in ((2024, 4),):
         rec(f'B XBRL zip {y}Q{q}', f'https://mops.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-{y}Q{q}.zip&filePath=/home/html/nas/ifrs/{y}/', b)
     def c(url):
         st, h, bb = fetch(url, n=3000000); J = json.loads(bb.decode('utf-8'))
