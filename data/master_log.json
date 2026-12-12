@@ -367,6 +367,14 @@
    "summary": "法人擁擠度第 2 版：CFTC COT 全歷史到齊，Nasdaq 100 E-mini 淨部位偏離 12 個月平均之後 1 個月反向通過（317 個月，樣本外 −0.083，最擁擠 30% 報酬 0.76% 對 1.44%）；S&P 500 資料不足；頁名與呈現等你拍板",
    "result": "未改網站；docs/research/crowding.md、docs/decisions/crowding-page.md",
    "ok": true
+  },
+  {
+   "at": "2026-12-12T13:38+08:00",
+   "issue": 13,
+   "role": "資料工程師＋全端工程師（主控）",
+   "summary": "#13 第 1 步通膨預期專區：macro_ip.py 加 FRED T10YIE／T5YIE／T5YIFR（月平均＋最新日）與密大 MICH，總經頁新增通膨預期卡（台灣主計總處預測無自動序列→資料不足）；專區規劃 docs/pages/zones.md",
+   "result": "smoke PASS；1366／390 截圖確認版面（以測試資料檢查，未提交）；正式數值待新聞排程（每 2 小時）首次抓取，之前顯示資料不足",
+   "ok": true
   }
  ],
  "current": null,
@@ -454,10 +462,10 @@
   {
    "date": "2026-12-12",
    "role": "資料工程師＋全端工程師",
-   "t": "#13 第 1 步：通膨預期專區——FRED T10YIE、T5YIE、密大通膨預期抓取，總經頁新增區塊",
+   "t": "#13 第 1 步：通膨預期專區——FRED T10YIE、T5YIE、密大通膨預期抓取，總經頁新增區塊（v39.27 完成：FRED 四序列＋總經頁通膨預期卡；資料由新聞排程首次抓取）",
    "due": "2026-12-12",
    "why": null,
-   "done": false,
+   "done": true,
    "issue": 13
   },
   {

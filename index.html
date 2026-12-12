@@ -2015,7 +2015,7 @@ d.innerHTML='<div><div style="font-size:42px">🛡️</div><h1 style="font-size:
 </script>
 <script>
 {
-const SITE_VERSION='v39.26';/* 介面版本；資料模型版本見 snapshot.json model_version */
+const SITE_VERSION='v39.27';/* 介面版本；資料模型版本見 snapshot.json model_version */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UP='#f5a3c8',DN='#8ec5ff',AC='#8ec5ff';
@@ -5233,7 +5233,20 @@ function renderIP(){const host=$('mcCyc');if(!host)return;let box=$('ipBox');if(
    <div class="panel sheet ip-p"><div class="ph"><h2>美債殖利率比較</h2><span class="dst a"><b>A</b>官方數據</span></div>
      <p class="n">美國財政部公債殖利率（FRED 日資料）。殖利率曲線＝不同年期的利率連成一條線；短天期高於長天期（倒掛）常出現在景氣轉弱之前。</p>
      ${yl}<div class="ip-two"><div><h3 class="tc-eh">殖利率曲線：最新 vs 一年前</h3>${curve}</div><div><h3 class="tc-eh">利差（長天期 − 短天期）</h3>${mcMulti([{n:'10 年 − 3 個月',c:'#ecd496',a:spread(Yd['10y'],Yd['3m'])},{n:'10 年 − 2 年',c:'#b6beff',a:spread(Yd['10y'],Yd['2y'])}],150,'%')}</div></div>
-     <h3 class="tc-eh">各年期走勢</h3>${mcMulti([{n:'3 個月',c:'#8ec5ff',a:Yd['3m']},{n:'2 年',c:'#b6beff',a:Yd['2y']},{n:'10 年',c:'#ecd496',a:Yd['10y']},{n:'30 年',c:'#f5a3c8',a:Yd['30y']}],170,'%',false)}</div>`}
+     <h3 class="tc-eh">各年期走勢</h3>${mcMulti([{n:'3 個月',c:'#8ec5ff',a:Yd['3m']},{n:'2 年',c:'#b6beff',a:Yd['2y']},{n:'10 年',c:'#ecd496',a:Yd['10y']},{n:'30 年',c:'#f5a3c8',a:Yd['30y']}],170,'%',false)}</div>${ipExp(US.exp,TW)}`}
+/* v39.27 #13 第 1 步 通膨預期專區（資料工程師＋全端工程師）：FRED 損益平衡通膨率、5 年後 5 年遠期、密大消費者 1 年通膨預期；台灣主計總處預測尚未串接→資料不足 */
+function ipExp(E,TW){const head='<div class="panel sheet ip-p" id="ipExp"><div class="ph"><h2>通膨預期</h2>';
+  if(!E||!(E.be10||E.be5||E.mich))return head+'<span class="dst h"><b>H</b>資料不足</span></div><div class="insuf"><b>通膨預期序列尚未取得</b>FRED T10YIE、T5YIE、T5YIFR、MICH 由新聞排程（每 2 小時）的 macro_ip.py 抓取；第一次抓取完成前顯示資料不足。</div></div>';
+  const L=a=>a&&a.length?a[a.length-1]:null,since=(a,y)=>(a||[]).filter(x=>x[0]>=y),md=d=>d?d.replace(/-/g,'/'):'',ago=(a,n)=>a&&a.length>n?a[a.length-1-n]:null;
+  const t=(n,last,mon,sub)=>{const y=ago(mon,12),c=last&&y?last[1]-y[1]:null;return `<div class="fcc"><small>${n}</small><b>${last?(+last[1]).toFixed(2)+'%':'—'}</b><em>${last?md(last[0]):'資料不足'}${c!=null?`・一年前月均 ${y[1].toFixed(2)}%（${c>=0?'+':''}${(c*100).toFixed(0)} 基點）`:''}${sub?'・'+sub:''}</em></div>`};
+  const mich=E.mich,ml=L(mich),cpiL=L(TW&&TW.cpi);
+  return `${head}<span class="dst a"><b>A</b>官方／學術調查</span></div>
+   <p class="n">通膨預期＝市場與民眾認為未來物價會漲多少。<b>損益平衡通膨率</b>＝名目公債殖利率 − 同年期抗通膨公債（TIPS）殖利率，是債市「定價」的平均通膨；<b>5 年後 5 年遠期</b>是聯準會常看的長期預期錨；<b>密大調查</b>是消費者自己的預期。預期升高，央行較難降息。</p>
+   <div class="mc-bf">${t('10 年期損益平衡',E.be10_last,E.be10,'FRED T10YIE')}${t('5 年期損益平衡',E.be5_last,E.be5,'FRED T5YIE')}${t('5 年後 5 年遠期',E.fwd5_last,E.fwd5,'FRED T5YIFR')}${t('密大消費者 1 年預期',ml,mich,'月調查')}</div>
+   <h3 class="tc-eh">市場隱含通膨預期（月平均）</h3>${mcMulti([{n:'10 年期損益平衡',c:'#ecd496',a:since(E.be10,'2005')},{n:'5 年期損益平衡',c:'#f5a3c8',a:since(E.be5,'2005')},{n:'5 年後 5 年遠期',c:'#b6beff',a:since(E.fwd5,'2005'),dash:1}].filter(s=>s.a.length),170,'%',false)}
+   ${mich&&mich.length?`<h3 class="tc-eh">密大消費者 1 年通膨預期 vs 美國 CPI 年增</h3>${mcMulti([{n:'密大 1 年預期',c:'#ecd496',a:since(mich,'2005')},{n:'美國 CPI 年增（實際）',c:'#8ec5ff',a:since(LIVE.mip.us&&LIVE.mip.us.cpi,'2005'),dash:1}].filter(s=>s.a.length),150,'%')}`:''}
+   <h3 class="tc-eh">台灣</h3><div class="mc-bf"><div class="fcc"><small>台灣 CPI 年增（實際）</small><b>${cpiL?(+cpiL[1]).toFixed(2)+'%':'—'}</b><em>${cpiL?md(cpiL[0])+'・主計總處':'資料不足'}</em></div><div class="fcc"><small>主計總處 CPI 預測</small><b>—</b><em>資料不足：${esc(E.tw_forecast_why||'尚未串接')}</em></div></div>
+   <p class="n">研究中：通膨預期尚未做歷史紀錄卡（未進任何分數）。月平均＝當月交易日平均，最後一個月為月初至今（${E.be10_n_last_month||'—'} 個交易日）｜資料截至 ${esc(md(E.as_of||''))}｜來源：${esc(Object.values(E.src||{}).join('；'))}</p></div>`}
 {const _rmc=renderMcCyc;renderMcCyc=async function(){const r=await _rmc.apply(this,arguments);try{renderIP()}catch(e){console.error('IP',e)}return r}}
 
 /* v38.7 台灣 AI 供應鏈月營收（data/revenue.json，A 級官方，GitHub Actions 自動更新） */

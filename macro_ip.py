@@ -87,6 +87,28 @@ def main():
         if a: out['us'][k] = yoy(a, 4)
     out['us']['yields'] = {k: [[d, v] for d, v in fred(sid, '2018-01-01')] for k, sid in (('3m', 'DGS3MO'), ('2y', 'DGS2'), ('10y', 'DGS10'), ('30y', 'DGS30'))}
     out['src']['us'] = 'FRED（美國勞工統計局、經濟分析局、財政部）'
+    # ---- 通膨預期（#13 第 1 步）：市場隱含（損益平衡＝名目公債 − 抗通膨公債 TIPS 殖利率）與調查（密西根大學消費者 1 年通膨預期） ----
+    # 日資料改存月平均（當月有資料的交易日平均，最後一個月為月初至今），另存最新一日值；缺值不補
+    exp = {}
+    for k, sid in (('be10', 'T10YIE'), ('be5', 'T5YIE'), ('fwd5', 'T5YIFR')):
+        a = fred(sid, '2003-01-01')
+        if not a: continue
+        mm = {}
+        for d, v in a: mm.setdefault(d[:7], []).append(v)
+        exp[k] = [[m, round(sum(v) / len(v), 3)] for m, v in sorted(mm.items())]
+        exp[k + '_last'] = a[-1]
+        exp[k + '_n_last_month'] = len(mm[max(mm)])
+    a = fred('MICH', '1978-01-01')
+    if a: exp['mich'] = [[d[:7], v] for d, v in a]
+    if exp:
+        exp['src'] = {'be10': 'FRED T10YIE（10 年期損益平衡通膨率，日資料月平均）', 'be5': 'FRED T5YIE（5 年期損益平衡通膨率，日資料月平均）',
+                      'fwd5': 'FRED T5YIFR（5 年後起算 5 年期遠期通膨預期，日資料月平均）', 'mich': 'FRED MICH（密西根大學消費者調查：未來 1 年通膨預期中位數，月）'}
+        exp['as_of'] = max([exp[k + '_last'][0] for k in ('be10', 'be5', 'fwd5') if k + '_last' in exp] + [exp['mich'][-1][0] if 'mich' in exp else ''])
+        exp['tw_forecast'] = None
+        exp['tw_forecast_why'] = '主計總處 CPI 預測只見於「國民所得統計及國內經濟情勢展望」新聞稿，無可自動讀取的序列，尚未串接'
+        out['us']['exp'] = exp
+    else:
+        LOG.append('通膨預期：FRED 四個序列全部取得失敗，保留前端「資料不足」')
     out['log'] = LOG
     json.dump(out, open('data/macro_ip.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print({k: len(v) for k, v in out['tw'].items()}, {k: len(v) for k, v in out['us'].items() if k != 'yields'}, LOG[-6:])
