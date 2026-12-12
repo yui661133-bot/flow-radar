@@ -1,6 +1,6 @@
 """星盤每日市場報告 PDF（產品負責人 12/12：仿銀行／券商每日報告，整理成一份 PDF 方便閱讀）。
 
-用法：python3 daily_pdf.py            輸出 docs/daily/pdf/<資料日>.pdf 與 docs/daily/pdf/latest.pdf（只保留最近 30 份）
+用法：python3 daily_pdf.py            輸出 docs/daily/pdf/<資料日>.pdf 與 docs/daily/pdf/latest.pdf（只保留最近 90 份；完整存檔在產品負責人電腦：文件\資金星盤報告）
 內容只讀 repo 內已驗證或標明狀態的資料：
   data/daily_report.json（日報編輯文字）、data/world_idx.json（全球股市）、data/xasset.json（債匯商品，FRED／TWSE）、
   data/taiex_hist.json（加權指數）、data/risk.json（風險分數）、data/news.json（新聞標題）、data/r6_screen.json（選填）。
@@ -189,7 +189,7 @@ def main():
                footer_template=f'<div style="font-size:7px;color:#8a84a3;width:100%;text-align:center;font-family:Noto Sans CJK TC">資金星盤 每日市場報告 {DATE}　<span class="pageNumber"></span>／<span class="totalPages"></span></div>')
         b.close()
     import shutil; shutil.copyfile(f'{OUT}/{DATE}.pdf', f'{OUT}/latest.pdf')
-    for f in sorted(glob.glob(f'{OUT}/20*.pdf'))[:-30]: os.remove(f)
+    for f in sorted(glob.glob(f'{OUT}/20*.pdf'))[:-90]: os.remove(f)
     json.dump({'date': DATE, 'file': f'{DATE}.pdf', 'generated_at': NOW.isoformat(timespec='minutes')}, open(f'{OUT}/latest.json', 'w'), ensure_ascii=False)
     print('OK', f'{OUT}/{DATE}.pdf')
 
