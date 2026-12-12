@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T14:27+08:00",
+ "generated_at": "2026-12-12T14:30+08:00",
  "tests": [
   {
    "name": "A2 mopsov.twse.com.tw t164sb01 2330 2025Q3",
@@ -58,6 +58,33 @@
    "rows": 1053,
    "inventory_keys": [],
    "n_keys": 26
+  },
+  {
+   "name": "D XBRL 2025Q3 內容",
+   "ok": true,
+   "zip_mb": 87.9,
+   "files": 2020,
+   "sample_names": [
+    "tifrs-fr1-m1-ci-ir-4205-2025Q3.html",
+    "tifrs-fr1-m1-ci-cr-1264-2025Q3.html",
+    "tifrs-fr1-m1-ci-cr-1294-2025Q3.html",
+    "tifrs-fr1-m1-ci-cr-1295-2025Q3.html",
+    "tifrs-fr1-m1-ci-cr-1780-2025Q3.html"
+   ],
+   "tsmc_files": [
+    "tifrs-fr1-m1-ci-cr-2330-2025Q3.html"
+   ],
+   "inventory_tags": [
+    "ifrs-full:AdjustmentsForDecreaseIncreaseInInventories",
+    "ifrs-full:Inventories"
+   ],
+   "n_tags": 404,
+   "zh_hits": {
+    "原料": 0,
+    "在製品": 0,
+    "製成品": 0,
+    "存貨": 2
+   }
   }
  ]
 }
